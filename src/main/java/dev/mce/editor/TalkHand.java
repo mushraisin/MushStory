@@ -125,7 +125,10 @@ final class TalkHand {
 
     private void add(Piece piece, TalkPage.Row below) {
         int[] made = {-1};
-        change(() -> made[0] = write.insert(piece, open(below)));
+        change(() -> {
+            made[0] = write.insert(piece, open(below));
+            if (piece.name().startsWith(AddGroups.DO) && AddGroups.waits(piece)) graph.node(made[0]).addProperty("wait", true);
+        });
         TalkPage.Row row = row(made[0]);
         if (row == null) return;
         JsonObject n = graph.node(made[0]);
@@ -151,6 +154,11 @@ final class TalkHand {
     }
 
     /** Everything that can come after a row. */
+    /** Something the player has to get through. */
+    void step() {
+        on.menu.open(AddGroups.steps(), p -> add(p, picked));
+    }
+
     void offer(TalkPage.Row below) {
         on.menu.open(AddGroups.talk(), p -> add(p, below));
     }

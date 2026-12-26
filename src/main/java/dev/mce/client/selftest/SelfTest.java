@@ -15,11 +15,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -39,6 +36,7 @@ import org.slf4j.LoggerFactory;
  * {@code state} (scene and tick), {@code signal}/{@code await <name>} and {@code rejoin} (two players),
  * {@code config <name> <value>} (a client setting), {@code note <text>}, {@code quit}. Empty lines and lines starting with {@code #} are skipped.
  */
+
 public final class SelfTest {
     private static final Logger LOGGER = LoggerFactory.getLogger("MCE/SelfTest");
 
@@ -274,7 +272,7 @@ public final class SelfTest {
                 }
             }
             case "await" -> barrier = sync.resolve(arg);
-            case "rejoin" -> rejoin(mc);
+            case "rejoin" -> Rejoin.now(mc);
             case "world" -> mc.createWorldOpenFlows().openWorld("mce_selftest", () -> {}); // after "leave"
             case "sounds" -> { // "sounds begin", then "sounds" tells what is heard
                 if (arg.startsWith("music ")) ears.music(mc, Double.parseDouble(arg.substring(6)));
@@ -291,14 +289,6 @@ public final class SelfTest {
             case "quit" -> finish(mc);
             default -> report.println("  ! unknown step: " + op);
         }
-    }
-
-    /** Leaves the server and connects again; the script goes on once the player is back. */
-    private static void rejoin(Minecraft mc) {
-        ServerData server = mc.getCurrentServer();
-        mc.level.disconnect();
-        mc.disconnect();
-        ConnectScreen.startConnecting(new TitleScreen(), mc, ServerAddress.parseString(server.ip), server, false, null);
     }
 
     private void command(Minecraft mc, String command) {

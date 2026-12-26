@@ -7,6 +7,7 @@ cmd weather clear
 cmd time set 3500
 cmd tp @s 10 76 38 0 28
 settle
+cmd mce dialogue start gallery:tone_full @s
 wait 80
 shot w1_day
 cmd tp @s 10 65.5 52 -30 8

@@ -6574,5 +6574,13 @@
   "mce.editor.stage.about.mountain": "High ground with a far view.",
   "mce.editor.stage.ground.shore": "Shore",
   "mce.editor.stage.about.shore": "Beach by the sea.",
-  "mce.editor.value.others.nobody": "nobody is seen, not even me"
+  "mce.editor.value.others.nobody": "nobody is seen, not even me",
+  "mce.editor.next": "What next",
+  "mce.editor.talk.step": "Game step",
+  "mce.editor.home.new.play": "Gameplay",
+  "mce.editor.home.name.play": "Gameplay",
+  "mce.editor.first.way": "Go to the mark",
+  "mce.editor.piece.go": "reach a place",
+  "mce.editor.map.begin": "New event",
+  "mce.editor.piece.travel": "move the player: the screen goes dark, they are at another place"
 }

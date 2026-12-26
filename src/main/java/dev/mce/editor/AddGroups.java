@@ -1,6 +1,7 @@
 package dev.mce.editor;
 
 import dev.mce.client.ui.Icon;
+import dev.mce.runtime.story.Steps;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -39,7 +40,7 @@ record AddGroups(Map<String, List<Piece>> groups) {
             "sleuth",
             "do_focus do_focus_off do_clue do_clue_off do_board do_board_off do_inquiry do_photo do_photo_off do_vision do_vision_off",
             "way",
-            "do_push do_push_away do_climb do_climb_off do_hook do_swing do_hook_off do_ride do_fly do_zip do_air do_air_off do_current do_wind do_current_off",
+            "do_go do_travel do_push do_push_away do_climb do_climb_off do_hook do_swing do_hook_off do_ride do_fly do_zip do_air do_air_off do_current do_wind do_current_off",
             "fight",
             "do_boss do_summon do_summon_off do_duel do_companion do_companion_stop do_skills do_chase",
             "body",
@@ -81,7 +82,7 @@ record AddGroups(Map<String, List<Piece>> groups) {
             "sleuth",
             "focus focus_off clue clue_off board board_off inquiry photo photo_off vision vision_off",
             "way",
-            "push push_away climb climb_off hook swing hook_off ride fly zip air air_off current wind current_off",
+            "go travel push push_away climb climb_off hook swing hook_off ride fly zip air air_off current wind current_off",
             "fight",
             "summon summon_off boss duel companion companion_stop skills chase",
             "body",
@@ -168,6 +169,28 @@ record AddGroups(Map<String, List<Piece>> groups) {
             all.stream().filter(p -> !SAID.contains(p.name())).map(AddGroups::inTalk).forEach(mine::add);
         });
         return new AddGroups(out);
+    }
+
+    /** What the player does in a step of the game, the usual first (D215). */
+    static AddGroups steps() {
+        Map<String, List<Piece>> all = talk().groups(), out = new LinkedHashMap<>();
+        List<String> order = new ArrayList<>(List.of("way", "story", "fight", "riddle", "sleuth"));
+        all.keySet().stream().filter(g -> !order.contains(g)).forEach(order::add);
+        for (String group : order) {
+            List<Piece> mine = new ArrayList<>(
+                    all.getOrDefault(group, List.of()).stream().filter(AddGroups::waits).toList());
+            if (group.equals("story")) // in a talk there is another part for it, which does not wait
+                ActionPieces.ACTIONS.stream().filter(p -> p.name().equals("quest")).map(AddGroups::inTalk).forEach(mine::add);
+            if (!mine.isEmpty()) out.put(group, mine);
+        }
+        return new AddGroups(out);
+    }
+
+    /** The script waits until the player is through with it. */
+    static boolean waits(Piece p) {
+        if (!p.name().startsWith(DO)) return p.name().equals("until") || p.name().equals("scene");
+        if (p.name().endsWith("_off") || p.name().equals(DO + "move")) return false;
+        return Steps.KINDS.stream().anyMatch(k -> p.json().contains("[{\"type\":\"" + k + "\""));
     }
 
     private static Piece inTalk(Piece p) {

@@ -9,17 +9,28 @@ final class Awaits {
     private static final int LOOKS = 5;
 
     private final DialogueNode.Until until;
+    private final DialogueNode.Do step;
     private final DialogueHost host;
     private int waited, heldFor, near;
 
     Awaits(DialogueNode.Until until, DialogueHost host) {
         this.until = until;
         this.host = host;
+        step = null;
+    }
+
+    /** The player gets through something. */
+    Awaits(DialogueNode.Do step, DialogueHost host) {
+        until = null;
+        this.host = host;
+        this.step = step;
+        host.step(step);
     }
 
     /** One tick; @return where it goes on, null: not yet */
     String tick() {
         waited++;
+        if (step != null) return waited % LOOKS == 0 && !host.travels() && host.stepped(step) ? step.next() : null;
         if (waited % LOOKS == 0 && Evaluator.test(until.when(), host)) return until.next();
         if (until.timeout().filter(t -> waited >= t).isPresent())
             return until.timeoutNext().orElse(until.next());
@@ -35,6 +46,7 @@ final class Awaits {
 
     /** They talk with somebody else meanwhile: time does not run and nobody reminds, but it may well happen now. */
     boolean cameMeanwhile() {
+        if (step != null) return ++heldFor % LOOKS == 0 && host.stepped(step);
         return ++heldFor % LOOKS == 0 && Evaluator.test(until.when(), host);
     }
 }

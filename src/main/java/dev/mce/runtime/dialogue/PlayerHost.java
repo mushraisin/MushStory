@@ -342,9 +342,10 @@ final class PlayerHost extends PlayerContext implements DialogueHost {
     }
 
     @Override
-    public boolean travels() {
-        return SkipRun.on(player);
-    }
+    public UUID who() { return player; }
+
+    @Override
+    public boolean travels() { return SkipRun.on(player); }
 
     @Override
     public void suspend(int token) {

@@ -1,5 +1,6 @@
 package dev.mce.runtime.dialogue;
 
+import dev.mce.runtime.story.Steps;
 import dev.mce.data.expr.EvalContext;
 import dev.mce.data.expr.Evaluator;
 import dev.mce.data.expr.Value;
@@ -98,6 +99,23 @@ public interface DialogueHost extends EvalContext {
     void markPicked(String onceKey);
 
     /** The player is on the way through the dark to somewhere else (D169); the talk goes on there. */
+    /** Begins something the player has to get through (D215). */
+    default void step(DialogueNode.Do d) {
+        apply(who() == null ? d.actions() : Steps.begin(who(), hashCode() + d.id(), d.actions()), d.id());
+    }
+
+    /** The player is through with it; what was lost begins anew. */
+    default boolean stepped(DialogueNode.Do d) {
+        if (who() == null) return true;
+        if (Steps.lost(who(), hashCode() + d.id())) step(d);
+        return Steps.over(who(), hashCode() + d.id(), d.actions());
+    }
+
+    /** Whose it is; null: nobody's, nothing is waited for. */
+    default java.util.UUID who() {
+        return null;
+    }
+
     default boolean travels() {
         return false;
     }

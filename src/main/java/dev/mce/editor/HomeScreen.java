@@ -25,7 +25,7 @@ import net.minecraft.network.chat.Component;
  */
 final class HomeScreen extends Screen {
     /** The kinds a beginner makes, in this order. */
-    private static final List<String> BLANK = List.of("scene", "npc", "dialogue", "quest", "trigger", "note");
+    private static final List<String> BLANK = List.of("scene", "play", "npc", "dialogue", "quest", "trigger", "note");
 
     /** What to begin with; they stand first. */
     private static final List<String> FIRST = List.of("beginning", "story", "wounded");

@@ -6574,5 +6574,13 @@
   "mce.editor.stage.about.mountain": "Высокое место с далёким видом.",
   "mce.editor.stage.ground.shore": "Берег",
   "mce.editor.stage.about.shore": "Пляж у моря.",
-  "mce.editor.value.others.nobody": "никого не видно, и меня тоже"
+  "mce.editor.value.others.nobody": "никого не видно, и меня тоже",
+  "mce.editor.next": "Что дальше",
+  "mce.editor.talk.step": "Шаг игры",
+  "mce.editor.home.new.play": "Геймплей",
+  "mce.editor.home.name.play": "Геймплей",
+  "mce.editor.first.way": "Дойди до отметки",
+  "mce.editor.piece.go": "дойти до места",
+  "mce.editor.map.begin": "Новое событие",
+  "mce.editor.piece.travel": "перенести игрока: экран гаснет, и он в другом месте"
 }

@@ -35,7 +35,8 @@ class ChainTest {
     @Test
     void everyKindLeadsToAllItOffers() {
         for (String from : CODECS.keySet())
-            for (String to : Chain.after(from)) {
+            for (String made : Chain.after(from)) {
+                String to = made.equals("play") ? "dialogue" : made; // the gameplay is a script like a talk
                 if (Chain.waits(from, to)) continue;
                 JsonObject doc = fresh(from);
                 Chain.link(from, doc, to, "a:two");

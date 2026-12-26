@@ -6574,5 +6574,13 @@
   "mce.editor.stage.about.mountain": "Високе місце з далеким краєвидом.",
   "mce.editor.stage.ground.shore": "Берег",
   "mce.editor.stage.about.shore": "Пляж біля моря.",
-  "mce.editor.value.others.nobody": "нікого не видно, і мене теж"
+  "mce.editor.value.others.nobody": "нікого не видно, і мене теж",
+  "mce.editor.next": "Що далі",
+  "mce.editor.talk.step": "Крок гри",
+  "mce.editor.home.new.play": "Геймплей",
+  "mce.editor.home.name.play": "Геймплей",
+  "mce.editor.first.way": "Дійди до позначки",
+  "mce.editor.piece.go": "дійти до місця",
+  "mce.editor.map.begin": "Нова подія",
+  "mce.editor.piece.travel": "перенести гравця: екран гасне, і він в іншому місці"
 }

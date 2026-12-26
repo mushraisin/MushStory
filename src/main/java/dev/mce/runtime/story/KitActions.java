@@ -4,6 +4,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.mce.MceServices;
 import dev.mce.data.expr.Evaluator;
 import dev.mce.data.model.Action;
+import dev.mce.data.model.StepDone;
 import dev.mce.data.model.Camp;
 import dev.mce.data.model.Journey;
 import dev.mce.data.model.Own;
@@ -76,6 +77,7 @@ final class KitActions {
             case Action.MoveFree m -> MceServices.get().progress().moves().stop(p, m.blend());
             case Action.Heart h -> MceServices.get().progress().heart(p, h);
             case Play x -> play(p, x, where);
+            case StepDone d -> Steps.done(p, d);
             case Action.HeartStop h -> MceServices.get().progress().heartStop(p, h.blend());
             case Action.TimerStop t -> MceServices.get().progress().timerStop(p, t.name(), where);
             case Action.Shop s -> MceServices.get().progress().shops().open(p, s, where);

@@ -6,6 +6,7 @@ import dev.mce.data.expr.ExprType;
 import dev.mce.data.expr.TypeChecker;
 import dev.mce.data.expr.Value;
 import dev.mce.data.model.Action;
+import dev.mce.data.model.StepDone;
 import dev.mce.data.model.Enums;
 import dev.mce.data.model.Journey;
 import dev.mce.data.model.Play;
@@ -253,6 +254,7 @@ final class Checks implements TypeChecker.Vars {
             case Play x -> x.look(seen(f, p));
             case Action.Heart h -> {}
             case Action.HeartStop h -> {}
+            case StepDone d -> {}
             case Action.Move m -> {
                 m.gait().ifPresent(a -> known(f, join(p, "gait"), a));
                 m.idle().ifPresent(a -> known(f, join(p, "idle"), a));

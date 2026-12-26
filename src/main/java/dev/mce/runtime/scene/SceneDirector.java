@@ -330,6 +330,7 @@ public final class SceneDirector {
             // in a shared scene one player leaves; the others keep watching
             s.viewers.remove(player.getUUID());
             MceNetwork.send(player, new ScenePayloads.Stop(s.id));
+            keys.skipped(s, player);
             trips.home(player, () -> dialogues.sceneFinished(player.getUUID()));
         }
         return true;

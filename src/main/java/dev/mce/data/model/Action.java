@@ -84,6 +84,7 @@ public sealed interface Action {
                     Action.Move,
                     Action.Heart,
                     Action.HeartStop,
+                    StepDone,
                     Action.MoveFree,
                     Action.Random,
                     Action.Timer,

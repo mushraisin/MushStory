@@ -21,8 +21,8 @@ final class TalkScreen extends Screen {
     private final DocumentScreen back;
     final EditorSession session;
     final DocTree tree;
-    private final String locale;
-    private final Saver saver;
+    final String locale;
+    final Saver saver;
     private final boolean direct;
     private final DialogueGraph graph;
     private final SuggestBox box = new SuggestBox();

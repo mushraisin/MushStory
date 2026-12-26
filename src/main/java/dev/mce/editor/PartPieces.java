@@ -55,7 +55,7 @@ final class PartPieces {
                     p("growth", "{'type':'growth'}"),
                     p("purse", "{'type':'purse','every':12,'least':3,'most':7,'loses':25}"),
                     p("belt", "{'type':'belt'}"),
-                    p("outdoors", "{'type':'outdoors','clouds':0.42,'shadows':0.65,'glare':0.6,'lamps':0.5,'water':0.7,'tone':'film','contrast':0,'colour':0,'warm':0,'bright':0}")));
+                    p("outdoors", "{'type':'outdoors','clouds':0.42,'shadows':0,'glare':0.6,'lamps':0.5,'water':0,'tone':'film','contrast':0,'colour':0,'warm':0,'bright':0}")));
 
     /** What the rules of a story for the player can be. */
     static String rule(String kind, String key) {

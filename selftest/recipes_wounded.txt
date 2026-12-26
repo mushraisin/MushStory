@@ -1,0 +1,45 @@
+# The recipe with the wound: its gameplay is a part of its own after the scene (D215)
+size 1280 720
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 11900
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 240 140
+cmd tp @s 200 121 120 0 5
+settle
+cmd fill 185 99 100 235 99 145 minecraft:grass_block
+cmd fill 185 100 100 235 112 145 minecraft:air
+cmd tp @s 200 100 120 0 5
+settle
+cmd tick rate 60
+wait 50
+cmd fill 185 107 100 235 107 145 minecraft:light[level=12]
+wait 30
+press key.mce.editor
+wait 12
+button mce.recipe.wounded.title
+wait 5
+shot 00_recipe
+button mce.editor.home.make
+wait 30
+shot 01_open
+key escape
+wait 5
+key escape
+wait 5
+key escape
+until window none
+cmd tick rate 20
+cmd tp @s 200 100 120 0 5
+cmd mce scene play mystory:poranenyy_heroy @s
+wait 60
+shot 02_scene
+wait 130
+shot 03_after
+cmd tp @s 209 100 120 0 5
+wait 40
+shot 04_there
+quit

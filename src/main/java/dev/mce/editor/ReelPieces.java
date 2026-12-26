@@ -18,7 +18,7 @@ final class ReelPieces {
             p("previously", "{'type':'previously'}"),
             p(
                     "credits",
-                    "{'type':'credits','lines':[{'name':'@text','role':'@text'},{'npc':'@npc','role':'@text'},{'name':'@text'}]}"));
+                    "{'type':'credits','lines':[{'name':'@text','role':'@text'},{'name':'@text'}]}"));
 
     static final List<Piece> LINES = List.of(
             p("credit", "{'npc':'@npc','role':'@text'}"),

@@ -51,10 +51,10 @@ final class ShowCodecs {
                                         opt("on", Codec.BOOL, true).forGetter(Show.Outdoors::on),
                                         opt("sky", Codec.BOOL, true).forGetter(Show.Outdoors::sky),
                                         part("clouds", 0.42).forGetter(Show.Outdoors::clouds),
-                                        part("shadows", 0.65).forGetter(Show.Outdoors::shadows),
+                                        part("shadows", 0).forGetter(Show.Outdoors::shadows),
                                         part("glare", 0.6).forGetter(Show.Outdoors::glare),
                                         part("lamps", 0.5).forGetter(Show.Outdoors::lamps),
-                                        part("water", 0.7).forGetter(Show.Outdoors::water),
+                                        part("water", 0).forGetter(Show.Outdoors::water),
                                         HUE.forGetter(Show.Outdoors::hue))
                                 .apply(i, Show.Outdoors::new)));
     }

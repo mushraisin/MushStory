@@ -34,6 +34,12 @@ final class Templates {
                       { "id": "hello", "type": "line", "text": "%s", "next": "end" },
                       { "id": "end", "type": "end" } ] }
                     """.formatted(key.make("text", first("hello", "Hello!")));
+            case "play" -> """
+                    { "entry": "step", "settings": { "presentation": "hud", "autoAdvance": true }, "nodes": [
+                      { "id": "step", "type": "do", "wait": true, "next": "end", "do": [
+                        { "type": "move", "pos": [0, 0, 12], "text": "%s" } ] },
+                      { "id": "end", "type": "end" } ] }
+                    """.formatted(key.make("text", first("way", "Go to the mark")));
             case "npc" -> """
                     { "name": "%s", "model": { "kind": "player" }, "nameplate": "always", "lookAt": { "range": 8.0 } }
                     """.formatted(key.make("name", first("character", "New character")));
@@ -86,7 +92,7 @@ final class Templates {
     }
 
     static DocTree fresh(String kind, String id) {
-        DocTree tree = new DocTree(kind, id, new JsonObject());
+        DocTree tree = new DocTree(kind.equals("play") ? "dialogue" : kind, id, new JsonObject());
         document(kind, tree.ns, id.substring(id.indexOf(':') + 1), tree::newKey)
                 .entrySet()
                 .forEach(e -> tree.doc.add(e.getKey(), e.getValue()));

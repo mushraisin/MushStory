@@ -159,6 +159,12 @@ final class KitCodecs {
                                         opt("faint", Codec.BOOL, false).forGetter(Action.Heart::faint))
                                 .apply(i, Action.Heart::new)))
                 .add(
+                        "step_done",
+                        RecordCodecBuilder.<StepDone>mapCodec(i -> i.group(
+                                        req("step", Codec.STRING).forGetter(StepDone::step),
+                                        opt("lost", Codec.BOOL, false).forGetter(StepDone::lost))
+                                .apply(i, StepDone::new)))
+                .add(
                         "heart_stop",
                         RecordCodecBuilder.<Action.HeartStop>mapCodec(
                                 i -> i.group(opt("blend", Primitives.TICKS, 60).forGetter(Action.HeartStop::blend))

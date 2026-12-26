@@ -49,7 +49,7 @@ public sealed interface Show extends Own {
      */
     record Outdoors(boolean on, boolean sky, double clouds, double shadows, double glare, double lamps, double water, Hue hue)
             implements Show {
-        public static final Outdoors USUAL = new Outdoors(true, true, 0.42, 0.65, 0.6, 0.5, 0.7, Hue.USUAL);
+        public static final Outdoors USUAL = new Outdoors(true, true, 0.42, 0, 0.6, 0.5, 0, Hue.USUAL);
 
         Outdoors(boolean sky, double clouds, double shadows, double glare, double lamps, double water, Tone tone) {
             this(sky, sky, clouds, shadows, glare, lamps, water, new Hue(tone, 0, 0, 0, 0));

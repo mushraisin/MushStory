@@ -18,7 +18,7 @@ editor inside the game. No code is needed.
 - **Mechanics**, each with a switch and settings: wounds, hunger, bag, skills, map, locks, inquiry, boss, duel, chase, trade, horror.
 - **Own look**: pictures, colours, words and sounds of every window, own main menu.
 - **Locations**: separate worlds to build sets for cutscenes in.
-- **Sky, shadows, water and colours** for the whole world. They step aside when an Iris shader pack is on.
+- **Sky, shadows, water and colours** for the whole world. Shadows and waves are off until switched on. They step aside when an Iris shader pack is on.
 - Works with several players and with items, blocks and mobs of other mods.
 
 | | |

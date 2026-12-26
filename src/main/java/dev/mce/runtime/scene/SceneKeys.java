@@ -20,6 +20,21 @@ final class SceneKeys {
         this.variables = variables;
     }
 
+    /** One of several has skipped it: what counts in the story still comes to them (D215). */
+    void skipped(SceneInstance s, ServerPlayer p) {
+        int now = s.clock.tick();
+        s.timeline.definition().tracks().stream()
+                .flatMap(t -> t.keys().stream())
+                .filter(k -> k.t() > now)
+                .sorted(java.util.Comparator.comparingInt(TrackKey::t))
+                .forEach(k -> {
+                    if (k instanceof TrackKey.Do d)
+                        Actions.run(p, SceneActions.here(d.actions(), s), "scene " + s.sceneId);
+                    else if (k instanceof TrackKey.SetVar v)
+                        variables.apply(v.var(), p.getUUID(), v.op(), Evaluator.eval(v.value(), director.context(p.getUUID())));
+                });
+    }
+
     void fire(SceneInstance s, SceneTimeline.Fired f, SceneDirector.DialoguePort dialogues) {
         List<ServerPlayer> online = director.online(s).toList();
         switch (f.key()) {

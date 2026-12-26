@@ -31,6 +31,15 @@ final class ChainMaker {
         return m;
     }
 
+    /** A new event begins what is there already. */
+    static ChainMaker begin(EditorSession session, String locale, StoryGraph.Box what, DocTree event) {
+        ChainMaker m = new ChainMaker(session, locale, event.kind, event.id);
+        empty(event);
+        Chain.link(event.kind, event.doc, what.kind(), what.id());
+        m.left.add(() -> m.save(event));
+        return m;
+    }
+
     /** What is there already comes after {@code from}. */
     static ChainMaker tie(EditorSession session, String locale, StoryGraph.Box from, StoryGraph.Box to) {
         ChainMaker m = new ChainMaker(session, locale, to.kind(), to.id());

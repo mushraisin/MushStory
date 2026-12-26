@@ -47,6 +47,8 @@ final class CutBar {
         int save = wide("time.save"), test = wide("time.test");
         make(over, "time.save", Icon.SAVE, right -= save + GAP, save, s::save).primary();
         make(over, "time.test", Icon.START, right -= test + GAP, test, s::test);
+        int next = wide("next");
+        make(over, "next", Icon.REACH, right -= next + GAP, next, s::next).primary();
         make(over, "cut.redo", Icon.REDO, right -= 18 + 6, 18, () -> s.keys.undo(true));
         undo = make(over, "cut.undo", Icon.UNDO, right -= 18 + GAP, 18, () -> s.keys.undo(false));
         int a = wide("cut.film"), b = wide("cut.free"), room = right - 10 - nameX - 60;

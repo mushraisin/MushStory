@@ -12,8 +12,8 @@ final class Chain {
     /** What can come after a document of this kind. */
     static List<String> after(String kind) {
         return switch (kind) {
-            case "trigger", "dialogue", "scene" -> List.of("dialogue", "quest", "scene", "note");
-            case "quest" -> List.of("dialogue", "quest", "scene", "note", "trigger");
+            case "trigger", "dialogue", "scene" -> List.of("play", "dialogue", "quest", "scene", "note");
+            case "quest" -> List.of("play", "dialogue", "quest", "scene", "note", "trigger");
             case "npc" -> List.of("dialogue");
             default -> List.of();
         };
@@ -73,15 +73,11 @@ final class Chain {
         JsonObject key = new JsonObject();
         int last = doc.has("duration") ? doc.get("duration").getAsInt() - 1 : 0;
         key.addProperty("t", Math.max(0, last));
-        if (action.has("dialogue")) {
-            key.addProperty("action", "dialogue");
-            key.add("dialogue", action.get("dialogue"));
-        } else {
-            key.addProperty("action", "do");
-            JsonArray all = new JsonArray();
-            all.add(action);
-            key.add("do", all);
-        }
+        // not a "dialogue" key: that one is left out when the scene is skipped
+        key.addProperty("action", "do");
+        JsonArray all = new JsonArray();
+        all.add(action);
+        key.add("do", all);
         JsonArray keys = new JsonArray();
         keys.add(key);
         JsonObject track = new JsonObject();

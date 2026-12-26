@@ -1,0 +1,69 @@
+# From nothing (D215): a cutscene, what comes after it, a game step by step; then steps that wait for the player
+size 1280 720
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd time set 6000
+cmd weather clear
+cmd fill 190 100 110 215 112 150 minecraft:air
+cmd fill 190 99 110 215 99 150 minecraft:grass_block
+cmd tp @s 200 100 120 0 10
+settle
+press key.mce.editor
+wait 20
+shot 01_home
+button mce.editor.home.new.scene
+wait 6
+button mce.editor.home.make
+wait 25
+shot 02_scene
+button mce.editor.next
+wait 160
+shot 03_next
+click 513 102
+wait 8
+shot 04_name
+button mce.editor.home.make
+wait 160
+shot 05_map
+button mce.editor.map.open
+wait 30
+shot 06_play
+button mce.editor.talk.step
+wait 8
+shot 07_steps
+key escape
+wait 5
+button mce.editor.save
+wait 20
+button gui.back
+wait 6
+button mce.editor.map.back
+wait 6
+shot 08_back
+key escape
+wait 5
+key escape
+wait 5
+key escape
+until window none
+cmd mce scene play mystory:moya_katstsena @s
+wait 30
+press key.mce.dialogue_continue
+wait 3
+press key.mce.dialogue_continue
+wait 40
+shot 09_after
+cmd mce dialogue stop @s
+cmd clear @s
+cmd tp @s 200 100 120 0 10
+cmd mce dialogue start gallery:steps_play @s
+wait 50
+shot 10_first
+cmd tp @s 200 100 128 0 10
+wait 40
+shot 11_second
+cmd tp @s 200 100 136 0 10
+wait 40
+shot 12_done
+quit

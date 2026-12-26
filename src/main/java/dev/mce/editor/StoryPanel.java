@@ -107,6 +107,8 @@ final class StoryPanel {
                 y = line(g, Icon.LINK, I18n.get("mce.editor.map.tie"), Ui.soft(), y, mx, my, screen::tie, out);
             }
             y = links(g, "before", graph.before(picked), x, y + 6, mx, my, out);
+            if (Chain.after("trigger").contains(b.kind())) // also from the end to the beginning
+                y = line(g, Icon.PLUS, I18n.get("mce.editor.map.begin"), StoryGraph.color("trigger"), y, mx, my, screen::begin, out);
             links(g, "after", graph.after(picked), x, y + 6, mx, my, out);
         }
         rows = out;

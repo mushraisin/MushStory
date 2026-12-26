@@ -105,6 +105,7 @@ final class StoryGraph {
     static int color(String kind) {
         return switch (kind) {
             case "dialogue" -> Ui.blue();
+            case "play" -> Ui.red();
             case "npc" -> Ui.green();
             case "quest" -> Ui.gold();
             case "note" -> 0xFFC9A3F0;

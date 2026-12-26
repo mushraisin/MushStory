@@ -247,6 +247,7 @@ public final class DialogueCodecs {
                                     req("id", NODE).forGetter(Do::id),
                                     req("do", IndexedListCodec.of(Action.CODEC, 1, 64))
                                             .forGetter(Do::actions),
+                                    opt("wait", Codec.BOOL, false).forGetter(Do::await),
                                     req("next", NODE).forGetter(Do::next))
                             .apply(i, Do::new)))
             .add(

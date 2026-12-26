@@ -10,6 +10,7 @@ final class JourneyPieces {
     private JourneyPieces() {}
 
     static final List<Piece> ACTIONS = List.of(
+            p("travel", "{'type':'skip','anchor':'@anchor'}"),
             p("skip", "{'type':'skip','text':'@text','anchor':'@anchor','with':[{'npc':'@npc'}]}"),
             p("skip_time", "{'type':'skip','text':'@text','hour':21}"),
             p("stand", "{'type':'stand','npc':'@npc','anchor':'@anchor'}"),

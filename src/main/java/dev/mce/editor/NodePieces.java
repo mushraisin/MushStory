@@ -117,6 +117,7 @@ final class NodePieces {
                             p("timeoutNext", "until_next", "'end'"))),
             Map.entry("node:set", List.of(p("op", "'='"))),
             Map.entry("node:give", List.of(p("take", "true"))),
+            Map.entry("node:do", List.of(p("wait", "true"))),
             Map.entry("node:scene", List.of(p("wait", "false"))),
             Map.entry(
                     "node:lead",

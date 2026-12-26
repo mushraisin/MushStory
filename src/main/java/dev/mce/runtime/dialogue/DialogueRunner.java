@@ -149,7 +149,6 @@ public final class DialogueRunner {
     }
 
     private String words = "";
-
     /** What was said last. */
     String words() {
         return words;
@@ -354,10 +353,11 @@ public final class DialogueRunner {
                 return null;
             }
             case DialogueNode.Do d -> {
-                host.apply(d.actions(), d.id());
-                if (!host.travels()) return d.next();
+                if (d.await()) awaits = new Awaits(d, host);
+                else host.apply(d.actions(), d.id());
+                if (!d.await() && !host.travels()) return d.next();
+                state = d.await() ? State.AWAIT_UNTIL : State.WAITING;
                 host.suspend(++token);
-                state = State.WAITING;
                 return null;
             }
             case DialogueNode.Linear l -> {
@@ -370,10 +370,9 @@ public final class DialogueRunner {
     private String present(DialogueNode.Choice c) {
         List<DialogueHost.Offer> list = Offers.open(c, host, this::onceKey);
         if (list.stream().noneMatch(DialogueHost.Offer::enabled)) {
-            if (c.timeoutNext().isPresent()) return c.timeoutNext().get();
-            host.warnOnce("choice_dead_end", id + " node '" + c.id() + "' has no available option");
-            finish(Optional.empty());
-            return null;
+            if (c.timeoutNext().isEmpty()) host.warnOnce("choice_dead_end", id + " node '" + c.id() + "' has no available option");
+            if (c.timeoutNext().isEmpty()) finish(Optional.empty());
+            return c.timeoutNext().orElse(null);
         }
         offers = list;
         state = State.AWAIT_CHOICE;
@@ -387,7 +386,6 @@ public final class DialogueRunner {
     }
 
     private boolean completed;
-
     /** True when the dialogue reached an {@code end} node (not stopped or broken off). */
     public boolean completed() {
         return completed;

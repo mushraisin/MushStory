@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "settings": {
+  "presentation": "hud",
+  "autoAdvance": true
+ },
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "wait": true,
+   "next": "b",
+   "do": [
+    {
+     "type": "move",
+     "pos": [
+      0,
+      0,
+      8
+     ],
+     "text": "mce.editor.first.way"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "type": "give",
+   "item": "minecraft:diamond",
+   "count": 1,
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "type": "do",
+   "wait": true,
+   "next": "d",
+   "do": [
+    {
+     "type": "move",
+     "pos": [
+      0,
+      0,
+      8
+     ],
+     "text": "mce.editor.first.way"
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "type": "give",
+   "item": "minecraft:emerald",
+   "count": 1,
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

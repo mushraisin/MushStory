@@ -43,6 +43,7 @@ final class ActionPieces {
                     "{'type':'move','gait':'mce:limp','idle':'mce:wounded','speed':0.45,'pos':[0,0,0],'anchor':'@anchor','text':'@say_reach','then':[{'type':'message','text':'@say_there'}]}"),
             p("heart", "{'type':'heart','rate':90}"),
             p("heart_stop", "{'type':'heart_stop'}"),
+            p("go", "{'type':'move','pos':[0,0,12],'text':'@text'}"),
             p("move", "{'type':'move','gait':'mce:sneak','speed':0.6}"),
             p("move_free", "{'type':'move_free'}"),
             p("companion", "{'type':'companion','npc':'@npc','health':30,'damage':4,'item':'minecraft:iron_sword'}"),

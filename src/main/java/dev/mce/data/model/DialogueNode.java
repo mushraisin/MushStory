@@ -134,7 +134,8 @@ public sealed interface DialogueNode {
     }
 
     /** Any actions one after another (D42). */
-    record Do(String id, List<Action> actions, String next) implements Linear {
+    /** @param await the talk goes on when the player is through with it (D215) */
+    record Do(String id, List<Action> actions, boolean await, String next) implements Linear {
         public String type() {
             return "do";
         }

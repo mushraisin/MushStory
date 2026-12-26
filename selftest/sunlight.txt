@@ -10,6 +10,7 @@ cmd time set 2500
 cmd forceload add 2180 380 2220 420
 cmd tp @s 2200 121 400 0 0
 settle
+cmd mce dialogue start gallery:tone_full @s
 wait 60
 cmd kill @e[type=!player]
 cmd fill 2182 99 386 2218 99 418 minecraft:grass_block

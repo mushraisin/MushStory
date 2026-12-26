@@ -27,7 +27,7 @@ final class StoryScreen extends Screen {
     private StoryGraph graph;
     private JsonObject answer;
     private String locale = "en_us";
-    private String picked; // stays through a reload
+    String picked; // stays through a reload
     /** Ticks until the map is asked for once more, and how often it was. */
     private int asks, tries;
 
@@ -38,7 +38,8 @@ final class StoryScreen extends Screen {
     /** Something is being saved, or null. */
     private ChainMaker maker;
     /** Something new is on the map and has to be shown. */
-    private boolean made;
+    boolean made;
+    private boolean begins;
 
     /** The next click ties the picked one to what is under the mouse. */
     private boolean tying;
@@ -212,7 +213,17 @@ final class StoryScreen extends Screen {
         else add(kind, I18n.get("mce.editor.home.name." + kind), "", "");
     }
 
+    /** An event that begins the picked part. */
+    void begin() {
+        minecraft.setScreen(new WhenScreen(this, (when, does, name) -> {
+            begins = true;
+            add("trigger", name, when, does);
+        }));
+    }
+
     private void add(String kind, String called, String when, String does) {
+        boolean first = begins;
+        begins = false;
         StoryGraph.Box from = graph == null ? null : graph.box(picked);
         ask("mce.editor.home.new." + kind, called, true, (id, name) -> {
             asked();
@@ -220,7 +231,7 @@ final class StoryScreen extends Screen {
             DocTree made = Templates.fresh(kind, id);
             if (!when.isEmpty()) WhenScreen.put(made, when, does, session.known);
             made.call(name);
-            SpotEdit.first(session, made, () -> run(ChainMaker.next(session, locale, from, made)));
+            SpotEdit.first(session, made, () -> run(first ? ChainMaker.begin(session, locale, from, made) : ChainMaker.next(session, locale, from, made)));
         });
     }
 
@@ -352,6 +363,7 @@ final class StoryScreen extends Screen {
         canvas.draw(g, TOP, bottom(), () -> graph.render(g, font, picked, hot));
         g.pose().pushPose();
         g.pose().translate(0, 0, 100); // the map goes on under the panel
+        if (waits()) Ui.panel(g, width - SIDE, TOP, width - 8, bottom());
         if (waits()) g.drawString(font, Component.translatable("mce.editor.map.wait"), width - SIDE + 8, TOP + 8, Ui.muted());
         else panel.draw(g, font, graph, picked, mx, my);
         g.pose().popPose();

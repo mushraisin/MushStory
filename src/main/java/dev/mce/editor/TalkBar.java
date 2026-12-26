@@ -30,13 +30,15 @@ final class TalkBar {
             n.addProperty("type", part);
             all.add(new Row.Does("mce.editor.talk." + part, NodeWords.icon(n), () -> hand.add(part)));
         }
+        all.add(0, new Row.Does("mce.editor.talk.step", Icon.WALK, hand::step));
         all.add(new Row.Does("mce.editor.talk.more_parts", Icon.PLUS, () -> hand.offer(hand.picked)));
         all.add(new Row.Does("mce.editor.test_here", Icon.PLAY, on::test));
         all.add(new Row.Does("mce.editor.save", Icon.SAVE, on::save));
+        all.add(new Row.Does("mce.editor.next", Icon.REACH, () -> WhatNext.show(on, on.session, on.saver, on.tree, on.locale)));
         all.add(new Row.Does("gui.back", Icon.BACK, on::onClose));
         List<UiButton> made = Row.of(font, all, 6, width - 6, height - 22, 18);
         made.forEach(add);
-        test = made.get(7);
+        test = made.get(8);
         graph = small("graph", Icon.BRANCH, right + 4, height - 42, 86, on::graph);
         add.accept(graph);
         slot = small("slot", Icon.PLUS, right + 4, height - 42, 86, () -> {

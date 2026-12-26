@@ -1,6 +1,7 @@
 package dev.mce.editor;
 
 import dev.mce.client.ui.Ui;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -27,6 +28,11 @@ abstract class StageScreen extends Screen implements Veil.Of {
 
     void save() {
         message = saver.save();
+    }
+
+    /** What comes after it in the story. */
+    void next() {
+        WhatNext.show(this, session, saver, tree, Minecraft.getInstance().options.languageCode);
     }
 
     /** Plays it in the world as the player will see it. */

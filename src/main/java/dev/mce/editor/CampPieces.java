@@ -10,7 +10,7 @@ final class CampPieces {
     private CampPieces() {}
 
     static final List<Piece> ACTIONS = List.of(
-            p("camp", "{'type':'camp','people':[{'npc':'@npc'}]}"),
+            p("camp", "{'type':'camp'}"),
             p("bond", "{'type':'bond','npc':'@npc','add':15}"),
             p("bond_less", "{'type':'bond','npc':'@npc','add':-15}"),
             p(

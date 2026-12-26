@@ -33,17 +33,17 @@ type Млин
 wait 3
 shot s2_name
 button mce.editor.home.make
-wait 40
+wait 110
 shot s3_event
-click 540 94
+click 540 107
 wait 8
 shot s4_talk
 button mce.editor.home.make
-wait 40
-click 540 107
+wait 110
+click 540 120
 wait 8
 button mce.editor.home.make
-wait 40
+wait 110
 shot s5_chain
 # after a quest: an event that waits for it, here a night's sleep
 click 540 146
@@ -52,7 +52,7 @@ click 100 218
 wait 8
 shot s6_waits
 button mce.editor.home.make
-wait 40
+wait 110
 shot s7_whole
 button mce.editor.map.rename
 wait 5

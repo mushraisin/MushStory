@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+## [1.1.1]
+
+New:
+- "What next" in the editor of cutscenes, talks, quests, events and characters: shows what follows and makes the next part;
+- "Gameplay": an own empty document with steps of the game one after another. A step waits until the player has done it: reached a place,
+  won a fight, solved a riddle, completed a quest;
+- a step "move the player": the screen goes dark and they are at another place, also in a location or back in the usual world;
+- "New event" on the map of the story: makes the event that begins a part which is there already.
+
+Changed:
+- shadows of the sun and waves of the water are off by default. To switch them on: "sky, clouds and light of the world" in the rules of
+  the story;
+- the sample with the wounded hero keeps its gameplay in a separate part after the cutscene.
+
+Fixed:
+- a talk that follows a cutscene did not begin when the cutscene was skipped;
+- who skipped a shared cutscene alone missed what it does for the story.
+
 ## [1.1.0]
 
 New:

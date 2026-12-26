@@ -36,7 +36,7 @@ final class InnerPieces {
             p("belt", "{'type':'belt','look':'glass'}"),
             p("belt_quiet", "{'type':'belt','quiet':true}"),
             p("belt_none", "{'type':'belt','look':'none'}"),
-            p("outdoors", "{'type':'outdoors','clouds':0.7,'shadows':0.7}"),
+            p("outdoors", "{'type':'outdoors','clouds':0.7,'shadows':0}"),
             p("outdoors_off", "{'type':'outdoors','on':false}"),
             p(
                     "dream",

@@ -47,4 +47,23 @@ class AddGroupsTest {
             assertEquals(true, !WhenFacts.piece(f.name()).json().isEmpty());
         });
     }
+
+    /** A step that never ends would hold the script for good (D215). */
+    @Test
+    void everyStepOfTheGameHasAnEnd() {
+        List<String> endless = new java.util.ArrayList<>();
+        for (List<Piece> all : AddGroups.steps().groups().values())
+            for (Piece p : all) {
+                if (!p.name().startsWith(AddGroups.DO) || p.name().equals("do_quest")) continue;
+                String json = p.json()
+                        .replace("\"@anchor\"", "\"here\"")
+                        .replaceAll("(\"(?:text|title|name|say|ask|label|role)\":)\"@[^\"]+\"", "$1\"mce.story.gt.x\"")
+                        .replaceAll("\"@[^\"]+\"", "\"gt:x\"");
+                var a = com.google.gson.JsonParser.parseString(json).getAsJsonObject().getAsJsonArray("do").get(0);
+                var read = dev.mce.data.model.Action.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, a);
+                if (read.result().map(dev.mce.runtime.story.Steps::end).orElse(null) == null)
+                    endless.add(p.name() + " " + read.error().map(Object::toString).orElse(""));
+            }
+        org.junit.jupiter.api.Assertions.assertEquals(List.of(), endless);
+    }
 }

@@ -93,6 +93,12 @@ final class DocumentScreen extends Screen {
                         rebuildWidgets();
                     })
                     .icon(Icon.REACH);
+        if (!Chain.after(tree.kind).isEmpty())
+            button("mce.editor.next", right - 290, height - 24, 82, 18, () -> {
+                        form.enter();
+                        WhatNext.show(this, session, saver, tree, locale);
+                    })
+                    .icon(Icon.REACH);
         if (scene || talk || effect || tree.kind.equals("animation")) {
             String name = scene
                     ? "mce.editor.timeline"
