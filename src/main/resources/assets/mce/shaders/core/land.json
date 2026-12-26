@@ -1,0 +1,20 @@
+{
+  "vertex": "mce:land",
+  "fragment": "mce:land",
+  "samplers": [{ "name": "Sampler1" }],
+  "uniforms": [
+    { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },
+    { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },
+    { "name": "Rise", "type": "float", "count": 1, "values": [1000.0] },
+    { "name": "Clock", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "Middle", "type": "float", "count": 3, "values": [64.0, 0.0, 64.0] },
+    { "name": "Sun", "type": "float", "count": 3, "values": [0.4, 0.8, 0.3] },
+    { "name": "Day", "type": "float", "count": 3, "values": [0.7, 0.65, 0.55] },
+    { "name": "Air", "type": "float", "count": 3, "values": [0.3, 0.34, 0.45] },
+    { "name": "Moth", "type": "float", "count": 3, "values": [0.0, 0.0, 0.0] },
+    { "name": "Eye", "type": "float", "count": 3, "values": [0.0, 0.0, 0.0] },
+    { "name": "Cells", "type": "float", "count": 1, "values": [128.0] },
+    { "name": "Tall", "type": "float", "count": 1, "values": [40.0] },
+    { "name": "Shine", "type": "float", "count": 1, "values": [1.0] }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "do": [
+        {
+          "type": "disaster",
+          "kind": "meteors",
+          "power": 0.9,
+          "seconds": 0,
+          "harm": true,
+          "covers": 5
+        }
+      ],
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

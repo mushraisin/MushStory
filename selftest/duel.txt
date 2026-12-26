@@ -1,0 +1,54 @@
+# A duel: nobody answers and it is lost; answering blindly (D83)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 6000
+cmd forceload add 385 385 425 425
+cmd tp @s 400 101 400 -90 8
+wait 100
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 425 99 425 minecraft:grass_block
+cmd fill 385 100 385 425 107 425 minecraft:air
+cmd tp @s 400 100 400 -90 14
+cmd gamemode survival
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:iron_sword
+wait 80
+hud on
+cmd mce dialogue start gallery:duel
+wait 40
+shot d01_ready
+until duel BLOW
+wait 14
+shot d02_blow
+wait 10
+shot d03_blow
+until duel AFTER
+wait 5
+shot d04_hit
+until duel BLOW
+wait 14
+shot d05_blow
+until duel LOST
+wait 30
+shot d06_lost
+wait 40
+shot d07_after
+cmd mce dialogue start gallery:duel
+until duel BLOW
+hold {duel} 3
+wait 3
+until duel AFTER
+wait 6
+shot d08_answer
+wait 4
+shot d09_answer
+until duel BLOW
+hold {duel} 3
+until duel WON
+wait 30
+shot d10_won
+wait 40
+shot d11_after
+state
+quit

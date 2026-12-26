@@ -1,0 +1,152 @@
+{
+  "dream_dream": {
+    "sounds": [
+      "mce:dream_dream"
+    ]
+  },
+  "dream_flash": {
+    "sounds": [
+      "mce:dream_flash"
+    ]
+  },
+  "dream_memory": {
+    "sounds": [
+      "mce:dream_memory"
+    ]
+  },
+  "dream_nightmare": {
+    "sounds": [
+      "mce:dream_nightmare"
+    ]
+  },
+  "dream_sleep": {
+    "sounds": [
+      "mce:dream_sleep"
+    ]
+  },
+  "far_beep": {
+    "sounds": [
+      "mce:far_beep"
+    ]
+  },
+  "far_ring": {
+    "sounds": [
+      "mce:far_ring"
+    ]
+  },
+  "far_static": {
+    "sounds": [
+      "mce:far_static"
+    ]
+  },
+  "fear_air": {
+    "sounds": [
+      "mce:fear_air"
+    ]
+  },
+  "fear_eyes": {
+    "sounds": [
+      "mce:fear_eyes"
+    ]
+  },
+  "fear_figure": {
+    "sounds": [
+      "mce:fear_figure"
+    ]
+  },
+  "fear_gone": {
+    "sounds": [
+      "mce:fear_gone"
+    ]
+  },
+  "fear_whisper_1": {
+    "sounds": [
+      "mce:fear_whisper_1"
+    ]
+  },
+  "fear_whisper_2": {
+    "sounds": [
+      "mce:fear_whisper_2"
+    ]
+  },
+  "fear_whisper_3": {
+    "sounds": [
+      "mce:fear_whisper_3"
+    ]
+  },
+  "focus_empty": {
+    "sounds": [
+      "mce:focus_empty"
+    ]
+  },
+  "focus_in": {
+    "sounds": [
+      "mce:focus_in"
+    ]
+  },
+  "focus_loop": {
+    "sounds": [
+      "mce:focus_loop"
+    ]
+  },
+  "focus_out": {
+    "sounds": [
+      "mce:focus_out"
+    ]
+  },
+  "meteor_fall": {
+    "sounds": [
+      "mce:meteor_fall"
+    ]
+  },
+  "night_in": {
+    "sounds": [
+      "mce:night_in"
+    ]
+  },
+  "night_move": {
+    "sounds": [
+      "mce:night_move"
+    ]
+  },
+  "night_out": {
+    "sounds": [
+      "mce:night_out"
+    ]
+  },
+  "night_take": {
+    "sounds": [
+      "mce:night_take"
+    ]
+  },
+  "quake": {
+    "sounds": [
+      "mce:quake"
+    ]
+  },
+  "scare": {
+    "sounds": [
+      "mce:scare"
+    ]
+  },
+  "stomach": {
+    "sounds": [
+      "mce:stomach"
+    ]
+  },
+  "storm_wind": {
+    "sounds": [
+      "mce:storm_wind"
+    ]
+  },
+  "twin": {
+    "sounds": [
+      "mce:twin"
+    ]
+  },
+  "wound_ring": {
+    "sounds": [
+      "mce:wound_ring"
+    ]
+  }
+}

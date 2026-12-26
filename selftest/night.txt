@@ -1,0 +1,64 @@
+# "Night Watch": sneak in, help a friend walk, bring him out (D30, D31)
+cmd gamemode creative
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -3 119 -3 3 119 3 minecraft:stone
+cmd tp @s 0 120 0 0 0
+wait 10
+cmd gamemode survival
+cmd function night:start
+wait 60
+shot n0_camp
+key r
+wait 2
+key r
+wait 30
+shot n2_begin
+note get caught at the gate
+cmd tp @s 0.5 120 13.5 0 5
+wait 25
+shot n3_gate
+wait 100
+shot n4_after
+state
+note through the gap to the tent, low
+cmd tp @s -10.5 120 15.5 0 5
+hold left.shift 90
+hold w 70
+wait 70
+shot n5_sneaking
+cmd tp @s -6.5 120 27.5 0 8
+wait 25
+shot n6_tent
+cmd mce dialogue start night:taras
+wait 40
+key space
+wait 5
+key space
+wait 60
+key space
+wait 8
+shot n7_choice
+key 1
+wait 40
+view third
+wait 10
+shot n8_lean
+view first
+cmd tp @s -10.5 120 12 180 5
+hold w 20
+wait 30
+shot n9_out
+note home: the trigger ends it
+cmd tp @s 0.5 120 6.5 180 5
+hold w 60
+wait 75
+shot na_home
+wait 90
+shot nb_taras
+wait 90
+shot nc_last
+wait 90
+shot nd_done
+state
+quit

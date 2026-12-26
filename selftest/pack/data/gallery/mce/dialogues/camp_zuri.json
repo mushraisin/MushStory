@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.camp.zuri1",
+   "instead": [
+    {
+     "if": {
+      "op": ">=",
+      "args": [
+       {
+        "fn": "bond",
+        "npc": "gallery:zuri"
+       },
+       60
+      ]
+     },
+     "text": "mce.story.gallery.camp.zuri1b",
+     "mood": "happy"
+    }
+   ],
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "type": "choice",
+   "options": [
+    {
+     "text": "mce.story.gallery.camp.logs",
+     "next": "c"
+    },
+    {
+     "text": "mce.story.gallery.camp.about",
+     "require": {
+      "op": ">=",
+      "args": [
+       {
+        "fn": "bond",
+        "npc": "gallery:zuri"
+       },
+       60
+      ]
+     },
+     "next": "d"
+    },
+    {
+     "text": "mce.story.gallery.camp.silent",
+     "next": "end"
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "type": "do",
+   "do": [
+    {
+     "type": "bond",
+     "npc": "gallery:zuri",
+     "add": 20
+    }
+   ],
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.camp.zuri2",
+   "next": "end"
+  },
+  {
+   "id": "d",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.camp.zuri3",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

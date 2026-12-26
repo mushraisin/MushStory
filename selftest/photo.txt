@@ -1,0 +1,67 @@
+# The camera: looking into it, the scale of the lens, the strip, the picture that becomes visible (D173)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd forceload add 385 385 445 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 445 99 425 minecraft:grass_block
+cmd fill 385 100 385 445 107 412 minecraft:air
+cmd fill 412 100 392 412 103 408 minecraft:stone_bricks
+cmd fill 411 100 396 411 101 396 minecraft:barrel
+cmd setblock 411 102 396 minecraft:lantern
+cmd tp @s 400 100 400 -90 4
+cmd clear @s
+cmd gamemode survival
+settle
+cmd execute positioned 406 100 400 rotated 90 0 run mce npc spawn gallery:ari
+cmd mce dialogue start gallery:case_photo
+wait 30
+press key.mce.photo
+wait 3
+shot p1_comes
+wait 14
+shot p2_seen
+scroll 320 180 4
+wait 14
+shot p3_near
+press key.attack
+wait 1
+shot p4_shutter
+wait 3
+shot p5_flash
+wait 26
+shot p6_begins
+wait 22
+shot p7_half
+wait 26
+shot p8_whole
+press key.mce.photo
+wait 20
+shot p9_lowered
+wait 60
+cmd item replace entity @s weapon.mainhand with mce:camera
+wait 10
+shot q1_item
+press key.use
+wait 16
+shot q2_by_hand
+press key.attack
+wait 20
+shot q3_nothing
+frames begin
+wait 30
+frames end
+press key.use
+wait 12
+size 854 480
+wait 10
+press key.use
+wait 16
+shot q4_small
+press key.use
+wait 10
+quit

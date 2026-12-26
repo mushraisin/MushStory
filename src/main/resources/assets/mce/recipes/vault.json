@@ -1,0 +1,197 @@
+{
+ "icon": "LOCK",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/alex.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@light",
+        "next": "beams"
+       },
+       {
+        "text": "@lock",
+        "next": "lock"
+       },
+       {
+        "text": "@song",
+        "next": "song"
+       },
+       {
+        "text": "@rune",
+        "next": "rune"
+       }
+      ]
+     },
+     {
+      "id": "beams",
+      "type": "do",
+      "next": "go",
+      "do": [
+       {
+        "type": "beams",
+        "anchor": "ID",
+        "from": {
+         "pos": [
+          2,
+          0,
+          3
+         ],
+         "turn": -90
+        },
+        "mirrors": [
+         {
+          "pos": [
+           8,
+           0,
+           3
+          ],
+          "turn": 0
+         },
+         {
+          "pos": [
+           8,
+           0,
+           -4
+          ],
+          "turn": 0
+         }
+        ],
+        "crystals": [
+         {
+          "pos": [
+           3,
+           0,
+           -4
+          ]
+         }
+        ],
+        "solved": [
+         {
+          "type": "message",
+          "text": "@open"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "go",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@go",
+      "next": "end"
+     },
+     {
+      "id": "lock",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "lock",
+        "level": 2,
+        "picks": 3,
+        "solved": [
+         {
+          "type": "message",
+          "text": "@open"
+         }
+        ],
+        "lost": [
+         {
+          "type": "message",
+          "text": "@no"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "song",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "melody",
+        "notes": [
+         1,
+         3,
+         5,
+         8,
+         5
+        ],
+        "solved": [
+         {
+          "type": "message",
+          "text": "@open"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "rune",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "rune",
+        "shape": "triangle",
+        "tries": 3,
+        "solved": [
+         {
+          "type": "message",
+          "text": "@open"
+         }
+        ],
+        "lost": [
+         {
+          "type": "message",
+          "text": "@no"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

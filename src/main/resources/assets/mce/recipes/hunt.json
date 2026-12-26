@@ -1,0 +1,152 @@
+{
+ "icon": "EYE",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/zuri.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_hunter",
+   "doc": {
+    "name": "@hunter",
+    "nameplate": "never",
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/noor.png"
+    }
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "from",
+    "nodes": [
+     {
+      "id": "from",
+      "type": "branch",
+      "else": "warn",
+      "cases": [
+       {
+        "if": {
+         "fn": "has_item",
+         "item": "minecraft:lantern",
+         "count": 1
+        },
+        "next": "ready"
+       }
+      ]
+     },
+     {
+      "id": "warn",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@warn",
+      "next": "give"
+     },
+     {
+      "id": "give",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "give",
+        "item": "mce:oak_wardrobe",
+        "count": 1
+       },
+       {
+        "type": "give",
+        "item": "minecraft:lantern",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "id": "ready",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ready",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@yes",
+        "next": "hide"
+       },
+       {
+        "text": "@later",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "hide",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hide",
+      "next": "night"
+     },
+     {
+      "id": "night",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "time",
+        "to": 23,
+        "seconds": 3
+       },
+       {
+        "type": "hunt",
+        "npc": "NS:ID_hunter",
+        "sees": 14,
+        "hears": 8,
+        "seconds": 90,
+        "caught": [
+         {
+          "type": "message",
+          "text": "@caught"
+         }
+        ],
+        "then": [
+         {
+          "type": "message",
+          "text": "@over"
+         },
+         {
+          "type": "time",
+          "to": 7,
+          "seconds": 4
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

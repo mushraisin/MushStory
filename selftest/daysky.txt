@@ -1,0 +1,42 @@
+# The sky of the whole game: hours, weather, shadows, clouds from above, lamps of the world
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd time set 3000
+cmd weather clear
+cmd tp @s 8 120 8 -60 5
+settle
+wait 60
+shot d1_morning_far
+cmd tp @s 8 90 8 -90 -25
+wait 30
+shot d2_sun_up
+cmd time set 6000
+wait 10
+cmd tp @s 8 100 8 -40 25
+wait 30
+shot d3_noon
+cmd time set 11800
+wait 10
+cmd tp @s 8 100 8 90 -4
+wait 30
+shot d4_dusk
+cmd time set 23200
+wait 10
+cmd tp @s 8 100 8 -90 -4
+wait 30
+shot d5_dawn
+cmd time set 18000
+wait 10
+cmd tp @s 8 100 8 -60 -20
+wait 30
+shot d6_night
+cmd time set 6000
+cmd weather rain
+wait 140
+shot d7_rain
+cmd weather clear
+cmd tp @s 8 260 8 -60 20
+wait 140
+shot d8_above
+quit

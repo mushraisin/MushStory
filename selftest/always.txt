@@ -1,0 +1,28 @@
+# A scene that goes on by itself (D76): lamps and a turning thing, only while the story says so, gone from afar
+size 1280 720
+cmd gamemode creative
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 128 24 minecraft:air
+cmd fill -8 120 11 8 124 11 minecraft:bricks
+cmd setblock 0 120 7 minecraft:barrel
+cmd tp @s 0 120 0 0 0
+cmd mce anchor set lit_road
+cmd tp @s 0 121 -4 0 12
+wait 30
+shot a1_off
+cmd mce var set gallery:lamps_on true
+wait 30
+shot a2_on
+wait 20
+shot a3_turned
+cmd mce var set gallery:lamps_on false
+wait 25
+shot a4_off

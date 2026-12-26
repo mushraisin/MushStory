@@ -1,0 +1,64 @@
+# Full tour of MCE features. Run: gradlew runClientSelfTest   (output: run/selftest/all/)
+note setup: flat stage so every run looks the same
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+wait 40
+cmd tp @s 0 120 0 0 15
+note pauses between steps: done in one tick the stage sometimes stays dark on the client
+cmd fill -24 99 -24 24 99 24 minecraft:grass_block
+wait 20
+cmd fill -24 100 -24 24 112 24 minecraft:air
+cmd fill -24 113 -24 24 125 24 minecraft:air
+wait 20
+cmd tp @s 0 100 0 0 15
+cmd mce anchor set crash_site
+cmd tp @s 0 100 -20 0 15
+cmd mce validate
+wait 40
+shot 00_start
+
+cmd mce npc spawn demo:lyra
+cmd tp @s 0 100 -16 180 10
+wait 30
+shot 1_default
+config npcNames false
+wait 5
+shot 2_no_name
+config npcSpeech HOTBAR
+cmd kill @e[type=mce:npc]
+cmd tp @s 0 100 -20 0 15
+cmd mce npc spawn demo:lyra
+cmd tp @s 0 100 -16 180 10
+wait 30
+shot 3_hotbar
+config npcNames true
+config npcSpeech OVERHEAD
+cmd mce var list
+cmd mce var set demo:reputation/lyra 7
+cmd mce var add demo:reputation/lyra 99
+cmd mce var set demo:met_lyra maybe
+cmd mce var set demo:weather_mood storm
+cmd mce var reset demo:weather_mood
+cmd mce var set demo:reputation/lyra 5
+cmd mce var set demo:reputation/lyra 5 @s
+cmd mce dialogue start demo:lyra_intro
+wait 50
+key r
+wait 2
+key r
+wait 50
+key r
+wait 2
+key r
+wait 50
+key r
+wait 2
+key r
+wait 40
+shot 4_choice_reason
+quit

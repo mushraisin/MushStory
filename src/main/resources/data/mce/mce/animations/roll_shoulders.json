@@ -1,0 +1,18 @@
+{"schemaVersion": 1, "length": 64,
+  "keys": [
+    {"t": 0, "ease": "smooth", "rot": {"chest": [0, 0, 0], "head": [0, 0, 0], "right_arm": [-3, 0, 5], "right_forearm": [-12, 0, 0], "left_arm": [-3, 0, -5], "left_forearm": [-12, 0, 0]}, "face": {"look": [0.2, 0, 0], "lids": [0.25, 0.25, 0], "mouth": [0, -0.15, 0.1]}},
+    {"t": 8, "ease": "smooth", "rot": {"chest": [5, 0, 0], "head": [7, 0, 0], "right_arm": [-6, 0, 8.6], "left_arm": [-6, 0, -8.7]}},
+    {"t": 9, "ease": "smooth", "face": {"lids": [0.25, 0.25, 0]}},
+    {"t": 10, "ease": "smooth", "rot": {"left_forearm": [-17.3, 0, 0]}},
+    {"t": 11, "ease": "smooth", "rot": {"right_forearm": [-18.5, 0, 0]}},
+    {"t": 14, "ease": "smooth", "rot": {"right_forearm": [-24.8, 0, 0]}},
+    {"t": 17, "ease": "smooth", "rot": {"chest": [-1.2, 0, 0]}},
+    {"t": 18, "ease": "smooth", "rot": {"head": [-2.4, 0, 0]}},
+    {"t": 20, "ease": "smooth", "rot": {"right_arm": [12.4, 0, 17], "right_forearm": [-34, 0, 0], "left_arm": [12.6, 0, -17], "left_forearm": [-34, 0, 0]}, "face": {"lids": [0.4, 0.4, 0]}},
+    {"t": 29, "ease": "smooth", "rot": {"right_forearm": [-25.5, 0, 0], "left_forearm": [-25.2, 0, 0]}},
+    {"t": 31, "ease": "smooth", "rot": {"chest": [-9, 0, 0], "head": [-5, 0, 0]}},
+    {"t": 32, "ease": "smooth", "rot": {"right_arm": [24, 0, 11.8], "left_arm": [23.9, 0, -11.8]}, "face": {"mouth": [0, -0.15, 0.1]}},
+    {"t": 43, "ease": "smooth", "rot": {"chest": [-2.4, 0, 0], "left_arm": [6.5, 0, -6.3]}},
+    {"t": 44, "ease": "smooth", "rot": {"head": [0, 0, 7], "right_arm": [5.5, 0, 6.1]}},
+    {"t": 45, "ease": "smooth", "rot": {"right_forearm": [-10, 0, 0], "left_forearm": [-10, 0, 0]}, "face": {"look": [0.2, 0, 0]}},
+    {"t": 64, "ease": "smooth", "rot": {"chest": [0, 0, 0], "head": [0, 0, 0], "right_arm": [-3, 0, 5], "right_forearm": [-12, 0, 0], "left_arm": [-3, 0, -5], "left_forearm": [-12, 0, 0]}, "face": {"look": [0, 0, 0], "lids": [0, 0, 0], "mouth": [0, 0, 0]}} ] }

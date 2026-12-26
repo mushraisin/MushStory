@@ -1,0 +1,59 @@
+# A live event: a crystal comes down, the player goes on walking; shadows of the sun and lamps on an even place
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 2200
+cmd weather clear
+cmd tp @s 8 130 8 -90 0
+settle
+wait 60
+cmd fill ~-8 ~-1 ~-24 ~50 ~-1 ~24 grass_block
+cmd fill ~14 ~ ~-9 ~14 ~5 ~-9 oak_log
+cmd fill ~12 ~5 ~-11 ~16 ~7 ~-7 oak_leaves
+cmd fill ~18 ~ ~4 ~22 ~3 ~8 stone_bricks hollow
+cmd fill ~18 ~1 ~5 ~18 ~2 ~6 air
+cmd setblock ~20 ~1 ~5 lantern
+cmd setblock ~12 ~ ~3 torch
+cmd setblock ~12 ~ ~8 soul_lantern
+cmd setblock ~16 ~ ~-3 redstone_torch
+cmd setblock ~24 ~ ~-4 sea_lantern
+wait 60
+hud off
+cmd execute as @s at @s run tp @s ~ ~5 ~ -90 20
+wait 10
+shot k1_shadows
+cmd time set 18000
+wait 40
+shot k2_lamps
+cmd time set 9500
+cmd execute as @s at @s run tp @s ~ ~-5 ~ -90 0
+wait 20
+hud on
+press key.mce.editor
+wait 12
+button mce.recipe.event.title
+button mce.editor.home.make
+until window TimelineScreen
+wait 30
+shot k3_editor
+close
+wait 20
+hud off
+cmd execute as @s at @s run tp @s ~6 ~ ~ -90 -18
+wait 160
+shot l1_dark
+wait 130
+shot l2_falls
+wait 90
+shot l3_hangs
+hold s 30
+wait 86
+shot l4_up
+wait 112
+shot l5_burst
+wait 30
+shot l6_shards
+wait 70
+shot l7_dawn
+wait 90
+shot l8_over
+quit

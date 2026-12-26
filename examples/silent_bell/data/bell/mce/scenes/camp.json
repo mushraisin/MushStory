@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "duration": 120,
+  "anchor": "bell_camp",
+  "letterbox": 0.12,
+  "tracks": [
+    {
+      "type": "camera",
+      "keys": [
+        {"t": 0, "pos": [-7, 3, -5], "target": "anchor:bell_camp", "ease": "easeOut"},
+        {"t": 90, "pos": [-3.5, 1.7, -2.5], "target": "anchor:bell_camp", "fov": 50}
+      ]
+    },
+    {"type": "subtitle", "keys": [{"t": 15, "text": "mce.story.bell.camp.1", "ticks": 80}]},
+    {
+      "type": "audio",
+      "keys": [{"t": 0, "sound": "minecraft:block.campfire.crackle", "category": "ambient", "volume": 1.0}]
+    },
+    {"type": "event", "keys": [{"t": 118, "action": "dialogue", "dialogue": "bell:danko"}]}
+  ]
+}

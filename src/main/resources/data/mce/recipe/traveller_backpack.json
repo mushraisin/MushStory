@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LRL",
+    "IBI",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "R": {
+      "tag": "minecraft:beds"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "mce:hunter_backpack"
+    }
+  },
+  "result": {
+    "id": "mce:traveller_backpack",
+    "count": 1
+  }
+}

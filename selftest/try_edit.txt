@@ -1,0 +1,75 @@
+# Actions of several kinds looked at from the form, and their large windows (D93)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type z_shop
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot t1_shop
+click 583 61
+wait 6
+shot t2_shop
+click 250 344
+wait 2
+button mce.editor.tip.look
+wait 30
+shot t3_shop
+press key.mce.editor
+wait 20
+key k
+wait 20
+shot t4_back
+key escape
+wait 5
+key escape
+wait 10
+key escape
+wait 10
+key ctrl+f
+key end
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+type boss
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot t5_boss
+click 583 61
+wait 6
+shot t6_boss
+click 130 34
+wait 5
+shot t7_phase
+button mce.editor.tip.look
+wait 60
+shot t8_boss
+press key.mce.editor
+wait 20
+shot t9_back
+quit

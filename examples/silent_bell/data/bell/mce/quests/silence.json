@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "title": "mce.story.bell.quest.silence",
+  "giver": "bell:orest",
+  "objectives": [
+    {
+      "id": "talk",
+      "kind": "flag",
+      "text": "mce.story.bell.quest.silence.talk",
+      "when": {"fn": "flag", "id": "bell:accepted"},
+      "marker": {"target": "anchor:bell_orest"}
+    }
+  ],
+  "onComplete": [{"type": "dialogue", "dialogue": "bell:walk"}],
+  "next": "bell:tongue"
+}

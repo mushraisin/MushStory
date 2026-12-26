@@ -1,0 +1,66 @@
+# Posing a character right in a scene: dots on the body, sliders, a free view (D43)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 0
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.scene
+wait 3
+click 40 343
+wait 3
+type demo:selftest_pose
+key enter
+wait 5
+click 60 31
+wait 10
+key p
+wait 12
+shot j01_open
+note the right hand up, the left foot forward
+drag 284 162 240 90
+wait 5
+shot j02_hand
+drag 329 225 345 190
+wait 5
+shot j03_foot
+key right
+key right
+key right
+key right
+wait 3
+key h
+wait 4
+shot j04_handles
+key h
+wait 3
+shot j05_nothing
+key h
+drag 200 200 260 190
+wait 5
+shot j06_view
+key f1
+wait 3
+shot j07_help
+key f1
+key left
+key left
+wait 4
+shot j08_between
+key escape
+wait 5
+shot j09_done
+key h
+wait 5
+shot j10_scene_hidden
+quit

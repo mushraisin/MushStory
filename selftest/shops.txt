@@ -1,0 +1,109 @@
+# A trader at three places (D166)
+size 1280 720
+cmd gamemode survival
+cmd time set 6000
+cmd clear @s
+cmd gamerule doLimitedCrafting false
+cmd recipe give @s *
+wait 120
+cmd fill -5 99 -5 5 99 5 minecraft:stone
+cmd tp @s 0 100 0 0 0
+cmd give @s minecraft:emerald 10
+cmd give @s minecraft:wheat 3
+wait 30
+hud on
+cmd mce dialogue start gallery:z_shop
+wait 40
+mouse 240 130
+wait 14
+shot wagon_1
+frames begin
+wait 30
+frames end
+click 240 130
+wait 5
+shot wagon_2_bought
+wait 12
+click 320 130
+wait 16
+scroll 320 150 -1
+wait 16
+mouse 470 130
+wait 14
+shot wagon_3_next
+state
+key escape
+wait 8
+cmd mce dialogue start gallery:z_shop_hold
+wait 40
+mouse 240 130
+wait 14
+shot hold_1
+click 240 130
+wait 5
+shot hold_2_bought
+wait 12
+click 320 130
+wait 16
+scroll 320 150 -1
+wait 16
+mouse 470 130
+wait 14
+shot hold_3_next
+state
+key escape
+wait 8
+cmd mce dialogue start gallery:z_shop_jars
+wait 40
+mouse 240 130
+wait 14
+shot jars_1
+frames begin
+wait 30
+frames end
+click 240 130
+wait 5
+shot jars_2_bought
+wait 12
+click 320 130
+wait 16
+scroll 320 150 -1
+wait 16
+mouse 470 130
+wait 14
+shot jars_3_next
+state
+key escape
+wait 8
+cmd mce dialogue start gallery:z_shop
+wait 40
+mouse 240 130
+wait 10
+frames begin
+wait 30
+frames end
+key escape
+wait 12
+size 960 540
+cmd mce dialogue start gallery:z_shop_few
+wait 40
+mouse 240 100
+wait 14
+shot few_small
+key escape
+wait 12
+cmd mce dialogue start gallery:z_shop_hold
+wait 40
+mouse 240 100
+wait 14
+shot small
+key escape
+wait 12
+size 1720 720
+wait 5
+cmd mce dialogue start gallery:z_shop
+wait 40
+mouse 500 130
+wait 14
+shot wide
+quit

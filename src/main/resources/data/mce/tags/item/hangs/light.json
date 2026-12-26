@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mce:flashlight",
+    "mce:oil_lamp",
+    "mce:candle",
+    "#minecraft:candles"
+  ]
+}

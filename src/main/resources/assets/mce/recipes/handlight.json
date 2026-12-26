@@ -1,0 +1,78 @@
+{
+ "icon": "SPARK",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "take",
+    "nodes": [
+     {
+      "id": "take",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@take",
+      "next": "give"
+     },
+     {
+      "id": "give",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "give",
+        "item": "mce:flashlight",
+        "count": 1
+       },
+       {
+        "type": "give",
+        "item": "mce:battery",
+        "count": 2
+       },
+       {
+        "type": "handlight",
+        "item": "mce:flashlight",
+        "minutes": 3,
+        "fuel": "mce:battery",
+        "empty": [
+         {
+          "type": "message",
+          "text": "@empty"
+         }
+        ]
+       },
+       {
+        "type": "time",
+        "to": 23,
+        "seconds": 3
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

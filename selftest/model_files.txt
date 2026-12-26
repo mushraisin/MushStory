@@ -1,0 +1,37 @@
+# A geometry, its animations and its picture pulled in together, then a changed picture under the same name
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 200 100 200 0 10
+wait 40
+cmd fill 190 99 190 210 99 210 minecraft:grass_block
+cmd tp @s 200 100 200 0 10
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.npc
+wait 5
+click 40 343
+wait 2
+type demo:snowfox
+key enter
+wait 10
+drop files/Snow Fox.geo.json
+wait 10
+shot q0_alone
+drop files/Snow Fox.geo.json|files/Snow Fox.animation.json|files/Snow Fox.png
+wait 30
+shot q1_white
+key ctrl+s
+wait 20
+drop files/again/Snow Fox.geo.json|files/again/Snow Fox.png
+wait 30
+shot q2_green
+key ctrl+s
+wait 30
+button mce.editor.test
+wait 40
+cmd tp @s ~ ~ ~-1 0 25
+wait 15
+shot q3_world

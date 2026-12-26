@@ -1,0 +1,23 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "code",
+     "text": "mce.story.gallery.line.code",
+     "answer": "1234",
+     "right": []
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

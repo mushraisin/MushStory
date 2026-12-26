@@ -1,0 +1,35 @@
+# Places in other documents: a goal of a quest, a character, an action (D142)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 0 121 0 0 0
+settle
+cmd fill -3 119 -3 3 119 3 minecraft:stone
+cmd tp @s 0 120 0 0 0
+wait 10
+cmd function bell:start
+wait 30
+cmd mce scene stop
+wait 10
+cmd tp @s 0 120 9 0 0
+wait 20
+press key.mce.editor
+wait 8
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.quest
+wait 8
+key ctrl+f
+type tongue
+wait 3
+click 60 38
+wait 2
+click 60 38
+wait 20
+note the first goal: a place to come to
+shot s0_goals
+click 60 104
+wait 4
+shot s1_goal
+quit

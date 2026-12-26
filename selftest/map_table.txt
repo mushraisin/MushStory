@@ -1,0 +1,40 @@
+# The map as a small copy of the land (D106)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 3000
+cmd difficulty peaceful
+cmd weather clear
+cmd tp @s 200 120 200 -90 0
+settle
+cmd mce dialogue start gallery:map_table
+wait 120
+press key.mce.map
+wait 10
+shot a1_rises
+wait 40
+shot a2_whole
+key d
+key d
+wait 30
+shot a3_picked
+scroll 200 200 5
+drag right 200 200 260 180
+wait 20
+shot a4_near
+key d
+key d
+key a
+key a
+wait 5
+key space
+wait 22
+shot a5_goes
+wait 80
+shot a6_there
+wait 40
+cmd time set 18000
+press key.mce.map
+wait 70
+shot a7_night
+quit

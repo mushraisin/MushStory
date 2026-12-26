@@ -1,0 +1,115 @@
+# The board of clues at its three places (D165)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 6000
+cmd forceload add 385 385 445 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 445 99 425 minecraft:grass_block
+cmd fill 385 100 385 445 107 412 minecraft:air
+cmd tp @s 400 100 400 -90 4
+cmd clear @s
+cmd gamemode survival
+settle
+cmd execute positioned 406 100 400 rotated -90 0 run mce npc spawn gallery:ari
+cmd mce dialogue start gallery:case_photo
+wait 30
+press key.mce.photo
+wait 12
+press key.attack
+wait 27
+press key.mce.photo
+wait 30
+cmd mce dialogue start gallery:case_rain
+wait 70
+shot rain_1_start
+frames begin
+wait 30
+frames end
+drag @face @said
+wait 8
+drag @said @knife
+wait 8
+mouse 320 200
+wait 10
+shot rain_2_threads
+button mce.board.check
+wait 12
+shot rain_3_dark
+wait 30
+shot rain_4_two
+drag @said @key
+wait 8
+mouse 200 120
+wait 8
+shot rain_5_over
+button mce.board.check
+wait 34
+shot rain_6_all
+wait 24
+shot rain_7_gold
+wait 60
+state
+cmd mce dialogue start gallery:case_cabin
+wait 70
+shot cabin_1_start
+note no frames
+wait 30
+note
+drag @face @said
+wait 8
+drag @said @knife
+wait 8
+mouse 320 200
+wait 10
+shot cabin_2_threads
+button mce.board.check
+wait 12
+shot cabin_3_dark
+wait 30
+shot cabin_4_two
+drag @said @key
+wait 8
+mouse 200 120
+wait 8
+shot cabin_5_over
+button mce.board.check
+wait 34
+shot cabin_6_all
+wait 24
+shot cabin_7_gold
+wait 60
+state
+cmd mce dialogue start gallery:case_candles
+wait 70
+shot candles_1_start
+note no frames
+wait 30
+note
+drag @face @said
+wait 8
+drag @said @knife
+wait 8
+mouse 320 200
+wait 10
+shot candles_2_threads
+button mce.board.check
+wait 12
+shot candles_3_dark
+wait 30
+shot candles_4_two
+drag @said @key
+wait 8
+mouse 200 120
+wait 8
+shot candles_5_over
+button mce.board.check
+wait 34
+shot candles_6_all
+wait 24
+shot candles_7_gold
+wait 60
+state
+quit

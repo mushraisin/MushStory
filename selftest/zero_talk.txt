@@ -1,0 +1,112 @@
+# A story from zero with the mouse alone, part one: somebody to talk to, and an errand (D146)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 0 121 0 0 15
+settle
+cmd fill -12 119 -12 12 119 12 minecraft:grass_block
+cmd fill -8 120 9 8 123 9 minecraft:oak_planks
+cmd tp @s 0.5 120 0.5 0 15
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.npc
+wait 8
+type Степан
+key enter
+wait 40
+click 250 62
+wait 8
+key escape
+click 250 133
+wait 30
+click 160 80
+wait 4
+key enter
+wait 20
+click 250 62
+wait 8
+key enter
+wait 10
+cmd tp @s 0.5 120 0.5 0 30
+wait 5
+press key.use
+wait 40
+click 250 77
+wait 10
+key enter
+wait 20
+click 200 52
+wait 4
+shot 10_page
+key ctrl+a
+type Принесеш дров на зиму?
+wait 4
+button mce.editor.talk.choice
+wait 6
+type Так, зараз
+wait 4
+button mce.editor.talk.more_parts
+wait 6
+type завдан
+wait 4
+shot 11_other
+key enter
+wait 10
+shot 12_quest
+key enter
+wait 20
+type Дрова на зиму
+key enter
+wait 5
+shot 13_new
+click 250 145
+wait 5
+type 3
+key enter
+wait 5
+click 250 188
+wait 10
+shot 14_wood
+button mce.editor.save
+wait 20
+button gui.back
+wait 10
+click 150 121
+wait 5
+type Не зараз
+key enter
+wait 5
+type Шкода.
+wait 3
+shot 20_no
+button mce.editor.save
+wait 25
+shot 21_saved
+button gui.back
+wait 10
+shot 22_npc
+button mce.editor.save
+wait 25
+key escape
+wait 10
+shot 23_home
+key escape
+wait 10
+hud on
+cmd tp @s 0.5 120 0.5 0 10
+wait 20
+shot 24_world
+press key.use
+wait 40
+shot 25_talk
+wait 60
+shot 26_talk
+key 1
+wait 30
+shot 27_taken
+quit

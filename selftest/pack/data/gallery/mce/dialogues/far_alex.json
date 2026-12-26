@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "line",
+      "text": "mce.story.gallery.far.alex1",
+      "next": "b",
+      "speaker": "gallery:alex"
+    },
+    {
+      "id": "b",
+      "type": "choice",
+      "options": [
+        {
+          "text": "mce.story.gallery.far.alex_where",
+          "next": "c"
+        },
+        {
+          "text": "mce.story.gallery.far.alex_how",
+          "next": "c"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "type": "line",
+      "text": "mce.story.gallery.far.alex2",
+      "next": "end",
+      "speaker": "gallery:alex"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

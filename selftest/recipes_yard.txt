@@ -1,0 +1,49 @@
+# The recipe of a yard with rules (D181)
+size 1280 720
+quiet
+wait 20
+cmd gamemode creative
+cmd forceload add 1185 665 1230 695
+cmd difficulty peaceful
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd time set 6000
+cmd weather clear
+cmd clear @s
+cmd tp @s 1200.5 160 680.5 -90 0
+settle
+cmd fill 1188 159 668 1225 159 692 minecraft:grass_block
+cmd fill 1188 160 668 1225 175 692 minecraft:air
+cmd tp @s 1200.5 160 680.5 -90 0
+wait 60
+press key.mce.editor
+wait 12
+button mce.recipe.yard.title
+wait 5
+shot a_recipe
+button mce.editor.home.make
+wait 5
+until window none
+wait 30
+cmd gamemode survival
+wait 10
+
+press key.use
+wait 40
+key space
+wait 40
+shot b_ask
+key 1
+wait 30
+cmd tp @s 1200.5 160 680.5 90 0
+wait 10
+hold w 90
+wait 80
+shot c_edge
+wait 40
+cmd kill @s
+wait 40
+button deathScreen.respawn
+wait 60
+shot d_back
+quit

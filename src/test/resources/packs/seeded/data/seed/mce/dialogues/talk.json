@@ -1,0 +1,7 @@
+{ "schemaVersion": 1, "entry": "ask", "nodes": [
+  { "id": "ask", "type": "choice", "prompt": "mce.story.seed.talk.ask", "options": [
+    { "text": "mce.story.seed.talk.yes", "next": "answer" },
+    { "text": "mce.story.seed.talk.no", "next": "nowhere" } ] },
+  { "id": "answer", "type": "line", "text": "mce.story.seed.talk.missing", "next": "end" },
+  { "id": "orphan", "type": "line", "text": "mce.story.seed.talk.yes", "next": "end" },
+  { "id": "end", "type": "end" } ] }

@@ -1,0 +1,28 @@
+# The sign of a wound stands beside the hotbar and goes away together with it
+size 1280 720
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd time set 18000
+cmd weather clear
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd setblock 203 100 120 mce:still_bowl
+cmd tp @s 200.5 100 120.5 -90 20
+settle
+cmd gamemode survival
+cmd mce dialogue start gallery:r_bowl
+wait 20
+cmd damage @s 7 minecraft:fall
+wait 60
+shot a_wound
+press key.use
+wait 50
+shot b_skills
+key escape
+wait 30
+shot c_back
+quit

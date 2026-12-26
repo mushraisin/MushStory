@@ -1,0 +1,38 @@
+# Time runs out on the screen, something happens at random, things are bought (D67)
+cmd gamemode survival
+cmd time set 6000
+cmd clear @s
+cmd fill -5 99 -5 5 99 5 minecraft:stone
+cmd tp @s 0 100 0 0 0
+cmd give @s minecraft:emerald 10
+cmd give @s minecraft:wheat 3
+wait 30
+hud on
+cmd mce dialogue start gallery:z_timer
+wait 50
+shot t1_two
+cmd mce dialogue start gallery:z_timer_stop
+wait 120
+shot t2_soon
+wait 110
+shot t3_over
+cmd mce dialogue start gallery:z_shop
+wait 25
+mouse 240 130
+wait 6
+shot s1_shop
+click 240 130
+wait 4
+shot s2_bought
+click 320 130
+wait 14
+shot s3_sold_out
+click 470 130
+wait 14
+shot s4_free
+scroll 320 150 -1
+wait 6
+shot s5_next
+key escape
+wait 5
+shot s6_after

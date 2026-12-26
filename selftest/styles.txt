@@ -1,0 +1,168 @@
+# The seven styles of the game part, put on by a story (D92), and the window of the editor where one is picked
+size 1280 720
+quiet
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd tp @s 0 121 0 0 0
+wait 30
+cmd fill -3 119 -3 3 119 9 minecraft:stone
+cmd tp @s 0.5 120 0.5 0 0
+hud on
+wait 10
+cmd mce quest start night:friend
+wait 100
+cmd mce dialogue start gallery:styles
+wait 30
+key space
+wait 6
+key 1
+wait 40
+key space
+wait 6
+shot y1_moth_talk
+key 5
+wait 8
+key 5
+wait 10
+shot y1_moth_task
+press key.mce.journal
+wait 12
+shot y1_moth_book
+key escape
+wait 5
+cmd mce dialogue start gallery:styles
+wait 30
+key space
+wait 6
+key 2
+wait 40
+key space
+wait 6
+shot y2_paper_talk
+key 5
+wait 8
+key 5
+wait 10
+shot y2_paper_task
+press key.mce.journal
+wait 12
+shot y2_paper_book
+key escape
+wait 5
+cmd mce dialogue start gallery:styles
+wait 30
+key space
+wait 6
+key 3
+wait 40
+key space
+wait 6
+shot y3_oak_talk
+key 5
+wait 8
+key 5
+wait 10
+shot y3_oak_task
+press key.mce.journal
+wait 12
+shot y3_oak_book
+key escape
+wait 5
+cmd mce dialogue start gallery:styles
+wait 30
+key space
+wait 6
+key 4
+wait 40
+key space
+wait 6
+shot y4_deepslate_talk
+key 5
+wait 8
+key 5
+wait 10
+shot y4_deepslate_task
+press key.mce.journal
+wait 12
+shot y4_deepslate_book
+key escape
+wait 5
+cmd mce dialogue start gallery:styles
+wait 30
+key space
+wait 6
+key 5
+wait 8
+key 1
+wait 40
+key space
+wait 6
+shot y5_forest_talk
+key 5
+wait 8
+key 5
+wait 10
+shot y5_forest_task
+press key.mce.journal
+wait 12
+shot y5_forest_book
+key escape
+wait 5
+cmd mce dialogue start gallery:styles
+wait 30
+key space
+wait 6
+key 5
+wait 8
+key 2
+wait 40
+key space
+wait 6
+shot y6_machine_talk
+key 5
+wait 8
+key 5
+wait 10
+shot y6_machine_task
+press key.mce.journal
+wait 12
+shot y6_machine_book
+key escape
+wait 5
+cmd mce dialogue start gallery:styles
+wait 30
+key space
+wait 6
+key 5
+wait 8
+key 3
+wait 40
+key space
+wait 6
+shot y7_nether_talk
+key 5
+wait 8
+key 5
+wait 10
+shot y7_nether_task
+press key.mce.journal
+wait 12
+shot y7_nether_book
+key escape
+wait 5
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.menu
+wait 5
+button mce.editor.menu.look
+wait 10
+shot y8_look
+click 530 12
+wait 10
+shot y8b_pick
+click 320 90
+wait 5
+shot y9_picked

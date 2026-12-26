@@ -1,0 +1,41 @@
+# Pictures of the editor for the page of the mod
+size 1280 720
+quiet
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 400 101 400 0 5
+wait 60
+cmd fill 390 99 390 412 99 420 minecraft:grass_block
+cmd fill 390 100 390 412 106 420 minecraft:air
+cmd tp @s 400 100 400 0 5
+wait 30
+press key.mce.editor
+wait 20
+shot p1_home
+button mce.editor.home.rules
+wait 20
+shot p2_rules
+close
+wait 5
+cmd tp @s 0 120 0 0 10
+cmd time set 1000
+settle
+cmd fill -8 119 -8 12 119 12 minecraft:spruce_planks
+cmd fill -8 120 -8 12 126 12 minecraft:air
+wait 100
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+key ctrl+f
+type mission
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+click 200 60
+wait 10
+shot p3_script
+quit

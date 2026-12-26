@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.r_yard.person",
+ "nameplate": "near",
+ "lookAt": {
+  "range": 8.0
+ },
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/wide/steve.png",
+  "slim": false
+ },
+ "dialogue": "gallery:r_yard"
+}

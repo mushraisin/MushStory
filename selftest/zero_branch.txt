@@ -1,0 +1,30 @@
+# He says something else once the errand is done: a condition from the mouse alone (D146)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd tp @s 0 121 0 0 15
+settle
+press key.mce.editor
+wait 12
+button mce.editor.home.new.dialogue
+wait 8
+type Перевірка
+key enter
+wait 40
+click 100 41
+wait 5
+button mce.editor.talk.graph
+wait 8
+button mce.editor.graph.add_node
+wait 5
+type умов
+wait 3
+key enter
+wait 15
+shot 02_ask
+type викон
+wait 3
+key enter
+wait 10
+shot 03_branch
+quit

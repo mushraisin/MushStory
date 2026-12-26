@@ -1,0 +1,4 @@
+{ "schemaVersion": 1, "shape": { "box": { "min": [-3, 0, -3], "max": [3, 4, 3] } },
+  "anchor": "crash_site", "repeat": "once",
+  "require": { "not": { "fn": "flag", "id": "demo:met_lyra" } },
+  "actions": [ { "type": "dialogue", "dialogue": "demo:lyra_intro" } ] }

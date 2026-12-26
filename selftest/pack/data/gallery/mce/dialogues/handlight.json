@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "handlight",
+          "item": "minecraft:amethyst_shard",
+          "shape": "round",
+          "minutes": 0.15,
+          "fuel": "minecraft:glowstone_dust",
+          "reach": 10,
+          "color": "#b58cff",
+          "empty": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.handlight.empty"
+            }
+          ]
+        },
+        {
+          "type": "handlight",
+          "item": "mce:flashlight",
+          "minutes": 3,
+          "color": "#ffd9a0"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

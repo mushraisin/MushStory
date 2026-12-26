@@ -1,0 +1,75 @@
+package dev.mce.data.model;
+
+import static dev.mce.data.codec.Fields.opt;
+import static dev.mce.data.codec.Fields.req;
+
+import com.google.gson.JsonElement;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.mce.data.codec.IndexedListCodec;
+import dev.mce.data.codec.Primitives;
+import dev.mce.data.codec.StrictCodec;
+import dev.mce.data.expr.Expr;
+import dev.mce.data.expr.ExprCodec;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ExtraCodecs;
+
+/**
+ * A cutscene timeline (DATA_FORMAT §7). All positions are anchor-local (D1).
+ *
+ * @param editor what steps it was made of (D121), only for the editor
+ * @param reach how far around a live scene is seen (D200)
+ * @param always it goes on by itself at its anchor, over and over, while {@code when} holds (D76)
+ */
+public record SceneDef(
+        int duration,
+        Enums.SceneMode mode,
+        Optional<String> anchor,
+        boolean skippable,
+        boolean restoreWorld,
+        float letterbox,
+        Enums.Perspective perspective,
+        Enums.Others others,
+        List<ActorBinding> actors,
+        Optional<ResourceLocation> next,
+        List<Track> tracks,
+        List<Prop> props,
+        boolean always,
+        Optional<Expr> when,
+        int reach,
+        Optional<JsonElement> editor) {
+
+    public record ActorBinding(String id, ResourceLocation npc, Optional<V3> spawn, boolean despawnAtEnd) {
+        public static final Codec<ActorBinding> CODEC =
+                StrictCodec.of(RecordCodecBuilder.<ActorBinding>mapCodec(i -> i.group(
+                                req("id", Primitives.LOCAL).forGetter(ActorBinding::id),
+                                req("npc", Primitives.ID).forGetter(ActorBinding::npc),
+                                opt("spawn", V3.CODEC).forGetter(ActorBinding::spawn),
+                                opt("despawnAtEnd", Codec.BOOL, true).forGetter(ActorBinding::despawnAtEnd))
+                        .apply(i, ActorBinding::new)));
+    }
+
+    public static final Codec<SceneDef> CODEC = StrictCodec.of(RecordCodecBuilder.<SceneDef>mapCodec(i -> i.group(
+                    req("duration", Primitives.intRange(1, 72000)).forGetter(SceneDef::duration),
+                    opt("mode", Enums.SceneMode.CODEC, Enums.SceneMode.GLOBAL).forGetter(SceneDef::mode),
+                    opt("anchor", Primitives.LOCAL).forGetter(SceneDef::anchor),
+                    opt("skippable", Codec.BOOL, true).forGetter(SceneDef::skippable),
+                    opt("restoreWorld", Codec.BOOL, true).forGetter(SceneDef::restoreWorld),
+                    opt("letterbox", Primitives.floatRange(0f, 0.25f), 0f).forGetter(SceneDef::letterbox),
+                    opt("perspective", Enums.Perspective.CODEC, Enums.Perspective.THIRD)
+                            .forGetter(SceneDef::perspective),
+                    opt("others", Enums.Others.CODEC, Enums.Others.GHOST).forGetter(SceneDef::others),
+                    opt("actors", IndexedListCodec.of(ActorBinding.CODEC), List.<ActorBinding>of())
+                            .forGetter(SceneDef::actors),
+                    opt("next", Primitives.ID).forGetter(SceneDef::next),
+                    req("tracks", IndexedListCodec.of(Track.CODEC)).forGetter(SceneDef::tracks),
+                    opt("props", IndexedListCodec.of(Prop.CODEC), List.<Prop>of())
+                            .forGetter(SceneDef::props),
+                    opt("always", Codec.BOOL, false).forGetter(SceneDef::always),
+                    opt("when", ExprCodec.CODEC).forGetter(SceneDef::when),
+                    opt("reach", Primitives.intRange(16, 2000), 160).forGetter(SceneDef::reach),
+                    opt("editor", ExtraCodecs.JSON).forGetter(SceneDef::editor))
+            .apply(i, SceneDef::new)));
+}

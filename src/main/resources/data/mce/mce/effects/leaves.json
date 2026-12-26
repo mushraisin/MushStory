@@ -1,0 +1,4 @@
+{"schemaVersion": 1, "ticks": 160,
+  "layers": [
+    {"shape": "leaf", "color": "#d98a2b", "colorEnd": "#9a4a1c", "size": 0.2, "spin": 110, "count": 9, "life": 100, "from": "box", "area": [6, 1.5, 6], "way": [0.4, -0.7, 0.1], "wild": 0.15, "sway": 0.5},
+    {"shape": "leaf", "color": "#c9b43a", "colorEnd": "#8a7a22", "size": 0.17, "spin": 140, "count": 7, "life": 100, "from": "box", "area": [6, 1.5, 6], "way": [0.4, -0.8, 0], "wild": 0.15, "sway": 0.45} ] }

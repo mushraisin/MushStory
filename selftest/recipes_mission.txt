@@ -1,0 +1,61 @@
+# The recipe of a mission for three (D148, D150): the script itself brings the furniture and the people
+size 1280 720
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 12400
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 240 140
+cmd tp @s 200 121 120 0 5
+settle
+cmd fill 185 99 100 235 99 145 minecraft:grass_block
+cmd fill 185 100 100 235 112 145 minecraft:air
+cmd tp @s 200 100 120 0 5
+settle
+press key.mce.editor
+wait 12
+scroll 400 200 -14
+wait 4
+button mce.recipe.mission.title
+wait 5
+shot r_recipe
+button mce.editor.home.make
+wait 5
+until window none
+wait 20
+press key.use
+wait 14
+shot a01
+wait 120
+shot a03
+note the talk itself is looked at in the self-test "mission"
+cmd tick rate 60
+wait 330
+cmd tp @s 200 100 122 -15 5
+wait 60
+cmd tick rate 20
+shot a11
+wait 100
+shot a13
+wait 60
+shot a14
+wait 60
+shot a15
+cmd tp @s 201.6 100 125 -30 5
+wait 30
+shot a18
+wait 40
+shot a19
+wait 40
+shot a20
+wait 60
+shot a21
+cmd tick rate 40
+wait 90
+shot a22
+wait 80
+shot a23
+wait 80
+shot a24
+quit

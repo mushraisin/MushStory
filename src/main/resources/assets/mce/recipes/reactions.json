@@ -1,0 +1,112 @@
+{
+ "icon": "NPC",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/efe.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID",
+    "reacts": [
+     {
+      "to": "weapon",
+      "says": [
+       "@away",
+       "@again"
+      ],
+      "last": [
+       {
+        "type": "message",
+        "text": "@called"
+       }
+      ]
+     },
+     {
+      "to": "steals",
+      "says": [
+       "@chest"
+      ]
+     },
+     {
+      "to": "bump",
+      "says": [
+       "@push"
+      ]
+     },
+     {
+      "to": "light",
+      "says": [
+       "@light"
+      ]
+     },
+     {
+      "to": "wound",
+      "says": [
+       "@blood"
+      ]
+     },
+     {
+      "to": "stare",
+      "says": [
+       "@look"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "gives"
+     },
+     {
+      "id": "gives",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         5,
+         0,
+         -2
+        ],
+        "block": "minecraft:chest"
+       },
+       {
+        "type": "give",
+        "item": "minecraft:iron_sword",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+# Villagers trade in the window of the mod, fragments in place of emeralds (D205)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doMobSpawning false
+cmd tp @s 400.5 100 400.5 -90 6
+settle
+wait 60
+cmd fill 392 99 392 412 99 412 minecraft:oak_planks
+cmd tp @s 400.5 100 400.5 -90 6
+wait 20
+cmd summon villager 402.5 100 400.5 {NoAI:1b,Rotation:[90f,0f],VillagerData:{profession:"minecraft:farmer",level:3,type:"minecraft:plains"},Xp:80,Offers:{Recipes:[{buy:{id:"minecraft:wheat",count:20},sell:{id:"minecraft:emerald",count:1},maxUses:16,xp:2},{buy:{id:"minecraft:emerald",count:1},sell:{id:"minecraft:bread",count:6},maxUses:16,xp:1},{buy:{id:"minecraft:emerald",count:5},buyB:{id:"minecraft:book",count:1},sell:{id:"minecraft:iron_sword",count:1,components:{"minecraft:enchantments":{levels:{"minecraft:sharpness":2}}}},maxUses:3,xp:5},{buy:{id:"minecraft:emerald",count:3},sell:{id:"minecraft:pumpkin_pie",count:4},maxUses:12,uses:12,xp:5}]}}
+cmd clear @s
+cmd gamemode survival
+cmd give @s minecraft:wheat 64
+cmd give @s minecraft:book 2
+cmd give @s minecraft:emerald 9
+cmd give @s mce:fragment 4
+wait 30
+press key.use
+wait 60
+shot v1_open
+mouse 250 220
+wait 12
+shot v2_sell
+click 250 220
+wait 30
+shot v3_sold
+mouse 400 220
+wait 12
+click 400 220
+wait 30
+shot v4_bread
+mouse 330 220
+wait 14
+shot v5_third
+screen
+key escape
+wait 40
+state
+cmd execute as @e[type=villager,distance=..9] run data get entity @s Offers.Recipes[0].uses
+cmd kill @e[type=villager]
+wait 10
+cmd summon wandering_trader 402.5 100 400.5 {NoAI:1b,Rotation:[90f,0f]}
+wait 20
+press key.use
+wait 60
+shot v6_wanderer
+key right
+wait 20
+shot v7_wanderer
+key escape
+wait 40
+cmd gamerule mceTrade false
+press key.use
+wait 20
+screen
+shot v8_vanilla
+key escape
+cmd gamerule mceTrade true
+cmd kill @e[type=wandering_trader]
+wait 10
+quit

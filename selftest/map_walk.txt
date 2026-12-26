@@ -1,0 +1,56 @@
+# The land is seen where the player has been; a place is found on foot or told about (D106)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 3000
+cmd difficulty peaceful
+cmd weather clear
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1840 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1840 118 415 minecraft:air
+settle
+cmd mce dialogue start gallery:map_walk
+wait 40
+press key.mce.map
+wait 60
+shot c1_little
+key escape
+wait 5
+cmd tp @s 1824 100 400 -90 0
+wait 30
+shot c3_news
+press key.mce.map
+wait 60
+shot c4_known
+key escape
+cmd tp @s 1800 100 400 -90 0
+wait 20
+cmd mce dialogue start gallery:map_tell
+wait 70
+shot c2_told
+down 179 160
+wait 6
+mouse 232 168
+wait 10
+shot c5_lifted
+up 232 168
+wait 24
+shot c6_goes
+wait 60
+shot c7_came
+cmd tp @s 2200 120 400 -90 0
+wait 80
+press key.mce.map
+wait 60
+shot d1_places
+key space
+wait 60
+shot d2_me
+scroll 320 180 -5
+wait 40
+scroll 320 180 -5
+wait 40
+shot d3_all
+quit

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "length": 40,
+  "loop": true,
+  "keys": [
+    {"t": 0, "rot": {"right_arm": [-150, -12, 0], "right_forearm": [-20, 0, 0], "left_arm": [-138, 12, 0], "left_forearm": [-20, 0, 0], "head": [-28, 0, 0], "chest": [-4, 0, 0], "right_shin": [0, 0, 0], "left_shin": [0, 0, 0]}},
+    {"t": 20, "ease": "easeOut", "rot": {"right_arm": [-58, -14, 0], "right_forearm": [-70, 0, 0], "left_arm": [-50, 14, 0], "left_forearm": [-70, 0, 0], "head": [6, 0, 0], "chest": [20, 0, 0], "right_shin": [16, 0, 0], "left_shin": [16, 0, 0]}, "pos": {"root": [0, -1, 0]}},
+    {"t": 40, "rot": {"right_arm": [-150, -12, 0], "right_forearm": [-20, 0, 0], "left_arm": [-138, 12, 0], "left_forearm": [-20, 0, 0], "head": [-28, 0, 0], "chest": [-4, 0, 0], "right_shin": [0, 0, 0], "left_shin": [0, 0, 0]}}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "revive",
+     "anchor": "zone_test",
+     "then": [
+      {
+       "type": "title",
+       "text": "mce.story.gallery.zone.back"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

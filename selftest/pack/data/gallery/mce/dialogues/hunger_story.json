@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "hunger",
+     "days": 1,
+     "heal": 4,
+     "empty": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.hunger.empty"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

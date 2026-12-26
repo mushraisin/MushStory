@@ -1,0 +1,91 @@
+package dev.mce.client.light;
+
+import com.mojang.blaze3d.platform.GlConst;
+import com.mojang.blaze3d.platform.GlStateManager;
+import java.nio.ByteBuffer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
+import org.lwjgl.opengl.GL30;
+import org.lwjgl.system.MemoryUtil;
+
+/**
+ * What the blocks around a lamp do to light (D76, D174), for the shader: a picture with the layers of a cube beside each
+ * other, one point a block, which is a form of {@link LightShapes}. The cube is a little larger than needed, so a lamp
+ * that moves does not renew it at once.
+ */
+final class LightGrid {
+    private static final int SPARE = 4, MOST = 68;
+    private static final long OLD = 400;
+
+    final int size, columns;
+    final int texture;
+    BlockPos from = BlockPos.ZERO;
+    long used;
+    private long made = Long.MIN_VALUE / 2;
+
+    LightGrid(int size) {
+        this.size = size;
+        columns = (int) Math.ceil(Math.sqrt(size));
+        texture = GlStateManager._genTexture();
+        plain(texture);
+    }
+
+    /** Its points are numbers, so nothing between them is wanted. */
+    static void plain(int texture) {
+        GlStateManager._bindTexture(texture);
+        for (int what : new int[] {GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_TEXTURE_MAG_FILTER})
+            GlStateManager._texParameter(GL11.GL_TEXTURE_2D, what, GL11.GL_NEAREST);
+        GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL12.GL_TEXTURE_MAX_LEVEL, 0);
+    }
+
+    static void fill(int texture, int wide, int high, int inside, int kind, ByteBuffer b) {
+        GlStateManager._bindTexture(texture);
+        GlStateManager._pixelStore(GL11.GL_UNPACK_ROW_LENGTH, 0);
+        GlStateManager._pixelStore(GL11.GL_UNPACK_SKIP_PIXELS, 0);
+        GlStateManager._pixelStore(GL11.GL_UNPACK_SKIP_ROWS, 0);
+        GlStateManager._pixelStore(GL11.GL_UNPACK_ALIGNMENT, 1);
+        GL11.glTexImage2D(GlConst.GL_TEXTURE_2D, 0, inside, wide, high, 0, kind, GL11.GL_UNSIGNED_BYTE, b);
+        GlStateManager._pixelStore(GL11.GL_UNPACK_ALIGNMENT, 4);
+    }
+
+    static int size(double range) {
+        return Math.min(MOST, 2 * (int) Math.ceil(range) + 1 + 2 * SPARE);
+    }
+
+    /** The lamp has left the middle too far. */
+    boolean away(BlockPos lamp) {
+        int half = size / 2;
+        return Math.abs(lamp.getX() - from.getX() - half) > SPARE
+                || Math.abs(lamp.getY() - from.getY() - half) > SPARE
+                || Math.abs(lamp.getZ() - from.getZ() - half) > SPARE;
+    }
+
+    boolean old(long now) {
+        return now - made > OLD;
+    }
+
+    /** @param from its corner */
+    void make(BlockGetter level, BlockPos from, LightShapes shapes, long now) {
+        made = now;
+        this.from = from;
+        int rows = Math.ceilDiv(size, columns), wide = columns * size;
+        ByteBuffer b = MemoryUtil.memCalloc(wide * rows * size);
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int y = 0; y < size; y++) {
+            int left = y % columns * size, top = y / columns * size;
+            for (int z = 0; z < size; z++)
+                for (int x = 0; x < size; x++) {
+                    at.set(from.getX() + x, from.getY() + y, from.getZ() + z);
+                    b.put((top + z) * wide + left + x, (byte) shapes.of(level, at, level.getBlockState(at)));
+                }
+        }
+        fill(texture, wide, rows * size, GL30.GL_R8, GL11.GL_RED, b);
+        MemoryUtil.memFree(b);
+    }
+
+    void close() {
+        GlStateManager._deleteTexture(texture);
+    }
+}

@@ -1,0 +1,94 @@
+# Bends and faces close up, on the skins of the game itself
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 4
+cmd execute positioned -2.4 120 3.2 run mce npc spawn gallery:steve
+cmd execute positioned -1.2 120 3.2 run mce npc spawn gallery:alex
+cmd execute positioned 0.0 120 3.2 run mce npc spawn gallery:kai
+cmd execute positioned 1.2 120 3.2 run mce npc spawn gallery:noor
+cmd execute positioned 2.4 120 3.2 run mce npc spawn gallery:zuri
+wait 10
+hud off
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:cross_arms
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:think
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:clap
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:hug
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:cry
+wait 17
+shot p1
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:sit_chair
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:kneel
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:sit
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:sneak
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:pick_up
+wait 17
+shot p2
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:salute
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:bow
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:drink
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:shiver
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:look_hands
+wait 17
+shot p3
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:run
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:walk
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:walk_sad
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:dance
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:point
+wait 17
+shot p4
+cmd tp @s 4.6 120 3.2 90 4
+wait 8
+shot p5_side
+cmd tp @s 0 120 1.4 0 -2
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:none
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:none
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:none
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:none
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:none
+wait 8
+shot f0_rest
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:talk
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:talk
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:talk
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:talk
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:talk
+wait 12
+shot f1_talk
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:wave
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:wave
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:wave
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:wave
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:wave
+wait 12
+shot f2_wave
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:angry
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:angry
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:angry
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:angry
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:angry
+wait 12
+shot f3_angry
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:surprised
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:surprised
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:surprised
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:surprised
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:surprised
+wait 12
+shot f4_surprised
+cmd mce anim play @e[type=mce:npc,x=-2.4,y=120,z=3.2,distance=..0.55] mce:cry
+cmd mce anim play @e[type=mce:npc,x=-1.2,y=120,z=3.2,distance=..0.55] mce:cry
+cmd mce anim play @e[type=mce:npc,x=0.0,y=120,z=3.2,distance=..0.55] mce:cry
+cmd mce anim play @e[type=mce:npc,x=1.2,y=120,z=3.2,distance=..0.55] mce:cry
+cmd mce anim play @e[type=mce:npc,x=2.4,y=120,z=3.2,distance=..0.55] mce:cry
+wait 12
+shot f5_cry
+quit

@@ -1,0 +1,124 @@
+{
+ "schemaVersion": 1,
+ "duration": 140,
+ "props": [
+  {
+   "id": "cow",
+   "entity": "minecraft:cow"
+  },
+  {
+   "id": "fox",
+   "entity": "minecraft:zombie"
+  },
+  {
+   "id": "still",
+   "entity": "minecraft:cow"
+  }
+ ],
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      5,
+      1.4,
+      -4.5
+     ],
+     "target": [
+      5,
+      0.7,
+      1
+     ],
+     "fov": 60
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "cow",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      2,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 100,
+     "pos": [
+      8,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "fox",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      2,
+      0,
+      2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 100,
+     "pos": [
+      8,
+      0,
+      2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "still",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      5,
+      0,
+      4
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

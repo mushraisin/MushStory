@@ -1,0 +1,29 @@
+# A talk tested from the node that is chosen (D93)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type styles
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+shot h1_graph
+click 260 45
+wait 8
+shot h2_node
+button mce.editor.test_here
+wait 40
+shot h3_here
+quit

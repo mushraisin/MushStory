@@ -1,0 +1,95 @@
+{
+ "icon": "BONE",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/sunny.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "take",
+    "nodes": [
+     {
+      "id": "take",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@take",
+      "next": "hurt"
+     },
+     {
+      "id": "hurt",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "give",
+        "item": "mce:bandage",
+        "count": 3
+       },
+       {
+        "type": "give",
+        "item": "mce:splint",
+        "count": 1
+       },
+       {
+        "type": "give",
+        "item": "mce:antiseptic",
+        "count": 1
+       },
+       {
+        "type": "give",
+        "item": "mce:painkiller",
+        "count": 2
+       },
+       {
+        "type": "wounds",
+        "hits": true,
+        "falls": true,
+        "burns": true,
+        "healed": [
+         {
+          "type": "message",
+          "text": "@healed"
+         }
+        ]
+       },
+       {
+        "type": "wounds",
+        "hurt": "arm_left",
+        "kind": "cut",
+        "power": 3
+       },
+       {
+        "type": "wounds",
+        "hurt": "leg_right",
+        "kind": "broken",
+        "power": 2
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

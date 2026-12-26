@@ -1,0 +1,49 @@
+# An event says which block it is about and where that is; another one is chosen by a click (D142)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd tp @s 0 121 0 0 0
+settle
+cmd fill -3 119 -3 3 119 3 minecraft:stone
+cmd tp @s 0 120 0 0 0
+wait 10
+cmd function bell:start
+wait 30
+cmd mce scene stop
+wait 10
+cmd tp @s 0 120 9 0 0
+wait 20
+press key.mce.editor
+wait 8
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.trigger
+wait 8
+shot p0_list
+key ctrl+f
+type letter
+wait 3
+click 60 38
+wait 2
+click 60 38
+wait 20
+shot p1_form
+note the eye at the end of the line: where it is, through the walls
+click 602 62
+wait 25
+shot p2_shown
+press key.mce.editor
+wait 6
+note what can be done about it
+click 400 62
+wait 5
+shot p3_ways
+key enter
+wait 15
+shot p4_pick
+press key.mce.editor
+wait 5
+shot p5_back
+quit

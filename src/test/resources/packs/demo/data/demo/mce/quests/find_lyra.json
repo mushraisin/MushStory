@@ -1,0 +1,11 @@
+{ "schemaVersion": 1, "title": "mce.story.demo.quest.find_lyra", "description": "mce.story.demo.quest.find_lyra.desc",
+  "giver": "demo:lyra",
+  "objectives": [
+    { "id": "talk", "kind": "talk", "text": "mce.story.demo.quest.find_lyra.talk", "npc": "demo:lyra", "dialogue": "demo:lyra_intro",
+      "marker": { "target": "actor:lyra" } },
+    { "id": "wood", "kind": "collect", "text": "mce.story.demo.quest.find_lyra.wood", "item": "#minecraft:logs", "count": 8 },
+    { "id": "site", "kind": "reach", "text": "mce.story.demo.quest.find_lyra.site", "pos": [0, 0, 10], "radius": 4.0, "optional": true },
+    { "id": "trust", "kind": "flag", "text": "mce.story.demo.quest.find_lyra.trust", "hidden": true,
+      "when": { "var": "demo:reputation/lyra", "op": ">=", "value": 5 } } ],
+  "rewards": [ { "item": "minecraft:emerald", "count": 2 }, { "xp": 50 }, { "set": "demo:weather_mood", "value": "storm" } ],
+  "onComplete": [ { "type": "scene", "scene": "demo:prologue/crash" } ] }

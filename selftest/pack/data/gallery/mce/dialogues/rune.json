@@ -1,0 +1,34 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "rune",
+     "shape": "triangle",
+     "tries": 3,
+     "solved": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.riddle.yes"
+      }
+     ],
+     "lost": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.riddle.no"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

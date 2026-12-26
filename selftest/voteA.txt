@@ -1,0 +1,58 @@
+# Player A (operator): an important choice is voted on (D204), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode survival @a
+cmd difficulty peaceful
+cmd fill 0 -61 -8 28 -61 8 minecraft:oak_planks
+cmd tp DevA 11 -60 0 -90 4
+cmd tp DevB 11 -60 3 -100 4
+cmd execute positioned 14 -60 0 rotated 90 0 run mce npc spawn gallery:noor
+cmd execute positioned 11 -60 0 rotated -90 0 run mce anchor set voting
+wait 40
+cmd mce dialogue start gallery:vote DevA
+wait 20
+key space
+wait 5
+key space
+wait 15
+signal asked
+shot a1_asked
+key 1
+wait 12
+shot a2_said
+signal a_said
+await b_said
+wait 6
+shot a3_decided
+wait 60
+shot a4_after
+key space
+wait 4
+key space
+wait 20
+cmd mce dialogue start gallery:vote_walk @a
+signal walk
+wait 110
+press key.hotbar.3
+wait 10
+shot a5_walk
+await b_walk
+wait 60
+shot a6_walked
+wait 80
+cmd mce scene play gallery:voting @a
+signal scene
+wait 60
+shot a7_scene
+key a
+wait 10
+shot a8_scene
+await b_scene
+wait 8
+shot a9_scene
+await b_end
+cmd stop
+quit

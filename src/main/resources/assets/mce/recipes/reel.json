@@ -1,0 +1,127 @@
+{
+ "icon": "PLAY",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/efe.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "ask",
+    "nodes": [
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "what"
+     },
+     {
+      "id": "what",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@one",
+        "next": "name"
+       },
+       {
+        "text": "@two",
+        "next": "moment"
+       },
+       {
+        "text": "@three",
+        "next": "before"
+       },
+       {
+        "text": "@four",
+        "next": "credits"
+       }
+      ]
+     },
+     {
+      "id": "name",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "title",
+        "text": "@chapter",
+        "sub": "@sub",
+        "ticks": 120,
+        "look": {
+         "as": "wall"
+        }
+       }
+      ]
+     },
+     {
+      "id": "moment",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "moment",
+        "text": "@moment"
+       }
+      ]
+     },
+     {
+      "id": "before",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "previously"
+       }
+      ]
+     },
+     {
+      "id": "credits",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "credits",
+        "lines": [
+         {
+          "name": "@story",
+          "role": "@by"
+         },
+         {
+          "npc": "NS:ID_friend",
+          "role": "@role"
+         },
+         {
+          "name": "@end",
+          "text": "@thanks"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

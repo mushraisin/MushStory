@@ -1,0 +1,62 @@
+# The bag beside a chest, the largest backpack, another style (D102)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd item replace entity @s weapon.mainhand with mce:traveller_backpack
+settle
+wait 40
+press key.use
+wait 20
+cmd gamerule announceAdvancements false
+cmd give @s minecraft:iron_sword
+cmd give @s minecraft:iron_pickaxe
+cmd give @s minecraft:bow
+cmd give @s minecraft:bread 12
+cmd give @s mce:bandage 3
+cmd give @s minecraft:arrow 24
+cmd give @s minecraft:cooked_beef 8
+cmd give @s minecraft:ender_pearl 2
+cmd give @s minecraft:torch 32
+cmd give @s minecraft:iron_chestplate
+cmd give @s minecraft:diamond 5
+cmd give @s minecraft:coal 17
+cmd give @s minecraft:iron_shovel
+cmd setblock 1702 100 400 minecraft:chest[facing=west]{Items:[{Slot:0b,id:"minecraft:golden_apple",count:3},{Slot:4b,id:"minecraft:iron_sword",count:1},{Slot:13b,id:"minecraft:book",count:4}]}
+cmd tp @s 1700 100 400 -90 45
+settle
+press key.inventory
+wait 25
+shot a1_large
+key escape
+wait 5
+cmd clear @s minecraft:iron_sword
+wait 5
+press key.hotbar.9
+wait 5
+press key.use
+wait 30
+shot b1_chest
+cmd mce dialogue start gallery:belt_oak
+wait 20
+shot b2_oak
+key escape
+wait 5
+press key.inventory
+wait 25
+shot b3_oak
+size 960 540
+wait 20
+shot c1_small
+state
+quit

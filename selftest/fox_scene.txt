@@ -1,0 +1,62 @@
+# A 3D model in a scene (D59): it walks, plays its own animations, and the time scale shows the same
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 -4 0 15
+wait 10
+cmd execute positioned 0 120 0 rotated 90 0 run mce npc spawn gallery:fox
+cmd execute positioned 2 120 0 rotated 0 0 run mce npc spawn gallery:steve
+wait 30
+hud off
+shot h01_beside
+cmd mce anim play @e[type=mce:npc] gallery:sit_down
+wait 20
+shot h02_sits
+cmd mce anim play @e[type=mce:npc] mce:wave
+wait 12
+shot h03_wave
+cmd kill @e[type=mce:npc]
+hud on
+cmd tp @s 0 120 0 0 0
+wait 5
+cmd mce scene play gallery:fox
+wait 25
+shot h04_walks
+wait 20
+shot h05_walks
+wait 18
+shot h06_nods
+wait 40
+shot h07_sits
+wait 80
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type fox
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+shot h08_scale
+click 300 316
+wait 5
+shot h09_middle
+click 420 316
+wait 5
+shot h10_later
+key escape
+wait 5
+key escape
+wait 5

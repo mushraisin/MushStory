@@ -1,0 +1,7 @@
+{ "schemaVersion": 1, "id": "demo:main", "title": "mce.story.demo.title",
+  "author": "MCE Team", "version": "1.0.0", "mce": ">=1.0",
+  "start": { "scene": "demo:prologue/crash" },
+  "chapters": [ { "id": "ch1", "title": "mce.story.demo.ch1", "entry": { "scene": "demo:prologue/crash" } },
+                { "id": "ch2", "title": "mce.story.demo.ch2", "entry": { "quest": "demo:find_lyra" },
+                  "unlock": { "fn": "knows", "npc": "demo:lyra" } } ],
+  "curves": { "soft": [0.25, 0.1, 0.25, 1.0] } }

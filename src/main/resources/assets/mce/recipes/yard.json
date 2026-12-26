@@ -1,0 +1,115 @@
+{
+ "icon": "LOCK",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/steve.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "stay",
+    "nodes": [
+     {
+      "id": "stay",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@stay",
+      "next": "rules"
+     },
+     {
+      "id": "rules",
+      "type": "do",
+      "next": "ask",
+      "do": [
+       {
+        "type": "zone",
+        "name": "yard",
+        "anchor": "ID",
+        "shape": {
+         "sphere": {
+          "center": [
+           0,
+           0,
+           0
+          ],
+          "radius": 10
+         }
+        },
+        "break": false,
+        "build": false,
+        "monsters": false,
+        "leave": false,
+        "text": "@no"
+       },
+       {
+        "type": "revive",
+        "anchor": "ID",
+        "then": [
+         {
+          "type": "message",
+          "text": "@back"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@fine",
+        "next": "end"
+       },
+       {
+        "text": "@go",
+        "next": "well"
+       }
+      ]
+     },
+     {
+      "id": "well",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@well",
+      "next": "open"
+     },
+     {
+      "id": "open",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "zone",
+        "name": "yard",
+        "on": false
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

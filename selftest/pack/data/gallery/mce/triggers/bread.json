@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "when": "has",
+ "of": "minecraft:bread",
+ "count": 3,
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "message",
+   "text": "mce.story.gallery.bread.three"
+  }
+ ],
+ "require": {
+  "fn": "flag",
+  "id": "gallery:nights"
+ }
+}

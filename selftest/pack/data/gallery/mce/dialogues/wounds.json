@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "wounds",
+     "hits": true,
+     "falls": true,
+     "burns": true,
+     "healed": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.wounds.healed"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

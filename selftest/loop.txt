@@ -1,0 +1,43 @@
+# The same hour again and again; death does not end it (D88)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 1000
+cmd gamerule doMobSpawning false
+cmd forceload add 385 385 425 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=!player]
+cmd fill 385 99 385 425 99 425 minecraft:grass_block
+cmd fill 385 100 385 425 107 425 minecraft:air
+cmd clear @s
+cmd execute positioned 400 100 400 rotated 0 0 run mce anchor set yard
+cmd execute positioned 400 100 400 run mce npc spawn gallery:resident
+cmd gamemode survival
+cmd give @s minecraft:apple 3
+cmd tp @s 400 100 404 180 4
+settle
+hud on
+cmd mce dialogue start gallery:loop
+wait 10
+cmd clear @s
+cmd tp @s 410 100 410
+wait 10
+shot l01_day
+cmd mce dialogue start gallery:loop_late
+wait 125
+shot l02_back
+wait 14
+shot l03_white
+wait 50
+shot l04_again
+state
+cmd kill @s
+wait 26
+shot l05_death
+wait 60
+shot l06_alive
+state
+cmd mce dialogue start gallery:loop_off
+wait 10
+quit

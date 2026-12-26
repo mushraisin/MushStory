@@ -1,0 +1,600 @@
+{
+ "icon": "TALK",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/noor.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_kai",
+   "doc": {
+    "name": "@kai",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    }
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_zuri",
+   "doc": {
+    "name": "@zuri",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/zuri.png",
+     "slim": true
+    }
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "n01",
+    "settings": {
+     "presentation": "hud",
+     "autoAdvance": true,
+     "far": 10,
+     "calls": [
+      "@c1",
+      "@c2"
+     ]
+    },
+    "nodes": [
+     {
+      "id": "n01",
+      "type": "do",
+      "do": [
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         5,
+         0,
+         0
+        ],
+        "block": "minecraft:campfire"
+       },
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         5,
+         0,
+         2
+        ],
+        "block": "minecraft:spruce_stairs[facing=south]"
+       },
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         7,
+         0,
+         2
+        ],
+        "block": "minecraft:spruce_stairs[facing=south]"
+       },
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         8,
+         0,
+         -4
+        ],
+        "block": "minecraft:spruce_slab[type=top]"
+       },
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         9,
+         0,
+         -4
+        ],
+        "block": "minecraft:spruce_slab[type=top]"
+       },
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         9,
+         1,
+         -4
+        ],
+        "block": "minecraft:candle[candles=3,lit=true]"
+       }
+      ],
+      "next": "n02"
+     },
+     {
+      "id": "n02",
+      "type": "act",
+      "acts": [
+       {
+        "act": "come",
+        "who": "NS:ID_kai",
+        "pos": [
+         -5,
+         0,
+         3
+        ],
+        "anchor": "ID"
+       },
+       {
+        "act": "come",
+        "who": "NS:ID_zuri",
+        "pos": [
+         -5,
+         0,
+         -3
+        ],
+        "anchor": "ID"
+       },
+       {
+        "act": "go",
+        "who": "NS:ID_zuri",
+        "pos": [
+         3.4,
+         0,
+         -1.6
+        ],
+        "anchor": "ID",
+        "meanwhile": true
+       },
+       {
+        "act": "use",
+        "who": "NS:ID_kai",
+        "pos": [
+         5,
+         0.5,
+         2
+        ],
+        "anchor": "ID",
+        "how": "sit",
+        "anim": "mce:sharpen",
+        "item": "minecraft:iron_sword",
+        "meanwhile": true
+       },
+       {
+        "act": "pose",
+        "who": "NS:ID_zuri",
+        "anim": "mce:cross_arms",
+        "meanwhile": true
+       },
+       {
+        "act": "go",
+        "who": "NS:ID_friend",
+        "pos": [
+         8.9,
+         0,
+         -2.75
+        ],
+        "anchor": "ID",
+        "meanwhile": true
+       }
+      ],
+      "next": "n03"
+     },
+     {
+      "id": "n03",
+      "type": "line",
+      "speaker": "NS:ID_zuri",
+      "text": "@l01",
+      "to": "player",
+      "acts": [
+       {
+        "at": 2,
+        "act": "wait",
+        "seconds": 0.8
+       },
+       {
+        "at": 2,
+        "act": "face",
+        "mood": "sly"
+       }
+      ],
+      "next": "n04"
+     },
+     {
+      "id": "n04",
+      "type": "line",
+      "speaker": "NS:ID_kai",
+      "text": "@l02",
+      "to": "NS:ID_zuri",
+      "acts": [
+       {
+        "at": 3,
+        "act": "look",
+        "who": "NS:ID_kai",
+        "to": "down",
+        "head": true
+       }
+      ],
+      "next": "n05"
+     },
+     {
+      "id": "n05",
+      "type": "line",
+      "speaker": "NS:ID_zuri",
+      "text": "@l03",
+      "to": "NS:ID_kai",
+      "acts": [
+       {
+        "act": "move",
+        "who": "NS:ID_zuri",
+        "anim": "mce:talk_off"
+       },
+       {
+        "at": 1,
+        "act": "wait",
+        "seconds": 0.6
+       },
+       {
+        "at": 5,
+        "act": "move",
+        "who": "NS:ID_kai",
+        "anim": "mce:sigh"
+       }
+      ],
+      "next": "n06"
+     },
+     {
+      "id": "n06",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@l04",
+      "acts": [
+       {
+        "act": "look",
+        "who": "NS:ID_friend",
+        "pos": [
+         8.9,
+         0.5,
+         -3.6
+        ],
+        "anchor": "ID"
+       },
+       {
+        "act": "pose",
+        "who": "NS:ID_friend",
+        "anim": "mce:lean_table"
+       },
+       {
+        "at": 1,
+        "act": "look",
+        "to": "player",
+        "head": true
+       }
+      ],
+      "next": "n07"
+     },
+     {
+      "id": "n07",
+      "type": "act",
+      "acts": [
+       {
+        "act": "go",
+        "who": "NS:ID_kai",
+        "pos": [
+         11,
+         0,
+         -3.4
+        ],
+        "anchor": "ID",
+        "speed": 0.7,
+        "meanwhile": true
+       },
+       {
+        "act": "hold",
+        "who": "NS:ID_kai",
+        "meanwhile": true
+       },
+       {
+        "act": "go",
+        "who": "NS:ID_zuri",
+        "pos": [
+         6.8,
+         0,
+         -3.2
+        ],
+        "anchor": "ID",
+        "speed": 0.7
+       },
+       {
+        "act": "look",
+        "who": "NS:ID_zuri",
+        "to": "NS:ID_friend",
+        "meanwhile": true
+       },
+       {
+        "act": "look",
+        "who": "NS:ID_kai",
+        "to": "NS:ID_friend",
+        "meanwhile": true
+       }
+      ],
+      "next": "n08"
+     },
+     {
+      "id": "n08",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@l05",
+      "to": "player",
+      "acts": [
+       {
+        "act": "look",
+        "to": "down",
+        "head": true
+       },
+       {
+        "at": 2,
+        "act": "look",
+        "to": "player",
+        "head": true
+       },
+       {
+        "at": 8,
+        "act": "wait",
+        "seconds": 1.1
+       }
+      ],
+      "next": "n09"
+     },
+     {
+      "id": "n09",
+      "type": "line",
+      "speaker": "NS:ID_kai",
+      "text": "@l06",
+      "to": "NS:ID_friend",
+      "acts": [
+       {
+        "act": "pose",
+        "anim": "mce:chin_hand"
+       }
+      ],
+      "next": "n10"
+     },
+     {
+      "id": "n10",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@l07",
+      "to": "NS:ID_kai",
+      "acts": [
+       {
+        "at": 2,
+        "act": "look",
+        "to": "NS:ID_kai",
+        "head": true
+       },
+       {
+        "at": 2,
+        "act": "look",
+        "who": "NS:ID_zuri",
+        "to": "NS:ID_kai"
+       }
+      ],
+      "next": "n11"
+     },
+     {
+      "id": "n11",
+      "type": "line",
+      "speaker": "NS:ID_kai",
+      "text": "@l08",
+      "to": "player",
+      "acts": [
+       {
+        "act": "pose",
+        "anim": "mce:hand_neck"
+       },
+       {
+        "act": "look",
+        "to": "away"
+       },
+       {
+        "at": 1,
+        "act": "wait",
+        "seconds": 1.2
+       },
+       {
+        "at": 1,
+        "act": "look",
+        "to": "player"
+       }
+      ],
+      "next": "n12"
+     },
+     {
+      "id": "n12",
+      "type": "line",
+      "speaker": "NS:ID_zuri",
+      "text": "@l09",
+      "to": "player",
+      "acts": [
+       {
+        "act": "look",
+        "to": "player"
+       },
+       {
+        "at": 3,
+        "act": "move",
+        "anim": "mce:talk_back"
+       }
+      ],
+      "next": "n13"
+     },
+     {
+      "id": "n13",
+      "type": "until",
+      "when": {
+       "op": "<",
+       "args": [
+        {
+         "fn": "far_from",
+         "npc": "NS:ID_zuri"
+        },
+        4
+       ]
+      },
+      "npc": "NS:ID_zuri",
+      "every": 9,
+      "says": [
+       "@r1",
+       "@r2"
+      ],
+      "next": "n14"
+     },
+     {
+      "id": "n14",
+      "type": "line",
+      "speaker": "NS:ID_zuri",
+      "text": "@l10",
+      "to": "player",
+      "acts": [
+       {
+        "act": "go",
+        "to": "player"
+       },
+       {
+        "at": 1,
+        "act": "give",
+        "to": "player",
+        "item": "minecraft:lantern"
+       }
+      ],
+      "next": "n15"
+     },
+     {
+      "id": "n15",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@l11",
+      "acts": [
+       {
+        "act": "pose"
+       },
+       {
+        "act": "look",
+        "to": "NS:ID_kai"
+       },
+       {
+        "at": 2,
+        "act": "wait",
+        "seconds": 0.4
+       }
+      ],
+      "next": "n16"
+     },
+     {
+      "id": "n16",
+      "type": "act",
+      "acts": [
+       {
+        "act": "use",
+        "who": "NS:ID_kai",
+        "pos": [
+         5,
+         0.5,
+         0
+        ],
+        "anchor": "ID",
+        "how": "out"
+       },
+       {
+        "act": "go",
+        "who": "NS:ID_friend",
+        "pos": [
+         19,
+         0,
+         0
+        ],
+        "anchor": "ID",
+        "speed": 0.6,
+        "meanwhile": true
+       },
+       {
+        "act": "follow",
+        "who": "NS:ID_kai",
+        "to": "player"
+       },
+       {
+        "act": "follow",
+        "who": "NS:ID_zuri",
+        "to": "NS:ID_friend"
+       }
+      ],
+      "next": "n17"
+     },
+     {
+      "id": "n17",
+      "type": "line",
+      "speaker": "NS:ID_kai",
+      "text": "@l12",
+      "to": "player",
+      "next": "n18"
+     },
+     {
+      "id": "n18",
+      "type": "line",
+      "speaker": "NS:ID_zuri",
+      "text": "@l13",
+      "to": "NS:ID_friend",
+      "next": "n19"
+     },
+     {
+      "id": "n19",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@l14",
+      "to": "NS:ID_zuri",
+      "acts": [
+       {
+        "act": "move",
+        "anim": "mce:glance_back"
+       },
+       {
+        "act": "wait",
+        "seconds": 0.9
+       }
+      ],
+      "next": "n20"
+     },
+     {
+      "id": "n20",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "fear",
+     "rise": 12,
+     "visions": [
+      {
+       "kind": "figure",
+       "from": 20,
+       "every": 4,
+       "npc": "gallery:secret"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

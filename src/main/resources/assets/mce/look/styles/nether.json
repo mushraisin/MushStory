@@ -1,0 +1,93 @@
+{
+  "shadow": true,
+  "colors": {"gold": "#ffb648", "text": "#fff0de", "soft": "#dcb7a4", "muted": "#a88478", "off": "#785f5c", "panel": "#f22a1018", "panel_low": "#f2160810", "line": "#6b3038", "picked": "#40ffb648", "green": "#b6e36a", "red": "#ff6048", "blue": "#9ec4ff", "inset": "#d0100609", "band": "#d82a1018"},
+  "parts": {
+    "window": [
+      {"tile": "minecraft:textures/block/nether_bricks.png", "in": 7, "tint": "#8a6a70"},
+      {"fill": [ "#60100610", "#c0100610" ], "in": 7},
+      {"shade": 4, "in": 7},
+      {"fill": [ "#00ff6a20", "#48ff6a20" ], "in": 7, "low": 18},
+      {"pic": "minecraft:textures/block/fire_0.png", "frames": 32, "ticks": 2, "y": "top", "dy": -15, "dx": -13},
+      {"pic": "minecraft:textures/block/fire_0.png", "frames": 32, "ticks": 2, "y": "top", "dy": -15, "dx": 13},
+      {"pic": "minecraft:textures/block/fire_0.png", "frames": 32, "ticks": 2, "y": "top", "dy": -18},
+      {"strip": "minecraft:textures/block/polished_blackstone.png", "from": 4, "thick": 9, "tint": "#fff0f2"},
+      {"nine": "nether/window", "border": 29, "out": 3, "hollow": true},
+      {"pic": "nether/crest", "y": "top", "dy": -5}
+    ],
+    "panel": [
+      {"tile": "minecraft:textures/block/nether_bricks.png", "in": 4, "tint": "#8a6a70"},
+      {"fill": [ "#60100610", "#c0100610" ], "in": 4},
+      {"shade": 2, "in": 4},
+      {"fill": [ "#00ff6a20", "#48ff6a20" ], "in": 4, "low": 18},
+      {"strip": "minecraft:textures/block/polished_blackstone.png", "from": 4, "thick": 5, "tint": "#fff0f2"},
+      {"nine": "nether/panel", "border": 10, "out": 2, "hollow": true}
+    ],
+    "panel_lit": [
+      {"tile": "minecraft:textures/block/nether_bricks.png", "in": 4, "tint": "#8a6a70"},
+      {"fill": [ "#60100610", "#c0100610" ], "in": 4},
+      {"shade": 2, "in": 4},
+      {"fill": [ "#00ff6a20", "#48ff6a20" ], "in": 4, "low": 18},
+      {"nine": "nether/panel_lit", "border": 10, "out": 2, "hollow": true}
+    ],
+    "inset": [
+      {"fill": [ "#f0100609", "#f01c0a10" ], "in": 1},
+      {"frame": "#ff6b3038"}
+    ],
+    "button": [
+      {"tile": "minecraft:textures/block/polished_blackstone.png", "tint": "#fff0f2"},
+      {"nine": "nether/button", "border": 8},
+      {"pic": "nether/gem", "x": "left", "y": "middle", "dx": 2},
+      {"pic": "nether/gem", "x": "right", "y": "middle", "dx": -2}
+    ],
+    "button_lit": [
+      {"tile": "minecraft:textures/block/magma.png", "frames": 3, "ticks": 8},
+      {"nine": "nether/button_lit", "border": 8},
+      {"pic": "nether/gem_lit", "x": "left", "y": "middle", "dx": 2},
+      {"pic": "nether/gem_lit", "x": "right", "y": "middle", "dx": -2}
+    ],
+    "button_picked": [
+      {"tile": "minecraft:textures/block/magma.png", "frames": 3, "ticks": 8},
+      {"nine": "nether/button_picked", "border": 8},
+      {"pic": "nether/gem_lit", "x": "left", "y": "middle", "dx": 2},
+      {"pic": "nether/gem_lit", "x": "right", "y": "middle", "dx": -2}
+    ],
+    "button_off": [
+      {"tile": "minecraft:textures/block/polished_blackstone.png", "tint": "#fff0f2"},
+      {"nine": "nether/button_off", "border": 8}
+    ],
+    "plate": [
+      {"nine": "nether/plate", "border": 11}
+    ],
+    "medal": [
+      {"pic": "nether/medal"}
+    ],
+    "medal_small": [
+      {"pic": "nether/medal_small"}
+    ],
+    "bar": [
+      {"fill": [ "#ff0e0a12", "#ff221a24" ], "in": 2},
+      {"nine": "nether/bar", "border": 11}
+    ],
+    "bar_ends": [
+      {"pic": "nether/bar_end", "x": "left", "dx": -4},
+      {"pic": "nether/bar_end", "x": "right", "dx": 4}
+    ],
+    "letter": [
+      {"nine": "paper/leaf", "border": 8},
+      {"nine": "paper/lines", "border": 17, "hollow": true, "in": 5}
+    ],
+    "stone": [
+      {"tile": "minecraft:textures/block/stone.png", "tint": "#7c828e"},
+      {"shade": 7},
+      {"frame": "#ff14161c"},
+      {"frame": "#ff8d94a2", "in": 1},
+      {"frame": "#ff3a3e48", "in": 4}
+    ],
+    "screen": [
+      {"fill": [ "#ff0c1f19", "#ff07120f" ], "in": 3},
+      {"tile": "mce:textures/gui/tile/machine_scan.png", "size": 12, "in": 3},
+      {"shade": 4, "in": 3},
+      {"nine": "machine/panel", "border": 8, "hollow": true}
+    ]
+  }
+}

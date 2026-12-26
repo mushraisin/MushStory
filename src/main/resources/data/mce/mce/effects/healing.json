@@ -1,0 +1,4 @@
+{"schemaVersion": 1, "ticks": 60,
+  "layers": [
+    {"shape": "cross", "color": "#8dffa0", "colorEnd": "#3fd070", "size": 0.2, "sizeEnd": 0.08, "glow": true, "count": 16, "life": 30, "follow": true, "area": [1.1, 1.2, 1.1], "way": [0, 1, 0]},
+    {"shape": "soft", "color": "#6bff90", "alpha": 0.35, "size": 0.5, "sizeEnd": 0.1, "glow": true, "count": 20, "life": 26, "follow": true, "area": [1.1, 1.4, 1.1], "way": [0, 0.8, 0]} ] }

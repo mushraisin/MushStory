@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "next": "end",
+   "do": [
+    {
+     "type": "scatter",
+     "count": 12,
+     "radius": 2.5,
+     "anchor": "st_heap",
+     "then": [
+      {
+       "type": "give",
+       "item": "minecraft:apple"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

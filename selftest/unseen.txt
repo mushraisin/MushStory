@@ -1,0 +1,43 @@
+# Things that change while nobody looks (D112)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd mce reset gallery
+cmd difficulty peaceful
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 121 400 -90 0
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd fill 1798 100 396 1798 103 404 minecraft:stone_bricks
+cmd fill 1798 100 400 1798 101 400 minecraft:air
+cmd setblock 1798 100 400 minecraft:oak_door[facing=east,half=lower,open=true]
+cmd setblock 1798 101 400 minecraft:oak_door[facing=east,half=upper,open=true]
+cmd tp @s 1800 100 400.5 -90 5
+wait 20
+cmd setblock 1804 100 403 minecraft:oak_stairs[facing=east]
+cmd setblock 1804 100 397 minecraft:bookshelf
+cmd setblock 1804 101 397 minecraft:skeleton_skull[rotation=0]
+cmd setblock 1806 100 400 minecraft:lantern
+wait 10
+shot a0_before
+cmd mce dialogue start gallery:unseen
+wait 40
+shot a1_watched
+cmd tp @s ~ ~ ~ 90 5
+wait 30
+shot a2_behind
+cmd tp @s ~ ~ ~ -90 5
+wait 5
+shot a3_after
+wait 20
+cmd tp @s ~ ~ ~ 90 5
+wait 25
+cmd tp @s ~ ~ ~ -90 5
+wait 5
+shot a4_nearer
+quit

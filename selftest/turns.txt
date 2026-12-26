@@ -1,0 +1,39 @@
+# Bodies turn, walk and stand: nobody twitches, whoever only stands moves a little (D164)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 120 -6 0 8
+wait 20
+cmd fill -12 119 -8 12 119 8 minecraft:smooth_stone
+cmd fill -12 120 -8 12 126 8 minecraft:air
+settle
+cmd execute positioned -3 120 0 rotated 180 0 run mce npc spawn demo:lyra
+cmd execute positioned 0 120 0 rotated 180 0 run mce npc spawn night:taras
+cmd execute positioned 3 120 0 rotated 180 0 run mce npc spawn bell:orest
+wait 30
+hud off
+twitch begin
+wait 20
+cmd tp @s 6 120 0 90 5
+wait 40
+shot a1
+cmd tp @s 0 120 5 180 5
+wait 40
+shot a2
+cmd tp @s -6 120 0 -90 5
+wait 40
+cmd tp @s 0 120 -5 0 5
+wait 40
+shot a3
+twitch round
+twitch begin
+wait 150
+shot b1
+wait 60
+shot b2
+wait 60
+shot b3
+wait 60
+shot b4
+twitch stand
+hud on
+quit

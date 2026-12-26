@@ -1,0 +1,41 @@
+# The four backpacks on the back, seen from behind (D102)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+view third
+wait 40
+cmd item replace entity @s weapon.mainhand with mce:satchel
+wait 10
+press key.use
+wait 20
+shot a1_cloth
+cmd item replace entity @s weapon.mainhand with mce:backpack
+wait 10
+press key.use
+wait 20
+shot a2_leather
+cmd item replace entity @s weapon.mainhand with mce:hunter_backpack
+wait 10
+press key.use
+wait 20
+shot a3_hunter
+cmd item replace entity @s weapon.mainhand with mce:traveller_backpack
+wait 10
+press key.use
+wait 20
+shot a4_traveller
+view front
+wait 10
+shot a5_front
+quit

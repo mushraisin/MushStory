@@ -1,0 +1,4 @@
+{"schemaVersion": 1, "length": 40, "loop": true, "blend": 8,
+  "keys": [
+    {"t": 0, "rot": {"body": [7, -4, 0], "chest": [6, -6, 0]}},
+    {"t": 40, "rot": {"body": [7, -4, 0], "chest": [6, -6, 0]}} ] }

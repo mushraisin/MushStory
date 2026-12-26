@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "id": "gallery:main",
+ "title": "mce.story.gallery.name",
+ "version": "1.0.0",
+ "chapters": [
+  {
+   "id": "one",
+   "title": "mce.story.gallery.say.happy",
+   "entry": {
+    "scene": "gallery:herd"
+   },
+   "music": "gallery:mce/sounds/theme.ogg"
+  }
+ ],
+ "face": {
+  "eyes": true,
+  "brows": true,
+  "mouth": true
+ }
+}

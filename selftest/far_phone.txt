@@ -1,0 +1,77 @@
+# A phone: messages that stay, a call that is answered or missed (D105)
+size 1280 720
+cmd gamemode survival
+quiet
+cmd time set 6000
+cmd difficulty peaceful
+cmd weather clear
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+settle
+cmd mce dialogue start gallery:far_phone
+wait 15
+cmd item replace entity @s weapon.mainhand with mce:phone
+wait 3
+press key.use
+wait 25
+shot a1_list
+click 220 110
+wait 12
+shot a2_types
+wait 40
+key space
+wait 50
+key space
+wait 15
+shot a3_choice
+key 1
+wait 50
+shot a4_answered
+key space
+wait 20
+shot a5_kept
+key escape
+wait 10
+shot a6_list
+key escape
+wait 10
+cmd mce dialogue start gallery:far_missed
+wait 25
+shot b1_calls
+wait 60
+shot b2_missed
+cmd item replace entity @s weapon.mainhand with mce:phone
+wait 3
+press key.use
+wait 15
+click 220 152
+wait 40
+shot b3_log
+cmd mce dialogue stop @s
+wait 10
+key escape
+key escape
+wait 10
+cmd mce dialogue start gallery:far_call
+wait 20
+cmd item replace entity @s weapon.mainhand with mce:phone
+wait 3
+press key.use
+wait 60
+shot c1_call
+cmd mce dialogue stop @s
+wait 15
+size 960 540
+cmd mce dialogue start gallery:far_phone_flip
+wait 15
+cmd item replace entity @s weapon.mainhand with mce:phone
+wait 3
+press key.use
+wait 25
+click 150 78
+wait 60
+shot c2_flip
+quit

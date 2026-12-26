@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 1,
+ "when": "says",
+ "of": "міст, bridge",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "message",
+   "text": "mce.story.gallery.waiting.word"
+  }
+ ]
+}

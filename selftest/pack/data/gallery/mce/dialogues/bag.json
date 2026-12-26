@@ -1,0 +1,46 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "bag",
+     "width": 4,
+     "height": 2,
+     "sizes": [
+      {
+       "item": "minecraft:bread",
+       "width": 2,
+       "height": 1
+      },
+      {
+       "item": "#minecraft:swords",
+       "width": 1,
+       "height": 3
+      }
+     ],
+     "packs": [
+      {
+       "item": "minecraft:bundle",
+       "width": 5,
+       "height": 3,
+       "look": "hunter"
+      }
+     ]
+    },
+    {
+     "type": "give",
+     "item": "mce:backpack"
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

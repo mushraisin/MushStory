@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "vision",
+     "traces": [
+      {
+       "path": [
+        [
+         2,
+         0,
+         -2
+        ],
+        [
+         7,
+         0,
+         -1
+        ],
+        [
+         11,
+         0,
+         3
+        ]
+       ],
+       "text": "mce.story.gallery.case.trace",
+       "do": [
+        {
+         "type": "clue",
+         "id": "letter",
+         "text": "mce.story.gallery.case.letter",
+         "item": "minecraft:paper"
+        }
+       ]
+      },
+      {
+       "path": [
+        [
+         5,
+         0,
+         3
+        ]
+       ],
+       "text": "mce.story.gallery.case.mark",
+       "color": "#ffb060"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

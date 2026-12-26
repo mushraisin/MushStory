@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "shop",
+     "text": "mce.story.gallery.line.goods",
+     "goods": [
+      {
+       "item": "minecraft:bread",
+       "count": 3,
+       "price": 2,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:iron_sword",
+       "price": 5,
+       "limit": 1,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:emerald",
+       "price": 4,
+       "pay": "minecraft:wheat"
+      },
+      {
+       "item": "minecraft:diamond_chestplate",
+       "price": 64,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:paper",
+       "price": 0,
+       "limit": 2,
+       "do": [
+        {
+         "type": "message",
+         "text": "mce.story.gallery.line.bought"
+        }
+       ]
+      },
+      {
+       "item": "minecraft:cooked_beef",
+       "count": 4,
+       "price": 3,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:apple",
+       "price": 1,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:golden_apple",
+       "price": 9,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:cake",
+       "price": 4,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:bow",
+       "price": 6,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:arrow",
+       "count": 16,
+       "price": 2,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:shield",
+       "price": 5,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:iron_pickaxe",
+       "price": 5,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:lantern",
+       "price": 1,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:oak_log",
+       "count": 16,
+       "price": 1,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:clock",
+       "price": 6,
+       "limit": 1,
+       "pay": "minecraft:emerald"
+      }
+     ],
+     "look": "hold",
+     "npc": "gallery:efe"
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

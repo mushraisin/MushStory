@@ -1,0 +1,10 @@
+{
+  "parent": "mce:block/wardrobe_upper",
+  "textures": {
+    "planks": "minecraft:block/oak_planks",
+    "frame": "minecraft:block/stripped_oak_log",
+    "back": "minecraft:block/oak_planks",
+    "slat": "minecraft:block/stripped_oak_log",
+    "handle": "minecraft:block/anvil"
+  }
+}

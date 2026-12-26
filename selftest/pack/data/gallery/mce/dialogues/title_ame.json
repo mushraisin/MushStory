@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "title",
+          "text": "mce.story.gallery.title.one",
+          "ticks": 130,
+          "look": {
+            "as": "wall",
+            "wall": "minecraft:polished_blackstone_bricks",
+            "letters": "minecraft:amethyst_block"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

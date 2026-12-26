@@ -1,0 +1,45 @@
+# The glass moth (D74): flies, gives coloured light, has an effect around it and animations of its own
+hud off
+cmd gamerule sendCommandFeedback false
+cmd gamemode creative
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamemode spectator
+cmd tp @s 300 100 300 180 5
+wait 40
+cmd fill 288 99 286 312 99 306 minecraft:stone_bricks
+cmd fill 288 100 286 312 106 286 minecraft:mossy_stone_bricks
+cmd fill 288 107 286 312 107 306 minecraft:deepslate_tiles
+cmd setblock 298 100 292 minecraft:oak_log
+cmd setblock 303 100 291 minecraft:gold_block
+cmd setblock 303 101 291 minecraft:red_wool
+cmd gamemode creative
+cmd tp @s 300 100 297.5 180 5
+wait 60
+cmd execute positioned 300 100 294 run mce npc spawn mce:moth
+wait 50
+shot m1_hangs
+cmd tp @s 301.6 100 295.2 125 0
+wait 30
+shot m2_near
+cmd mce anim play @e[type=mce:npc,limit=1] mce:touch
+wait 25
+shot m3_touch
+wait 50
+cmd mce anim play @e[type=mce:npc,limit=1] mce:sit
+wait 40
+shot m4_sits
+cmd mce anim play @e[type=mce:npc,limit=1] mce:dance
+wait 30
+shot m5_dances
+cmd mce anim play @e[type=mce:npc,limit=1] mce:burst
+wait 14
+shot m6_burst
+cmd tp @s 304 100 296 125 5
+wait 30
+shot m7_side
+cmd time set 6000
+cmd fill 288 107 286 312 107 306 minecraft:air
+wait 40
+shot m8_day

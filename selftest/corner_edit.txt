@@ -1,0 +1,45 @@
+# A shop at a counter the author has built, set in the editor and looked at from there (D172)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 13000
+cmd fill -12 99 -12 12 99 12 minecraft:grass_block
+cmd fill -12 100 -12 12 107 12 minecraft:air
+cmd fill -9 100 6 9 104 6 minecraft:mossy_stone_bricks
+cmd fill -9 100 2 9 100 2 minecraft:spruce_planks
+cmd fill -8 100 5 -5 101 5 minecraft:barrel[facing=north]
+cmd fill -4 102 5 6 102 5 minecraft:spruce_slab[type=top]
+cmd setblock 1 103 5 minecraft:lantern
+cmd setblock 4 103 5 minecraft:flower_pot
+cmd execute positioned 0.5 100 0.5 rotated 0 0 run mce anchor set st_counter
+cmd tp @s 0 100 0 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type corner_shop
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+shot e1_graph
+click 60 45
+wait 10
+shot e2_form
+mouse 420 146
+wait 6
+shot e2b_words
+button mce.editor.test
+wait 70
+shot e3_look
+key escape
+wait 40
+shot e4_back
+state
+quit

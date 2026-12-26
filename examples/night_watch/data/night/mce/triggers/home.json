@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "shape": {
+    "sphere": {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 5
+    }
+  },
+  "anchor": "night_start",
+  "when": "inside",
+  "repeat": "once",
+  "require": {
+    "fn": "together",
+    "npc": "night:taras"
+  },
+  "actions": [
+    {
+      "type": "together",
+      "how": "apart"
+    },
+    {
+      "type": "set",
+      "var": "night:home",
+      "value": true
+    },
+    {
+      "type": "scene",
+      "scene": "night:home"
+    }
+  ]
+}

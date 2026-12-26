@@ -1,0 +1,3 @@
+{"schemaVersion": 1, "ticks": 100,
+  "layers": [
+    {"shape": "bubble", "color": "#cfeeff", "alpha": 0.85, "size": 0.1, "sizeEnd": 0.3, "count": 9, "life": 60, "area": [0.9, 0.2, 0.9], "way": [0, 0.7, 0], "wild": 0.12, "sway": 0.15} ] }

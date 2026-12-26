@@ -1,0 +1,128 @@
+# Together with the player (D30): seen from behind, from the front and through the eyes
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 -8 0 8
+cmd execute positioned 1.5 120 -6 run mce npc spawn gallery:steve
+wait 10
+cmd give @s minecraft:stick
+view third
+cmd mce npc together gallery:steve hand
+wait 20
+shot hand_1
+hold w 24
+wait 14
+shot hand_2
+view front
+wait 14
+shot hand_3
+hold a 8
+wait 7
+shot hand_4
+view third
+cmd tp @s 0 120 -8 0 8
+wait 4
+cmd mce npc together gallery:steve support
+wait 20
+shot support_1
+hold w 24
+wait 14
+shot support_2
+view first
+wait 4
+shot eyes_support
+hold a 12
+wait 14
+shot eyes_support2
+view front
+wait 14
+shot support_3
+hold a 8
+wait 7
+shot support_4
+view third
+cmd tp @s 0 120 -8 0 8
+wait 4
+cmd mce npc together gallery:steve carry
+wait 20
+shot carry_1
+hold w 24
+wait 14
+shot carry_2
+view front
+wait 14
+shot carry_3
+hold a 8
+wait 7
+shot carry_4
+view third
+cmd tp @s 0 120 -8 0 8
+wait 4
+cmd mce npc together gallery:steve back
+wait 20
+shot back_1
+hold w 24
+wait 14
+shot back_2
+view first
+wait 4
+shot eyes_back
+view front
+wait 14
+shot back_3
+hold a 8
+wait 7
+shot back_4
+view third
+cmd tp @s 0 120 -8 0 8
+wait 4
+cmd mce npc together gallery:steve carry
+view first
+cmd tp @s 0 120 -8 0 35
+wait 14
+shot eyes_carry
+hold left.shift 60
+wait 50
+shot let_go
+wait 12
+view third
+cmd tp @s 0 120 -8 0 8
+hold w 8
+wait 14
+cmd mce npc together gallery:steve hug
+wait 18
+shot hug_1
+view front
+wait 3
+shot hug_2
+view third
+wait 44
+hold w 8
+wait 14
+cmd mce npc together gallery:steve shake
+wait 18
+shot shake_1
+view front
+wait 3
+shot shake_2
+view third
+wait 44
+hold w 8
+wait 14
+cmd mce dialogue start gallery:hand_over @s
+wait 12
+key 1
+wait 15
+shot give_1
+wait 8
+shot give_2
+wait 20
+shot give_3
+quit

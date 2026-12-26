@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "fear",
+     "rise": 12,
+     "calm": 10,
+     "meter": true,
+     "visions": [
+      {
+       "kind": "whisper",
+       "from": 30,
+       "every": 5,
+       "text": "mce.story.gallery.fear.whisper"
+      },
+      {
+       "kind": "eyes",
+       "from": 35,
+       "every": 4
+      },
+      {
+       "kind": "steps",
+       "from": 40,
+       "every": 9
+      },
+      {
+       "kind": "knock",
+       "from": 50,
+       "every": 14
+      },
+      {
+       "kind": "figure",
+       "from": 60,
+       "every": 12
+      }
+     ],
+     "full": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.fear.full"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

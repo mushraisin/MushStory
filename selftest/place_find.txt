@@ -1,0 +1,116 @@
+# Heights of the place of the mission
+size 1280 720
+cmd gamemode spectator
+quiet
+cmd time set 12000
+cmd weather clear
+cmd forceload add -200 190 -130 245
+cmd tp @s -163 100 214
+settle
+wait 60
+cmd execute positioned -190 0 200 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -182 0 200 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -174 0 200 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -166 0 200 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -158 0 200 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -150 0 200 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -142 0 200 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -190 0 206 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -182 0 206 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -174 0 206 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -166 0 206 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -158 0 206 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -150 0 206 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -142 0 206 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -190 0 212 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -182 0 212 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -174 0 212 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -166 0 212 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -158 0 212 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -150 0 212 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -142 0 212 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -190 0 218 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -182 0 218 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -174 0 218 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -166 0 218 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -158 0 218 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -150 0 218 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -142 0 218 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -190 0 224 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -182 0 224 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -174 0 224 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -166 0 224 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -158 0 224 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -150 0 224 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -142 0 224 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -190 0 230 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -182 0 230 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -174 0 230 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -166 0 230 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -158 0 230 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -150 0 230 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -142 0 230 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -190 0 236 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -182 0 236 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -174 0 236 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -166 0 236 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -158 0 236 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -150 0 236 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd execute positioned -142 0 236 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+wait 2
+cmd tp @s -163 100 188 0 35
+settle
+wait 40
+shot p_a
+cmd tp @s -190 84 214 -90 25
+wait 40
+shot p_b
+quit

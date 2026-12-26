@@ -1,0 +1,48 @@
+# The player answers with the head (D123)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 4
+wait 5
+wait 5
+cmd execute positioned -0.5 120 3.5 rotated 180 0 run mce npc spawn gallery:alex
+cmd execute positioned 2.5 120 3 rotated 150 0 run mce npc spawn gallery:steve
+wait 10
+cmd mce dialogue start gallery:head_hud
+wait 140
+shot w1
+press key.hotbar.1
+wait 9
+shot w2
+wait 30
+shot w3
+wait 100
+cmd time set 18000
+cmd mce dialogue start gallery:head_hud
+wait 140
+shot w4_night
+press key.hotbar.3
+wait 30
+shot w5
+wait 100
+cmd mce dialogue start gallery:head_rows
+wait 20
+key space
+key space
+wait 14
+shot r1
+key 1
+wait 9
+shot r2
+wait 20
+key space
+key space
+wait 10
+quit

@@ -1,0 +1,236 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+    id 'com.diffplug.spotless' version '8.12.0'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = 'mushstory'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup 'software.bernie.geckolib' }
+    }
+    maven {
+        name = 'KosmX'
+        url = 'https://maven.kosmx.dev/'
+        content { includeGroup 'dev.kosmx.player-anim' }
+    }
+}
+
+// A small mod of its own, "gizmos": the self-tests check that things of other mods work (D48).
+// It is never part of the jar.
+sourceSets {
+    gizmos {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+    fromJar {
+        runtimeClasspath = configurations.runtimeClasspath
+    }
+}
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.test)
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        // MCE_NICK=<name>:<uuid> plays under this name, so the game shows its skin; it says who plays, nothing more
+        def nick = (System.getenv('MCE_NICK') ?: '').split(':')
+        // the finished file of the mod, for "Pack the game" in the editor (D208)
+        def made = file("${System.getenv('MCE_RELEASE') ?: 'release'}").listFiles()?.findAll { it.name ==~ /mushstory-.*\.jar/ }?.max { it.lastModified() }
+        client {
+            client()
+            if (nick.length == 2) {
+                programArgument '--username'
+                programArgument nick[0]
+                programArgument '--uuid'
+                programArgument nick[1]
+            }
+            // ./gradlew runClient -Pworld="<folder in run/saves>" opens that world at once
+            if (project.hasProperty('world')) {
+                programArgument '--quickPlaySingleplayer'
+                programArgument project.property('world').toString()
+            }
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            if (made) systemProperty 'mce.jar', made.absolutePath
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        // Self-test (M8): opens a fresh copy of run/selftest/world_template with the demo pack and
+        // runs selftest/<script>.txt (-Pscript=name, default "all"); output in run/selftest/<script>/.
+        clientSelfTest {
+            client()
+            programArgument '--quickPlaySingleplayer'
+            programArgument 'mce_selftest'
+            programArgument '--width'
+            programArgument '1280'
+            programArgument '--height'
+            programArgument '720'
+            systemProperty 'mce.selftest', file("selftest/${project.findProperty('script') ?: 'all'}.txt").absolutePath
+        }
+        // The same in folders of their own, so that tools/selftests.sh can run scripts side by side.
+        ['1', '2', '3'].each { slot ->
+            "selfTest${slot}" {
+                client()
+                systemProperty 'mce.selftest', file('selftest/all.txt').absolutePath
+                gameDirectory = file("run/slots/${slot}")
+                if (nick.length == 2) {
+                    programArgument '--username'
+                    programArgument nick[0]
+                    programArgument '--uuid'
+                    programArgument nick[1]
+                }
+                programArgument '--quickPlaySingleplayer'
+                programArgument 'mce_selftest'
+                programArgument '--width'
+                programArgument '1280'
+                programArgument '--height'
+                programArgument '720'
+            }
+        }
+        // Two-player test (M8, tools/mptest.sh): a local dedicated server and two clients, each in
+        // its own folder under run/mptest. The server listens on 127.0.0.1 only.
+        mpServer {
+            server()
+            programArgument '--nogui'
+            gameDirectory = file('run/mptest/server')
+        }
+        ['A', 'B'].each { who ->
+            "mpClient${who}" {
+                client()
+                gameDirectory = file("run/mptest/client${who}")
+                programArgument '--username'
+                programArgument "Dev${who}"
+                programArgument '--quickPlayMultiplayer'
+                programArgument '127.0.0.1:25599'
+                programArgument '--width'
+                programArgument '1280'
+                programArgument '--height'
+                programArgument '720'
+                systemProperty 'mce.selftest', file("selftest/${project.findProperty('pair') ?: 'mp'}${who}.txt").absolutePath
+                systemProperty 'mce.selftest.sync', file('run/mptest/sync').absolutePath
+            }
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            // Windows: the default temp folder breaks NIO loopback pipes ("Unable to establish
+            // loopback connection" when a world opens). Keep unix-domain sockets in the project.
+            if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+                def sockDir = file('.gradle-tmp')
+                sockDir.mkdirs()
+                systemProperty 'jdk.net.unixdomain.tmpdir', sockDir.absolutePath
+            }
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        gizmos {
+            sourceSet(sourceSets.gizmos)
+        }
+    }
+    runs.configureEach { run ->
+        run.loadedMods = run.name.toLowerCase().contains('selftest') ? [mods."${mod_id}", mods.gizmos] : [mods."${mod_id}"]
+    }
+    // FROM_JAR=1: the self-tests play with the jar that lies in the folder "mods", not with the classes of the project
+    if (System.getenv('FROM_JAR')) {
+        addModdingDependenciesTo(sourceSets.fromJar)
+        runs.matching { it.name.startsWith('selfTest') }.configureEach { run ->
+            run.sourceSet = sourceSets.fromJar
+            run.loadedMods = []
+        }
+    }
+}
+
+dependencies {
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_anim_version}"
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation "org.ow2.asm:asm:${asm_version}"
+    testImplementation "org.ow2.asm:asm-commons:${asm_version}"
+}
+
+def metadataProps = [
+        minecraft_version_range  : minecraft_version_range,
+        neo_version_range        : neo_version_range,
+        loader_version_range     : loader_version_range,
+        geckolib_version_range   : geckolib_version_range,
+        player_anim_version_range: player_anim_version_range,
+        mod_id                   : mod_id,
+        mod_name                 : mod_name,
+        mod_license              : mod_license,
+        mod_version              : mod_version,
+        mod_authors              : mod_authors,
+        mod_description          : mod_description,
+]
+
+tasks.named('processResources', ProcessResources) {
+    inputs.properties(metadataProps)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(metadataProps)
+    }
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    // Side-safety and layering tests read the compiled bytecode, not loaded classes.
+    systemProperty 'mce.mainClassesDirs', sourceSets.main.output.classesDirs.asPath
+    systemProperty 'mce.mainResourcesDir', sourceSets.main.output.resourcesDir.absolutePath
+    dependsOn tasks.named('classes')
+}
+
+spotless {
+    java {
+        target 'src/**/*.java'
+        palantirJavaFormat()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+tasks.register('prepareSelfTestWorld', Sync) {
+    // always start from the template: the last run changed the world
+    outputs.upToDateWhen { false }
+    doFirst { delete 'run/saves/mce_selftest' }
+    from 'run/selftest/world_template'
+    from('examples/mce_demo') { into 'datapacks/mce_demo' }
+    from('examples/silent_bell') { into 'datapacks/silent_bell' }
+    from('examples/night_watch') { into 'datapacks/night_watch' }
+    into 'run/saves/mce_selftest'
+}
+tasks.matching { it.name == 'runClientSelfTest' }.configureEach { dependsOn 'prepareSelfTestWorld' }

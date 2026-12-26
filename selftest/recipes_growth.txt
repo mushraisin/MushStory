@@ -1,0 +1,52 @@
+# The recipe of skills (D109)
+size 1280 720
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+cmd gamemode survival
+press key.mce.editor
+wait 12
+wait 4
+shot r_list
+button mce.recipe.growth.title
+wait 5
+shot r_recipe
+button mce.editor.home.make
+wait 5
+until window none
+wait 20
+press key.use
+wait 40
+shot r_ask
+key space
+key space
+wait 20
+key 2
+wait 60
+shot r_notice
+key space
+key space
+wait 20
+key 2
+wait 60
+shot r_open
+key escape
+wait 10
+note the bowl the recipe has put opens the skills once more
+cmd tp @s 201.6 100 118.2 -104 20
+cmd clear @s
+wait 60
+shot r_hint
+press key.use
+wait 40
+shot r_bowl
+quit

@@ -1,0 +1,12 @@
+# The first screen of the editor: search (D77)
+size 1280 720
+cmd gamemode creative
+quiet
+settle
+press key.mce.editor
+wait 12
+shot h0
+type дзерк
+wait 4
+shot h1_found
+quit

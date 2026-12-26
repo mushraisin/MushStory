@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.nell",
+ "nameplate": "near",
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/slim/noor.png"
+ },
+ "dialogue": "gallery:nell_usual",
+ "talks": [
+  {
+   "dialogue": "gallery:nell_first",
+   "often": "once",
+   "mark": true
+  },
+  {
+   "dialogue": "gallery:nell_night",
+   "require": {
+    "fn": "hour",
+    "from": 20,
+    "to": 5
+   },
+   "often": "day",
+   "mark": true
+  }
+ ],
+ "looks": [
+  {
+   "require": {
+    "any": [
+     {
+      "fn": "weather",
+      "is": "rain"
+     },
+     {
+      "fn": "weather",
+      "is": "thunder"
+     }
+    ]
+   },
+   "model": {
+    "kind": "player",
+    "skin": "minecraft:textures/entity/player/slim/zuri.png"
+   },
+   "name": "mce.story.gallery.nell.wet"
+  }
+ ]
+}

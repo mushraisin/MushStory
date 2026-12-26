@@ -1,0 +1,33 @@
+# Skills at a camp, for a story that wants them there (D109, D177)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd difficulty peaceful
+cmd time set 17000
+cmd weather clear
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd clear @s
+settle
+cmd mce dialogue start gallery:grow_fire
+wait 50
+key escape
+wait 10
+press key.mce.journal
+wait 15
+shot a_journal
+key escape
+wait 5
+cmd mce dialogue start gallery:camp
+wait 60
+shot b_camp
+key r
+wait 40
+shot c_wing
+key escape
+wait 20
+shot d_back
+quit

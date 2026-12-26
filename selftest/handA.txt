@@ -1,0 +1,52 @@
+# Player A (operator): one character gives things to both (D117), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode survival @a
+cmd difficulty peaceful
+cmd fill 8 -61 -6 28 -61 8 minecraft:oak_planks
+cmd tp DevA 13 -60 0 -90 4
+cmd tp DevB 15 -60 4 -150 8
+cmd give DevB minecraft:golden_apple 2
+wait 40
+cmd execute positioned 19 -60 0 rotated 90 0 run mce npc spawn gallery:noor
+wait 10
+cmd mce dialogue start gallery:offer @a
+wait 80
+shot a1_offers
+state
+signal offers
+await b_offers
+press key.use
+wait 14
+shot a2_reach
+signal reach
+await b_reach
+wait 40
+press key.use
+wait 60
+shot a3_turned
+state
+signal turned
+await b_took
+wait 10
+shot a4_b_has
+state
+cmd mce reset gallery DevA
+cmd mce reset gallery DevB
+wait 20
+cmd mce dialogue start gallery:ask @a
+wait 80
+state
+shot a5_asks
+signal asks
+await b_gave
+state
+shot a6_after_b
+signal last
+await b_last
+wait 20
+cmd stop
+quit

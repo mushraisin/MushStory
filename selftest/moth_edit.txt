@@ -1,0 +1,21 @@
+# A flying, shining character made with the mouse (D74): the words of the new fields, the ready moth in lists
+size 960 540
+cmd gamemode creative
+cmd time set 18000
+cmd gamerule sendCommandFeedback false
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.npc
+wait 5
+shot e0_list
+click 100 195
+wait 3
+button mce.editor.open
+wait 25
+shot e1_moth
+click 60 60
+wait 5
+shot e2_model

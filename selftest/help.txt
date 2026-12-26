@@ -1,0 +1,78 @@
+# What the editor says about itself: F1 in every window, search, undo, test that saves (D40)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 100 0 0 15
+cmd mce anchor set demo_stage
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 4
+shot h0_browser
+key f1
+wait 2
+shot h1_browser_help
+key f1
+click 560 320
+type orest
+wait 2
+shot h2_find
+button mce.editor.kind.scene
+wait 2
+shot h2b_find_elsewhere
+button mce.editor.kind.dialogue
+wait 2
+key down
+key enter
+wait 20
+screen
+shot h3_graph
+key f1
+wait 2
+shot h4_graph_help
+click 300 10
+key escape
+wait 10
+key escape
+wait 2
+button mce.editor.kind.scene
+click 560 320
+type sword
+key down
+key enter
+wait 20
+screen
+shot h5_doc
+note remove a line with its cross, then take it back
+click 620 59
+wait 2
+shot h6_removed
+key ctrl+z
+wait 2
+shot h7_back
+key f1
+wait 2
+shot h8_doc_help
+key f1
+key escape
+wait 20
+screen
+key f1
+wait 2
+shot h9_time_help
+key escape
+wait 2
+note change a number in the fields, "Test" saves and plays it
+key escape
+wait 5
+screen
+button mce.editor.time.test
+wait 40
+screen
+state
+shot h10_test_plays
+quit

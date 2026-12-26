@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "call",
+          "by": "radio",
+          "look": "cabinet",
+          "npc": "gallery:kai",
+          "talk": "gallery:far_kai",
+          "at": 101.5,
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

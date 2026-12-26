@@ -1,0 +1,109 @@
+# Full tour of MCE features. Run: gradlew runClientSelfTest   (output: run/selftest/all/)
+note setup: flat stage so every run looks the same
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+wait 40
+cmd tp @s 0 120 0 0 15
+note pauses between steps: done in one tick the stage sometimes stays dark on the client
+cmd fill -24 99 -24 24 99 24 minecraft:grass_block
+wait 20
+cmd fill -24 100 -24 24 112 24 minecraft:air
+cmd fill -24 113 -24 24 125 24 minecraft:air
+wait 20
+cmd tp @s 0 100 0 0 15
+cmd mce anchor set crash_site
+cmd tp @s 0 100 -20 0 15
+cmd mce validate
+wait 40
+shot 00_start
+
+note npc: unknown name, prompt
+cmd mce npc spawn demo:lyra
+cmd tp @s 0 100 -16 0 10
+wait 40
+shot 01_npc_stranger
+
+note dialogue box
+cmd mce dialogue start demo:lyra_intro
+wait 50
+shot 02_dialogue_line
+key r
+wait 50
+key r
+wait 50
+shot 03_dialogue_name_reveal
+key r
+wait 30
+shot 04_dialogue_choice
+key 1
+wait 60
+key r
+wait 40
+key r
+wait 40
+screen
+shot 05_after_dialogue
+close
+wait 20
+shot 06_npc_known
+
+note walk and talk with lead
+cmd tp @s 0 100 -18 0 10
+cmd mce dialogue start demo:walk_talk
+wait 40
+shot 07_walk_talk_hud
+wait 80
+shot 08_walk_talk_lead
+key 1
+wait 200
+shot 09_walk_talk_end
+
+note scene
+cmd tp @s 0 100 0 0 10
+cmd mce scene play demo:tour
+wait 30
+shot 10_scene_start
+wait 60
+shot 11_scene_mid
+wait 60
+shot 12_scene_face
+wait 100
+shot 13_scene_end
+wait 30
+
+note quest tracker, banner, journal
+cmd mce quest start demo:find_lyra
+wait 10
+shot 20_quest_banner
+wait 60
+cmd give @s minecraft:oak_log 3
+wait 30
+shot 21_quest_tracker
+press key.mce.journal
+wait 10
+screen
+shot 22_journal
+close
+
+note scene editor
+cmd mce create scene selftest:intro
+cmd tp @s 0 102 -6 0 15
+cmd mce create cam
+cmd tp @s 6 103 0 90 10
+cmd mce create cam 40
+cmd mce create say 40 as demo:lyra Hello from the self-test.
+cmd tp @s -8 104 -8 -45 20
+wait 30
+shot 30_editor_path
+cmd mce create play
+wait 50
+shot 31_editor_play
+wait 60
+cmd mce pack export selftest 0.0.1
+wait 20
+quit

@@ -1,0 +1,9 @@
+title
+wait 60
+click 50 172
+wait 80
+shot m1_mods
+click 50 150
+wait 10
+shot m2_mce
+quit

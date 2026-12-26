@@ -1,0 +1,127 @@
+{
+ "icon": "TALK",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/noor.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_one",
+   "doc": {
+    "name": "@one",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    }
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_two",
+   "doc": {
+    "name": "@two",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/zuri.png",
+     "slim": true
+    }
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "talk"
+     },
+     {
+      "id": "talk",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "chat",
+        "speech": [
+         {
+          "npc": "NS:ID_one",
+          "say": "@a",
+          "mood": "asking"
+         },
+         {
+          "npc": "NS:ID_two",
+          "say": "@b",
+          "quiet": true,
+          "do": [
+           {
+            "type": "message",
+            "text": "@bridge"
+           }
+          ]
+         },
+         {
+          "npc": "NS:ID_one",
+          "say": "@c",
+          "item": "mce:fragment"
+         },
+         {
+          "npc": "NS:ID_two",
+          "say": "@d"
+         }
+        ],
+        "notice": 4,
+        "again": true,
+        "heard": [
+         {
+          "type": "message",
+          "text": "@all"
+         }
+        ],
+        "noticed": [
+         {
+          "type": "message",
+          "text": "@seen"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

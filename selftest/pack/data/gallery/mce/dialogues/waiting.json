@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "speaker": "gallery:sunny",
+   "text": "mce.story.gallery.waiting.day",
+   "instead": [
+    {
+     "if": {
+      "all": [
+       {
+        "fn": "hour",
+        "from": 20,
+        "to": 5
+       },
+       {
+        "fn": "weather",
+        "is": "rain"
+       }
+      ]
+     },
+     "text": "mce.story.gallery.waiting.now"
+    },
+    {
+     "if": {
+      "fn": "chose",
+      "answer": "gallery:waiting.wait"
+     },
+     "text": "mce.story.gallery.waiting.again"
+    }
+   ],
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "type": "choice",
+   "options": [
+    {
+     "text": "mce.story.gallery.waiting.go",
+     "require": {
+      "all": [
+       {
+        "fn": "hour",
+        "from": 20,
+        "to": 5
+       },
+       {
+        "fn": "weather",
+        "is": "rain"
+       }
+      ]
+     },
+     "showDisabled": true,
+     "next": "gone"
+    },
+    {
+     "text": "mce.story.gallery.waiting.light",
+     "require": {
+      "fn": "holds",
+      "item": "minecraft:lantern"
+     },
+     "showDisabled": true,
+     "next": "lit"
+    },
+    {
+     "text": "mce.story.gallery.waiting.wait",
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "later",
+   "type": "do",
+   "do": [
+    {
+     "type": "later",
+     "until": {
+      "all": [
+       {
+        "fn": "hour",
+        "from": 20,
+        "to": 5
+       },
+       {
+        "fn": "weather",
+        "is": "rain"
+       }
+      ]
+     },
+     "do": [
+      {
+       "type": "title",
+       "text": "mce.story.gallery.waiting.title",
+       "sub": "mce.story.gallery.waiting.sub"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "gone",
+   "type": "line",
+   "speaker": "gallery:sunny",
+   "text": "mce.story.gallery.waiting.gone",
+   "next": "end"
+  },
+  {
+   "id": "lit",
+   "type": "line",
+   "speaker": "gallery:sunny",
+   "text": "mce.story.gallery.waiting.lit",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

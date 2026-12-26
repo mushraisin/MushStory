@@ -1,0 +1,29 @@
+# The main menu the mod brings (D73, D75): the moth, the hand and the logo behind the buttons, in any window
+size 1600 900
+leave
+wait 14
+shot h0_comes
+wait 14
+shot h1_comes
+wait 40
+shot h2_here
+size 960 540
+wait 20
+mouse 60 110
+wait 12
+shot h3_small
+size 700 500
+wait 20
+shot h4_tiny
+size 1600 900
+wait 20
+key ctrl+e
+wait 10
+click 120 70
+wait 5
+shot h5_edit
+key escape
+wait 15
+click 60 142
+wait 16
+shot h6_goes

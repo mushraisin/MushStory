@@ -1,0 +1,14 @@
+{ "schemaVersion": 1, "entry": "hi", "nodes": [
+  { "id": "hi", "type": "line", "text": "mce.story.br.hi", "next": "pick" },
+  { "id": "pick", "type": "choice", "prompt": "mce.story.br.pick", "timeout": 3, "timeoutNext": "slow", "options": [
+    { "text": "mce.story.br.left", "next": "left", "consequences": [ { "type": "set", "var": "br:path", "value": "left" } ] },
+    { "text": "mce.story.br.right", "next": "right", "once": true },
+    { "text": "mce.story.br.rich", "next": "rich", "require": { "var": "br:gold", "op": ">=", "value": 10 } },
+    { "text": "mce.story.br.vip", "next": "rich", "require": { "var": "br:gold", "op": ">=", "value": 100 },
+      "showDisabled": true, "disabledReason": "mce.story.br.vip.no" } ] },
+  { "id": "left", "type": "set", "var": "br:gold", "op": "+=", "value": 5, "next": "pause" },
+  { "id": "pause", "type": "wait", "ticks": 2, "next": "bye" },
+  { "id": "right", "type": "line", "text": "mce.story.br.right", "next": "bye" },
+  { "id": "rich", "type": "end", "ending": "br:rich" },
+  { "id": "slow", "type": "line", "text": "mce.story.br.slow", "next": "bye" },
+  { "id": "bye", "type": "end" } ] }

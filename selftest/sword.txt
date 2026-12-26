@@ -1,0 +1,36 @@
+# Taking it. A choice with a cursor: the hand goes to the sword or away from it
+cmd gamemode creative
+cmd time set 12600
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 0
+wait 20
+cmd mce validate
+cmd mce scene play demo:sword @s
+wait 50
+shot w01_table
+until control 0
+wait 12
+shot w02_asks
+mouse 175 72
+wait 24
+shot w03_sword
+mouse 390 90
+wait 24
+shot w04_away
+mouse 175 72
+wait 20
+key 1
+wait 22
+shot w05_reach
+wait 8
+shot w06_takes
+wait 30
+shot w07_mine
+quit

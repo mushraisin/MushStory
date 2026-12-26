@@ -1,0 +1,91 @@
+{
+ "icon": "GIVE",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "say",
+    "nodes": [
+     {
+      "id": "say",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@give",
+      "next": "hold"
+     },
+     {
+      "id": "hold",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "give",
+        "item": "minecraft:bread",
+        "count": 2
+       },
+       {
+        "type": "offer",
+        "npc": "NS:ID_friend",
+        "item": "minecraft:clock",
+        "title": "@clock",
+        "text": "@words",
+        "must": true,
+        "taken": [
+         {
+          "type": "message",
+          "text": "@beg"
+         },
+         {
+          "type": "ask",
+          "npc": "NS:ID_friend",
+          "wants": [
+           {
+            "item": "minecraft:bread",
+            "do": [
+             {
+              "type": "message",
+              "text": "@thanks"
+             }
+            ]
+           }
+          ],
+          "other": [
+           {
+            "type": "message",
+            "text": "@not"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

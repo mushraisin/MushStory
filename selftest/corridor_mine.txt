@@ -1,0 +1,51 @@
+# A corridor of the author goes on (D114)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd mce reset gallery
+cmd difficulty peaceful
+cmd time set 6000
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 0
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 180 99 105 260 99 135 minecraft:grass_block
+cmd fill 180 100 105 260 112 135 minecraft:air
+cmd fill 200 99 117 211 103 123 minecraft:spruce_planks
+cmd fill 200 100 118 211 102 122 minecraft:air
+cmd fill 200 99 119 211 99 121 minecraft:red_wool
+cmd fill 205 100 118 206 102 118 minecraft:bookshelf
+cmd setblock 209 100 122 minecraft:flower_pot
+cmd setblock 212 101 120 minecraft:spruce_planks
+cmd fill 212 99 117 212 103 123 minecraft:spruce_planks
+cmd setblock 203 102 120 minecraft:lantern[hanging=true]
+cmd setblock 209 102 120 minecraft:lantern[hanging=true]
+cmd execute positioned 200.5 100 120.5 rotated -90 0 run mce anchor set mt_hall
+cmd tp @s 198.5 100 120.5 -90 0
+wait 40
+shot a0_closed
+cmd mce dialogue start gallery:corridor_mine
+wait 20
+shot a1_open
+hold w 70
+wait 72
+shot a2_books
+hold w 60
+wait 62
+shot a3_next
+cmd tp @s ~ ~ ~ 90 0
+wait 5
+shot a4_back
+hold w 75
+wait 77
+shot a5_entrance
+hold w 60
+wait 62
+shot a6_entrance
+state
+cmd mce dialogue start gallery:corridor_off
+wait 10
+cmd tp @s 198.5 100 120.5 -90 0
+wait 10
+shot a7_closed_again
+quit

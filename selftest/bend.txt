@@ -1,0 +1,74 @@
+# Bent elbows, knees and back, armour and faces (D24); needs no scene
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 8
+wait 20
+cmd execute positioned -3.0 120 4.0 run mce npc spawn bell:orest
+cmd execute positioned -1.5 120 4.0 run mce npc spawn bell:danko
+cmd execute positioned 0.0 120 4.0 run mce npc spawn bell:danko
+cmd execute positioned 1.5 120 4.0 run mce npc spawn bell:danko
+cmd execute positioned 3.0 120 4.0 run mce npc spawn bell:danko
+wait 10
+hud off
+cmd mce anim play @e[x=-3,y=120,z=4,distance=..0.7] mce:sit_chair
+cmd mce anim play @e[x=-1.5,y=120,z=4,distance=..0.7] mce:cross_arms
+cmd mce anim play @e[x=0,y=120,z=4,distance=..0.7] mce:think
+cmd mce anim play @e[x=1.5,y=120,z=4,distance=..0.7] mce:kneel
+cmd mce anim play @e[x=3,y=120,z=4,distance=..0.7] mce:dance
+wait 20
+shot a1_row
+cmd mce anim play @e[x=-3,y=120,z=4,distance=..0.7] mce:cry
+cmd mce anim play @e[x=-1.5,y=120,z=4,distance=..0.7] mce:salute
+cmd mce anim play @e[x=0,y=120,z=4,distance=..0.7] mce:clap
+cmd mce anim play @e[x=1.5,y=120,z=4,distance=..0.7] mce:pick_up
+cmd mce anim play @e[x=3,y=120,z=4,distance=..0.7] mce:bow
+wait 15
+shot a2_row
+note faces from close up
+cmd tp @s 0.0 120 2.0 0 2
+cmd mce anim play @e[x=0,y=120,z=4,distance=..0.7] mce:angry
+wait 12
+shot b1_angry
+cmd mce anim play @e[x=0,y=120,z=4,distance=..0.7] mce:surprised
+wait 10
+shot b2_surprised
+cmd mce anim play @e[x=0,y=120,z=4,distance=..0.7] mce:suspicious
+wait 12
+shot b3_suspicious
+cmd mce anim play @e[x=0,y=120,z=4,distance=..0.7] mce:talk
+wait 11
+shot b4_talk
+cmd mce anim play @e[x=0,y=120,z=4,distance=..0.7] mce:lie
+wait 15
+shot b5_lie
+note the player: armour and a sword bend too
+cmd item replace entity @s armor.chest with minecraft:iron_chestplate
+cmd item replace entity @s armor.legs with minecraft:golden_leggings
+cmd item replace entity @s armor.feet with minecraft:diamond_boots
+cmd item replace entity @s weapon.mainhand with minecraft:iron_sword
+cmd tp @s 0 120 -4 90 5
+wait 5
+key f5
+key f5
+cmd mce anim play @s mce:dance
+wait 14
+shot c1_dance
+cmd mce anim play @s mce:kneel
+wait 20
+shot c2_kneel
+cmd mce anim play @s mce:cheer
+wait 12
+shot c3_cheer
+key f5
+cmd mce anim play @s mce:look_hands
+wait 25
+shot c4_hands
+quit

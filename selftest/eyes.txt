@@ -1,0 +1,40 @@
+# A scene through the eyes of the player, then from outside
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 8
+cmd item replace entity @s weapon.mainhand with minecraft:lantern
+cmd item replace entity @s armor.chest with minecraft:iron_chestplate
+wait 20
+note a scene through the eyes of the player
+cmd tp @s 0 120 0 0 0
+cmd mce scene play demo:eyes @s
+wait 34
+shot b1_lying
+wait 34
+shot b2_getting_up
+wait 62
+shot b3_hands
+wait 12
+shot b3b_hands
+wait 12
+shot b3c_hands
+wait 64
+shot b4_walking
+wait 50
+shot b5_wave
+wait 50
+shot b6_outside
+wait 50
+shot b7_free_first
+wait 60
+shot b8_after
+state
+quit

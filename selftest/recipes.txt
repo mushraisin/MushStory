@@ -1,0 +1,115 @@
+# The first window: taking a ready thing, naming it, and what comes out
+size 1280 720
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 400 101 400 0 5
+wait 60
+cmd fill 390 99 390 412 99 420 minecraft:grass_block
+cmd fill 390 100 390 412 106 420 minecraft:air
+cmd tp @s 400 100 400 0 5
+wait 30
+press key.mce.editor
+wait 12
+scroll 400 200 -30
+wait 4
+shot r0_list
+button mce.recipe.case.title
+wait 5
+button mce.editor.home.make
+wait 45
+shot r_case
+press key.use
+wait 40
+shot r_case2
+key space
+wait 20
+key 1
+wait 30
+shot r_case3
+key space
+wait 20
+key space
+wait 20
+close
+hold v 40
+wait 25
+shot r_case4
+wait 25
+cmd kill @e[type=mce:npc]
+wait 4
+press key.mce.editor
+wait 12
+key escape
+wait 6
+button mce.editor.home.back
+wait 6
+scroll 400 200 -30
+wait 4
+button mce.recipe.vault.title
+wait 5
+button mce.editor.home.make
+wait 45
+shot r_vault
+cmd kill @e[type=mce:npc]
+wait 4
+press key.mce.editor
+wait 12
+key escape
+wait 6
+button mce.editor.home.back
+wait 6
+scroll 400 200 -30
+wait 4
+button mce.recipe.duel.title
+wait 5
+button mce.editor.home.make
+wait 45
+shot r_duel
+cmd kill @e[type=mce:npc]
+wait 4
+press key.mce.editor
+wait 12
+key escape
+wait 6
+button mce.editor.home.back
+wait 6
+scroll 400 200 -30
+wait 4
+button mce.recipe.climb.title
+wait 5
+button mce.editor.home.make
+wait 45
+shot r_climb
+cmd kill @e[type=mce:npc]
+wait 4
+press key.mce.editor
+wait 12
+key escape
+wait 6
+button mce.editor.home.back
+wait 6
+scroll 400 200 -30
+wait 4
+button mce.recipe.ride.title
+wait 5
+button mce.editor.home.make
+wait 45
+shot r_ride
+cmd kill @e[type=mce:npc]
+wait 4
+press key.mce.editor
+wait 12
+key escape
+wait 6
+button mce.editor.home.back
+wait 6
+scroll 400 200 -30
+wait 4
+button mce.recipe.dive.title
+wait 5
+button mce.editor.home.make
+wait 45
+shot r_dive
+cmd kill @e[type=mce:npc]
+wait 4
+quit

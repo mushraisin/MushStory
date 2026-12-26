@@ -1,0 +1,144 @@
+# A comic as the player reads it, and its styles (D108)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce dialogue start gallery:comic
+wait 14
+shot c0_lines
+wait 14
+shot c1_colours
+wait 110
+shot c2_half
+key space
+wait 2
+key space
+wait 2
+key space
+wait 2
+key space
+wait 2
+key space
+wait 2
+key space
+wait 2
+key space
+wait 2
+wait 30
+shot c3_all
+key space
+wait 5
+shot c4_turns
+wait 60
+shot c5_page
+key space
+wait 5
+shot c6_goes
+wait 20
+cmd mce dialogue start gallery:comic_ink
+wait 12
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+wait 16
+shot s_ink
+key escape
+wait 5
+cmd mce dialogue start gallery:comic_noir
+wait 12
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+wait 16
+shot s_noir
+key escape
+wait 5
+cmd mce dialogue start gallery:comic_paper
+wait 12
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+wait 16
+shot s_paper
+key escape
+wait 5
+cmd mce dialogue start gallery:comic_plain
+wait 12
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+key space
+wait 1
+wait 16
+shot s_plain
+key escape
+wait 5
+quit

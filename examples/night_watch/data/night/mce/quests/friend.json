@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "title": "mce.story.night.quest",
+  "description": "mce.story.night.quest.desc",
+  "giver": "night:lesia",
+  "objectives": [
+    {
+      "id": "talk",
+      "kind": "flag",
+      "text": "mce.story.night.quest.talk",
+      "when": {
+        "any": [
+          {
+            "fn": "flag",
+            "id": "night:asked"
+          },
+          {
+            "fn": "flag",
+            "id": "night:found"
+          }
+        ]
+      },
+      "marker": {
+        "target": "anchor:night_lesia"
+      }
+    },
+    {
+      "id": "find",
+      "kind": "flag",
+      "text": "mce.story.night.quest.find",
+      "when": {
+        "any": [
+          {
+            "fn": "flag",
+            "id": "night:found"
+          },
+          {
+            "fn": "flag",
+            "id": "night:home"
+          }
+        ]
+      },
+      "marker": {
+        "target": "anchor:night_tent"
+      }
+    },
+    {
+      "id": "home",
+      "kind": "flag",
+      "text": "mce.story.night.quest.home",
+      "when": {
+        "fn": "flag",
+        "id": "night:home"
+      },
+      "marker": {
+        "target": "anchor:night_start"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "xp": 30
+    }
+  ]
+}

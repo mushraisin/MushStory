@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "hide",
+          "blocks": [
+            "minecraft:barrel"
+          ],
+          "breath": 8
+        },
+        {
+          "type": "hunt",
+          "npc": "gallery:noor",
+          "hears": 8,
+          "caught": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.hunt.caught"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

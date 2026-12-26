@@ -1,0 +1,11 @@
+{
+ "schemaVersion": 1,
+ "name": "mce.story.gallery.npc.brute",
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/wide/zuri.png"
+ },
+ "lookAt": {
+  "range": 8.0
+ }
+}

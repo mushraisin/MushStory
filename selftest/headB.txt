@@ -1,0 +1,12 @@
+# Player B (not an operator): sees how the other answers with the head (D123)
+signal b_in
+await ask
+frames begin
+wait 20
+frames end
+await away
+wait 20
+shot b2
+signal b_end
+wait 150
+quit

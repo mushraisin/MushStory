@@ -1,0 +1,50 @@
+# Skills over a picture of the author, pulled to their places (D197)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type grow_own
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot e1_doc
+click 583 60
+wait 15
+shot e2_part
+click 585 160
+wait 6
+shot e3_own
+click 560 120
+wait 6
+drag 590 146 540 190
+wait 4
+shot e4_moved
+button mce.editor.tip.look
+wait 60
+shot e5_trial
+
+key escape
+wait 10
+world
+wait 10
+cmd mce dialogue start gallery:grow_own
+wait 40
+shot o1_window
+mouse 210 62
+wait 10
+shot o2_skill
+quit

@@ -1,0 +1,58 @@
+# D179: one character with several talks, a sign over the head, another look in the rain; a name the player writes
+size 1280 720
+quiet
+wait 20
+cmd gamemode creative
+cmd forceload add 1185 465 1230 495
+cmd difficulty peaceful
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd time set 6000
+cmd weather clear
+cmd clear @s
+cmd tp @s 1200.5 160 480.5 -90 0
+settle
+cmd fill 1190 159 468 1225 159 492 minecraft:grass_block
+cmd fill 1190 160 468 1225 175 492 minecraft:air
+cmd execute positioned 1203.5 160 480.5 rotated -90 0 run mce npc spawn gallery:nell
+cmd tp @s 1200.5 160 480.5 -90 0
+wait 60
+cmd gamemode survival
+wait 30
+shot a_sign
+press key.use
+wait 60
+shot b_first
+key space
+wait 50
+shot c_ask
+type оля
+wait 10
+shot d_written
+key enter
+wait 90
+shot e_met
+key space
+wait 60
+shot f_pearls
+key space
+wait 60
+shot g_quiet
+press key.use
+wait 60
+shot h_usual
+key space
+wait 40
+cmd weather rain
+wait 60
+shot i_rain
+cmd weather clear
+cmd time set 18000
+wait 60
+shot j_night
+press key.use
+wait 60
+shot k_night
+key space
+wait 40
+quit

@@ -1,0 +1,3 @@
+{ "schemaVersion": 1, "variables": [
+  { "id": "br:gold", "type": "int", "scope": "player", "default": 0 },
+  { "id": "br:path", "type": "string", "scope": "player", "default": "" } ] }

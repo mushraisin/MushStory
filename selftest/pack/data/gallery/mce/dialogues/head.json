@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entry": "ask",
+  "settings": {
+    "film": true
+  },
+  "nodes": [
+    {
+      "id": "ask",
+      "type": "line",
+      "speaker": "gallery:alex",
+      "text": "mce.story.gallery.head.ask",
+      "next": "how"
+    },
+    {
+      "id": "how",
+      "type": "choice",
+      "options": [
+        {
+          "by": "nod",
+          "next": "nod"
+        },
+        {
+          "by": "shake",
+          "next": "shake"
+        },
+        {
+          "by": "away",
+          "next": "away"
+        },
+        {
+          "by": "silent",
+          "next": "silent"
+        }
+      ],
+      "timeout": 200
+    },
+    {
+      "id": "nod",
+      "type": "line",
+      "speaker": "gallery:alex",
+      "text": "mce.story.gallery.head.nod",
+      "next": "end"
+    },
+    {
+      "id": "shake",
+      "type": "line",
+      "speaker": "gallery:alex",
+      "text": "mce.story.gallery.head.shake",
+      "next": "end"
+    },
+    {
+      "id": "away",
+      "type": "line",
+      "speaker": "gallery:alex",
+      "text": "mce.story.gallery.head.away",
+      "next": "end"
+    },
+    {
+      "id": "silent",
+      "type": "line",
+      "speaker": "gallery:alex",
+      "text": "mce.story.gallery.head.silent",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

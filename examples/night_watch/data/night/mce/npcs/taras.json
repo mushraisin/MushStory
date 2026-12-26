@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "mce.story.night.npc.taras",
+  "nameColor": "#a8d8ff",
+  "model": {
+    "kind": "player",
+    "skin": "minecraft:textures/entity/player/wide/kai.png"
+  },
+  "nameplate": "near",
+  "idle": "mce:sit",
+  "lookAt": {
+    "range": 6.0
+  },
+  "dialogue": "night:taras",
+  "interaction": {
+    "prompt": "mce.story.night.npc.talk",
+    "range": 4.0
+  }
+}

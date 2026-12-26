@@ -1,0 +1,58 @@
+# A character of one's own: a new document, a skin from a file, in the world (D56)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamemode spectator
+cmd tp @s 200 100 200 0 10
+wait 40
+cmd fill 190 99 190 210 99 210 minecraft:grass_block
+cmd gamemode creative
+cmd tp @s 200 100 200 0 10
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.npc
+wait 5
+click 40 343
+wait 2
+type demo:hero
+key enter
+wait 10
+shot s01_new
+drop files/not_a_skin.png
+wait 10
+shot s02_refused
+drop files/Мій герой.png
+wait 30
+shot s03_own
+drag 560 150 600 150
+wait 5
+shot s04_turned
+key ctrl+s
+wait 30
+button mce.editor.test
+wait 40
+cmd tp @s ~ ~ ~ 0 10
+wait 10
+shot s05_in_world
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+screen
+drop files/old.png
+wait 30
+shot s06_old
+drop files/fine.png
+wait 30
+shot s07_fine
+key ctrl+z
+wait 10
+shot s08_undone
+key ctrl+s
+wait 30
+cmd mce validate
+wait 10

@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "set",
+     "var": "gallery:nights",
+     "value": true
+    },
+    {
+     "type": "camp",
+     "people": [
+      {
+       "npc": "gallery:zuri",
+       "talk": "gallery:camp_zuri"
+      }
+     ],
+     "night": [
+      {
+       "hour": 1,
+       "do": [
+        {
+         "type": "sound",
+         "sound": "minecraft:block.gravel.step"
+        },
+        {
+         "type": "message",
+         "text": "mce.story.gallery.night.voice"
+        }
+       ]
+      },
+      {
+       "hour": 3,
+       "wakes": true,
+       "do": [
+        {
+         "type": "dialogue",
+         "dialogue": "gallery:camp_woke"
+        }
+       ]
+      }
+     ],
+     "slept": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.camp.slept"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

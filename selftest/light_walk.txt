@@ -1,0 +1,62 @@
+# The light of the moth while the player walks on foot, with the view that sways (D76): it must stay calm from frame to frame
+hud off
+cmd gamerule sendCommandFeedback false
+cmd gamemode creative
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamemode spectator
+cmd tp @s 300 100 300 180 5
+wait 40
+cmd fill 288 99 284 312 99 306 minecraft:grass_block
+cmd fill 288 100 284 312 107 306 minecraft:air
+cmd fill 288 100 286 300 100 295 minecraft:short_grass
+cmd fill 306 100 288 306 103 288 minecraft:oak_log
+cmd fill 304 104 286 308 106 290 minecraft:oak_leaves[persistent=true]
+cmd fill 288 100 284 312 103 284 minecraft:mossy_stone_bricks
+wait 5
+cmd gamemode survival
+cmd tp @s 298 100 298 180 15
+wait 60
+cmd execute positioned 301 100 291 run mce npc spawn mce:moth
+wait 50
+hold d 60
+wait 8
+shot k01
+wait 1
+shot k02
+wait 1
+shot k03
+wait 1
+shot k04
+wait 1
+shot k05
+wait 1
+shot k06
+wait 1
+shot k07
+wait 1
+shot k08
+wait 1
+wait 30
+cmd tp @s 300.5 100 303 180 15
+wait 20
+hold w 60
+wait 14
+shot w01
+wait 2
+shot w02
+wait 2
+shot w03
+wait 2
+shot w04
+wait 2
+shot w05
+wait 2
+shot w06
+wait 2
+shot w07
+wait 2
+shot w08
+wait 2
+quit

@@ -1,0 +1,95 @@
+# The editor of scenes (D184): what is done with the mouse and the keys
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd fill 190 99 105 230 99 135 minecraft:grass_block
+cmd fill 190 100 105 230 110 135 minecraft:air
+cmd fill 210 100 112 210 103 128 minecraft:stone_bricks
+cmd fill 200 99 126 230 99 128 minecraft:oak_planks
+cmd tp @s 199.5 100 120.5 -90 10
+settle
+wait 40
+cmd fill 198 105 110 212 105 127 minecraft:light[level=15]
+wait 30
+cmd execute positioned 202.0 100 120.0 rotated -90 0 run mce anchor set cut
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type cut
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+screen
+wait 60
+note the border of two shots, a point of the camera
+drag 261 255 300 255
+wait 20
+shot 01_border
+drag 392 273 340 273
+wait 10
+shot 02_point
+note a frame around many keys, all of them later
+drag 125 356 330 283
+wait 4
+shot 03_box
+key escape
+note words last longer
+click 170 339
+wait 4
+shot 04_words
+drag 239 339 285 339
+wait 4
+shot 05_longer
+key delete
+wait 6
+shot 06_deleted
+key ctrl+z
+wait 6
+note the camera of the first shot is led
+click 150 255
+wait 6
+fly w
+wait 12
+lift w
+wait 14
+shot 07_flown
+drag 200 100 260 110
+wait 14
+shot 08_turned
+note the second one has two points: a new one is made
+click 330 255
+wait 6
+fly d
+wait 8
+lift d
+wait 14
+shot 09_new_point
+click 266 210
+wait 10
+shot 10_everywhere
+note freely
+key v
+wait 5
+fly s
+wait 25
+lift s
+fly e
+wait 15
+lift e
+drag 200 120 200 180
+wait 10
+shot 11_free
+quit

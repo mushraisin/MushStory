@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "device",
+          "by": "phone",
+          "contacts": [
+            {
+              "npc": "gallery:zuri",
+              "talk": "gallery:far_zuri"
+            },
+            {
+              "npc": "gallery:kai",
+              "talk": "gallery:far_kai"
+            },
+            {
+              "name": "mce.story.gallery.far.duty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "boss",
+     "npc": "gallery:brute",
+     "item": "minecraft:iron_axe",
+     "health": 200,
+     "phases": [
+      {
+       "pause": 5,
+       "moves": [
+        {
+         "kind": "wave",
+         "ready": 60
+        },
+        {
+         "kind": "rain",
+         "ready": 60
+        },
+        {
+         "kind": "call",
+         "ready": 60
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

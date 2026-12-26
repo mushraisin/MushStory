@@ -1,0 +1,37 @@
+# Names and credits in the editor (D107)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 13500
+cmd tp @s 200 120 200 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type credits
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot e1_form
+click 583 60
+wait 10
+shot e2_part
+click 130 40
+wait 6
+shot e3_line
+button mce.editor.tip.look
+wait 80
+shot e4_try
+key escape
+wait 20
+shot e5_back
+quit

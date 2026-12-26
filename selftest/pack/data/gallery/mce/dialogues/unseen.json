@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "unseen",
+          "name": "door",
+          "does": "shut"
+        },
+        {
+          "type": "unseen",
+          "name": "chair",
+          "does": "move",
+          "pos": [
+            4,
+            0,
+            3
+          ],
+          "times": 0,
+          "delay": 0.5
+        },
+        {
+          "type": "unseen",
+          "name": "head",
+          "does": "turn",
+          "pos": [
+            4,
+            1,
+            -3
+          ],
+          "times": 0
+        },
+        {
+          "type": "unseen",
+          "name": "lamp",
+          "does": "swap",
+          "pos": [
+            6,
+            0,
+            0
+          ],
+          "block": "minecraft:soul_lantern"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

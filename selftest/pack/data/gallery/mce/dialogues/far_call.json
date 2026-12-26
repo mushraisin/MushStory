@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "call",
+          "by": "phone",
+          "npc": "gallery:zuri",
+          "talk": "gallery:far_zuri",
+          "then": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.far.after"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

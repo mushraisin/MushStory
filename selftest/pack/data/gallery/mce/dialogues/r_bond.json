@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "entry": "hello",
+ "nodes": [
+  {
+   "id": "hello",
+   "type": "line",
+   "speaker": "gallery:r_bond_friend",
+   "text": "mce.story.gallery.r_bond.hello",
+   "next": "ask",
+   "instead": [
+    {
+     "if": {
+      "op": ">=",
+      "args": [
+       {
+        "fn": "bond",
+        "npc": "gallery:r_bond_friend"
+       },
+       40
+      ]
+     },
+     "text": "mce.story.gallery.r_bond.warm"
+    },
+    {
+     "if": {
+      "op": "<",
+      "args": [
+       {
+        "fn": "bond",
+        "npc": "gallery:r_bond_friend"
+       },
+       20
+      ]
+     },
+     "text": "mce.story.gallery.r_bond.cold"
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "type": "choice",
+   "options": [
+    {
+     "text": "mce.story.gallery.r_bond.help",
+     "next": "thanks",
+     "consequences": [
+      {
+       "type": "bond",
+       "npc": "gallery:r_bond_friend",
+       "add": 20
+      }
+     ]
+    },
+    {
+     "text": "mce.story.gallery.r_bond.laugh",
+     "next": "hurt",
+     "consequences": [
+      {
+       "type": "bond",
+       "npc": "gallery:r_bond_friend",
+       "add": -10
+      }
+     ]
+    },
+    {
+     "text": "mce.story.gallery.r_bond.key",
+     "next": "take",
+     "require": {
+      "op": ">=",
+      "args": [
+       {
+        "fn": "bond",
+        "npc": "gallery:r_bond_friend"
+       },
+       40
+      ]
+     },
+     "showDisabled": true,
+     "disabledReason": "mce.story.gallery.r_bond.not_yet",
+     "once": true,
+     "consequences": [
+      {
+       "type": "give",
+       "item": "minecraft:tripwire_hook",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "text": "mce.story.gallery.r_bond.bye",
+     "next": "end"
+    }
+   ]
+  },
+  {
+   "id": "thanks",
+   "type": "line",
+   "speaker": "gallery:r_bond_friend",
+   "text": "mce.story.gallery.r_bond.thanks",
+   "next": "end"
+  },
+  {
+   "id": "hurt",
+   "type": "line",
+   "speaker": "gallery:r_bond_friend",
+   "text": "mce.story.gallery.r_bond.hurt",
+   "next": "end"
+  },
+  {
+   "id": "take",
+   "type": "line",
+   "speaker": "gallery:r_bond_friend",
+   "text": "mce.story.gallery.r_bond.take",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

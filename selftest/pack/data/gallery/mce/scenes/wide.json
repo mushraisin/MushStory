@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "duration": 200,
+ "letterbox": 0.1,
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      4,
+      2.2,
+      -3
+     ],
+     "target": "player",
+     "fov": 60
+    }
+   ]
+  },
+  {
+   "type": "subtitle",
+   "keys": [
+    {
+     "t": 0,
+     "ticks": 8,
+     "text": "mce.story.gallery.wide.1"
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "keys": [
+    {
+     "t": 10,
+     "action": "control",
+     "cursor": true,
+     "text": "mce.story.gallery.wide.ask",
+     "keys": [
+      {
+       "key": "1",
+       "text": "mce.story.gallery.wide.1"
+      },
+      {
+       "key": "2",
+       "text": "mce.story.gallery.wide.2"
+      },
+      {
+       "key": "3",
+       "text": "mce.story.gallery.wide.3"
+      },
+      {
+       "key": "4",
+       "text": "mce.story.gallery.wide.4"
+      }
+     ]
+    },
+    {
+     "t": 30,
+     "action": "control",
+     "cursor": true,
+     "text": "mce.story.gallery.wide.ask",
+     "keys": [
+      {
+       "key": "1",
+       "text": "mce.story.gallery.wide.1",
+       "spot": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "key": "2",
+       "text": "mce.story.gallery.wide.2",
+       "spot": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "key": "3",
+       "text": "mce.story.gallery.wide.3",
+       "spot": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "t": 50,
+     "action": "control",
+     "mode": "choose",
+     "text": "mce.story.gallery.wide.ask",
+     "keys": [
+      {
+       "key": "1",
+       "text": "mce.story.gallery.wide.1"
+      },
+      {
+       "key": "2",
+       "text": "mce.story.gallery.wide.2"
+      },
+      {
+       "key": "3",
+       "text": "mce.story.gallery.wide.3"
+      },
+      {
+       "key": "4",
+       "text": "mce.story.gallery.wide.4"
+      }
+     ]
+    },
+    {
+     "t": 70,
+     "action": "control",
+     "mode": "mash",
+     "ticks": 40,
+     "presses": 30,
+     "keys": [
+      {
+       "key": "1",
+       "text": "mce.story.gallery.wide.5"
+      },
+      {
+       "key": "attack",
+       "text": "mce.story.gallery.wide.6"
+      },
+      {
+       "key": "sneak"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

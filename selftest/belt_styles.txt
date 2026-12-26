@@ -1,0 +1,62 @@
+# The belt in other styles, hidden and off (D101)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd xp set @s 7 levels
+cmd xp set @s 9 points
+cmd item replace entity @s hotbar.0 with minecraft:iron_sword
+cmd item replace entity @s hotbar.1 with minecraft:bow[damage=200]
+cmd item replace entity @s hotbar.2 with minecraft:bread 12
+cmd item replace entity @s hotbar.3 with mce:bandage 3
+cmd item replace entity @s hotbar.4 with minecraft:cooked_beef 8
+cmd item replace entity @s hotbar.8 with minecraft:torch 32
+cmd effect give @s minecraft:instant_health 1 10
+cmd tp @s 1700 100 400 -90 5
+settle
+cmd item replace entity @s armor.chest with minecraft:diamond_chestplate
+wait 40
+press key.hotbar.1
+wait 15
+cmd mce dialogue start gallery:belt_paper
+wait 25
+shot s_paper
+cmd mce dialogue start gallery:belt_oak
+wait 25
+shot s_oak
+cmd mce dialogue start gallery:belt_deepslate
+wait 25
+shot s_deepslate
+cmd mce dialogue start gallery:belt_forest
+wait 25
+shot s_forest
+cmd mce dialogue start gallery:belt_machine
+wait 25
+shot s_machine
+cmd mce dialogue start gallery:belt_nether
+wait 25
+shot s_nether
+cmd mce dialogue start gallery:belt_quiet
+wait 160
+shot q1_gone
+press key.hotbar.3
+wait 14
+shot q2_back
+cmd mce dialogue start gallery:belt_none
+wait 20
+shot q3_none
+cmd mce dialogue start gallery:belt_game
+wait 20
+shot q4_game
+state
+quit

@@ -1,0 +1,83 @@
+# An effect made with the mouse (D61)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 4
+wait 5
+wait 15
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.effect
+wait 5
+shot a01_tab
+click 40 343
+wait 3
+type gallery:spell
+key enter
+wait 25
+shot a02_new
+button mce.editor.effect.ready
+wait 3
+mouse 380 245
+wait 14
+shot a03_ready
+type вогонь
+key enter
+wait 25
+shot a04_fire
+click 60 55
+wait 4
+click 560 32
+wait 3
+shot a05_birth
+click 610 32
+wait 3
+shot a06_motion
+click 495 32
+wait 2
+click 590 110
+wait 3
+shot a07_color
+key escape
+button mce.editor.effect.where.ground
+wait 20
+shot a08_body
+button mce.editor.effect.where.body
+wait 20
+shot a09_hand
+button mce.editor.effect.where.hand
+wait 22
+shot a10_moving
+button mce.editor.effect.where.moving
+wait 10
+drag 291 237 330 205
+drag 265 274 230 278
+wait 10
+shot a10b_pulled
+key ctrl+z
+key ctrl+z
+drop files/Smile face.png
+wait 25
+shot a11_picture
+key ctrl+s
+wait 20
+shot a12_saved
+key h
+wait 10
+shot a13_whole
+key h
+wait 3
+key h
+wait 3
+button mce.editor.effect.test
+wait 20
+shot a14_world

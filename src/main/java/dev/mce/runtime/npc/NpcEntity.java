@@ -1,0 +1,350 @@
+package dev.mce.runtime.npc;
+
+import dev.mce.MceServices;
+import dev.mce.data.model.NpcDef;
+import dev.mce.data.model.Together;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializer;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+/** {@code mce:npc}: a story character. It stores only which definition it shows and its home point. */
+public class NpcEntity extends NpcFrame implements GeoEntity {
+    private static final EntityDataAccessor<String> NPC_ID = data(EntityDataSerializers.STRING);
+
+    /** Story animation: "id|loop|speed|serial|start", empty for the default idle/walk. */
+    private static final EntityDataAccessor<String> ANIM = data(EntityDataSerializers.STRING);
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    int lastAnimSerial = -1, doneAnimSerial = -1;
+    private int animSerial;
+    private boolean fighting, companion;
+    private Vec3 home;
+    private static final EntityDataAccessor<Boolean> SCENE = data(EntityDataSerializers.BOOLEAN);
+
+    /** Who this character does something together with: "how|player entity id", empty for nobody (D30). */
+    private static final EntityDataAccessor<String> PAIR = data(EntityDataSerializers.STRING);
+
+    /** It walks ahead by itself and the player holds its hand. */
+    private static final EntityDataAccessor<Boolean> LED = data(EntityDataSerializers.BOOLEAN);
+
+    private static <T> EntityDataAccessor<T> data(EntityDataSerializer<T> of) {
+        return SynchedEntityData.defineId(NpcEntity.class, of);
+    }
+
+    private int pairAge;
+
+    public record PairWith(Together how, int player) {}
+
+    public Optional<PairWith> pair() {
+        return PairPlace.read(entityData.get(PAIR));
+    }
+
+    void setPair(Together how, int player) {
+        pairAge = 0;
+        talkingTo = null;
+        entityData.set(PAIR, how.name() + "|" + player);
+    }
+
+    void clearPair() {
+        entityData.set(PAIR, "");
+        entityData.set(LED, false);
+    }
+
+    void setLed(boolean led) {
+        entityData.set(LED, led);
+    }
+
+    /** Is moved with the player instead of walking on its own. */
+    private boolean attached() {
+        return !entityData.get(PAIR).isEmpty() && !entityData.get(LED);
+    }
+
+    /** Takes its place at the player for this tick; called on both sides after everybody has moved. */
+    public void followPair(Player with) {
+        PairWith pair = pair().orElse(null);
+        if (pair == null || !attached()) {
+            pairAge = 0;
+            return;
+        }
+        PairPlace.follow(this, with, pair.how(), pairAge++);
+    }
+
+    @Override
+    public void calculateEntityAnimation(boolean flying) {
+        if (!attached()) super.calculateEntityAnimation(flying);
+    }
+
+    @Override
+    public void travel(Vec3 input) {
+        if (!attached()) super.travel(input);
+    }
+
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
+        if (!attached()) super.lerpTo(x, y, z, yaw, pitch, steps);
+    }
+
+    @Override
+    public void lerpHeadTo(float yaw, int steps) {
+        if (!attached()) super.lerpHeadTo(yaw, steps);
+    }
+
+    @Override
+    public boolean isPickable() {
+        return !attached() && super.isPickable();
+    }
+
+    private final NpcSight sight = new NpcSight(this);
+    final NpcMotion motion = new NpcMotion(this);
+    final NpcFlight flight = new NpcFlight(this);
+    final NpcSenses senses = new NpcSenses(this);
+    final NpcBarks barks = new NpcBarks(this);
+    final NpcReacts reacts = new NpcReacts(this);
+
+    public NpcEntity(EntityType<? extends NpcEntity> type, Level level) {
+        super(type, level);
+        setPersistenceRequired();
+        setCanPickUpLoot(false);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(NPC_ID, "");
+        builder.define(ANIM, "");
+        builder.define(SCENE, false);
+        builder.define(PAIR, "");
+        builder.define(LED, false);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+    }
+
+    // --- identity ---
+
+    private String readId;
+    private Optional<ResourceLocation> id = Optional.empty();
+
+    public Optional<ResourceLocation> npcId() {
+        String now = entityData.get(NPC_ID);
+        if (!now.equals(readId)) { // asked for many times a frame
+            readId = now;
+            id = now.isEmpty() ? Optional.empty() : Optional.ofNullable(ResourceLocation.tryParse(now));
+        }
+        return id;
+    }
+
+    public void setNpcId(ResourceLocation id) {
+        entityData.set(NPC_ID, id.toString());
+    }
+
+    /** Not one of the story but the likeness of a player: {@code @} and their id (D91). */
+    void lookLike(UUID player) {
+        entityData.set(NPC_ID, "@" + player);
+    }
+
+    public Optional<UUID> likeness() {
+        String now = entityData.get(NPC_ID);
+        return now.startsWith("@") ? Optional.of(UUID.fromString(now.substring(1))) : Optional.empty();
+    }
+
+    public Optional<NpcDef> def() {
+        return npcId().flatMap(id ->
+                Optional.ofNullable(MceServices.get().stories().current().npcs().get(id)));
+    }
+
+    /** Whether the story of this player lets them see it ({@code seenIf}, D41). */
+    public boolean seenBy(ServerPlayer player) {
+        return sight.seenBy(player);
+    }
+
+    /** The game asks this before it shows the character to a player. */
+    @Override
+    public boolean broadcastToPlayer(ServerPlayer player) {
+        return super.broadcastToPlayer(player) && seenBy(player);
+    }
+
+    public Vec3 home() {
+        return home != null ? home : position();
+    }
+
+    public void setHome(Vec3 home) {
+        this.home = home;
+        if (isAddedToLevel()) NpcPlaces.moved(this);
+    }
+
+    public boolean sceneActor() {
+        return entityData.get(SCENE);
+    }
+
+    /** Scene actors are driven by the timeline: no AI, no saving, removed when the scene ends. */
+    public void markSceneActor() {
+        entityData.set(SCENE, true);
+        setNoAi(true);
+    }
+
+    /** A scene actor that stays after its scene becomes a normal NPC at that spot. */
+    public void releaseFromScene() {
+        entityData.set(SCENE, false);
+        setNoAi(false);
+        setHome(position());
+    }
+
+    public NpcMotion motion() {
+        return motion;
+    }
+
+    // --- behaviour ---
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide() && tickCount % 20 == 1) {
+            def().map(MceServices.get().npcs()::size).ifPresent(s -> measure(s.width(), s.height()));
+        }
+        if (level().isClientSide() || sceneActor()) return;
+        var def = def();
+        if (tickCount % 10 == 0) sight.showAgain(def.flatMap(NpcDef::seenIf).isPresent());
+        // without a definition (removed from the story) it still finishes a lead and stands still
+        def.ifPresent(d -> setInvulnerable(d.invulnerable()));
+        if (!attached()) flight.tick(def.flatMap(NpcDef::flies));
+        if (fighting) return; // what it does is up to the fight (D79)
+        boolean told = directed != null && directed.holds();
+        boolean led = !told && companion && !motion.leading() && talkingTo == null;
+        boolean free = !led && !attached() && !motion.leading() && def.isPresent();
+        boolean after = free && senses.tick(def.get());
+        after |= def.isPresent() && reacts.tick(def.get(), !free || after);
+        if (led) {
+            if (directed != null) motion.told();
+            return;
+        }
+        if (!attached() && !after) motion.tick(def.orElse(null));
+        if (def.isPresent() && tickCount % 20 == 0) barks.tick(def.get());
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        return new NpcWays(this, level);
+    }
+
+    /** Its ways go through the air from now on, or over the ground again. */
+    void wings(boolean on) {
+        navigation.stop();
+        navigation = on ? new FlyingPathNavigation(this, level()) : createNavigation(level());
+        moveControl = on ? new FlyingMoveControl(this, 20, true) : new MoveControl(this);
+        setNoGravity(on);
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        if (level().isClientSide()) return InteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer sp) || sceneActor() || fighting) return InteractionResult.PASS;
+        return MceServices.get().npcs().interact(this, sp) ? InteractionResult.CONSUME : InteractionResult.PASS;
+    }
+
+    public UUID talkingTo; // it stops walking and faces them meanwhile
+    public Directed directed; // a talk says what it does (D147)
+
+    /** Goes with a player (D82); a fight comes before it. */
+    public void setCompanion(boolean on) {
+        companion = on;
+    }
+
+    public boolean companion() {
+        return companion;
+    }
+
+    public void setFighting(boolean on) {
+        fighting = on;
+    }
+
+    @Override
+    public boolean hurt(DamageSource by, float amount) {
+        var story = MceServices.get().progress();
+        if (fighting) return story.fights().hurt(this, by, amount);
+        return companion ? story.companions().hurt(this, by, amount) : super.hurt(by, amount);
+    }
+
+    @Override
+    public void knockback(double power, double x, double z) {
+        if (!fighting && !companion) super.knockback(power, x, z);
+    }
+
+    /** Plays a story animation: a body animation, or for GeckoLib models the one named like the path. */
+    public void playAnimation(ResourceLocation anim, boolean loop, double speed) {
+        entityData.set(ANIM, anim + "|" + loop + "|" + speed + "|" + (++animSerial) + "|" + level().getGameTime());
+    }
+
+    /** No story animation is showing, so a small gesture would not spoil anything. */
+    public boolean idleNow() {
+        return NpcAnimator.idle(this);
+    }
+
+    public void stopAnimation() {
+        entityData.set(ANIM, "");
+    }
+
+    public StoryAnim storyAnim() {
+        return NpcAnimator.read(entityData.get(ANIM));
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        NpcAnimator.register(this, controllers);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+
+    /** The author who looks at something with them (D93); they are never saved. */
+    public UUID passing;
+
+    @Override
+    public boolean shouldBeSaved() {
+        return passing == null && !sceneActor() && super.shouldBeSaved();
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putString("mce_npc", entityData.get(NPC_ID));
+        Vec3 h = home();
+        for (var a : net.minecraft.core.Direction.Axis.values()) tag.putDouble("mce_home_" + a.getName(), h.get(a));
+        if (directed != null) directed.saved(tag);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        entityData.set(NPC_ID, tag.getString("mce_npc"));
+        if (tag.contains("mce_home_x"))
+            home = new Vec3(tag.getDouble("mce_home_x"), tag.getDouble("mce_home_y"), tag.getDouble("mce_home_z"));
+    }
+}

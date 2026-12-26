@@ -1,0 +1,1 @@
+{"schemaVersion": 1, "ticks": 100, "layers": [{"shape": "square", "color": "#fff6e0", "colorEnd": "#9fb6d8", "size": 0.045, "sizeEnd": 0.01, "glow": true, "count": 20, "life": 44, "area": [0.3, 0.1, 0.3], "wild": 0.3, "fall": 0.4}]}

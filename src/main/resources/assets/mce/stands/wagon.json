@@ -1,0 +1,77 @@
+{
+ "lantern": "minecraft:lantern",
+ "color": "#FFD0A0",
+ "palette": {
+  "p": "minecraft:spruce_planks",
+  "o": "minecraft:dark_oak_planks",
+  "g": "minecraft:coarse_dirt",
+  "G": "minecraft:grass_block",
+  "l": "minecraft:stripped_spruce_log[axis=y]",
+  "C": "minecraft:barrel[facing=south]",
+  "b": "minecraft:barrel[facing=south]",
+  "B": "minecraft:barrel[facing=up]",
+  "h": "minecraft:hay_block[axis=x]",
+  "r": "minecraft:red_wool",
+  "w": "minecraft:white_wool",
+  "f": "minecraft:spruce_fence",
+  "s": "minecraft:bookshelf",
+  "c": "minecraft:chest[facing=south]",
+  "t": "minecraft:spruce_slab[type=top]",
+  "d": "minecraft:decorated_pot[facing=south]",
+  "P": "minecraft:pumpkin",
+  "m": "minecraft:moss_carpet",
+  "k": "minecraft:potted_poppy",
+  "S": "minecraft:spruce_stairs[facing=north,half=top]",
+  "v": "minecraft:purple_wool",
+  "E": "minecraft:spruce_planks",
+  "a": "minecraft:stripped_spruce_log[axis=x]",
+  "z": "minecraft:red_carpet"
+ },
+ "layers": [
+  [
+   "  ooooooo  ",
+   " ooooooooo ",
+   " ooooooooo ",
+   "gooooooooog",
+   "GgppppppggG",
+   " GgGggGGgG ",
+   "   GG gG   "
+  ],
+  [
+   "           ",
+   "  vvvvvvv  ",
+   "  bhc bbs  ",
+   "           ",
+   " faaaaaaaaf",
+   " h        B",
+   "           "
+  ],
+  [
+   "           ",
+   "  vvvvvvv  ",
+   "  dk  tbs  ",
+   "           ",
+   " f  zzzzz f",
+   "          k",
+   "           "
+  ],
+  [
+   "           ",
+   "  vvvvvvv  ",
+   "      bk   ",
+   "           ",
+   " f        f",
+   "           ",
+   "           "
+  ],
+  [
+   "           ",
+   "  rwrwrwr  ",
+   " rwrwrwrwr ",
+   " rwrwrwrwrw",
+   "rwrwrwrwrwr",
+   "           ",
+   "           "
+  ]
+ ]
+}

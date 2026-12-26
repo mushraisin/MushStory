@@ -1,0 +1,6 @@
+# The other player of the test of ghosts
+signal b_in
+await walk
+hold w 9
+await done
+quit

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "night:main",
+  "title": "mce.story.night.title",
+  "author": "MCE Team",
+  "version": "1.0.0",
+  "mce": ">=1.0",
+  "start": {
+    "scene": "night:intro"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "mce.story.night.chapter",
+      "entry": {
+        "scene": "night:intro"
+      }
+    }
+  ]
+}

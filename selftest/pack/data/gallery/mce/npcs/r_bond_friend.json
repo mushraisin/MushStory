@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.r_bond.person",
+ "nameplate": "near",
+ "lookAt": {
+  "range": 8.0
+ },
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/wide/efe.png",
+  "slim": false
+ },
+ "dialogue": "gallery:r_bond",
+ "bond": {
+  "start": 25
+ },
+ "reacts": [
+  {
+   "to": "hit",
+   "says": [
+    "mce.story.gallery.r_bond.ouch"
+   ],
+   "do": [
+    {
+     "type": "bond",
+     "npc": "gallery:r_bond_friend",
+     "add": -10
+    }
+   ]
+  }
+ ]
+}

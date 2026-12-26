@@ -1,0 +1,92 @@
+# A mirror that shows the room and somebody else (D113)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd mce reset gallery
+cmd difficulty peaceful
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 180 0
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 194 99 112 207 99 127 minecraft:dark_oak_planks
+cmd fill 194 100 112 207 104 127 minecraft:stone_bricks
+cmd fill 195 100 113 206 103 126 minecraft:air
+cmd setblock 197 100 118 minecraft:oak_stairs[facing=west]
+cmd fill 195 100 124 195 102 126 minecraft:bookshelf
+cmd setblock 202 100 126 minecraft:chest[facing=north]
+cmd setblock 197 100 126 minecraft:red_bed[facing=south,part=head]
+cmd setblock 197 100 125 minecraft:red_bed[facing=south,part=foot]
+cmd setblock 205 100 116 minecraft:potted_poppy
+cmd tp @s 200.0 100 117.5 180 0
+wait 30
+cmd setblock 203 100 124 minecraft:lantern
+cmd setblock 200 103 122 minecraft:lantern[hanging=true]
+cmd setblock 196 103 115 minecraft:lantern[hanging=true]
+cmd setblock 204 103 115 minecraft:lantern[hanging=true]
+wait 40
+cmd mce dialogue start gallery:glass
+wait 40
+shot a1_same
+cmd tp @s 202.6 100 118.5 150 5
+wait 10
+shot a2_aside
+cmd mce dialogue start gallery:glass_other
+wait 30
+cmd tp @s 200.0 100 117.0 180 5
+wait 10
+shot b1_other
+cmd mce dialogue start gallery:glass_back
+wait 25
+shot b2_back
+cmd mce dialogue start gallery:glass_nobody
+wait 25
+shot b3_nobody
+cmd mce dialogue start gallery:glass_cracked
+wait 25
+shot d1_cracked
+cmd tp @s 201.3 100 115.4 180 5
+wait 10
+shot d2_cracked_near
+cmd tp @s 200.0 100 117.0 180 5
+cmd fill 190 99 60 210 99 90 minecraft:grass_block
+cmd fill 190 100 60 210 112 90 minecraft:air
+cmd fill 196 100 70 196 105 70 minecraft:oak_log
+cmd fill 194 104 68 198 106 72 minecraft:oak_leaves
+cmd fill 204 100 74 204 105 74 minecraft:oak_log
+cmd fill 202 104 72 206 106 76 minecraft:oak_leaves
+cmd fill 199 100 71 201 100 71 minecraft:oak_fence
+cmd setblock 200 100 73 minecraft:poppy
+cmd setblock 197 99 76 minecraft:water
+cmd execute positioned 200 100 76 run mce npc spawn gallery:noor
+cmd execute positioned 200 100 82 rotated 180 0 run mce anchor set mt_glass
+wait 20
+cmd mce dialogue start gallery:glass_forest
+wait 25
+shot e1_forest_mirror
+cmd mce dialogue start gallery:glass_off
+wait 10
+cmd mce dialogue start gallery:glass_window
+wait 30
+shot e2_window
+cmd tp @s 202.5 100 115.5 140 5
+wait 10
+shot e3_window_aside
+cmd mce dialogue start gallery:glass_off
+wait 10
+cmd tp @s 200.0 100 117.0 180 5
+wait 5
+cmd mce dialogue start gallery:glass_guest
+wait 25
+shot c1_guest
+cmd tp @s ~ ~ ~ 0 5
+wait 10
+shot c2_empty_room
+cmd tp @s ~ ~ ~ 180 5
+wait 10
+shot c3_nearer
+wait 40
+shot c4_then
+quit

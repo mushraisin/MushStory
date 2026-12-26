@@ -1,0 +1,42 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.kai",
+ "nameplate": "near",
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/wide/kai.png"
+ },
+ "day": [
+  {
+   "at": 7,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "yard",
+   "turn": 90,
+   "anim": "mce:look_around"
+  },
+  {
+   "at": 12,
+   "pos": [
+    5,
+    0.5,
+    -4
+   ],
+   "anchor": "yard",
+   "how": "sit"
+  },
+  {
+   "at": 20,
+   "pos": [
+    1,
+    1.5,
+    6
+   ],
+   "anchor": "yard",
+   "how": "lie"
+  }
+ ]
+}

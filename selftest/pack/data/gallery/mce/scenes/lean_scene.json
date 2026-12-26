@@ -1,0 +1,49 @@
+{
+ "schemaVersion": 1,
+ "duration": 120,
+ "anchor": "leaning",
+ "actors": [
+  {
+   "id": "alex",
+   "npc": "gallery:alex",
+   "spawn": [2, 0, 0]
+  },
+  {
+   "id": "steve",
+   "npc": "gallery:steve",
+   "spawn": [2, 0, -3]
+  }
+ ],
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [-2.2, 2.2, -1.2],
+     "rot": [12, 0, 0]
+    }
+   ]
+  },
+  {
+   "type": "anim",
+   "target": "alex",
+   "keys": [
+    {
+     "t": 0,
+     "anim": "mce:idle_lean"
+    }
+   ]
+  },
+  {
+   "type": "anim",
+   "target": "steve",
+   "keys": [
+    {
+     "t": 0,
+     "anim": "mce:lean_table"
+    }
+   ]
+  }
+ ]
+}

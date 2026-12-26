@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "companion",
+     "npc": "gallery:brute",
+     "health": 30,
+     "damage": 4,
+     "item": "minecraft:iron_sword"
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "timer",
+     "ticks": 260,
+     "text": "mce.story.gallery.line.soon",
+     "do": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.line.late"
+      }
+     ]
+    },
+    {
+     "type": "timer",
+     "name": "long",
+     "ticks": 1500,
+     "do": []
+    },
+    {
+     "type": "random",
+     "chances": [
+      {
+       "chance": 3,
+       "do": [
+        {
+         "type": "message",
+         "text": "mce.story.gallery.line.luck"
+        }
+       ]
+      },
+      {
+       "do": [
+        {
+         "type": "message",
+         "text": "mce.story.gallery.line.no_luck"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

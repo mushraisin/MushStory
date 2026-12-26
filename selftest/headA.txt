@@ -1,0 +1,38 @@
+# Player A (operator): one answers with the head, the other sees it (D123), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode survival @a
+cmd difficulty peaceful
+cmd fill 0 -61 -8 28 -61 8 minecraft:oak_planks
+cmd tp DevA 11 -60 0 -90 8
+cmd tp DevB 14 -60 4 180 5
+cmd execute positioned 14 -60 0 rotated 90 0 run mce npc spawn gallery:alex
+wait 30
+cmd mce dialogue start gallery:head DevA
+wait 40
+key space
+key space
+wait 25
+signal ask
+press key.hotbar.2
+wait 7
+shot a1
+wait 60
+key space
+key space
+wait 20
+cmd mce dialogue start gallery:head DevA
+wait 20
+key space
+key space
+wait 25
+signal away
+press key.hotbar.3
+wait 18
+shot a2
+await b_end
+cmd stop
+quit

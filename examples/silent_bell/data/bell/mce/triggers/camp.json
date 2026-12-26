@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "shape": {"box": {"min": [-7, -1, -7], "max": [7, 4, 7]}},
+  "anchor": "bell_camp",
+  "repeat": "once",
+  "require": {"all": [{"fn": "flag", "id": "bell:accepted"}, {"not": {"fn": "flag", "id": "bell:heard_danko"}}]},
+  "actions": [{"type": "scene", "scene": "bell:camp"}]
+}

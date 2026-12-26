@@ -1,0 +1,78 @@
+# Lips and moods (D29): lines of a dialogue said by five faces
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 1.1 0 -2
+cmd execute positioned -2.4 120 3.2 run mce npc spawn gallery:steve
+cmd execute positioned -1.2 120 3.2 run mce npc spawn gallery:alex
+cmd execute positioned 0.0 120 3.2 run mce npc spawn gallery:kai
+cmd execute positioned 1.2 120 3.2 run mce npc spawn gallery:noor
+cmd execute positioned 2.4 120 3.2 run mce npc spawn gallery:zuri
+wait 10
+cmd mce dialogue start gallery:moods @s
+wait 9
+shot neutral_1
+wait 3
+shot neutral_2
+key r
+wait 2
+key r
+wait 9
+shot happy_1
+wait 3
+shot happy_2
+key r
+wait 2
+key r
+wait 9
+shot sad_1
+wait 3
+shot sad_2
+key r
+wait 2
+key r
+wait 9
+shot angry_1
+wait 3
+shot angry_2
+key r
+wait 2
+key r
+wait 9
+shot afraid_1
+wait 3
+shot afraid_2
+key r
+wait 2
+key r
+wait 9
+shot surprised_1
+wait 3
+shot surprised_2
+key r
+wait 2
+key r
+wait 9
+shot sly_1
+wait 3
+shot sly_2
+key r
+wait 2
+key r
+wait 9
+shot tired_1
+wait 3
+shot tired_2
+key r
+wait 2
+key r
+wait 20
+shot over
+quit

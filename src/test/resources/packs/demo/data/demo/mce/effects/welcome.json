@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "ticks": 60,
+  "layers": [
+    {
+      "shape": "star",
+      "color": "#ffe6a0",
+      "colorEnd": "#8fd0ff",
+      "size": 0.16,
+      "sizeEnd": 0.03,
+      "spin": 60,
+      "glow": true,
+      "count": 14,
+      "life": 26,
+      "from": "ring",
+      "area": [
+        1.2,
+        0.1,
+        1.2
+      ],
+      "way": [
+        0,
+        0.7,
+        0
+      ],
+      "swirl": 0.4
+    },
+    {
+      "color": "#ffcf6b",
+      "alpha": 0.35,
+      "size": 0.9,
+      "sizeEnd": 1.4,
+      "glow": true,
+      "count": 2,
+      "life": 30
+    }
+  ]
+}

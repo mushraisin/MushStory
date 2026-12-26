@@ -1,0 +1,138 @@
+# The bag at the windows of the game (D103)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd item replace entity @s weapon.mainhand with mce:backpack
+settle
+wait 40
+press key.use
+wait 20
+cmd gamerule announceAdvancements false
+cmd give @s minecraft:iron_sword
+cmd give @s minecraft:iron_pickaxe
+cmd give @s minecraft:bow
+cmd give @s minecraft:bread 12
+cmd give @s mce:bandage 3
+cmd give @s minecraft:arrow 24
+cmd give @s minecraft:cooked_beef 8
+cmd give @s minecraft:ender_pearl 2
+cmd give @s minecraft:torch 32
+cmd give @s minecraft:iron_chestplate
+cmd give @s minecraft:diamond 5
+cmd give @s minecraft:coal 17
+cmd give @s minecraft:iron_shovel
+press key.hotbar.5
+cmd tp @s 1700 100 400 -90 38
+settle
+cmd setblock 1702 100 400 minecraft:air
+wait 3
+cmd setblock 1702 100 400 minecraft:furnace[facing=west,lit=true]{Items:[{Slot:0b,id:"minecraft:raw_iron",count:9},{Slot:1b,id:"minecraft:coal",count:3},{Slot:2b,id:"minecraft:iron_ingot",count:4}],BurnTime:800s,CookTime:90s,CookTimeTotal:200s}
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a1_furnace
+key escape
+wait 5
+cmd setblock 1702 100 400 minecraft:air
+wait 3
+cmd setblock 1702 100 400 minecraft:crafting_table
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a2_crafting
+key escape
+wait 5
+cmd setblock 1702 100 400 minecraft:air
+wait 3
+cmd setblock 1702 100 400 minecraft:brewing_stand{Fuel:12b,BrewTime:200s,Items:[{Slot:0b,id:"minecraft:potion",count:1},{Slot:3b,id:"minecraft:nether_wart",count:5}]}
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a3_brewing
+key escape
+wait 5
+cmd setblock 1702 100 400 minecraft:air
+wait 3
+cmd setblock 1702 100 400 minecraft:anvil
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a4_anvil
+key escape
+wait 5
+cmd setblock 1702 100 400 minecraft:air
+wait 3
+cmd setblock 1702 100 400 minecraft:enchanting_table
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a5_enchant
+key escape
+wait 5
+cmd setblock 1702 100 400 minecraft:air
+wait 3
+cmd setblock 1702 100 400 minecraft:smithing_table
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a6_smithing
+key escape
+wait 5
+cmd setblock 1702 100 400 minecraft:air
+wait 3
+cmd setblock 1702 100 400 minecraft:grindstone
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a7_grindstone
+key escape
+wait 5
+cmd setblock 1702 100 400 minecraft:air
+wait 3
+cmd setblock 1702 100 400 minecraft:hopper
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a8_hopper
+key escape
+wait 5
+cmd setblock 1702 100 400 minecraft:air
+wait 3
+cmd setblock 1702 100 400 minecraft:dispenser
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a9_dispenser
+key escape
+wait 5
+state
+quit

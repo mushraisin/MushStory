@@ -1,0 +1,57 @@
+# The hall of the showcase world (tools/make_showcase.py); needs EXTRA_PACK
+cmd gamerule sendCommandFeedback false
+cmd gamerule commandBlockOutput false
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule announceAdvancements false
+cmd gamerule keepInventory true
+cmd gamerule mobGriefing false
+cmd gamerule doImmediateRespawn true
+cmd gamemode creative
+cmd forceload add 2980 2985 3180 3015
+cmd forceload add 600 600 660 640
+cmd tp @s 3000 101 3000 -90 0
+wait 40
+settle
+cmd function show:build_hall
+cmd function show:houses
+wait 20
+cmd mce place save gallery:house 615 100 615 625 107 623
+wait 5
+cmd spawnpoint @s 2997 100 3000
+cmd setworldspawn 2997 100 3000
+cmd function show:hub
+wait 40
+shot h0_start
+cmd tp @s 2996 100 3000.5 90 0
+wait 15
+shot h1_words
+cmd tp @s 3005 100 3000.5 -90 0
+wait 15
+shot h2_along
+cmd tp @s 3006.5 100 2998 180 4
+wait 15
+shot h3_bay
+cmd tp @s 3028 100 3000.5 -60 0
+wait 15
+shot h4_far
+cmd tp @s 3004.5 100 3003.5 0 4
+wait 10
+shot h5_south
+press key.use
+wait 100
+shot h6_there
+cmd function show:w/0
+wait 4080
+cmd function show:hub
+wait 60
+key escape
+wait 5
+cmd scoreboard players set @s show_last -1
+cmd function show:hub
+wait 60
+shot h7_back
+state
+cmd tag @s remove show_seen
+quit

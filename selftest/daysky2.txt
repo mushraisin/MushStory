@@ -1,0 +1,44 @@
+# Shadows of the sun, light of the lamps of the world, frame times, the rules of a story
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 1800
+cmd weather clear
+cmd tp @s 8 120 8 -60 5
+settle
+wait 60
+cmd execute at @s positioned over motion_blocking run tp @s ~ ~ ~ -60 12
+wait 40
+hud off
+shot s1_shadows
+cmd fill ~4 ~ ~-4 ~14 ~ ~6 stone_bricks
+cmd fill ~8 ~1 ~-4 ~8 ~4 ~1 oak_planks
+cmd setblock ~5 ~1 ~-2 lantern
+cmd setblock ~7 ~1 ~3 torch
+cmd setblock ~10 ~1 ~4 soul_torch
+cmd setblock ~12 ~1 ~0 redstone_torch
+cmd setblock ~11 ~1 ~-3 sea_lantern
+cmd tp @s ~-3 ~3 ~1 -90 18
+wait 40
+shot s2_wall
+cmd time set 14500
+wait 40
+shot s3_lamps
+frames begin
+wait 60
+frames end
+cmd time set 11900
+wait 20
+cmd tp @s ~ ~ ~ 90 -4
+wait 40
+shot s4_dusk
+cmd time set 18000
+cmd tp @s ~ ~ ~ -90 -80
+wait 40
+shot s5_moon
+hud on
+press key.mce.editor
+wait 20
+button mce.editor.home.rules
+wait 30
+shot s6_rules
+quit

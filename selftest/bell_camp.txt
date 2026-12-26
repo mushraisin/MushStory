@@ -1,0 +1,51 @@
+# The second half of "The Silent Bell": the camp, the boy, and back to the old man
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -3 119 -3 3 119 3 minecraft:stone
+cmd tp @s 0 120 0 0 0
+wait 10
+cmd function bell:start
+wait 30
+cmd mce scene stop
+cmd mce var set bell:accepted true
+wait 30
+cmd mce dialogue stop
+cmd tp @s -1 120 23 0 5
+wait 60
+shot 97_camp_scene
+wait 75
+shot 98_danko
+key space
+wait 5
+key 1
+wait 50
+key space
+wait 60
+key space
+wait 5
+shot 99_danko_choice
+key 1
+wait 50
+key space
+wait 20
+shot 99b_back
+note back to the old man with the thing the boy gave
+cmd tp @s 3 120 3 0 5
+wait 15
+cmd mce dialogue start bell:orest
+wait 45
+key space
+wait 5
+shot 99c_give
+key 1
+wait 45
+key space
+wait 50
+shot 99d_ring
+wait 200
+shot 99e_done
+wait 50
+shot 99f_reward
+quit

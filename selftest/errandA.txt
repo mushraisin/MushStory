@@ -1,0 +1,50 @@
+# Player A (operator): a character does things in front of both (D118), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode survival @a
+cmd difficulty peaceful
+cmd fill 8 -61 -8 28 -61 8 minecraft:oak_planks
+cmd setblock 14 -60 -4 minecraft:chest[facing=south]
+cmd setblock 17 -60 -4 minecraft:crafting_table
+cmd setblock 18 -60 -2 minecraft:oak_fence
+cmd setblock 18 -59 -2 minecraft:candle[candles=3]
+cmd setblock 15 -60 0 minecraft:oak_stairs[facing=west]
+cmd setblock 16 -60 0 minecraft:bookshelf
+cmd setblock 13 -60 3 minecraft:campfire[lit=true]
+cmd setblock 17 -60 3 minecraft:red_bed[facing=east,part=foot]
+cmd setblock 18 -60 3 minecraft:red_bed[facing=east,part=head]
+cmd tp DevA 12 -60 0 -90 8
+cmd tp DevB 20 -60 0 90 8
+cmd execute positioned 12 -60 0 rotated -90 0 run mce anchor set errand
+wait 30
+cmd execute positioned 15 -60 -2 run mce npc spawn gallery:noor
+wait 10
+cmd mce dialogue start gallery:errand @a
+signal begun
+wait 90
+shot a1
+wait 200
+shot a2
+wait 160
+shot a3
+state
+signal sat
+wait 420
+shot a4
+state
+signal bed
+await b_done
+wait 20
+cmd mce reset gallery DevA
+wait 5
+cmd mce reset gallery @a
+wait 20
+shot a5_reset
+signal a_reset
+await b_gone
+wait 40
+cmd stop
+quit

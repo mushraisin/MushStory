@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "entries": [
+    "mce:medicines_house",
+    "mce:medicines_ruin",
+    "mce:medicines_rags"
+  ]
+}

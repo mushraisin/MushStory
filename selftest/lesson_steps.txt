@@ -1,0 +1,44 @@
+# The lesson about a scene of steps (D120), done as it says; every step has to end by itself
+size 1280 720
+cmd gamemode survival
+cmd time set 6000
+cmd forceload add 385 385 425 425
+cmd tp @s 400 101 400 -90 5
+settle
+cmd fill 390 99 390 420 99 420 minecraft:grass_block
+cmd fill 390 100 390 420 106 420 minecraft:air
+cmd tp @s 400 100 400 -90 5
+settle
+press key.mce.editor
+wait 20
+shot l0_home
+button mce.editor.lesson.steps
+wait 5
+button mce.editor.home.new.scene
+wait 5
+key enter
+wait 15
+shot l1_open
+button mce.editor.time.step
+wait 10
+shot l2_who
+click 40 290
+wait 10
+shot l3_somebody
+key enter
+wait 15
+shot l4_in
+click 170 86
+wait 5
+click 130 276
+wait 5
+type Привіт!
+wait 20
+shot l5_says
+key enter
+wait 30
+shot l6_added
+click 616 113
+wait 6
+shot l7_why
+quit

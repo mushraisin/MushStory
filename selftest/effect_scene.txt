@@ -1,0 +1,63 @@
+# Effects of a scene (D61): played, stopped in the middle, gone back to, pulled by arrows
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 4
+wait 5
+cmd time set 14500
+cmd fill -8 120 12 8 124 12 minecraft:spruce_planks
+wait 10
+cmd gamemode spectator
+cmd mce scene play gallery:effects
+wait 40
+shot b01_play40
+wait 55
+shot b02_play95
+wait 30
+shot b03_play125
+wait 50
+cmd gamemode creative
+wait 3
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type effects
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+shot b04_scale
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+wait 5
+shot b05_at40
+click 142 341
+wait 5
+shot b06_portal
+drag 250 117 290 117
+wait 5
+shot b07_pulled
+click 109 341
+wait 3
+key right
+key right
+wait 5
+shot b08_first

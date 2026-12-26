@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "participants": [
+  "gallery:steve",
+  "gallery:alex"
+ ],
+ "settings": {},
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.journey.one",
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "type": "line",
+   "speaker": "gallery:steve",
+   "text": "mce.story.gallery.journey.two",
+   "next": "go"
+  },
+  {
+   "id": "go",
+   "type": "do",
+   "next": "c",
+   "do": [
+    {
+     "type": "skip",
+     "text": "mce.story.gallery.journey.words",
+     "sub": "mce.story.gallery.journey.small",
+     "anchor": "st_house",
+     "hour": 21,
+     "with": [
+      {
+       "npc": "gallery:steve"
+      },
+      {
+       "npc": "gallery:alex"
+      },
+      {
+       "npc": "gallery:kai",
+       "pos": [
+        4,
+        0,
+        -3
+       ],
+       "anim": "mce:sit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.journey.three",
+   "next": "d",
+   "to": "gallery:steve"
+  },
+  {
+   "id": "d",
+   "type": "line",
+   "speaker": "gallery:steve",
+   "text": "mce.story.gallery.journey.four",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

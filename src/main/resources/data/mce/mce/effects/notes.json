@@ -1,0 +1,4 @@
+{"schemaVersion": 1, "ticks": 60,
+  "layers": [
+    {"shape": "note", "color": "#7fd8ff", "colorEnd": "#b48cff", "size": 0.3, "count": 3, "life": 36, "area": [0.6, 0.2, 0.6], "way": [0, 0.8, 0], "sway": 0.18},
+    {"shape": "note", "color": "#ffd66b", "colorEnd": "#ff8a8a", "size": 0.26, "count": 2, "delay": 8, "life": 36, "area": [0.6, 0.2, 0.6], "way": [0, 0.9, 0], "sway": 0.18} ] }

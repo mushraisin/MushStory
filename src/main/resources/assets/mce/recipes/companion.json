@@ -1,0 +1,124 @@
+{
+ "icon": "NPC",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/noor.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "start",
+    "nodes": [
+     {
+      "id": "start",
+      "type": "branch",
+      "else": "hello",
+      "cases": [
+       {
+        "if": {
+         "fn": "together",
+         "npc": "NS:ID_friend"
+        },
+        "next": "stay"
+       }
+      ]
+     },
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "offer"
+     },
+     {
+      "id": "offer",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@yes",
+        "next": "along"
+       },
+       {
+        "text": "@no",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "along",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "companion",
+        "npc": "NS:ID_friend",
+        "health": 30,
+        "damage": 4,
+        "item": "minecraft:iron_sword",
+        "lost": [
+         {
+          "type": "message",
+          "text": "@ow"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "stay",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@stay",
+      "next": "leave"
+     },
+     {
+      "id": "leave",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@bye",
+        "next": "home"
+       },
+       {
+        "text": "@more",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "home",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "companion_stop",
+        "npc": "NS:ID_friend"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

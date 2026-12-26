@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "title",
+          "text": "mce.story.gallery.title.three",
+          "ticks": 130,
+          "look": {
+            "as": "wall",
+            "wall": "minecraft:spruce_planks",
+            "letters": "minecraft:gold_block"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

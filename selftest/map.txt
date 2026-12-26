@@ -1,0 +1,32 @@
+# The map of a story: what leads to what (D44)
+cmd gamemode creative
+cmd time set 6000
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+shot m00_list
+click 435 322
+wait 12
+shot m01_first
+click 60 345
+wait 6
+shot m02_next
+click 60 345
+wait 6
+shot m03_next
+click 60 345
+wait 6
+shot m04_next
+click 230 148
+wait 4
+shot m05_picked
+click 230 148
+wait 20
+screen
+shot m06_opened
+key escape
+wait 10
+screen
+quit

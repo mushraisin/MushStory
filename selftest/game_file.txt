@@ -1,0 +1,17 @@
+# The whole game as one file (D208)
+cmd gamemode creative
+wait 20
+press key.mce.editor
+wait 20
+button mce.editor.home.packs
+wait 20
+shot g1_files
+button mce.editor.game
+wait 10
+shot g2_game
+button mce.editor.game.make
+wait 160
+shot g3_done
+close
+wait 5
+quit

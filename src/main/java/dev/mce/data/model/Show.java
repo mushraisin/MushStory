@@ -1,0 +1,93 @@
+package dev.mce.data.model;
+
+import com.mojang.serialization.Codec;
+import dev.mce.data.codec.Primitives;
+import java.util.Locale;
+
+/** How the story shows itself (D92). */
+public sealed interface Show extends Own {
+    /**
+     * The windows of the game part look like this for one player until another action changes it.
+     *
+     * @param style one of {@code look/styles}
+     */
+    record Style(boolean on, String style) implements Show {
+        public String type() {
+            return "style";
+        }
+
+        @Override
+        public void look(Seen s) {
+            if (on && style.isBlank()) s.error("style", "missing", "which style");
+        }
+    }
+
+    /**
+     * What is at the bottom of the screen: health, food, the things at hand (D101).
+     *
+     * @param level the experience
+     * @param quiet it goes away while nothing happens to it
+     */
+    record Belt(Kind look, boolean health, boolean food, boolean items, boolean level, boolean quiet) implements Show {
+        public static final Belt USUAL = new Belt(Kind.GLASS, true, true, true, true, false);
+
+        public String type() {
+            return "belt";
+        }
+    }
+
+    /**
+     * The sky, the clouds and the light of the world (D198); each from 0, as the game has it, to 1.
+     *
+     * @param sky its colours by the hour and the weather
+     * @param clouds how many there are on a usual day
+     * @param shadows how dark the shadows of the sun are
+     * @param glare how much the sun shines into the eye
+     * @param lamps how strong the coloured light of torches, lanterns, lava is
+     */
+    record Outdoors(boolean on, boolean sky, double clouds, double shadows, double glare, double lamps) implements Show {
+        public static final Outdoors USUAL = new Outdoors(true, true, 0.42, 0.55, 0.6, 0.5);
+
+        public String type() {
+            return "outdoors";
+        }
+    }
+
+    /** The same in a word, for the rules of a story. */
+    enum Weather {
+        OFF("off", new Outdoors(false, false, 0, 0, 0, 0)),
+        SKY("sky", new Outdoors(true, true, 0.42, 0, 0.6, 0)),
+        USUAL("usual", Outdoors.USUAL),
+        STRONG("strong", new Outdoors(true, true, 0.5, 0.8, 0.9, 0.8));
+
+        public final String id;
+        private final Outdoors rules;
+
+        Weather(String id, Outdoors rules) {
+            this.id = id;
+            this.rules = rules;
+        }
+
+        public Outdoors rules() {
+            return rules;
+        }
+
+        static final Codec<Weather> CODEC = Primitives.enumOf(values(), o -> o.id);
+    }
+
+    enum Kind {
+        /** The heart of glass and the lantern with a case or with a rail; as the game has it; nothing at all. */
+        GLASS,
+        RAIL,
+        GAME,
+        NONE;
+
+        public final String id = name().toLowerCase(Locale.ROOT);
+        static final Codec<Kind> CODEC = Primitives.enumOf(values(), o -> o.id);
+
+        /** For the rules of a story. */
+        public Belt rules() {
+            return this == GLASS ? Belt.USUAL : new Belt(this, true, true, true, true, false);
+        }
+    }
+}

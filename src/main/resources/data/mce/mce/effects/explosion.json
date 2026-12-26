@@ -1,0 +1,6 @@
+{"schemaVersion": 1, "ticks": 20,
+  "layers": [
+    {"shape": "soft", "color": "#fff6d8", "colorEnd": "#ff7a20", "size": 3.2, "sizeEnd": 5.5, "glow": true, "count": 2, "burst": true, "life": 8},
+    {"shape": "smoke", "color": "#ffb347", "colorEnd": "#3a3434", "alpha": 0.85, "size": 0.9, "sizeEnd": 2.8, "spin": 40, "count": 34, "burst": true, "life": 36, "area": [0.6, 0.6, 0.6], "way": [0, 0.7, 0], "wild": 0.8, "out": 5, "slow": 3.2},
+    {"shape": "streak", "color": "#ffe08a", "colorEnd": "#ff4a10", "size": 0.5, "sizeEnd": 0.1, "glow": true, "count": 50, "burst": true, "life": 26, "way": [0, 3, 0], "wild": 8, "fall": 9, "slow": 0.8},
+    {"shape": "ring", "flat": true, "color": "#ffd9a0", "alpha": 0.5, "size": 0.5, "sizeEnd": 7, "glow": true, "count": 1, "burst": true, "life": 9} ] }

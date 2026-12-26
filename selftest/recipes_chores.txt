@@ -1,0 +1,49 @@
+# The recipe of what characters do (D118)
+size 1280 720
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 185 99 105 235 99 135 minecraft:grass_block
+cmd fill 185 100 105 235 112 135 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+press key.mce.editor
+wait 12
+scroll 400 200 -14
+wait 4
+shot r_list
+button mce.recipe.chores.title
+wait 5
+shot r_recipe
+button mce.editor.home.make
+wait 5
+until window none
+wait 20
+press key.use
+wait 40
+key space
+wait 10
+key space
+wait 30
+wait 45
+shot r1
+wait 45
+shot r2
+wait 45
+shot r3
+wait 45
+shot r4
+wait 45
+shot r5
+wait 45
+shot r6
+wait 45
+shot r7
+wait 45
+shot r8
+quit

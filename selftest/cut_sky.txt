@@ -1,0 +1,88 @@
+# The editor of scenes (D186): the sky, another land in it, music with its wave and beat
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 200 121 120 -90 5
+settle
+wait 60
+cmd fill 190 99 105 230 99 135 minecraft:grass_block
+cmd fill 190 100 105 230 110 135 minecraft:air
+cmd tp @s 199.5 100 120.5 -90 10
+cmd setblock 193 101 120 minecraft:stone
+settle
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 6
+key ctrl+f
+type sky_cut
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 60
+shot 01_open
+note the camera of the first shot stands in a stone
+click 160 262
+wait 10
+shot 02_wall
+click 520 126
+wait 20
+shot 03_free
+key ctrl+z
+key escape
+wait 6
+note the land is taken hold of in the picture
+mouse 262 108
+wait 6
+shot 04_over
+click 262 108
+wait 8
+shot 05_planet
+drag 262 108 190 110
+wait 10
+shot 06_moved
+scroll 190 110 6
+wait 10
+shot 07_nearer
+key ctrl+z
+key ctrl+z
+key escape
+wait 6
+note the sound: its line of loudness, a point more, its ends
+click 275 336
+wait 10
+shot 08_sound
+click 420 334
+wait 1
+click 420 334
+wait 8
+shot 09_point
+key ctrl+s
+wait 30
+note winding: not in a scene of the story, always in one started from here
+button mce.editor.time.test
+wait 40
+shot 10_tried
+press key.mce.scene_hold
+wait 6
+shot 11_held
+cmd mce scene stop @a
+wait 40
+shot 12_after
+wait 180
+cmd mce scene play gallery:sky_cut @s
+wait 20
+shot 13_story
+press key.mce.scene_hold
+wait 30
+shot 14_goes_on
+cmd mce scene stop @a
+wait 6
+shot 15_nothing
+quit

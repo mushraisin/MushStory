@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "entry": "q",
+  "nodes": [
+    {
+      "id": "q",
+      "type": "line",
+      "speaker": "gallery:noor",
+      "text": "mce.story.gallery.vote.ask",
+      "next": "c"
+    },
+    {
+      "id": "c",
+      "type": "choice",
+      "vote": {
+        "time": 200,
+        "tie": "asked"
+      },
+      "options": [
+        {
+          "text": "mce.story.gallery.vote.bridge",
+          "next": "bridge",
+          "consequences": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.vote.all"
+            }
+          ]
+        },
+        {
+          "text": "mce.story.gallery.vote.woods",
+          "next": "woods"
+        },
+        {
+          "text": "mce.story.gallery.vote.wait",
+          "next": "wait"
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "line",
+      "speaker": "gallery:noor",
+      "text": "mce.story.gallery.vote.to_bridge",
+      "next": "end"
+    },
+    {
+      "id": "woods",
+      "type": "line",
+      "speaker": "gallery:noor",
+      "text": "mce.story.gallery.vote.to_woods",
+      "next": "end"
+    },
+    {
+      "id": "wait",
+      "type": "line",
+      "speaker": "gallery:noor",
+      "text": "mce.story.gallery.vote.to_wait",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ],
+  "settings": {
+    "presentation": "hud"
+  }
+}

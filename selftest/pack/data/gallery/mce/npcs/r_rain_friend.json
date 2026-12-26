@@ -1,0 +1,34 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.r_rain.person",
+ "nameplate": "near",
+ "lookAt": {
+  "range": 8.0
+ },
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/wide/sunny.png",
+  "slim": false
+ },
+ "dialogue": "gallery:r_rain",
+ "talks": [
+  {
+   "dialogue": "gallery:r_rain_night",
+   "require": {
+    "all": [
+     {
+      "fn": "hour",
+      "from": 20,
+      "to": 5
+     },
+     {
+      "fn": "weather",
+      "is": "rain"
+     }
+    ]
+   },
+   "often": "once",
+   "mark": true
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "icon": "THING",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "take",
+    "nodes": [
+     {
+      "id": "take",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@take",
+      "next": "belt"
+     },
+     {
+      "id": "belt",
+      "type": "do",
+      "next": "rope",
+      "do": [
+       {
+        "type": "bag",
+        "slots": 2,
+        "belts": [
+         {
+          "item": "minecraft:lead",
+          "lights": 1,
+          "slots": 0
+         }
+        ]
+       },
+       {
+        "type": "give",
+        "item": "mce:traveller_belt",
+        "count": 1
+       },
+       {
+        "type": "give",
+        "item": "minecraft:iron_sword",
+        "count": 1
+       },
+       {
+        "type": "give",
+        "item": "minecraft:lantern",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "id": "rope",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@rope",
+      "next": "lead"
+     },
+     {
+      "id": "lead",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "give",
+        "item": "minecraft:lead",
+        "count": 1
+       },
+       {
+        "type": "message",
+        "text": "@wear"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

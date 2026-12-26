@@ -1,0 +1,13 @@
+# What a player gets out of the file of game_file.txt: the main menu and its button for a new game (D208)
+leave
+wait 80
+shot p1_menu
+click 50 138
+wait 200
+shot p2_world
+state
+press key.mce.editor
+wait 20
+screen
+shot p3_no_editor
+quit

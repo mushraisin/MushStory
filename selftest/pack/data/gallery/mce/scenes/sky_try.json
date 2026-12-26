@@ -1,0 +1,92 @@
+{
+ "schemaVersion": 1,
+ "duration": 400,
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -6,
+      1.2,
+      0
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "fov": 60
+    }
+   ]
+  },
+  {
+   "type": "sky",
+   "keys": [
+    {
+     "t": 0,
+     "look": "ash",
+     "clouds": 0.5,
+     "haze": 160
+    },
+    {
+     "t": 100,
+     "look": "ash",
+     "clouds": 0.5,
+     "haze": 160
+    },
+    {
+     "t": 140,
+     "look": "blood",
+     "clouds": 0.4,
+     "haze": 120,
+     "ease": "linear"
+    },
+    {
+     "t": 200,
+     "look": "blood"
+    },
+    {
+     "t": 240,
+     "look": "dusk"
+    },
+    {
+     "t": 300,
+     "look": "midnight"
+    }
+   ]
+  },
+  {
+   "type": "planet",
+   "target": "earth",
+   "keys": [
+    {
+     "t": 0,
+     "near": 0.3,
+     "turn": 20,
+     "up": 30
+    },
+    {
+     "t": 100,
+     "near": 0.45,
+     "turn": 14,
+     "up": 36
+    },
+    {
+     "t": 200,
+     "near": 0.6,
+     "turn": 8,
+     "up": 44
+    },
+    {
+     "t": 300,
+     "near": 0.85,
+     "turn": 0,
+     "up": 60,
+     "size": 600
+    }
+   ]
+  }
+ ]
+}

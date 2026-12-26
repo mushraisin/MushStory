@@ -1,0 +1,945 @@
+{
+ "icon": "CHOICE",
+ "group": "film",
+ "docs": [
+  {
+   "kind": "animation",
+   "id": "NS:ID_eager",
+   "doc": {
+    "length": 40,
+    "loop": true,
+    "blend": 8,
+    "keys": [
+     {
+      "t": 0,
+      "rot": {
+       "body": [
+        7,
+        -4,
+        0
+       ],
+       "chest": [
+        6,
+        -6,
+        0
+       ]
+      }
+     },
+     {
+      "t": 40,
+      "rot": {
+       "body": [
+        7,
+        -4,
+        0
+       ],
+       "chest": [
+        6,
+        -6,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "animation",
+   "id": "NS:ID_lean_table",
+   "doc": {
+    "length": 80,
+    "loop": true,
+    "blend": 8,
+    "keys": [
+     {
+      "t": 0,
+      "rot": {
+       "body": [
+        4,
+        0,
+        0
+       ],
+       "chest": [
+        4,
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "t": 40,
+      "rot": {
+       "body": [
+        4,
+        0,
+        0
+       ],
+       "chest": [
+        5.5,
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "t": 80,
+      "rot": {
+       "body": [
+        4,
+        0,
+        0
+       ],
+       "chest": [
+        4,
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "animation",
+   "id": "NS:ID_raise_sword",
+   "doc": {
+    "length": 60,
+    "loop": false,
+    "blend": 8,
+    "keys": [
+     {
+      "t": 0,
+      "rot": {
+       "body": [
+        4,
+        0,
+        0
+       ],
+       "chest": [
+        4,
+        0,
+        0
+       ],
+       "right_arm": [
+        -50,
+        0,
+        0
+       ],
+       "right_forearm": [
+        -20,
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "t": 16,
+      "rot": {
+       "body": [
+        0,
+        0,
+        0
+       ],
+       "chest": [
+        -4,
+        -8,
+        0
+       ],
+       "right_arm": [
+        -75,
+        -10,
+        8
+       ],
+       "right_forearm": [
+        -55,
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "t": 40,
+      "rot": {
+       "body": [
+        0,
+        0,
+        0
+       ],
+       "chest": [
+        -4,
+        -10,
+        0
+       ],
+       "right_arm": [
+        -80,
+        -12,
+        8
+       ],
+       "right_forearm": [
+        -62,
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "t": 60,
+      "rot": {
+       "body": [
+        0,
+        0,
+        0
+       ],
+       "chest": [
+        -4,
+        -10,
+        0
+       ],
+       "right_arm": [
+        -78,
+        -12,
+        8
+       ],
+       "right_forearm": [
+        -60,
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "animation",
+   "id": "NS:ID_wary",
+   "doc": {
+    "length": 40,
+    "loop": true,
+    "blend": 8,
+    "keys": [
+     {
+      "t": 0,
+      "rot": {
+       "body": [
+        -2,
+        4,
+        0
+       ],
+       "chest": [
+        0,
+        8,
+        0
+       ]
+      }
+     },
+     {
+      "t": 40,
+      "rot": {
+       "body": [
+        -2,
+        4,
+        0
+       ],
+       "chest": [
+        0,
+        8,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "scene",
+   "id": "NS:ID",
+   "doc": {
+    "duration": 330,
+    "letterbox": 0.1,
+    "props": [
+     {
+      "id": "sword",
+      "item": "minecraft:iron_sword"
+     },
+     {
+      "id": "candles",
+      "block": "minecraft:candle[candles=3,lit=true]"
+     }
+    ],
+    "tracks": [
+     {
+      "type": "camera",
+      "keys": [
+       {
+        "t": 0,
+        "shot": "the table",
+        "pos": [
+         3.9,
+         2.3,
+         -2.6
+        ],
+        "target": [
+         0.6,
+         1.1,
+         0
+        ],
+        "fov": 50,
+        "smooth": true,
+        "sway": 0.4
+       },
+       {
+        "t": 70,
+        "pos": [
+         3.5,
+         2.1,
+         -2.1
+        ],
+        "target": [
+         0.6,
+         1.1,
+         0
+        ],
+        "fov": 48,
+        "smooth": true,
+        "sway": 0.4
+       },
+       {
+        "t": 71,
+        "shot": "my hand",
+        "target": "player",
+        "perspective": "first",
+        "fov": 96,
+        "cut": true,
+        "sway": 0.15
+       },
+       {
+        "t": 170,
+        "shot": "it is mine",
+        "target": "player",
+        "perspective": "first",
+        "fov": 96,
+        "sway": 0.15
+       },
+       {
+        "t": 188,
+        "pos": [
+         3.2,
+         1.7,
+         -2.0
+        ],
+        "target": [
+         0.3,
+         1.3,
+         0
+        ],
+        "fov": 50,
+        "cut": true,
+        "smooth": true,
+        "sway": 0.4
+       },
+       {
+        "t": 250,
+        "pos": [
+         2.9,
+         1.75,
+         -1.7
+        ],
+        "target": [
+         0.3,
+         1.3,
+         0
+        ],
+        "fov": 48,
+        "smooth": true,
+        "sway": 0.4
+       },
+       {
+        "t": 260,
+        "shot": "not today",
+        "target": "player",
+        "perspective": "first",
+        "fov": 96,
+        "cut": true,
+        "sway": 0.15
+       },
+       {
+        "t": 300,
+        "pos": [
+         3.6,
+         2.0,
+         -1.9
+        ],
+        "target": [
+         0.4,
+         1.1,
+         0
+        ],
+        "fov": 50,
+        "cut": true,
+        "smooth": true,
+        "sway": 0.4
+       },
+       {
+        "t": 330,
+        "pos": [
+         3.2,
+         1.8,
+         -1.5
+        ],
+        "target": [
+         0.5,
+         1.1,
+         0
+        ],
+        "fov": 46,
+        "smooth": true,
+        "sway": 0.4
+       }
+      ]
+     },
+     {
+      "type": "actor",
+      "target": "player",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         0.2,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "lookAt": [
+         0.95,
+         0.95,
+         0.1
+        ]
+       },
+       {
+        "t": 180,
+        "pos": [
+         0.2,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "lookAt": [
+         0.95,
+         0.95,
+         0.1
+        ]
+       },
+       {
+        "t": 200,
+        "pos": [
+         0.2,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "lookAt": [
+         1.4,
+         1.5,
+         0.3
+        ]
+       },
+       {
+        "t": 259,
+        "pos": [
+         0.2,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "lookAt": [
+         1.4,
+         1.5,
+         0.3
+        ]
+       },
+       {
+        "t": 260,
+        "pos": [
+         0.2,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "lookAt": [
+         0.95,
+         0.95,
+         0.1
+        ]
+       },
+       {
+        "t": 278,
+        "pos": [
+         0.2,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "lookAt": [
+         1.4,
+         1.3,
+         -0.5
+        ]
+       },
+       {
+        "t": 330,
+        "pos": [
+         -0.8,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "lookAt": [
+         1.4,
+         1.3,
+         -0.5
+        ]
+       }
+      ]
+     },
+     {
+      "type": "anim",
+      "target": "player",
+      "keys": [
+       {
+        "t": 0,
+        "anim": "NS:ID_lean_table",
+        "loop": true
+       },
+       {
+        "t": 176,
+        "anim": "NS:ID_raise_sword",
+        "blend": 12
+       },
+       {
+        "t": 260,
+        "anim": "NS:ID_lean_table",
+        "loop": true,
+        "blend": 0
+       },
+       {
+        "t": 272,
+        "anim": "mce:none",
+        "blend": 14
+       }
+      ]
+     },
+     {
+      "type": "prop",
+      "target": "sword",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         0.92,
+         1.03,
+         -0.08
+        ],
+        "rot": [
+         -90,
+         130,
+         0
+        ],
+        "scale": 0.75
+       },
+       {
+        "t": 168,
+        "pos": [
+         0.92,
+         1.03,
+         -0.08
+        ],
+        "rot": [
+         -90,
+         130,
+         0
+        ],
+        "scale": 0.75
+       },
+       {
+        "t": 176,
+        "pos": [
+         0.8,
+         1.3,
+         0.1
+        ],
+        "rot": [
+         -60,
+         120,
+         0
+        ],
+        "scale": 0.85
+       },
+       {
+        "t": 184,
+        "on": "player",
+        "at": "right_hand"
+       },
+       {
+        "t": 259,
+        "on": "player",
+        "at": "right_hand"
+       },
+       {
+        "t": 260,
+        "pos": [
+         0.92,
+         1.03,
+         -0.08
+        ],
+        "rot": [
+         -90,
+         130,
+         0
+        ],
+        "scale": 0.75
+       }
+      ]
+     },
+     {
+      "type": "prop",
+      "target": "candles",
+      "keys": [
+       {
+        "t": 0,
+        "block": [
+         2,
+         0,
+         -1
+        ],
+        "pos": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "type": "subtitle",
+      "keys": [
+       {
+        "t": 12,
+        "text": "@lies",
+        "ticks": 56
+       },
+       {
+        "t": 190,
+        "text": "@heavy",
+        "ticks": 60
+       },
+       {
+        "t": 272,
+        "text": "@leave",
+        "ticks": 52
+       }
+      ]
+     },
+     {
+      "type": "audio",
+      "keys": [
+       {
+        "t": 176,
+        "sound": "minecraft:item.armor.equip_iron",
+        "volume": 0.8
+       }
+      ]
+     },
+     {
+      "type": "event",
+      "keys": [
+       {
+        "t": 0,
+        "action": "fade",
+        "hold": 6,
+        "out": 24
+       },
+       {
+        "t": 0,
+        "action": "hold",
+        "actor": "player",
+        "item": "minecraft:air"
+       },
+       {
+        "t": 0,
+        "action": "touch",
+        "actor": "player",
+        "hand": "left",
+        "pos": [
+         0.62,
+         1.04,
+         -0.36
+        ],
+        "ticks": 174,
+        "blend": 2
+       },
+       {
+        "t": 0,
+        "action": "touch",
+        "actor": "player",
+        "hand": "right",
+        "pos": [
+         0.56,
+         1.04,
+         0.5
+        ],
+        "ticks": 162,
+        "blend": 10
+       },
+       {
+        "t": 120,
+        "action": "control",
+        "cursor": true,
+        "text": "@choice",
+        "keys": [
+         {
+          "key": "1",
+          "text": "@take",
+          "spot": [
+           1.2,
+           1.1,
+           -0.6
+          ],
+          "then": {
+           "go": "take"
+          },
+          "hover": [
+           {
+            "who": "player",
+            "hand": "right",
+            "to": "sword",
+            "offset": [
+             -0.28,
+             0.03,
+             0.08
+            ],
+            "power": 1
+           },
+           {
+            "who": "player",
+            "anim": "NS:ID_eager"
+           },
+           {
+            "who": "sword",
+            "move": [
+             0,
+             0,
+             0.01
+            ],
+            "rot": [
+             0,
+             2,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "key": "2",
+          "text": "@no",
+          "spot": [
+           1.0,
+           1.05,
+           0.75
+          ],
+          "then": {
+           "go": "leave"
+          },
+          "hover": [
+           {
+            "who": "player",
+            "hand": "right",
+            "pos": [
+             0.4,
+             1.1,
+             0.72
+            ]
+           },
+           {
+            "who": "player",
+            "anim": "NS:ID_wary"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": 152,
+        "action": "checkpoint",
+        "name": "take"
+       },
+       {
+        "t": 152,
+        "action": "touch",
+        "actor": "player",
+        "hand": "right",
+        "to": "sword",
+        "offset": [
+         -0.28,
+         0.03,
+         0.08
+        ],
+        "ticks": 28,
+        "blend": 9
+       },
+       {
+        "t": 186,
+        "action": "shake",
+        "power": 0.15,
+        "ticks": 10
+       },
+       {
+        "t": 240,
+        "action": "fade",
+        "in": 12,
+        "hold": 6
+       },
+       {
+        "t": 257,
+        "action": "jump",
+        "to": "end"
+       },
+       {
+        "t": 260,
+        "action": "checkpoint",
+        "name": "leave"
+       },
+       {
+        "t": 260,
+        "action": "touch",
+        "actor": "player",
+        "hand": "right",
+        "pos": [
+         0.46,
+         1.06,
+         0.55
+        ],
+        "ticks": 16,
+        "blend": 6
+       },
+       {
+        "t": 312,
+        "action": "fade",
+        "in": 12,
+        "hold": 8
+       },
+       {
+        "t": 329,
+        "action": "checkpoint",
+        "name": "end"
+       }
+      ]
+     },
+     {
+      "type": "world",
+      "keys": [
+       {
+        "t": 0,
+        "action": "block",
+        "pos": [
+         1,
+         0,
+         -1
+        ],
+        "block": "minecraft:spruce_slab[type=top]"
+       },
+       {
+        "t": 0,
+        "action": "block",
+        "pos": [
+         1,
+         0,
+         0
+        ],
+        "block": "minecraft:spruce_slab[type=top]"
+       },
+       {
+        "t": 0,
+        "action": "block",
+        "pos": [
+         1,
+         0,
+         1
+        ],
+        "block": "minecraft:spruce_slab[type=top]"
+       },
+       {
+        "t": 0,
+        "action": "block",
+        "pos": [
+         2,
+         1,
+         1
+        ],
+        "block": "minecraft:lantern"
+       },
+       {
+        "t": 0,
+        "action": "block",
+        "pos": [
+         2,
+         0,
+         -1
+        ],
+        "block": "minecraft:barrel[facing=up]"
+       },
+       {
+        "t": 0,
+        "action": "block",
+        "pos": [
+         2,
+         0,
+         0
+        ],
+        "block": "minecraft:cobblestone"
+       },
+       {
+        "t": 0,
+        "action": "block",
+        "pos": [
+         2,
+         0,
+         1
+        ],
+        "block": "minecraft:cobblestone"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

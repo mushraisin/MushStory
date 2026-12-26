@@ -1,0 +1,436 @@
+{
+ "schemaVersion": 1,
+ "entry": "n01",
+ "settings": {
+  "presentation": "hud",
+  "autoAdvance": true,
+  "far": 10,
+  "calls": [
+   "mce.story.gallery.mission.c1",
+   "mce.story.gallery.mission.c2"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "n01",
+   "type": "act",
+   "acts": [
+    {
+     "act": "use",
+     "who": "gallery:kai",
+     "pos": [
+      5,
+      0.5,
+      2
+     ],
+     "anchor": "mission",
+     "how": "sit",
+     "anim": "mce:sharpen",
+     "item": "minecraft:iron_sword",
+     "meanwhile": true
+    },
+    {
+     "act": "pose",
+     "who": "gallery:zuri",
+     "anim": "mce:cross_arms",
+     "meanwhile": true
+    },
+    {
+     "act": "go",
+     "who": "gallery:noor",
+     "pos": [
+      8.9,
+      0,
+      -2.75
+     ],
+     "anchor": "mission",
+     "meanwhile": true
+    }
+   ],
+   "next": "n02"
+  },
+  {
+   "id": "n02",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.mission.l01",
+   "to": "player",
+   "acts": [
+    {
+     "at": 2,
+     "act": "wait",
+     "seconds": 0.8
+    },
+    {
+     "at": 2,
+     "act": "face",
+     "mood": "sly"
+    }
+   ],
+   "next": "n03"
+  },
+  {
+   "id": "n03",
+   "type": "line",
+   "speaker": "gallery:kai",
+   "text": "mce.story.gallery.mission.l02",
+   "to": "gallery:zuri",
+   "acts": [
+    {
+     "at": 3,
+     "act": "look",
+     "who": "gallery:kai",
+     "to": "down",
+     "head": true
+    }
+   ],
+   "next": "n04"
+  },
+  {
+   "id": "n04",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.mission.l03",
+   "to": "gallery:kai",
+   "acts": [
+    {
+     "act": "move",
+     "who": "gallery:zuri",
+     "anim": "mce:talk_off"
+    },
+    {
+     "at": 1,
+     "act": "wait",
+     "seconds": 0.6
+    },
+    {
+     "at": 5,
+     "act": "move",
+     "who": "gallery:kai",
+     "anim": "mce:sigh"
+    }
+   ],
+   "next": "n05"
+  },
+  {
+   "id": "n05",
+   "type": "line",
+   "speaker": "gallery:noor",
+   "text": "mce.story.gallery.mission.l04",
+   "acts": [
+    {
+     "act": "look",
+     "who": "gallery:noor",
+     "pos": [
+      8.9,
+      0.5,
+      -3.6
+     ],
+     "anchor": "mission"
+    },
+    {
+     "act": "pose",
+     "who": "gallery:noor",
+     "anim": "mce:lean_table"
+    },
+    {
+     "at": 1,
+     "act": "look",
+     "to": "player",
+     "head": true
+    }
+   ],
+   "next": "n06"
+  },
+  {
+   "id": "n06",
+   "type": "act",
+   "acts": [
+    {
+     "act": "go",
+     "who": "gallery:kai",
+     "pos": [
+      11,
+      0,
+      -3.4
+     ],
+     "anchor": "mission",
+     "speed": 0.7,
+     "meanwhile": true
+    },
+    {
+     "act": "hold",
+     "who": "gallery:kai",
+     "meanwhile": true
+    },
+    {
+     "act": "go",
+     "who": "gallery:zuri",
+     "pos": [
+      6.8,
+      0,
+      -3.2
+     ],
+     "anchor": "mission",
+     "speed": 0.7
+    },
+    {
+     "act": "look",
+     "who": "gallery:zuri",
+     "to": "gallery:noor",
+     "meanwhile": true
+    },
+    {
+     "act": "look",
+     "who": "gallery:kai",
+     "to": "gallery:noor",
+     "meanwhile": true
+    }
+   ],
+   "next": "n07"
+  },
+  {
+   "id": "n07",
+   "type": "line",
+   "speaker": "gallery:noor",
+   "text": "mce.story.gallery.mission.l05",
+   "to": "player",
+   "acts": [
+    {
+     "act": "look",
+     "to": "down",
+     "head": true
+    },
+    {
+     "at": 2,
+     "act": "look",
+     "to": "player",
+     "head": true
+    },
+    {
+     "at": 8,
+     "act": "wait",
+     "seconds": 1.1
+    }
+   ],
+   "next": "n08"
+  },
+  {
+   "id": "n08",
+   "type": "line",
+   "speaker": "gallery:kai",
+   "text": "mce.story.gallery.mission.l06",
+   "to": "gallery:noor",
+   "acts": [
+    {
+     "act": "pose",
+     "anim": "mce:chin_hand"
+    }
+   ],
+   "next": "n09"
+  },
+  {
+   "id": "n09",
+   "type": "line",
+   "speaker": "gallery:noor",
+   "text": "mce.story.gallery.mission.l07",
+   "to": "gallery:kai",
+   "acts": [
+    {
+     "at": 2,
+     "act": "look",
+     "to": "gallery:kai",
+     "head": true
+    },
+    {
+     "at": 2,
+     "act": "look",
+     "who": "gallery:zuri",
+     "to": "gallery:kai"
+    }
+   ],
+   "next": "n10"
+  },
+  {
+   "id": "n10",
+   "type": "line",
+   "speaker": "gallery:kai",
+   "text": "mce.story.gallery.mission.l08",
+   "to": "player",
+   "acts": [
+    {
+     "act": "pose",
+     "anim": "mce:hand_neck"
+    },
+    {
+     "act": "look",
+     "to": "away"
+    },
+    {
+     "at": 1,
+     "act": "wait",
+     "seconds": 1.2
+    },
+    {
+     "at": 1,
+     "act": "look",
+     "to": "player"
+    }
+   ],
+   "next": "n11"
+  },
+  {
+   "id": "n11",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.mission.l09",
+   "to": "player",
+   "acts": [
+    {
+     "act": "look",
+     "to": "player"
+    },
+    {
+     "at": 3,
+     "act": "move",
+     "anim": "mce:talk_back"
+    }
+   ],
+   "next": "n12"
+  },
+  {
+   "id": "n12",
+   "type": "until",
+   "when": {
+    "fn": "has_item",
+    "item": "minecraft:lantern"
+   },
+   "npc": "gallery:zuri",
+   "every": 9,
+   "says": [
+    "mce.story.gallery.mission.r1",
+    "mce.story.gallery.mission.r2"
+   ],
+   "next": "n13"
+  },
+  {
+   "id": "n13",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.mission.l10",
+   "to": "player",
+   "acts": [
+    {
+     "act": "go",
+     "to": "player"
+    },
+    {
+     "at": 1,
+     "act": "give",
+     "to": "player",
+     "item": "minecraft:bread"
+    }
+   ],
+   "next": "n14"
+  },
+  {
+   "id": "n14",
+   "type": "line",
+   "speaker": "gallery:noor",
+   "text": "mce.story.gallery.mission.l11",
+   "acts": [
+    {
+     "act": "pose"
+    },
+    {
+     "act": "look",
+     "to": "gallery:kai"
+    },
+    {
+     "at": 2,
+     "act": "wait",
+     "seconds": 0.4
+    }
+   ],
+   "next": "n15"
+  },
+  {
+   "id": "n15",
+   "type": "act",
+   "acts": [
+    {
+     "act": "use",
+     "who": "gallery:kai",
+     "pos": [
+      5,
+      0.5,
+      0
+     ],
+     "anchor": "mission",
+     "how": "out"
+    },
+    {
+     "act": "go",
+     "who": "gallery:noor",
+     "pos": [
+      19,
+      0,
+      0
+     ],
+     "anchor": "mission",
+     "speed": 0.6,
+     "meanwhile": true
+    },
+    {
+     "act": "follow",
+     "who": "gallery:kai",
+     "to": "player"
+    },
+    {
+     "act": "follow",
+     "who": "gallery:zuri",
+     "to": "gallery:noor"
+    }
+   ],
+   "next": "n16"
+  },
+  {
+   "id": "n16",
+   "type": "line",
+   "speaker": "gallery:kai",
+   "text": "mce.story.gallery.mission.l12",
+   "to": "player",
+   "next": "n17"
+  },
+  {
+   "id": "n17",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.mission.l13",
+   "to": "gallery:noor",
+   "next": "n18"
+  },
+  {
+   "id": "n18",
+   "type": "line",
+   "speaker": "gallery:noor",
+   "text": "mce.story.gallery.mission.l14",
+   "to": "gallery:zuri",
+   "acts": [
+    {
+     "act": "move",
+     "anim": "mce:glance_back"
+    },
+    {
+     "act": "wait",
+     "seconds": 0.9
+    }
+   ],
+   "next": "n19"
+  },
+  {
+   "id": "n19",
+   "type": "end"
+  }
+ ]
+}

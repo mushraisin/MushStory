@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "entry": "start",
+  "participants": ["bell:danko"],
+  "nodes": [
+    {"id": "start", "type": "start", "next": "where"},
+    {
+      "id": "where",
+      "type": "branch",
+      "cases": [
+        {"if": {"var": "bell:ending", "op": "==", "value": "ring"}, "next": "after_ring"},
+        {"if": {"fn": "flag", "id": "bell:heard_danko"}, "next": "after"}
+      ],
+      "else": "hello"
+    },
+    {
+      "id": "hello",
+      "type": "line",
+      "speaker": "bell:danko",
+      "text": "mce.story.bell.danko.hello", "anim": "mce:suspicious",
+      "next": "ask"
+    },
+    {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+        {"text": "mce.story.bell.danko.ask.why", "next": "name"},
+        {"text": "mce.story.bell.danko.ask.give", "next": "angry", "once": true}
+      ]
+    },
+    {
+      "id": "angry",
+      "type": "line",
+      "speaker": "bell:danko",
+      "text": "mce.story.bell.danko.angry", "anim": "mce:angry",
+      "next": "ask"
+    },
+    {
+      "id": "name",
+      "type": "line",
+      "speaker": "bell:danko",
+      "text": "mce.story.bell.danko.name", "anim": "mce:talk",
+      "introduce": true,
+      "next": "story"
+    },
+    {
+      "id": "story",
+      "type": "line",
+      "speaker": "bell:danko",
+      "text": "mce.story.bell.danko.story", "anim": "mce:cry",
+      "next": "choose"
+    },
+    {
+      "id": "choose",
+      "type": "choice",
+      "options": [
+        {
+          "text": "mce.story.bell.danko.choose.letter",
+          "next": "gives",
+          "require": {"fn": "has_note", "note": "bell:letter"}
+        },
+        {"text": "mce.story.bell.danko.choose.give", "next": "gives"},
+        {"text": "mce.story.bell.danko.choose.keep", "next": "keeps"}
+      ]
+    },
+    {
+      "id": "gives",
+      "type": "line",
+      "speaker": "bell:danko",
+      "text": "mce.story.bell.danko.gives", "anim": "mce:give",
+      "next": "item"
+    },
+    {"id": "item", "type": "give", "item": "minecraft:iron_ingot", "count": 1, "next": "heard"},
+    {
+      "id": "keeps",
+      "type": "line",
+      "speaker": "bell:danko",
+      "text": "mce.story.bell.danko.keeps", "anim": "mce:shake_head",
+      "next": "heard"
+    },
+    {"id": "heard", "type": "set", "var": "bell:heard_danko", "value": true, "next": "end"},
+    {
+      "id": "after",
+      "type": "line",
+      "speaker": "bell:danko",
+      "text": "mce.story.bell.danko.after", "anim": "mce:nod",
+      "next": "end"
+    },
+    {
+      "id": "after_ring",
+      "type": "line",
+      "speaker": "bell:danko",
+      "text": "mce.story.bell.danko.after_ring", "anim": "mce:surprised",
+      "next": "end"
+    },
+    {"id": "end", "type": "end"}
+  ]
+}

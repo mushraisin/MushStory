@@ -1,0 +1,54 @@
+# A map in the editor and its places on the map itself (D106)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 13500
+cmd tp @s 200 120 200 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type map_table.json
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot e1_form
+click 583 60
+wait 10
+shot e2_part
+button mce.editor.map.edit
+wait 90
+shot e3_map
+click 330 250
+wait 5
+type Млин
+wait 3
+shot e4_made
+down 330 247
+mouse 420 160
+drag 330 247 420 160
+wait 5
+shot e5_moved
+button mce.editor.map.wider
+wait 60
+shot e6_wider
+key ctrl+z
+wait 5
+key escape
+wait 10
+shot e7_back
+quit

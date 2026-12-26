@@ -1,0 +1,28 @@
+# The map on paper and as lines of light (D106)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 3000
+cmd difficulty peaceful
+cmd weather clear
+cmd tp @s 200 120 200 -90 0
+settle
+cmd mce dialogue start gallery:map_paper
+wait 100
+press key.mce.map
+wait 60
+shot b1_paper
+scroll 200 200 4
+wait 10
+shot b2_near
+key escape
+wait 5
+cmd mce dialogue start gallery:map_night
+wait 20
+press key.mce.map
+wait 60
+shot b3_night
+scroll 200 200 4
+wait 10
+shot b4_near
+quit

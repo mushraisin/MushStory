@@ -1,0 +1,37 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "music",
+     "sound": "gallery:mce/sounds/theme.ogg",
+     "volume": 0.5,
+     "fade": 20
+    }
+   ],
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.line.heard_1",
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.line.heard_2",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+# The block beside the figure in the animation editor (D164)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 120 0 0 5
+wait 30
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.animation
+wait 5
+click 40 343
+wait 3
+type demo:selftest_move
+key enter
+wait 5
+shot r1_none
+click 160 225
+wait 3
+shot r2_list
+type ззаду
+key enter
+wait 4
+shot r3_back
+key 3
+wait 4
+shot r4_side
+click 160 225
+wait 3
+type зверху
+key enter
+wait 4
+shot r5_table
+note pull the block away and make it lower
+drag 344 162 364 162
+wait 3
+shot r6_away
+drag 364 124 364 140
+wait 3
+shot r7_low
+click 160 225
+wait 3
+shot r8_itself
+type з пози
+key enter
+wait 4
+shot r9_back
+key 1
+wait 3
+shot r10_front

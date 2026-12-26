@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "duration": 220,
+  "anchor": "bell_square",
+  "letterbox": 0.12,
+  "tracks": [
+    {
+      "type": "camera",
+      "keys": [
+        {"t": 0, "pos": [-12, 9, 12], "target": "anchor:bell_tower", "ease": "easeInOut"},
+        {"t": 110, "pos": [0, 4, -4], "target": "anchor:bell_tower", "hold": 20},
+        {"t": 140, "pos": [-3, 2.2, -5], "target": "anchor:bell_orest", "cut": true, "fov": 50},
+        {"t": 220, "pos": [-1, 1.8, -4], "target": "anchor:bell_orest", "fov": 45}
+      ]
+    },
+    {
+      "type": "subtitle",
+      "keys": [
+        {"t": 20, "text": "mce.story.bell.intro.1", "ticks": 70},
+        {"t": 110, "text": "mce.story.bell.intro.2", "ticks": 50}
+      ]
+    },
+    {
+      "type": "audio",
+      "keys": [{"t": 0, "sound": "minecraft:ambient.cave", "category": "ambient", "volume": 0.3}]
+    },
+    {
+      "type": "event",
+      "keys": [{"t": 0, "action": "fade", "color": "#000000", "in": 0, "hold": 10, "out": 25},
+        {
+          "t": 165,
+          "action": "do",
+          "do": [{"type": "title", "text": "mce.story.bell.title", "sub": "mce.story.bell.chapter"}]
+        }
+      ]
+    }
+  ]
+}

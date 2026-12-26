@@ -1,0 +1,30 @@
+# Food does not heal, time does (D100)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration true
+cmd time set 6000
+cmd kill @e[type=!player,type=!item]
+settle
+cmd clear @s
+cmd gamerule mceWounds false
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 10
+cmd effect give @s minecraft:saturation 1 20
+settle
+wait 30
+cmd data get entity @s Health
+cmd damage @s 6 minecraft:generic
+wait 10
+cmd data get entity @s Health
+wait 110
+note vanilla would have healed by now; here nothing yet
+cmd data get entity @s Health
+wait 520
+note after ten quiet seconds it begins, faster at rest
+cmd data get entity @s Health
+shot a2_mends
+cmd gamerule mceWounds true
+quit

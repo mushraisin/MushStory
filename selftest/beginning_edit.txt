@@ -1,0 +1,35 @@
+# What the author sees of a story that begins by itself: the event, the map of the story, the person
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 200 121 120 -90 5
+settle
+press key.mce.editor
+wait 12
+button mce.recipe.beginning.title
+wait 5
+button mce.editor.home.make
+wait 110
+press key.mce.editor
+wait 15
+shot e0_home
+click 60 52
+wait 20
+shot e1_first
+key escape
+wait 10
+button mce.editor.home.map
+wait 25
+shot e2_map
+key escape
+wait 10
+button mce.editor.home.new.trigger
+wait 5
+shot e3_when
+click 400 100
+wait 5
+button mce.editor.home.make
+wait 25
+shot e4_event
+quit

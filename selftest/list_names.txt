@@ -1,0 +1,19 @@
+# Movements stand in the list with their names, things of this world first
+size 1280 720
+cmd gamemode creative
+quiet
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.animation
+wait 5
+shot l1_moves
+key ctrl+f
+type маха
+wait 5
+shot l2_found
+button mce.editor.kind.effect
+wait 4
+shot l3_elsewhere
+quit

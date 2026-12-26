@@ -1,0 +1,153 @@
+{
+ "icon": "PEAK",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/efe.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "begin",
+    "nodes": [
+     {
+      "id": "begin",
+      "type": "do",
+      "next": "ask",
+      "do": [
+       {
+        "type": "growth"
+       },
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         4,
+         0,
+         -3
+        ],
+        "block": "mce:still_bowl"
+       }
+      ]
+     },
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "what"
+     },
+     {
+      "id": "what",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@run",
+        "next": "run"
+       },
+       {
+        "text": "@help",
+        "next": "help"
+       },
+       {
+        "text": "@late",
+        "next": "late"
+       }
+      ]
+     },
+     {
+      "id": "run",
+      "type": "do",
+      "next": "more",
+      "do": [
+       {
+        "type": "moment",
+        "text": "@m_run",
+        "kind": "courage",
+        "picture": "mce:mce/pictures/comic_3.png"
+       }
+      ]
+     },
+     {
+      "id": "help",
+      "type": "do",
+      "next": "more",
+      "do": [
+       {
+        "type": "moment",
+        "text": "@m_help",
+        "kind": "kindness",
+        "picture": "mce:mce/pictures/comic_2.png"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "type": "do",
+      "next": "more",
+      "do": [
+       {
+        "type": "moment",
+        "text": "@m_late",
+        "kind": "loss",
+        "picture": "mce:mce/pictures/comic_1.png"
+       }
+      ]
+     },
+     {
+      "id": "more",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@more",
+      "next": "again"
+     },
+     {
+      "id": "again",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@yes",
+        "next": "ask"
+       },
+       {
+        "text": "@no",
+        "next": "open"
+       }
+      ]
+     },
+     {
+      "id": "open",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "growth_open"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{"schemaVersion": 1, "length": 14, "loop": true,
+  "keys": [
+    {"t": 0, "ease": "smooth", "rot": {"root": [0, 6, 0], "body": [12, 0, 2], "chest": [7.9, 0.77, 0.52], "head": [7.5, -10, -2.3], "right_arm": [-42.5, -30.3, 24.2], "right_forearm": [-71.2, 0, 0], "left_arm": [-41.3, 31.6, -24], "left_forearm": [-67.6, 0, 0], "right_leg": [-37.8, 16, 6.7], "right_shin": [93.7, 0, 0], "left_leg": [-53.7, -6, -4.1], "left_shin": [75.1, 0, 0]}, "pos": {"root": [0, -2.3, -0.2], "right_arm": [0, 0, 0], "left_arm": [0, 0, 0]}, "face": {"lids": [0.4, 0.4, 0], "brows": [-0.4, -0.4, 0.7], "mouth": [0.2, -0.5, 0.5]}},
+    {"t": 2, "ease": "smooth", "rot": {"head": [4.6, -7, -1.48], "right_arm": [-36.5, -32.8, 24], "right_forearm": [-77.5, 0, 0], "left_arm": [-36, 33.2, -23.8], "left_forearm": [-76.4, 0, 0]}},
+    {"t": 4, "ease": "smooth", "rot": {"chest": [13.4, 4.1, -0.04], "head": [1.83, -7.5, 0.43], "right_forearm": [-89, 0, 0], "left_arm": [-25.7, 37.3, -23.4]}},
+    {"t": 5, "ease": "smooth", "rot": {"right_arm": [-18.1, -42.1, 22.2], "left_forearm": [-100.5, 0, 0]}},
+    {"t": 6, "ease": "smooth", "rot": {"head": [-2.1, -5.9, 2.4]}, "pos": {"right_arm": [0, 0.17, 0], "left_arm": [0, 0.17, 0]}},
+    {"t": 7, "ease": "smooth", "rot": {"body": [20.3, 0, -2], "chest": [16.9, -0.72, -0.41], "right_arm": [-12.8, -45.2, 21.2], "right_forearm": [-97, 0, 0], "left_arm": [-17.6, 42.1, -22.9], "left_forearm": [-106.9, 0, 0], "right_leg": [-49.7, 16, 4.2], "right_shin": [101.8, 0, 0], "left_leg": [-58.2, -6, -3.6], "left_shin": [71.2, 0, 0]}, "pos": {"root": [0, -2.9, -1.4]}},
+    {"t": 9, "ease": "smooth", "rot": {"right_arm": [-18.3, -42, 22.3], "left_forearm": [-100.9, 0, 0]}},
+    {"t": 10, "ease": "smooth", "rot": {"chest": [13.1, -4.2, 0.06], "head": [1.54, -9, 0.83], "right_forearm": [-89.6, 0, 0], "left_arm": [-25.9, 37.1, -23.4]}},
+    {"t": 12, "ease": "smooth", "rot": {"head": [4.9, -9.1, -1.78], "right_arm": [-36.6, -32.7, 24], "left_arm": [-36.1, 33.1, -23.8]}},
+    {"t": 14, "ease": "smooth", "rot": {"body": [12, 0, 2], "chest": [7.9, 0.77, 0.52], "head": [7.5, -10, -2.3], "right_arm": [-42.5, -30.3, 24.2], "right_forearm": [-71.2, 0, 0], "left_arm": [-41.3, 31.6, -24], "left_forearm": [-67.6, 0, 0], "right_leg": [-37.8, 16, 6.7], "right_shin": [93.7, 0, 0], "left_leg": [-53.7, -6, -4.1], "left_shin": [75.1, 0, 0]}, "pos": {"root": [0, -2.3, -0.2], "right_arm": [0, 0, 0], "left_arm": [0, 0, 0]}} ] }

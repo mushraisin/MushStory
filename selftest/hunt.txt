@@ -1,0 +1,65 @@
+# Somebody looks for the player: hears, follows, looks into a wardrobe (D110)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd difficulty peaceful
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd fill 1794 99 394 1808 104 408 minecraft:spruce_planks hollow
+cmd fill 1795 99 395 1807 99 407 minecraft:dark_oak_planks
+cmd setblock 1800 103 400 minecraft:lantern[hanging=true]
+cmd setblock 1806 100 400 mce:dark_oak_wardrobe[facing=west,half=lower]
+cmd setblock 1806 101 400 mce:dark_oak_wardrobe[facing=west,half=upper]
+cmd setblock 1801 100 406 minecraft:red_bed[facing=south,part=foot]
+cmd setblock 1801 100 407 minecraft:red_bed[facing=south,part=head]
+cmd setblock 1798 100 406 minecraft:barrel[facing=up]
+cmd mce reset gallery
+wait 5
+cmd kill @e[type=mce:npc]
+cmd clear @s
+cmd execute positioned 1797 100 397.5 rotated 90 0 run mce npc spawn gallery:noor
+cmd tp @s 1804.4 100 400.5 -90 0
+wait 20
+cmd mce dialogue start gallery:hunt
+wait 5
+press key.use
+wait 45
+shot a1_in
+wait 30
+cmd mce dialogue start gallery:hunt_noise
+hold space 150
+wait 40
+shot a2_comes
+wait 30
+shot a3_comes
+wait 30
+shot a4_looks
+wait 20
+shot a5_looks
+wait 60
+cmd mce dialogue start gallery:hunt_noise
+until found
+wait 2
+shot b1
+wait 5
+shot b2
+wait 8
+shot b3
+wait 8
+shot b4
+wait 6
+shot b5
+wait 14
+shot b6
+hold s 20
+wait 30
+shot c1
+wait 60
+shot c2
+quit

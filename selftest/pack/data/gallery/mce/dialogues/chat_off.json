@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "chat",
+          "id": "secret",
+          "on": false
+        },
+        {
+          "type": "chat",
+          "id": "trade",
+          "on": false
+        },
+        {
+          "type": "chat",
+          "id": "walk",
+          "on": false
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

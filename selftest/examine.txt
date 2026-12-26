@@ -1,0 +1,81 @@
+# A thing is turned on the table; paper and charcoal bring out what is on its sides (D66, D157)
+cmd gamemode creative
+cmd time set 6000
+cmd clear @s
+cmd tp @s 0 100 0 0 15
+wait 30
+cmd mce dialogue start gallery:examine_two
+wait 25
+shot e01_begin
+drag 100 150 137 129
+wait 30
+shot e02_sheet
+draw 420 40 330 130 340 130 470 40 500 40 330 200 330 220 550 40
+wait 2
+mouse 440 150
+wait 3
+shot e03_some
+draw 550 60 330 260 330 290 550 90 550 120 380 290 420 290 550 150 550 190 460 290
+wait 2
+shot e04_more
+draw 330 60 550 60 550 72 330 72 330 84 550 84 550 96 330 96 330 108 550 108 550 120 330 120 330 132 550 132 550 144 330 144
+draw 330 150 550 150 550 162 330 162 330 174 550 174 550 186 330 186 330 198 550 198 550 210 330 210 330 222 550 222
+wait 6
+shot e05_coming
+wait 25
+shot e06_front
+drag 100 150 362 150
+wait 40
+shot e07_back
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+wait 30
+shot e08_back_done
+drag 100 150 100 20
+wait 40
+shot e09_bottom
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+wait 30
+shot e09b_bottom_done
+frames begin
+wait 30
+frames end
+click 590 250
+wait 30
+shot e10_taken_back
+key escape
+wait 10
+hud on
+shot e11_given
+cmd mce dialogue start gallery:examine
+wait 25
+shot e12_chest
+drag 200 150 499 129
+wait 40
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+wait 30
+shot e13_chest_back
+key escape

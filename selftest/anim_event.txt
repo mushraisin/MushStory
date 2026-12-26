@@ -1,0 +1,73 @@
+# Sounds and effects of an animation, put there with the mouse (D62)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 4
+wait 5
+wait 15
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.animation
+wait 5
+click 40 343
+wait 3
+type gallery:cast
+key enter
+wait 8
+click 400 262
+wait 3
+click 14 327
+wait 4
+shot e01_offer
+type ефект
+key enter
+wait 6
+shot e02_added
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+wait 4
+shot e03_later
+drag 402 327 260 327
+wait 4
+shot e04_moved
+key ctrl+z
+wait 3
+shot e05_undone
+key space
+wait 18
+shot e06_playing
+key space
+key ctrl+s
+wait 20
+shot e07_saved
+key escape
+wait 3
+key escape
+wait 3
+key escape
+wait 5
+cmd time set 14500
+key f5
+key f5
+wait 5
+cmd mce anim play @s gallery:cast
+wait 30
+shot e08_world
+wait 6
+shot e09_world
+key f5

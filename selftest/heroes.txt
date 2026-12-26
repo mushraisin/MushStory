@@ -1,0 +1,77 @@
+# Several characters (D91): a moth leads from one to another, only where the story wants it
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode creative
+quiet
+cmd time set 14500
+cmd forceload add 600 500 620 520
+cmd forceload add 680 500 700 520
+cmd forceload add 760 500 780 520
+cmd tp @s 610 101 505 0 5
+settle
+cmd fill 600 96 500 620 98 520 minecraft:stone
+cmd fill 600 98 500 620 98 520 minecraft:dirt
+cmd fill 600 99 500 620 99 520 minecraft:grass_block
+cmd fill 600 100 500 620 108 520 minecraft:air
+cmd setblock 612 100 511 minecraft:campfire[facing=north]
+cmd setblock 609 100 508 minecraft:short_grass
+cmd setblock 611 100 509 minecraft:spruce_log[axis=x]
+cmd setblock 610 100 508 minecraft:spruce_log[axis=x]
+cmd setblock 612 100 509 minecraft:fern
+cmd fill 604 100 504 604 103 504 minecraft:spruce_log
+cmd fill 680 93 500 700 95 520 minecraft:stone
+cmd fill 680 96 500 700 96 520 minecraft:sand
+cmd fill 680 97 500 700 98 520 minecraft:water
+cmd fill 680 99 500 700 108 520 minecraft:air
+cmd fill 689 99 500 691 99 512 minecraft:spruce_planks
+cmd setblock 689 100 509 minecraft:barrel[facing=up]
+cmd setblock 691 100 511 minecraft:spruce_fence
+cmd setblock 691 100 510 minecraft:spruce_fence
+cmd setblock 691 101 511 minecraft:lantern
+cmd fill 760 96 500 780 112 520 minecraft:air
+cmd fill 767 96 507 773 111 513 minecraft:stone_bricks
+cmd fill 768 110 508 772 111 508 minecraft:mossy_stone_bricks
+cmd setblock 771 111 510 minecraft:cracked_stone_bricks
+cmd setblock 769 111 509 minecraft:mossy_stone_bricks
+cmd fill 768 112 508 772 112 508 minecraft:stone_bricks
+cmd setblock 769 113 508 minecraft:stone_bricks
+cmd setblock 771 113 508 minecraft:mossy_stone_bricks
+cmd setblock 771 112 509 minecraft:lantern
+cmd execute positioned 690.5 100 510.5 rotated 0 0 run mce anchor set pier
+cmd execute positioned 770.5 112 510.5 rotated 0 0 run mce anchor set tower
+cmd tp @s 610.5 100 509.5 0 8
+cmd gamemode survival
+settle
+hud on
+wait 20
+cmd mce dialogue start gallery:heroes
+wait 30
+shot h01_camp
+cmd mce dialogue start gallery:heroes_offer
+wait 6
+shot h02_moth
+wait 5
+shot h02_dark
+wait 16
+shot h03_me
+key right
+wait 3
+shot h04_flies
+wait 10
+shot h05_alex
+key right
+wait 12
+shot h06_kai
+key enter
+wait 14
+shot h07_near
+wait 40
+shot h08_behind
+wait 16
+shot h09_into
+wait 12
+shot h09_past
+wait 40
+shot h10_kai
+state
+quit

@@ -1,0 +1,5 @@
+{"schemaVersion": 1, "length": 120, "loop": true,
+  "keys": [
+    {"t": 0, "ease": "smooth", "face": {"lids": [-0.54, -0.54, 0], "brows": [0.77, 0.8, -0.2], "mouth": [0.34, -0.1, -0.19]}},
+    {"t": 60, "ease": "smooth", "face": {"brows": [0.83, 0.8, -0.2]}},
+    {"t": 120, "ease": "smooth", "face": {"brows": [0.77, 0.8, -0.2]}} ] }

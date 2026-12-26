@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "duration": 200,
+  "anchor": "bell_camp",
+  "letterbox": 0.12,
+  "tracks": [
+    {
+      "type": "camera",
+      "keys": [
+        {"t": 0, "pos": [-4, 1.8, -3], "target": "anchor:bell_camp", "ease": "easeInOut", "fov": 50},
+        {"t": 190, "pos": [-10, 2.4, -1], "target": "anchor:bell_camp", "fov": 50}
+      ]
+    },
+    {"type": "world", "keys": [{"t": 0, "action": "time", "time": 14500}]},
+    {
+      "type": "audio",
+      "keys": [{"t": 0, "sound": "minecraft:block.campfire.crackle", "category": "ambient", "volume": 1.0}]
+    },
+    {
+      "type": "subtitle",
+      "keys": [
+        {"t": 20, "text": "mce.story.bell.quiet.1", "ticks": 70},
+        {"t": 105, "text": "mce.story.bell.quiet.2", "ticks": 65}
+      ]
+    },
+    {
+      "type": "event",
+      "keys": [{"t": 175, "action": "fade", "color": "#000000", "in": 20, "hold": 10, "out": 10},
+        {"t": 196, "action": "do", "do": [{"type": "ending", "ending": "bell:silent"}]}
+      ]
+    }
+  ]
+}

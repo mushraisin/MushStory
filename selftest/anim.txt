@@ -1,0 +1,56 @@
+# Body animations: characters, the player, scenes through the player's eyes
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 8
+cmd item replace entity @s weapon.mainhand with minecraft:lantern
+cmd item replace entity @s armor.chest with minecraft:iron_chestplate
+wait 20
+note a row of characters, each with its own animation
+cmd execute positioned -6 120 7 run mce npc spawn demo:lyra
+cmd execute positioned -4 120 7 run mce npc spawn demo:lyra
+cmd execute positioned -2 120 7 run mce npc spawn demo:lyra
+cmd execute positioned 0 120 7 run mce npc spawn demo:lyra
+cmd execute positioned 2 120 7 run mce npc spawn demo:lyra
+cmd execute positioned 4 120 7 run mce npc spawn demo:lyra
+cmd execute positioned 6 120 7 run mce npc spawn demo:lyra
+wait 20
+cmd mce anim play @e[type=mce:npc,x=-6,y=120,z=7,distance=..0.9] mce:wave
+cmd mce anim play @e[type=mce:npc,x=-4,y=120,z=7,distance=..0.9] mce:sit
+cmd mce anim play @e[type=mce:npc,x=-2,y=120,z=7,distance=..0.9] mce:bow
+cmd mce anim play @e[type=mce:npc,x=0,y=120,z=7,distance=..0.9] mce:kneel
+cmd mce anim play @e[type=mce:npc,x=2,y=120,z=7,distance=..0.9] mce:think
+cmd mce anim play @e[type=mce:npc,x=4,y=120,z=7,distance=..0.9] mce:cross_arms
+cmd mce anim play @e[type=mce:npc,x=6,y=120,z=7,distance=..0.9] mce:lie
+wait 18
+shot a1_row
+cmd mce anim play @e[type=mce:npc,x=-6,y=120,z=7,distance=..0.9] mce:point
+cmd mce anim play @e[type=mce:npc,x=-4,y=120,z=7,distance=..0.9] mce:cheer
+cmd mce anim play @e[type=mce:npc,x=-2,y=120,z=7,distance=..0.9] mce:salute
+cmd mce anim play @e[type=mce:npc,x=0,y=120,z=7,distance=..0.9] mce:cry
+cmd mce anim play @e[type=mce:npc,x=2,y=120,z=7,distance=..0.9] mce:dance
+cmd mce anim play @e[type=mce:npc,x=4,y=120,z=7,distance=..0.9] mce:pick_up
+cmd mce anim play @e[type=mce:npc,x=6,y=120,z=7,distance=..0.9] mce:fall
+wait 18
+shot a2_row
+note the player: arms in first person, then the whole body from outside
+cmd mce anim play @s mce:look_hands
+wait 30
+shot a3_own_hands
+cmd mce anim play @s mce:wave
+key f5
+key f5
+wait 14
+shot a4_own_body
+key f5
+cmd mce anim stop @s
+cmd kill @e[type=mce:npc]
+wait 10
+quit

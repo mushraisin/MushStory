@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "examine",
+     "item": "minecraft:clock",
+     "text": "mce.story.gallery.line.chest",
+     "side": "back",
+     "secret": "mce.story.gallery.line.chest_secret",
+     "found": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 3
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

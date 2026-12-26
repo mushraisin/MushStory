@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "comic",
+          "panels": [
+            {
+              "size": "wide",
+              "words": [
+                {
+                  "text": "mce.story.gallery.comic.night",
+                  "kind": "box"
+                }
+              ],
+              "picture": "gallery:mce/pictures/night.png"
+            },
+            {
+              "words": [
+                {
+                  "text": "mce.story.gallery.comic.hear",
+                  "at": [
+                    0.45,
+                    0.18
+                  ],
+                  "to": [
+                    0.5,
+                    0.42
+                  ]
+                }
+              ],
+              "picture": "gallery:mce/pictures/night_2.png"
+            },
+            {
+              "words": [
+                {
+                  "text": "mce.story.gallery.comic.think",
+                  "kind": "think",
+                  "at": [
+                    0.5,
+                    0.18
+                  ],
+                  "to": [
+                    0.45,
+                    0.45
+                  ]
+                }
+              ],
+              "picture": "gallery:mce/pictures/night_3.png"
+            },
+            {
+              "size": "wide",
+              "shake": 0.6,
+              "sound": "minecraft:entity.generic.explode",
+              "words": [
+                {
+                  "text": "mce.story.gallery.comic.boom",
+                  "kind": "boom",
+                  "at": [
+                    0.62,
+                    0.3
+                  ]
+                }
+              ],
+              "picture": "gallery:mce/pictures/night_4.png"
+            },
+            {
+              "size": "row",
+              "words": [
+                {
+                  "text": "mce.story.gallery.comic.run",
+                  "kind": "shout",
+                  "at": [
+                    0.25,
+                    0.3
+                  ],
+                  "to": [
+                    0.45,
+                    0.5
+                  ]
+                },
+                {
+                  "text": "mce.story.gallery.comic.end",
+                  "kind": "box",
+                  "at": [
+                    0.9,
+                    0.9
+                  ]
+                }
+              ],
+              "picture": "gallery:mce/pictures/night_5.png"
+            }
+          ],
+          "style": "noir"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

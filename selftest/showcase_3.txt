@@ -1,0 +1,79 @@
+# made by tools/make_showcase.py
+settle
+cmd function show:go/skills
+wait 115
+shot 02_skills
+key escape
+cmd function show:go/climb
+wait 115
+shot 05_climb
+key escape
+cmd function show:go/water
+wait 115
+shot 08_water
+key escape
+cmd function show:go/beams
+wait 115
+shot 11_beams
+key escape
+cmd function show:go/past
+wait 115
+shot 14_past
+key escape
+cmd function show:go/day
+wait 115
+shot 17_day
+key escape
+cmd function show:go/fear
+wait 115
+shot 20_fear
+key escape
+cmd function show:go/hunt
+wait 115
+shot 23_hunt
+key escape
+cmd function show:go/glass
+wait 115
+shot 26_glass
+key escape
+cmd function show:go/belt
+wait 115
+shot 29_belt
+key escape
+cmd function show:go/hunger
+wait 115
+shot 32_hunger
+key escape
+cmd function show:go/heroes
+wait 115
+shot 35_heroes
+key escape
+cmd function show:go/react
+wait 115
+shot 38_react
+key escape
+cmd function show:go/phone
+wait 115
+shot 41_phone
+key escape
+cmd function show:go/map
+wait 115
+shot 44_map
+key escape
+cmd function show:go/before
+wait 115
+shot 47_before
+key escape
+cmd function show:go/storm
+wait 115
+shot 50_storm
+key escape
+cmd function show:go/chain
+wait 115
+shot 53_chain
+key escape
+cmd function show:go/doubts
+wait 115
+shot 56_doubts
+key escape
+quit

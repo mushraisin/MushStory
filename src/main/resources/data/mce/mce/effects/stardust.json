@@ -1,0 +1,4 @@
+{"schemaVersion": 1, "ticks": 100,
+  "layers": [
+    {"shape": "star", "color": "#fff1b8", "colorEnd": "#ffb35c", "size": 0.2, "sizeEnd": 0.03, "spin": 90, "glow": true, "count": 30, "life": 34, "area": [0.2, 0.2, 0.2], "wild": 0.35, "fall": 0.6},
+    {"shape": "soft", "color": "#ffd98a", "alpha": 0.5, "size": 0.26, "sizeEnd": 0.05, "glow": true, "count": 40, "life": 22, "area": [0.12, 0.12, 0.12], "wild": 0.12} ] }

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "mce.story.bell.npc.orest",
+  "unknownName": "mce.story.bell.npc.old_man",
+  "nameColor": "#ffd27f",
+  "model": {"kind": "player", "skin": "bell:mce/skins/orest.png"},
+  "idle": "bell:old_back",
+  "nameplate": "near",
+  "lookAt": {"range": 8.0},
+  "dialogue": "bell:orest",
+  "interaction": {"prompt": "mce.story.bell.npc.talk", "range": 4.0},
+  "barks": [
+    {
+      "text": "mce.story.bell.npc.orest.bark",
+      "cooldown": 500,
+      "require": {"var": "bell:ending", "op": "==", "value": "none"}
+    }
+  ]
+}

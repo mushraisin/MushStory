@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "shape": {"box": {"min": [-0.5, 0, -0.5], "max": [0.5, 2, 0.5]}},
+  "anchor": "bell_house",
+  "when": "use",
+  "prompt": "mce.story.bell.prompt.lock",
+  "repeat": "always",
+  "require": {"not": {"fn": "flag", "id": "bell:house_open"}},
+  "actions": [
+    {
+      "type": "code",
+      "text": "mce.story.bell.lock",
+      "answer": "1847",
+      "right": [
+        {"type": "door", "pos": [0, 0, 0], "anchor": "bell_house"},
+        {"type": "set", "var": "bell:house_open", "value": true}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "code",
+     "text": "mce.story.gallery.code.typed_long",
+     "right": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.code.right"
+      }
+     ],
+     "wrong": [],
+     "answer": "Під старим дубом",
+     "look": "typewriter",
+     "tries": 2
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

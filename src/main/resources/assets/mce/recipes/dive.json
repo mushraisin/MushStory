@@ -1,0 +1,83 @@
+{
+ "icon": "HOLD",
+ "group": "play",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "scene",
+   "id": "NS:ID",
+   "doc": {
+    "duration": 40,
+    "anchor": "ID",
+    "tracks": [
+     {
+      "type": "camera",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         3,
+         1.7,
+         -1.6
+        ],
+        "target": "player"
+       },
+       {
+        "t": 40,
+        "pos": [
+         2.6,
+         1.6,
+         0.6
+        ],
+        "target": "player"
+       }
+      ]
+     },
+     {
+      "type": "subtitle",
+      "keys": [
+       {
+        "t": 6,
+        "text": "@deep",
+        "ticks": 30
+       }
+      ]
+     },
+     {
+      "type": "event",
+      "keys": [
+       {
+        "t": 38,
+        "action": "do",
+        "do": [
+         {
+          "type": "air",
+          "seconds": 40
+         },
+         {
+          "type": "current",
+          "path": [
+           [
+            2,
+            -2,
+            0
+           ],
+           [
+            16,
+            -2,
+            0
+           ]
+          ],
+          "anchor": "ID",
+          "width": 3,
+          "power": 3
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

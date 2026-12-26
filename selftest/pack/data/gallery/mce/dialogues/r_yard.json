@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "entry": "stay",
+ "nodes": [
+  {
+   "id": "stay",
+   "type": "line",
+   "speaker": "gallery:r_yard_friend",
+   "text": "mce.story.gallery.r_yard.stay",
+   "next": "rules"
+  },
+  {
+   "id": "rules",
+   "type": "do",
+   "next": "ask",
+   "do": [
+    {
+     "type": "zone",
+     "name": "yard",
+     "anchor": "r_yard",
+     "shape": {
+      "sphere": {
+       "center": [
+        0,
+        0,
+        0
+       ],
+       "radius": 10
+      }
+     },
+     "break": false,
+     "build": false,
+     "monsters": false,
+     "leave": false,
+     "text": "mce.story.gallery.r_yard.no"
+    },
+    {
+     "type": "revive",
+     "anchor": "r_yard",
+     "then": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.r_yard.back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "type": "choice",
+   "options": [
+    {
+     "text": "mce.story.gallery.r_yard.fine",
+     "next": "end"
+    },
+    {
+     "text": "mce.story.gallery.r_yard.go",
+     "next": "well"
+    }
+   ]
+  },
+  {
+   "id": "well",
+   "type": "line",
+   "speaker": "gallery:r_yard_friend",
+   "text": "mce.story.gallery.r_yard.well",
+   "next": "open"
+  },
+  {
+   "id": "open",
+   "type": "do",
+   "next": "end",
+   "do": [
+    {
+     "type": "zone",
+     "name": "yard",
+     "on": false
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+# Every look of the picture (D60), two that meet, one that grows, and one the story leaves behind
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd fill -6 120 9 6 124 9 minecraft:spruce_planks
+cmd fill -3 121 9 3 123 9 minecraft:glass
+cmd fill -6 120 8 -5 120 8 minecraft:red_wool
+cmd fill 5 120 8 6 121 8 minecraft:blue_wool
+cmd setblock 4 120 7 minecraft:lantern
+cmd setblock -4 120 6 minecraft:campfire
+cmd setblock 3 120 5 minecraft:poppy
+cmd tp @s 0 120 0 0 4
+cmd execute positioned -1 120 3.4 rotated 180 0 run mce npc spawn gallery:alex
+cmd execute positioned 0.8 120 3.4 rotated 180 0 run mce npc spawn gallery:noor
+cmd execute positioned 2.4 120 3.4 rotated 180 0 run mce npc spawn gallery:fox
+wait 20
+cmd mce scene play gallery:looks
+wait 6
+shot 01_grey
+wait 12
+shot 02_sepia
+wait 12
+shot 03_cold
+wait 12
+shot 04_warm
+wait 12
+shot 05_noir
+wait 12
+shot 06_dream
+wait 12
+shot 07_danger
+wait 12
+shot 08_faded
+wait 12
+shot 09_vivid
+wait 12
+shot 10_night
+wait 12
+shot 11_horror
+wait 12
+shot 12_tint
+wait 12
+shot 13_negative
+wait 12
+shot 14_night_vision
+wait 12
+shot 15_old_film
+wait 12
+shot 16_vhs
+wait 12
+shot 17_pixels
+wait 12
+shot 18_drunk
+wait 12
+shot 19_underwater
+wait 12
+shot 20_sketch
+wait 12
+shot 21_comic
+wait 12
+shot 22_tunnel
+wait 12
+shot 23_heat
+wait 12
+wait 15
+shot 30_film
+wait 22
+shot 31_between
+wait 22
+shot 32_vivid_dark
+wait 60
+shot 33_left_behind
+hud off
+wait 2
+shot 34_no_hud
+hud on

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "ask",
+          "npc": "gallery:noor",
+          "takes": true,
+          "roll": "leather",
+          "other": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.offer.other"
+            }
+          ],
+          "wants": [
+            {
+              "item": "minecraft:rotten_flesh",
+              "mood": "angry",
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.offer.flesh"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

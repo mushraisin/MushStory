@@ -1,0 +1,35 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "move",
+     "gait": "mce:limp",
+     "idle": "mce:wounded",
+     "speed": 0.45,
+     "pos": [
+      0,
+      0,
+      6
+     ],
+     "text": "mce.story.gallery.line.reach",
+     "then": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.line.reached"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

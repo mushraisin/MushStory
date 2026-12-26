@@ -1,0 +1,44 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "heroes",
+     "cast": [
+      {
+       "hero": "me",
+       "about": "mce.story.gallery.heroes.camp",
+       "doing": "mce:sit",
+       "near": "mce:wave"
+      },
+      {
+       "hero": "gallery:fox",
+       "about": "mce.story.gallery.heroes.pier",
+       "anchor": "pier",
+       "doing": "gallery:sit_down",
+       "near": "gallery:nod",
+       "speed": 1.4
+      },
+      {
+       "hero": "gallery:zuri",
+       "about": "mce.story.gallery.heroes.tower",
+       "anchor": "tower",
+       "doing": "mce:cross_arms",
+       "near": "mce:look_hands",
+       "taken": "mce:salute"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

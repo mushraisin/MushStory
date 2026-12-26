@@ -1,0 +1,82 @@
+{
+  "shadow": true,
+  "colors": {"gold": "#ffd866", "text": "#fbf3e2", "soft": "#cdbfd0", "muted": "#9f90a8", "off": "#756a80", "panel": "#f22a2140", "panel_low": "#f2171227", "line": "#5a4066", "picked": "#40ffd866", "green": "#86dc62", "red": "#ff6f61", "blue": "#8fd0ec", "inset": "#d0100b1c", "band": "#d82a2140"},
+  "parts": {
+    "window": [
+      {"fill": [ "panel", "panel_low" ], "in": 6},
+      {"tile": "mce:textures/gui/tile/oak_cloth.png", "size": 12, "in": 6},
+      {"shade": 4, "in": 6},
+      {"nine": "oak/window", "border": 26, "hollow": true},
+      {"row": "oak/stud", "step": 12, "at": 3, "keep": 24, "top": 24},
+      {"pic": "oak/crest", "y": "top", "dy": -6}
+    ],
+    "panel": [
+      {"fill": [ "panel", "panel_low" ], "in": 2},
+      {"tile": "mce:textures/gui/tile/oak_cloth.png", "size": 12, "in": 2},
+      {"shade": 2, "in": 2},
+      {"nine": "oak/panel", "border": 8, "hollow": true}
+    ],
+    "panel_lit": [
+      {"fill": [ "panel", "panel_low" ], "in": 2},
+      {"tile": "mce:textures/gui/tile/oak_cloth.png", "size": 12, "in": 2},
+      {"shade": 2, "in": 2},
+      {"nine": "oak/panel_lit", "border": 8, "hollow": true}
+    ],
+    "inset": [
+      {"fill": [ "#f0100b1c", "#f0181128" ], "in": 1},
+      {"frame": "#ff4a3358"}
+    ],
+    "button": [
+      {"nine": "oak/button", "border": 8},
+      {"pic": "oak/gem", "x": "left", "y": "middle", "dx": 2},
+      {"pic": "oak/gem", "x": "right", "y": "middle", "dx": -2}
+    ],
+    "button_lit": [
+      {"nine": "oak/button_lit", "border": 8},
+      {"pic": "oak/gem_lit", "x": "left", "y": "middle", "dx": 2},
+      {"pic": "oak/gem_lit", "x": "right", "y": "middle", "dx": -2}
+    ],
+    "button_picked": [
+      {"nine": "oak/button_picked", "border": 8},
+      {"pic": "oak/gem_lit", "x": "left", "y": "middle", "dx": 2},
+      {"pic": "oak/gem_lit", "x": "right", "y": "middle", "dx": -2}
+    ],
+    "button_off": [
+      {"nine": "oak/button_off", "border": 8}
+    ],
+    "plate": [
+      {"nine": "oak/plate", "border": 11}
+    ],
+    "medal": [
+      {"pic": "oak/medal"}
+    ],
+    "medal_small": [
+      {"pic": "oak/medal_small"}
+    ],
+    "bar": [
+      {"fill": [ "#ff0e0a12", "#ff221a24" ], "in": 2},
+      {"nine": "oak/bar", "border": 11}
+    ],
+    "bar_ends": [
+      {"pic": "oak/bar_end", "x": "left", "dx": -4},
+      {"pic": "oak/bar_end", "x": "right", "dx": 4}
+    ],
+    "letter": [
+      {"nine": "paper/leaf", "border": 8},
+      {"nine": "paper/lines", "border": 17, "hollow": true, "in": 5}
+    ],
+    "stone": [
+      {"tile": "minecraft:textures/block/stone.png", "tint": "#7c828e"},
+      {"shade": 7},
+      {"frame": "#ff14161c"},
+      {"frame": "#ff8d94a2", "in": 1},
+      {"frame": "#ff3a3e48", "in": 4}
+    ],
+    "screen": [
+      {"fill": [ "#ff0c1f19", "#ff07120f" ], "in": 3},
+      {"tile": "mce:textures/gui/tile/machine_scan.png", "size": 12, "in": 3},
+      {"shade": 4, "in": 3},
+      {"nine": "machine/panel", "border": 8, "hollow": true}
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+# Story editor walk-through. Run: gradlew runClientSelfTest -Pscript=editor
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 100 0 0 15
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+screen
+shot 40_browser
+note open the first dialogue (two clicks)
+button mce.editor.kind.dialogue
+wait 4
+click 60 40
+click 60 40
+wait 20
+button mce.editor.talk.graph
+wait 8
+screen
+shot 41_dialogue_doc
+note back, make a new dialogue
+key escape
+wait 10
+click 40 343
+wait 2
+type demo:selftest_talk
+key enter
+wait 12
+screen
+shot 43_new_dialogue
+key ctrl+s
+wait 20
+shot 44_saved
+key escape
+wait 10
+shot 45_browser_after
+note new npc
+button mce.editor.kind.npc
+wait 5
+click 40 343
+wait 2
+type demo:selftest_npc
+key enter
+wait 5
+key ctrl+s
+wait 20
+shot 46_npc_saved
+key escape
+wait 5
+button mce.editor.kind.dialogue
+wait 5
+note test the new dialogue from the list
+shot 46b_list
+click 560 320
+type selftest
+wait 2
+key down
+shot 46c_found
+click 154 343
+wait 30
+screen
+shot 47_test_dialogue
+key space
+wait 30
+shot 48_test_line2
+key escape
+wait 5
+cmd mce pack export demo 9.9.9
+wait 20
+quit

@@ -1,0 +1,13 @@
+# The look and the menu out of a resource pack; see the end of tools/selftests.sh (D70)
+hud on
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+shot p1_browser
+key escape
+wait 5
+title
+wait 20
+shot p2_title

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "growth",
+          "look": "own"
+        },
+        {
+          "type": "moment",
+          "text": "mce.story.gallery.grow.one",
+          "kind": "courage",
+          "picture": "gallery:mce/pictures/night.png"
+        },
+        {
+          "type": "moment",
+          "text": "mce.story.gallery.grow.two",
+          "kind": "kindness",
+          "picture": "gallery:mce/pictures/night_2.png"
+        },
+        {
+          "type": "moment",
+          "text": "mce.story.gallery.grow.three",
+          "kind": "loss",
+          "picture": "gallery:mce/pictures/night_3.png"
+        },
+        {
+          "type": "moment",
+          "text": "mce.story.gallery.grow.four",
+          "kind": "courage",
+          "picture": "gallery:mce/pictures/night_4.png"
+        },
+        {
+          "type": "moment",
+          "text": "mce.story.gallery.grow.five",
+          "kind": "kindness",
+          "picture": "gallery:mce/pictures/night_5.png"
+        },
+        {
+          "type": "moment",
+          "text": "mce.story.gallery.grow.six",
+          "kind": "loss",
+          "picture": "gallery:mce/pictures/night_2.png"
+        },
+        {
+          "type": "moment",
+          "text": "mce.story.gallery.grow.seven",
+          "kind": "courage",
+          "picture": "gallery:mce/pictures/night_3.png"
+        },
+        {
+          "type": "moment",
+          "text": "mce.story.gallery.grow.eight",
+          "kind": "loss",
+          "picture": "gallery:mce/pictures/night_4.png"
+        },
+        {
+          "type": "growth_open",
+          "then": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.grow.done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

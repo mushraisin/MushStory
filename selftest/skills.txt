@@ -1,0 +1,63 @@
+# To dodge, to block, to strike back after a block in time (D81)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 6000
+cmd forceload add 385 385 425 425
+cmd tp @s 400 101 400 -90 8
+wait 100
+cmd fill 385 99 385 425 99 425 minecraft:grass_block
+cmd fill 385 100 385 425 107 425 minecraft:air
+cmd tp @s 400 100 400 -90 8
+cmd gamemode survival
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:iron_sword
+cmd kill @e[type=mce:npc]
+cmd execute positioned 403 100 400 rotated 90 0 run mce npc spawn gallery:brute
+cmd effect give @s minecraft:instant_health 1 5
+wait 20
+hud on
+cmd mce dialogue start gallery:skills
+wait 25
+shot k01_told
+wait 60
+hold mouse.right 60
+wait 20
+shot k02_guard
+cmd damage @s 10 minecraft:mob_attack by @e[type=mce:npc,limit=1,sort=nearest]
+wait 2
+shot k03_blocked
+wait 62
+hold mouse.right 12
+wait 3
+cmd damage @s 10 minecraft:mob_attack by @e[type=mce:npc,limit=1,sort=nearest]
+wait 2
+shot k04_in_time
+wait 12
+cmd damage @e[type=mce:npc,limit=1] 10 minecraft:player_attack by @s
+wait 5
+shot k05_back
+wait 25
+cmd damage @e[type=mce:npc,limit=1] 10 minecraft:player_attack by @s
+wait 5
+shot k06_hurt
+wait 10
+key f5
+wait 3
+hold d 6
+wait 1
+press key.mce.dodge
+wait 1
+cmd damage @s 10 minecraft:mob_attack by @e[type=mce:npc,limit=1,sort=nearest]
+wait 2
+shot k07_dodge
+wait 20
+press key.mce.dodge
+wait 4
+shot k08_back
+wait 20
+hold mouse.right 30
+wait 10
+shot k09_guard3
+state
+quit

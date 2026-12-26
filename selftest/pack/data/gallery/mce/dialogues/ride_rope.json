@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "ride",
+     "path": [
+      [
+       0,
+       8,
+       0
+      ],
+      [
+       24,
+       3,
+       0
+      ]
+     ],
+     "carrier": "rope",
+     "speed": 9,
+     "then": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

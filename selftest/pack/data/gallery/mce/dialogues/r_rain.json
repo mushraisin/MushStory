@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 1,
+ "entry": "day",
+ "nodes": [
+  {
+   "id": "day",
+   "type": "line",
+   "speaker": "gallery:r_rain_friend",
+   "text": "mce.story.gallery.r_rain.day",
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "type": "choice",
+   "options": [
+    {
+     "text": "mce.story.gallery.r_rain.wait",
+     "next": "end"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

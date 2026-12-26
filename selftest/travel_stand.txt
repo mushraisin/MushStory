@@ -1,0 +1,39 @@
+# Characters put, moved and taken away, also thousands of blocks from here (D170)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 11000
+cmd weather clear
+cmd forceload add -4010 10 -3990 30
+settle
+wait 60
+cmd fill -4010 99 10 -3990 99 30 minecraft:smooth_sandstone
+cmd fill -4010 100 10 -3990 106 30 minecraft:air
+cmd execute positioned -3999.5 100 20.5 rotated 180 0 run mce anchor set st_camp
+cmd execute positioned -4004.5 100 15.5 rotated 0 0 run mce npc spawn gallery:kai
+wait 20
+cmd forceload remove all
+cmd fill -12 99 -12 12 99 12 minecraft:grass_block
+cmd fill -12 100 -12 12 106 12 minecraft:air
+cmd tp @s 0.5 100 0.5 0 5
+settle
+cmd execute positioned 1.5 100 3.5 rotated 160 0 run mce npc spawn gallery:alex
+cmd execute positioned -0.5 100 3.8 rotated 200 0 run mce npc spawn gallery:steve
+wait 40
+hud off
+cmd mce dialogue start gallery:stand_far
+wait 80
+shot u1_alone
+cmd tp @s -4003.5 100 25.5 -150 5
+wait 100
+shot u2_camp
+cmd tp @s 0.5 100 0.5 0 5
+settle
+wait 60
+cmd mce dialogue start gallery:stand_here
+wait 130
+shot u3_comes
+cmd execute as @e[type=mce:npc] at @s run tp @s ~ ~ ~
+wait 10

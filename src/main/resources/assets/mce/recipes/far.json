@@ -1,0 +1,118 @@
+{
+ "icon": "TALK",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/efe.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID_air",
+   "doc": {
+    "entry": "hears",
+    "nodes": [
+     {
+      "id": "hears",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hears",
+      "next": "answer"
+     },
+     {
+      "id": "answer",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@road",
+        "next": "free"
+       },
+       {
+        "text": "@end",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "free",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@free",
+      "next": "done"
+     },
+     {
+      "id": "done",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "message",
+        "text": "@arrived"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "take",
+    "nodes": [
+     {
+      "id": "take",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@take",
+      "next": "give"
+     },
+     {
+      "id": "give",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "give",
+        "item": "mce:radio"
+       },
+       {
+        "type": "device",
+        "by": "radio",
+        "contacts": [
+         {
+          "name": "@post",
+          "talk": "NS:ID_air",
+          "at": 96.5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

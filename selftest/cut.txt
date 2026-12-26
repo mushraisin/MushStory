@@ -1,0 +1,66 @@
+# The editor of scenes (D184): the scale with shots, rows, menu, the free view
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd fill 190 99 105 230 99 135 minecraft:grass_block
+cmd fill 190 100 105 230 110 135 minecraft:air
+cmd fill 210 100 112 210 103 128 minecraft:stone_bricks
+cmd fill 200 99 126 230 99 128 minecraft:oak_planks
+cmd tp @s 199.5 100 120.5 -90 10
+settle
+wait 40
+cmd fill 198 105 110 212 105 127 minecraft:light[level=15]
+wait 30
+cmd execute positioned 202.0 100 120.0 rotated -90 0 run mce anchor set cut
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type cut
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+screen
+wait 60
+shot 1_whole
+note a shot is picked
+click 300 268
+wait 6
+shot 2_shot
+note a key of a character
+key tab
+click 40 300
+wait 6
+shot 3_body
+note free view
+key v
+wait 6
+scroll 200 120 -8
+wait 6
+shot 4_free
+note right button
+right 260 268
+wait 4
+shot 5_menu
+key escape
+wait 3
+key space
+wait 40
+shot 6_plays
+key space
+key f1
+wait 4
+shot 7_help
+quit

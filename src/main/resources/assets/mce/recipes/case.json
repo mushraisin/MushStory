@@ -1,0 +1,210 @@
+{
+ "icon": "NOTE",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/alex.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "check",
+    "nodes": [
+     {
+      "id": "check",
+      "type": "branch",
+      "else": "hello",
+      "cases": [
+       {
+        "if": {
+         "fn": "has_clue",
+         "clue": "rope"
+        },
+        "next": "ask"
+       },
+       {
+        "if": {
+         "fn": "has_clue",
+         "clue": "knife"
+        },
+        "next": "go"
+       }
+      ]
+     },
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "offer"
+     },
+     {
+      "id": "offer",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@yes",
+        "next": "begin"
+       },
+       {
+        "text": "@no",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "begin",
+      "type": "do",
+      "next": "go",
+      "do": [
+       {
+        "type": "clue",
+        "id": "knife",
+        "text": "@knife",
+        "item": "minecraft:iron_sword"
+       },
+       {
+        "type": "give",
+        "item": "mce:camera"
+       },
+       {
+        "type": "photo",
+        "subjects": [
+         {
+          "id": "photo",
+          "text": "@photo",
+          "npc": "NS:ID_friend"
+         }
+        ]
+       },
+       {
+        "type": "vision",
+        "traces": [
+         {
+          "path": [
+           [
+            2,
+            0,
+            0
+           ],
+           [
+            8,
+            0,
+            1
+           ],
+           [
+            12,
+            0,
+            5
+           ]
+          ],
+          "anchor": "ID",
+          "text": "@trace",
+          "do": [
+           {
+            "type": "clue",
+            "id": "rope",
+            "text": "@rope",
+            "item": "minecraft:lead"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "go",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@go",
+      "next": "end"
+     },
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "inquiry"
+     },
+     {
+      "id": "inquiry",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "inquiry",
+        "npc": "NS:ID_friend",
+        "claims": [
+         {
+          "text": "@love"
+         },
+         {
+          "text": "@night",
+          "lie": true
+         },
+         {
+          "text": "@far",
+          "lie": true,
+          "proof": "rope",
+          "truth": "@truth"
+         }
+        ],
+        "won": [
+         {
+          "type": "board",
+          "title": "@title",
+          "clues": [
+           "knife",
+           "photo",
+           "rope"
+          ],
+          "links": [
+           {
+            "a": "photo",
+            "b": "rope"
+           }
+          ],
+          "solved": [
+           {
+            "type": "message",
+            "text": "@won"
+           }
+          ]
+         }
+        ],
+        "lost": [
+         {
+          "type": "message",
+          "text": "@lost"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

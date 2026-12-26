@@ -1,0 +1,44 @@
+# The timer, the shop and chance in the editor (D67)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+wait 30
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type z_shop
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+shot x1_graph
+click 60 45
+wait 10
+shot x2_shop
+key escape
+wait 10
+click 560 322
+key ctrl+f
+key end
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+type z_timer
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot x3_timer

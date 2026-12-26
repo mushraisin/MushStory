@@ -1,0 +1,53 @@
+# MushStory
+
+Make your own story game in Minecraft.
+
+A mod for Minecraft 1.21.1 (NeoForge). Characters, talks, cutscenes, quests, events and mechanics are made with the mouse, in an
+editor inside the game. No code is needed.
+
+[Українською](README.uk.md)
+
+![Main menu](docs/pictures/menu.png)
+
+## What can be made
+
+- **Characters** with own skins and models, talks with choices, talks while the player walks, daily life, relations.
+- **Cutscenes** on a timeline: camera, movements, things, sound, sky. More than 350 movements are in the mod, own ones are made in the pose
+  editor.
+- **Quests, triggers and conditions**, notes, maps, a journal, saved places of a story.
+- **Mechanics**, each with a switch and settings: wounds, hunger, bag, skills, map, locks, inquiry, boss, duel, chase, trade, horror.
+- **Own look**: pictures, colours, words and sounds of every window, own main menu.
+- **Sky and light** for the whole world. They step aside when an Iris shader pack is on.
+- Works with several players and with items, blocks and mobs of other mods.
+
+| | |
+|---|---|
+| ![Script of a talk](docs/pictures/script.png) | ![Timeline](docs/pictures/timeline.png) |
+| ![Pose editor](docs/pictures/poses.png) | ![Shop](docs/pictures/shop.png) |
+| ![Board](docs/pictures/board.png) | ![Skills](docs/pictures/skills.png) |
+
+## Install
+
+1. NeoForge 21.1.268 or a later 21.1.x.
+2. Put into `mods`: MushStory from [Releases](../../releases), [GeckoLib](https://modrinth.com/mod/geckolib) 4.7.7 and
+   [playerAnimator](https://modrinth.com/mod/playeranimator) 2.0.4.
+
+With several players the server and every player need the same files.
+
+## First steps
+
+1. Open a world with commands allowed and press `K`.
+2. Pick a ready example or an empty document. An example is copied into your story and can be changed.
+3. "Lessons" show step by step how to make a story, a talk and a cutscene.
+4. "Story rules" switch the mechanics on and off, "Look of the mechanics" changes how they look.
+5. To share the game: "Story as a file", "Pack the game". It makes one `.mrpack` file with the world, the menu and the mods, which
+   opens in Modrinth App, Prism Launcher or ATLauncher.
+
+## Build
+
+Java 21, then `./gradlew build`. The file is in `build/libs`. The format of the stories is in [DATA_FORMAT.md](DATA_FORMAT.md),
+the changes are in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+All rights reserved. Authors: mushbarry, Claude.

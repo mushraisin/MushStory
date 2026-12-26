@@ -1,0 +1,41 @@
+# All files: names in plain words, a new one asks for a name, deleting takes two clicks (D137)
+size 1280 720
+cmd gamemode creative
+quiet
+settle
+press key.mce.editor
+wait 12
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.trigger
+wait 5
+shot f0_list
+button mce.editor.kind.effect
+wait 3
+button mce.editor.new
+wait 5
+shot f1_name
+type Іскри
+button mce.editor.home.make
+wait 20
+shot f2_made
+button mce.editor.effect.save
+wait 30
+key escape
+wait 10
+key escape
+wait 20
+button mce.editor.kind.effect
+wait 5
+key ctrl+f
+type іскр
+wait 5
+click 60 38
+wait 3
+button mce.editor.delete
+wait 5
+shot f3_sure
+button mce.editor.delete
+wait 25
+shot f4_gone
+quit

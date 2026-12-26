@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "map",
+          "places": [
+            {
+              "id": "camp",
+              "name": "mce.story.gallery.map.camp",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "icon": "minecraft:campfire",
+              "known": true
+            },
+            {
+              "id": "shrine",
+              "name": "mce.story.gallery.map.shrine",
+              "pos": [
+                30,
+                0,
+                0
+              ],
+              "icon": "minecraft:amethyst_block",
+              "near": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

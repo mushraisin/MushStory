@@ -1,0 +1,45 @@
+# Windows of the editor in a small window of the game (427 x 240 of the picture)
+size 854 480
+quiet
+cmd gamemode creative
+cmd time set 3000
+cmd tp @s 8 110 8 -60 5
+settle
+wait 40
+press key.mce.editor
+wait 20
+shot s1_home
+button mce.editor.home.packs
+wait 15
+shot s2_packs
+key escape
+wait 8
+button mce.editor.home.state
+wait 20
+shot s3_state
+key escape
+wait 8
+button mce.editor.home.theme
+wait 20
+shot s4_theme
+key escape
+wait 8
+button mce.editor.home.map
+wait 20
+shot s5_map
+key escape
+wait 8
+button mce.editor.home.menu
+wait 20
+shot s6_menu
+key escape
+wait 8
+button mce.editor.home.rules
+wait 25
+shot s7_rules
+click 60 20
+wait 5
+key escape
+wait 8
+shot s8_leave
+quit

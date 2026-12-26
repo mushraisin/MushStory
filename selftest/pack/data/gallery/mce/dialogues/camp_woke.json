@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "text": "mce.story.gallery.night.woke",
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.night.zuri",
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.night.after",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

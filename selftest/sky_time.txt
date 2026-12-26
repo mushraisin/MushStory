@@ -1,0 +1,62 @@
+# Frame time with the sky, clouds, shadows and lamps of the mod and without them, near and far (D198)
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 3000
+cmd weather clear
+cmd tp @s 8 110 8 -60 5
+settle
+config far 12
+wait 60
+settle
+config sky true
+config lamps true
+wait 20
+frames begin
+wait 80
+frames far12_own_1
+config sky false
+config lamps false
+wait 20
+frames begin
+wait 80
+frames far12_plain_1
+config sky true
+config lamps true
+wait 20
+frames begin
+wait 80
+frames far12_own_2
+config sky false
+config lamps false
+wait 20
+frames begin
+wait 80
+frames far12_plain_2
+config far 24
+wait 240
+settle
+config sky true
+config lamps true
+wait 20
+frames begin
+wait 80
+frames far24_own_1
+config sky false
+config lamps false
+wait 20
+frames begin
+wait 80
+frames far24_plain_1
+config sky true
+config lamps true
+wait 20
+frames begin
+wait 80
+frames far24_own_2
+config sky false
+config lamps false
+wait 20
+frames begin
+wait 80
+frames far24_plain_2
+quit

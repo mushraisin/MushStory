@@ -1,0 +1,117 @@
+{
+ "icon": "NPC",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/makena.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "work"
+     },
+     {
+      "id": "work",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         5,
+         0,
+         -2
+        ],
+        "block": "minecraft:chest"
+       },
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         6,
+         0,
+         1
+        ],
+        "block": "minecraft:campfire"
+       },
+       {
+        "type": "block",
+        "anchor": "ID",
+        "pos": [
+         4,
+         0,
+         3
+        ],
+        "block": "minecraft:oak_stairs"
+       },
+       {
+        "type": "errand",
+        "npc": "NS:ID_friend",
+        "anchor": "ID",
+        "steps": [
+         {
+          "how": "open",
+          "pos": [
+           5,
+           0.5,
+           -2
+          ],
+          "item": "minecraft:wooden_shovel",
+          "say": "@where"
+         },
+         {
+          "how": "work",
+          "pos": [
+           6,
+           0.5,
+           1
+          ],
+          "seconds": 6
+         },
+         {
+          "how": "sit",
+          "pos": [
+           4,
+           0.5,
+           3
+          ],
+          "say": "@ready"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

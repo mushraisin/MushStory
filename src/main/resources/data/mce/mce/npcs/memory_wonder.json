@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.npc.memory_moth",
+ "nameColor": "#c98bff",
+ "nameplate": "never",
+ "model": {
+  "kind": "geckolib",
+  "model": "mce:mce/models/memory_moth.geo.json",
+  "texture": "mce:mce/models/memory_wonder.png",
+  "animations": "mce:mce/models/moth.animation.json",
+  "glass": true,
+  "scale": 1.0
+ },
+ "bubbles": false,
+ "flies": {
+  "height": 1.4,
+  "sway": 0.35
+ },
+ "light": {
+  "color": "#c98bff",
+  "power": 0.8,
+  "range": 7.0
+ },
+ "aura": "mce:memory_wonder"
+}

@@ -1,0 +1,46 @@
+# The other blows of a fight (D79), seen from above; the player stands still
+size 1280 720
+cmd gamemode survival
+cmd time set 6000
+cmd difficulty easy
+cmd effect give @s minecraft:resistance 600 4
+cmd gamemode creative
+cmd tp @s 400 101 400 -90 30
+wait 60
+cmd fill 385 99 385 420 99 420 minecraft:stone_bricks
+cmd fill 385 100 385 420 106 420 minecraft:air
+cmd tp @s 400 100 400 -90 30
+cmd gamemode survival
+cmd give @s minecraft:diamond_sword
+wait 20
+cmd execute positioned 403 100 400 run mce npc spawn gallery:brute
+wait 20
+hud on
+cmd mce dialogue start gallery:boss_all
+wait 90
+shot c01
+wait 24
+shot c02
+wait 40
+shot c03
+wait 40
+shot c04
+wait 40
+shot c05
+cmd mce dialogue start gallery:boss_far
+wait 90
+shot c06
+wait 32
+shot c07
+wait 6
+shot c08
+wait 40
+shot c09
+wait 30
+shot c10
+wait 45
+shot c11
+wait 45
+shot c12
+state
+quit

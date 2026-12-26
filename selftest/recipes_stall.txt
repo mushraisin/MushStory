@@ -1,0 +1,51 @@
+# The recipe with a trader who takes fragments, as an author takes it (D166, D168)
+size 1280 720
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 9000
+cmd weather clear
+cmd fill -10 99 -10 12 99 12 minecraft:grass_block
+cmd fill -10 100 -10 12 107 12 minecraft:air
+cmd tp @s 0.5 100 0.5 -90 5
+settle
+wait 40
+press key.mce.editor
+wait 12
+button mce.recipe.stall.title
+wait 5
+shot r1_recipe
+button mce.editor.home.make
+wait 5
+until window none
+wait 20
+press key.use
+wait 40
+key space
+wait 20
+shot r2_ask
+key 2
+wait 30
+shot r3_near
+key space
+wait 40
+shot r4_lie
+cmd tp @s 6 100 3
+wait 20
+cmd tp @s 4 100 -4
+wait 20
+cmd tp @s -4 100 -4
+wait 20
+cmd tp @s -5 100 4
+wait 20
+cmd tp @s 0.5 100 0.5 -90 5
+wait 40
+shot r5_have
+press key.use
+wait 40
+key space
+wait 20
+key 1
+wait 60
+shot r6_shop
+quit

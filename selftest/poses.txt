@@ -1,0 +1,86 @@
+# The animation editor: bones, handles, keys of every bone, hidden panels (D23, D45, D46)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 120 0 0 5
+wait 30
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.animation
+wait 5
+click 40 343
+wait 3
+type demo:selftest_move
+key enter
+wait 5
+shot p01_open
+note the time mark to 10, a click on the left arm of the figure, a ring
+click 300 243
+wait 3
+click 355 105
+wait 3
+shot p02_picked
+key 3
+wait 3
+shot p03_side
+key 1
+wait 3
+note pull the right hand up
+drag 291 122 262 70
+wait 3
+shot p04_hand
+note G moves the figure, Y keeps it on one axis
+click 40 32
+wait 2
+mouse 320 130
+key g
+key y
+mouse 320 160
+wait 2
+shot p05_moving
+click 320 160
+wait 3
+shot p06_moved
+key ctrl+z
+note a ring of the left arm
+click 176 18
+click 60 197
+wait 2
+click 463 18
+wait 2
+drag 345 145 345 145
+drag 346 70 346 110
+wait 2
+shot p06b_ring
+note a face: the field on the right
+click 60 76
+wait 2
+drag 570 82 590 65
+wait 3
+shot p07_face
+click 60 164
+wait 2
+note the frame around keys, then a key moved
+drag 150 270 200 330
+wait 3
+shot p08_frame
+key h
+wait 5
+shot p09_handles
+key h
+wait 3
+shot p10_nothing
+key h
+key space
+wait 6
+shot p11_playing
+key space
+key f1
+wait 3
+shot p12_help
+key f1
+key ctrl+s
+wait 20
+shot p13_saved
+quit

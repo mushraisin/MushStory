@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "ride",
+     "path": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       8,
+       0,
+       0
+      ],
+      [
+       14,
+       2,
+       4
+      ],
+      [
+       14,
+       3,
+       12
+      ]
+     ],
+     "carrier": "minecraft:minecart",
+     "speed": 8,
+     "npc": "gallery:ari",
+     "then": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

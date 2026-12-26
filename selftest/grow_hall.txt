@@ -1,0 +1,39 @@
+# The hall where memories are put into the wings of the glass moth (D141)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 200 100 120 -90 5
+settle
+cmd fill 198 99 118 202 99 122 minecraft:grass_block
+cmd tp @s 200 100 120 -90 5
+cmd mce dialogue start gallery:grow_wing
+wait 60
+shot a_empty
+mouse 262 60
+wait 10
+shot b_over
+drag 84 322 262 60
+wait 4
+shot c_flows
+wait 10
+drag 117 322 285 90
+wait 14
+drag 150 322 290 120
+wait 14
+drag 184 322 262 60
+wait 14
+drag 217 322 270 160
+wait 14
+drag 251 322 250 190
+wait 30
+mouse 600 20
+wait 10
+shot d_six
+mouse 285 90
+wait 12
+shot e_over
+key escape
+wait 30
+shot z_after
+quit

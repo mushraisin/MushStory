@@ -1,0 +1,58 @@
+# The form of a document (D53): pick, write, add, save
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd tp @s 0 121 0 0 0
+wait 20
+cmd fill -3 119 -3 3 119 6 minecraft:stone
+cmd setblock 0 121 3 minecraft:lectern
+cmd tp @s 0.5 120 0.5 0 0
+cmd mce var set demo:met_lyra true
+cmd mce anchor set crash_site
+wait 10
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.trigger
+wait 5
+click 60 52
+click 60 52
+wait 20
+note pick how often
+click 300 48
+wait 3
+shot f1_list
+key up
+key enter
+wait 3
+note a ball instead of a box
+click 300 90
+wait 3
+shot f2_kind
+key enter
+wait 3
+shot f3_ball
+note one more action: a message
+click 80 230
+wait 3
+shot f4_actions
+type показати
+wait 2
+key enter
+wait 4
+shot f5_text
+type Привіт з форми
+key enter
+wait 3
+shot f6_written
+note one more condition
+click 80 174
+wait 3
+shot f7_and
+key escape
+wait 2
+key ctrl+s
+wait 20
+shot f8_saved
+quit

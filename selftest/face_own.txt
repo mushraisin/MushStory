@@ -1,0 +1,24 @@
+# The player switches off eyes and mouth of their own face (D156)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd tp @s ~ ~ ~ 0 0
+wait 30
+view front
+hud off
+cmd mce anim play @s mce:face_grin
+wait 25
+shot 01_all
+config ownMouth false
+wait 45
+shot 02_no_mouth
+config ownEyes false
+wait 45
+shot 03_nothing
+config ownMouth true
+wait 45
+shot 04_mouth
+config ownEyes true
+wait 45
+shot 05_all
+quit

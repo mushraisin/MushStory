@@ -1,0 +1,66 @@
+# A lamp on the belt burns only in the dark: by day out, at night lit, in a closed room lit, beside a torch out (D175)
+size 1280 720
+cmd difficulty normal
+quiet
+hud on
+cmd gamemode creative
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule announceAdvancements false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1885 385 1935 425
+cmd tp @s 1900 101 400 -90 0
+settle
+wait 60
+cmd fill 1890 99 390 1925 99 410 minecraft:grass_block
+cmd fill 1880 100 390 1925 118 410 minecraft:air
+cmd fill 1908 99 396 1926 104 404 minecraft:stone_bricks
+cmd fill 1909 100 397 1925 103 403 minecraft:air
+cmd fill 1908 100 398 1908 101 398 minecraft:air
+cmd fill 1915 100 397 1915 103 401 minecraft:stone_bricks
+cmd fill 1922 100 400 1922 101 400 minecraft:oak_fence
+cmd fill 1920 100 403 1922 100 403 minecraft:barrel
+cmd fill 1905 100 400 1905 100 404 minecraft:oak_fence
+cmd clear @s
+cmd effect clear @s
+cmd item replace entity @s hotbar.4 with mce:traveller_belt
+cmd tp @s 1900 100 400 -90 5
+settle
+wait 20
+cmd gamemode survival
+wait 40
+press key.hotbar.5
+wait 6
+press key.use
+wait 12
+cmd item replace entity @s hotbar.6 with minecraft:lantern
+press key.hotbar.1
+wait 60
+shot a1_day
+view third
+wait 10
+shot a2_day_back
+cmd time set 18000
+wait 30
+shot b1_lights_up
+wait 20
+shot b2_night_back
+view first
+wait 10
+shot b3_night
+cmd time set 6000
+wait 60
+shot c1_day_again
+cmd tp @s 1917 100 398 -60 10
+wait 60
+shot c2_room
+view third
+wait 10
+shot c3_room_back
+view first
+cmd setblock 1920 100 399 minecraft:torch
+wait 60
+shot c4_torch
+state
+quit

@@ -1,0 +1,106 @@
+{
+ "icon": "WORLD",
+ "group": "play",
+ "place": "ID",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/noor.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "take",
+    "nodes": [
+     {
+      "id": "take",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@take",
+      "next": "map"
+     },
+     {
+      "id": "map",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "give",
+        "item": "mce:map"
+       },
+       {
+        "type": "map",
+        "open": true,
+        "show": true,
+        "places": [
+         {
+          "id": "camp",
+          "name": "@camp",
+          "anchor": "ID",
+          "icon": "minecraft:campfire",
+          "known": true
+         },
+         {
+          "id": "mill",
+          "name": "@mill",
+          "about": "@mill_about",
+          "anchor": "ID",
+          "pos": [
+           70,
+           0,
+           -40
+          ],
+          "known": true,
+          "icon": "minecraft:hay_block",
+          "then": [
+           {
+            "type": "message",
+            "text": "@came"
+           }
+          ]
+         },
+         {
+          "id": "spring",
+          "name": "@spring",
+          "anchor": "ID",
+          "pos": [
+           40,
+           0,
+           50
+          ],
+          "icon": "minecraft:water_bucket",
+          "found": [
+           {
+            "type": "message",
+            "text": "@found"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

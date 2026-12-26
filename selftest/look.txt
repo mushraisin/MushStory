@@ -1,0 +1,43 @@
+# Colours and pictures of the windows (D70)
+hud on
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.menu
+wait 5
+button mce.editor.menu.look
+wait 10
+shot o1_look
+key f1
+wait 5
+shot o11_help
+key escape
+wait 5
+click 60 45
+wait 5
+click 230 60
+wait 5
+shot o2_colour
+key escape
+wait 3
+button mce.editor.look.ready
+wait 5
+shot o3_ready
+click 60 300
+wait 5
+shot o4_ready_worn
+drop files/frame.png
+wait 8
+shot o5_frame
+button mce.editor.look.pack
+wait 10
+shot o5b_packed
+key escape
+wait 5
+key escape
+wait 5
+key escape
+wait 5
+shot o6_browser

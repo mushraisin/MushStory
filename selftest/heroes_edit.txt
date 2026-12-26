@@ -1,0 +1,52 @@
+# The choice of a hero made with the mouse and looked at from the form (D91, D93)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 13000
+cmd tp @s 0 100 0 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type heroes_own
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+shot e1_graph
+click 60 45
+wait 10
+shot e2_form
+mouse 598 61
+wait 3
+shot e3_tip
+click 583 61
+wait 6
+shot e4_window
+click 100 34
+wait 6
+shot e5_fox
+click 240 90
+wait 8
+shot e6_anims
+mouse 260 120
+wait 12
+shot e7_shows
+key escape
+wait 4
+click 330 344
+wait 50
+shot e8_look
+key right
+wait 20
+shot e9_look
+key escape
+wait 40
+shot e9_window
+quit

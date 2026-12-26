@@ -1,0 +1,55 @@
+# Eyes and mouth of each character and of the player, each for itself (D156)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+wait 40
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.npc
+wait 10
+key ctrl+f
+type noor
+wait 4
+click 60 38
+wait 4
+click 60 38
+wait 30
+shot 01_both
+click 520 278
+wait 10
+shot 02_no_eyes
+click 585 278
+wait 10
+shot 03_none
+click 520 278
+wait 10
+shot 04_eyes
+key ctrl+z
+wait 4
+key ctrl+z
+wait 4
+key ctrl+z
+wait 10
+shot 05_undone
+key escape
+wait 10
+key escape
+wait 10
+key escape
+wait 10
+close
+wait 10
+press key.mce.editor
+wait 20
+button mce.editor.home.rules
+wait 30
+shot 06_rules
+scroll 200 200 -10
+wait 6
+shot 07_rules
+click 300 286
+wait 10
+shot 08_player
+quit

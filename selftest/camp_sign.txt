@@ -1,0 +1,52 @@
+# A camp and a constellation in the editor (D104)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 13500
+cmd tp @s 0 100 0 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.npc
+wait 5
+key ctrl+f
+type zuri
+wait 5
+click 60 45
+wait 15
+click 60 45
+wait 20
+shot s0_npc
+click 70 132
+wait 6
+shot s1_list
+type сузір
+wait 4
+key enter
+wait 6
+shot s2_field
+click 300 132
+wait 6
+shot s3_window
+mouse 520 100
+wait 3
+click 460 60
+wait 3
+shot s4_ready
+button mce.editor.sign.clear
+click 120 80
+click 200 60
+click 260 140
+click 160 200
+wait 2
+click 120 80
+drag 260 140 300 180
+mouse 240 240
+wait 3
+shot s5_drawn
+button gui.done
+wait 6
+shot s6_own
+quit

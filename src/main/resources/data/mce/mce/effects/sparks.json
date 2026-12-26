@@ -1,0 +1,4 @@
+{"schemaVersion": 1, "ticks": 20,
+  "layers": [
+    {"shape": "streak", "color": "#fff0b0", "colorEnd": "#ff7a1e", "size": 0.28, "sizeEnd": 0.08, "glow": true, "count": 46, "burst": true, "life": 20, "way": [0, 2.4, 0], "wild": 4.6, "fall": 9, "slow": 0.8},
+    {"shape": "soft", "color": "#fff2c8", "alpha": 0.9, "size": 1.3, "sizeEnd": 0.2, "glow": true, "count": 1, "burst": true, "life": 5} ] }

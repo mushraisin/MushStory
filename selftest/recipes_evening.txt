@@ -1,0 +1,67 @@
+# The recipe "Everything in one script" (D152): talk, choice, cutscene, quest, waiting for the player
+size 1280 720
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 11900
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 240 140
+cmd tp @s 200 121 120 0 5
+settle
+cmd fill 185 99 100 235 99 145 minecraft:grass_block
+cmd fill 185 100 100 235 112 145 minecraft:air
+cmd tp @s 200 100 120 0 5
+settle
+cmd tick rate 60
+wait 50
+cmd fill 185 107 100 235 107 145 minecraft:light[level=12]
+wait 30
+press key.mce.editor
+wait 12
+scroll 400 200 -14
+wait 4
+button mce.recipe.evening.title
+wait 5
+shot 00_recipe
+button mce.editor.home.make
+wait 5
+until window none
+wait 20
+press key.use
+wait 14
+shot 01
+wait 60
+shot 02
+wait 70
+shot 03
+wait 60
+wait 45
+shot 04_choice
+key 1
+wait 25
+shot 05_scene
+wait 45
+shot 06_scene
+wait 40
+shot 07_scene
+wait 60
+shot 08_quest
+wait 60
+cmd give @s minecraft:oak_log 2
+wait 30
+shot 09_lit
+wait 70
+shot 10_warm
+wait 160
+shot 11_sit
+cmd tick rate 20
+cmd tp @s 200 100 119 180 15
+press key.mce.editor
+wait 12
+shot 11b_home
+click 60 50
+wait 30
+shot 12_page
+quit

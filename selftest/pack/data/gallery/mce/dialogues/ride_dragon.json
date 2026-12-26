@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "ride",
+     "path": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       12,
+       7,
+       3
+      ],
+      [
+       26,
+       9,
+       -3
+      ],
+      [
+       36,
+       2,
+       0
+      ]
+     ],
+     "carrier": "minecraft:ender_dragon",
+     "speed": 14,
+     "width": 3,
+     "then": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

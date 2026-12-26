@@ -1,0 +1,46 @@
+# A watcher (D31): notices, runs after, catches; from behind it only hears steps
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 -10 0 0
+cmd execute positioned 0 120 0 run mce npc spawn gallery:guard
+hud on
+wait 14
+shot s1_notice
+wait 10
+shot s2_wary
+wait 12
+shot s3_spotted
+wait 20
+shot s4_after
+wait 34
+shot s5_caught
+wait 30
+note behind its back
+cmd kill @e[type=mce:npc]
+cmd tp @s 0 120 6 180 0
+wait 4
+cmd execute positioned 0 120 0 rotated 0 0 run mce npc spawn gallery:guard
+wait 4
+cmd execute as @e[type=mce:npc] at @s run tp @s ~ ~ ~ 180 0
+hold left.shift 60
+hold w 40
+wait 36
+shot s6_crept
+wait 30
+cmd tp @s 3 120 3 180 0
+wait 3
+hold a 25
+wait 22
+shot s7_heard
+cmd tp @s 2 120 -4 270 0
+wait 24
+shot s8_arc
+quit

@@ -1,0 +1,57 @@
+# The map of the world loads as the player goes and keeps all of it, also after the world was left (D139)
+size 1280 720
+cmd gamemode survival
+cmd difficulty peaceful
+cmd effect give @s minecraft:slow_falling infinite 0 true
+quiet
+cmd time set 3000
+cmd weather clear
+cmd tp @s 0 120 0 -90 20
+settle
+wait 60
+press key.mce.map
+wait 50
+shot a1_here
+scroll 320 180 -4
+wait 40
+shot a2_wider
+key escape
+cmd tp @s 300 120 0
+wait 60
+cmd tp @s 600 120 0
+wait 60
+cmd tp @s 900 120 150
+wait 80
+press key.mce.map
+wait 50
+shot b1_far
+scroll 320 180 -5
+wait 40
+scroll 320 180 -5
+wait 40
+shot b2_all
+scroll 320 180 6
+wait 40
+drag 200 180 420 180
+wait 30
+drag 200 180 420 180
+wait 40
+shot b3_back
+key space
+wait 50
+shot b4_me
+key escape
+leave
+wait 20
+world
+wait 60
+settle
+press key.mce.map
+wait 50
+shot c1_again
+scroll 320 180 -5
+wait 40
+scroll 320 180 -5
+wait 40
+shot c2_kept
+quit

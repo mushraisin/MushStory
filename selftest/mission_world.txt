@@ -1,0 +1,25 @@
+# Makes the world of the mission (tools/make_mission_world.py): needs EXTRA_PACK=run/mission/mce_mission
+size 1280 720
+cmd gamemode creative
+quiet
+cmd forceload add -200 195 -155 225
+cmd tp @s -186 80 209 -90 20
+settle
+wait 40
+cmd function camp:build
+wait 20
+cmd function camp:again
+settle
+cmd gamemode adventure
+wait 40
+shot w01
+cmd tp @s -200 74 196 -45 25
+cmd gamemode spectator
+wait 40
+shot w02
+cmd clear @s
+cmd gamemode survival
+cmd function camp:again
+wait 30
+shot w03
+quit

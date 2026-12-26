@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "settings": {
+  "presentation": "hud",
+  "autoAdvance": true
+ },
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "speaker": "gallery:kai",
+   "text": "mce.story.gallery.far.a",
+   "next": "way"
+  },
+  {
+   "id": "way",
+   "type": "act",
+   "next": "b",
+   "acts": [
+    {
+     "act": "look",
+     "who": "gallery:kai",
+     "to": "player"
+    },
+    {
+     "act": "go",
+     "who": "gallery:kai",
+     "pos": [
+      22,
+      0,
+      0
+     ],
+     "anchor": "far"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "type": "line",
+   "speaker": "gallery:kai",
+   "text": "mce.story.gallery.far.b",
+   "next": "wait"
+  },
+  {
+   "id": "wait",
+   "type": "until",
+   "npc": "gallery:kai",
+   "every": 2,
+   "says": [
+    "mce.story.gallery.far.r"
+   ],
+   "when": {
+    "var": "gallery:far",
+    "op": ">=",
+    "value": 1
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "type": "line",
+   "speaker": "gallery:kai",
+   "text": "mce.story.gallery.far.c",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# Player B (not an operator): a character does things in front of both (D118)
+signal b_in
+await begun
+wait 90
+shot b1
+wait 200
+shot b2
+await sat
+shot b3
+state
+await bed
+shot b4
+state
+signal b_done
+await a_reset
+signal b_gone
+quit

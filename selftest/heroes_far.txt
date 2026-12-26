@@ -1,0 +1,48 @@
+# The other character is thousands of blocks away and nobody is there; the player goes over again and again (D170)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 14500
+cmd weather clear
+cmd forceload add 5000 5000 5030 5030
+wait 60
+cmd fill 5000 99 5000 5030 99 5030 minecraft:smooth_sandstone
+cmd fill 5000 100 5000 5030 130 5030 minecraft:air
+cmd setblock 5014 100 5017 minecraft:campfire
+cmd setblock 5017 100 5016 minecraft:barrel
+cmd execute positioned 5015.5 100 5013.5 rotated 0 0 run mce npc spawn gallery:kai
+wait 20
+cmd forceload remove all
+cmd fill -12 99 -12 12 99 12 minecraft:grass_block
+cmd fill -12 100 -12 12 106 12 minecraft:air
+cmd tp @s 0.5 100 0.5 0 5
+settle
+wait 300
+cmd mce dialogue start gallery:heroes_free
+wait 30
+shot v1_hint
+press key.mce.heroes
+wait 70
+shot v2_night
+key right
+wait 40
+shot v3_kai
+key enter
+wait 200
+shot v4_there
+wait 40
+press key.mce.heroes
+wait 80
+shot v5_again
+key right
+wait 40
+key enter
+wait 200
+shot v6_back
+cmd mce dialogue start gallery:heroes_shut
+wait 20
+press key.mce.heroes
+wait 10
+shot v7_shut

@@ -1,0 +1,69 @@
+# The start of a story, chapters and endings (D54), and a variable made from a condition
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd tp @s 0 121 0 0 0
+wait 20
+cmd fill -3 119 -3 3 119 6 minecraft:stone
+cmd tp @s 0.5 120 0.5 0 0
+cmd mce anchor set bell_camp
+wait 10
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+shot c1_stories
+click 60 40
+click 60 40
+wait 20
+shot c2_form
+click 300 62
+wait 2
+type Me
+key enter
+key ctrl+s
+wait 20
+shot c2b_saved
+cmd mce validate
+wait 5
+key escape
+wait 5
+button mce.editor.kind.trigger
+wait 5
+click 60 40
+click 60 40
+wait 20
+shot c3_trigger
+note a variable nobody has, made while picking one
+click 300 104
+wait 3
+type таємний ключ
+wait 3
+shot c3a_offer
+key enter
+wait 15
+shot c3b_made
+key ctrl+s
+wait 20
+shot c3c_saved
+key escape
+wait 5
+note the story from its start, as the author tests it
+button mce.editor.kind.project
+wait 5
+click 60 40
+button mce.editor.test
+wait 30
+shot c4_started
+cmd mce scene stop
+wait 20
+cmd mce scene play bell:quiet
+wait 235
+shot c5_ending
+wait 60
+press key.mce.journal
+wait 10
+button mce.quest.tab.story
+wait 5
+shot c6_progress
+quit

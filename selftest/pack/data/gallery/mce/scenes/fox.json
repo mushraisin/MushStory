@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "duration": 160,
+ "letterbox": 0.1,
+ "actors": [
+  {
+   "id": "fox",
+   "npc": "gallery:fox"
+  }
+ ],
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      2,
+      1.4,
+      3
+     ],
+     "target": "actor:fox",
+     "fov": 60
+    }
+   ]
+  },
+  {
+   "type": "actor",
+   "target": "fox",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      7,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 50,
+     "pos": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 160,
+     "pos": [
+      3,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "anim",
+   "target": "fox",
+   "keys": [
+    {
+     "t": 55,
+     "anim": "gallery:nod"
+    },
+    {
+     "t": 85,
+     "anim": "gallery:sit_down"
+    },
+    {
+     "t": 130,
+     "anim": "mce:none"
+    }
+   ]
+  }
+ ]
+}

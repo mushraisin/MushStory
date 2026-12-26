@@ -1,0 +1,85 @@
+# Heroes with own animations, one with a 3D model; the choice by a key, by the story, and the end (D91)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 600 500 620 520
+cmd forceload add 680 500 700 520
+cmd forceload add 760 500 780 520
+cmd tp @s 610 101 505 0 5
+settle
+cmd fill 600 99 500 620 99 520 minecraft:grass_block
+cmd fill 600 100 500 620 108 520 minecraft:air
+cmd fill 680 99 500 700 99 520 minecraft:grass_block
+cmd fill 680 100 500 700 108 520 minecraft:air
+cmd setblock 692 100 511 minecraft:sweet_berry_bush[age=3]
+cmd setblock 689 100 509 minecraft:fern
+cmd fill 760 99 500 780 99 520 minecraft:stone_bricks
+cmd fill 760 100 500 780 108 520 minecraft:air
+cmd setblock 772 100 511 minecraft:lantern
+cmd execute positioned 690.5 100 510.5 rotated 0 0 run mce anchor set pier
+cmd execute positioned 770.5 100 510.5 rotated 0 0 run mce anchor set tower
+cmd tp @s 610.5 100 509.5 0 8
+cmd gamemode survival
+settle
+hud on
+wait 10
+cmd mce dialogue start gallery:heroes_own
+wait 20
+cmd mce dialogue start gallery:heroes_key
+wait 10
+shot k1_hint
+press key.mce.heroes
+wait 34
+shot k2_me
+key escape
+wait 30
+shot k3_back
+cmd mce dialogue start gallery:heroes_offer
+wait 34
+key right
+wait 24
+shot k4_fox
+wait 6
+shot k4_fox2
+key enter
+wait 12
+shot k5_near
+wait 44
+shot k6_behind
+wait 60
+shot k7_fox
+key f5
+wait 8
+shot k8_third
+hold w 14
+wait 12
+shot k8_walks
+key f5
+wait 3
+shot k8_front
+key f5
+wait 5
+cmd mce dialogue start gallery:heroes_offer
+wait 34
+key right
+wait 20
+shot k9_zuri
+key enter
+wait 12
+shot k9_taken
+wait 14
+shot k9_taken2
+wait 110
+cmd mce dialogue start gallery:heroes_as
+wait 60
+shot l1_goes
+wait 130
+shot l2_alex
+cmd mce dialogue start gallery:heroes_off
+wait 30
+shot l3_off
+state
+quit

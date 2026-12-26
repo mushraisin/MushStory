@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "length": 120,
+  "loop": true,
+  "blend": 8,
+  "keys": [
+    {"t": 0, "rot": {"chest": [16, 0, 0], "head": [-10, 0, 0], "right_arm": [18, 0, 4], "right_forearm": [-40, 0, -30], "left_arm": [18, 0, -4], "left_forearm": [-40, 0, 30], "right_shin": [8, 0, 0], "left_shin": [8, 0, 0]}},
+    {"t": 60, "rot": {"chest": [20, 0, 0], "head": [-12, 0, 0]}},
+    {"t": 120, "rot": {"chest": [16, 0, 0], "head": [-10, 0, 0], "right_arm": [18, 0, 4], "right_forearm": [-40, 0, -30], "left_arm": [18, 0, -4], "left_forearm": [-40, 0, 30], "right_shin": [8, 0, 0], "left_shin": [8, 0, 0]}}
+  ]
+}

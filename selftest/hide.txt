@@ -1,0 +1,78 @@
+# Places to hide: a wardrobe, under a bed, a barrel (D110)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd difficulty peaceful
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd setblock 1804 100 396 mce:oak_wardrobe[facing=west,half=lower]
+cmd setblock 1804 101 396 mce:oak_wardrobe[facing=west,half=upper]
+cmd setblock 1804 100 398 mce:spruce_wardrobe[facing=west,half=lower,open=true]
+cmd setblock 1804 101 398 mce:spruce_wardrobe[facing=west,half=upper,open=true]
+cmd setblock 1804 100 400 mce:birch_wardrobe[facing=west,half=lower]
+cmd setblock 1804 101 400 mce:birch_wardrobe[facing=west,half=upper]
+cmd setblock 1804 100 402 mce:dark_oak_wardrobe[facing=west,half=lower]
+cmd setblock 1804 101 402 mce:dark_oak_wardrobe[facing=west,half=upper]
+cmd setblock 1804 100 404 mce:cherry_wardrobe[facing=west,half=lower,open=true]
+cmd setblock 1804 101 404 mce:cherry_wardrobe[facing=west,half=upper,open=true]
+cmd clear @s
+cmd give @s mce:oak_wardrobe
+cmd give @s mce:spruce_wardrobe
+wait 20
+shot a1_row
+cmd fill 1804 100 396 1804 101 404 minecraft:air
+cmd fill 1794 99 394 1808 104 408 minecraft:spruce_planks hollow
+cmd fill 1795 99 395 1807 99 407 minecraft:dark_oak_planks
+cmd setblock 1800 103 400 minecraft:lantern[hanging=true]
+cmd setblock 1806 100 400 mce:dark_oak_wardrobe[facing=west,half=lower]
+cmd setblock 1806 101 400 mce:dark_oak_wardrobe[facing=west,half=upper]
+cmd setblock 1801 100 406 minecraft:red_bed[facing=south,part=foot]
+cmd setblock 1801 100 407 minecraft:red_bed[facing=south,part=head]
+cmd setblock 1798 100 406 minecraft:barrel[facing=up]
+cmd execute positioned 1801 100 400.5 rotated 270 0 run mce npc spawn gallery:kai
+cmd tp @s 1803 100 400.5 -90 0
+wait 20
+shot b1_before
+press key.use
+wait 4
+shot b2_goes
+wait 40
+shot b3_inside
+hold space 90
+wait 80
+shot b4_holds
+wait 60
+hold left.shift 5
+wait 6
+shot b5_out
+wait 20
+cmd mce dialogue start gallery:hunt
+wait 5
+cmd kill @e[type=mce:npc]
+cmd tp @s 1801.5 100 404.6 0 30
+wait 20
+shot c0_hint
+hold left.shift 6
+wait 3
+press key.use
+wait 40
+shot c1_bed
+hold left.shift 5
+wait 30
+cmd tp @s 1798.5 100 404.6 0 30
+wait 5
+hold left.shift 6
+wait 3
+press key.use
+wait 40
+shot d1_barrel
+drag 320 180 380 170
+wait 5
+shot d2_turned
+quit

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "variables": [
+    {
+      "id": "night:asked",
+      "type": "bool",
+      "scope": "player",
+      "default": false,
+      "flag": true
+    },
+    {
+      "id": "night:found",
+      "type": "bool",
+      "scope": "player",
+      "default": false,
+      "flag": true
+    },
+    {
+      "id": "night:home",
+      "type": "bool",
+      "scope": "player",
+      "default": false,
+      "flag": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wardrobe",
+  "key": {
+    "p": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "t": {
+      "item": "minecraft:dark_oak_trapdoor"
+    },
+    "i": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "ppp",
+    "tit",
+    "ppp"
+  ],
+  "result": {
+    "id": "mce:dark_oak_wardrobe",
+    "count": 1
+  }
+}

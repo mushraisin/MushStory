@@ -1,0 +1,97 @@
+# The player answers with the head (D123)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 4
+wait 5
+wait 5
+cmd execute positioned -0.5 120 3.5 rotated 180 0 run mce npc spawn gallery:alex
+cmd execute positioned 2.5 120 3 rotated 150 0 run mce npc spawn gallery:steve
+wait 10
+cmd mce dialogue start gallery:head
+wait 30
+key space
+key space
+wait 14
+shot h1_begin
+press key.hotbar.1
+wait 8
+shot h2_nod
+wait 5
+shot h3_nod
+wait 25
+shot h4_reply
+key space
+key space
+wait 10
+cmd mce dialogue start gallery:head
+wait 20
+key space
+key space
+wait 14
+press key.hotbar.2
+wait 7
+shot i1_shake
+wait 30
+key space
+key space
+wait 10
+cmd mce dialogue start gallery:head
+wait 20
+key space
+key space
+wait 14
+press key.hotbar.3
+wait 18
+shot i2_away
+wait 40
+shot i3_reply
+key space
+key space
+wait 10
+cmd mce dialogue start gallery:head
+wait 20
+key space
+key space
+wait 14
+wait 120
+shot i4_silent
+wait 90
+shot i5_reply
+key space
+key space
+wait 10
+cmd mce dialogue start gallery:head_mirror
+wait 20
+key space
+key space
+wait 14
+shot m1
+press key.hotbar.1
+wait 9
+shot m2
+wait 40
+key space
+key space
+wait 10
+cmd mce dialogue start gallery:head_spark
+wait 20
+key space
+key space
+wait 14
+shot s1
+press key.hotbar.2
+wait 9
+shot s2
+wait 40
+key space
+key space
+wait 10
+quit

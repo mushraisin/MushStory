@@ -1,0 +1,63 @@
+# Carried by a cart with somebody, a horse, a dragon, a rope (D84)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 6000
+cmd forceload add 385 385 445 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 445 99 425 minecraft:grass_block
+cmd fill 385 100 385 445 107 412 minecraft:air
+cmd fill 385 108 385 445 114 412 minecraft:air
+cmd tp @s 400 100 400 -90 8
+cmd clear @s
+cmd gamemode survival
+wait 30
+settle
+hud on
+cmd mce dialogue start gallery:ride_cart
+wait 30
+shot v01_cart
+key f5
+wait 4
+shot v02_cart
+key f5
+key f5
+wait 100
+shot v03_there
+cmd data get entity @s Pos
+cmd tp @s 400 100 400 -90 8
+wait 5
+cmd mce dialogue start gallery:ride_horse
+key f5
+wait 34
+shot v04_horse
+wait 60
+cmd tp @s 400 100 400 -90 8
+wait 5
+cmd mce dialogue start gallery:ride_dragon
+wait 40
+shot v05_dragon
+hold a 20
+wait 20
+shot v06_side
+key f5
+key f5
+wait 10
+shot v07_eyes
+wait 90
+cmd data get entity @s Pos
+cmd tp @s 400 100 400 -90 8
+wait 5
+cmd mce dialogue start gallery:ride_rope
+wait 24
+shot v08_rope
+key f5
+wait 6
+shot v09_rope
+wait 80
+shot v10_there
+cmd data get entity @s Pos
+state
+quit

@@ -1,0 +1,142 @@
+# More of what fear shows: somebody behind, a shadow, fingers, light that fails, the name (D115)
+size 1280 720
+cmd difficulty easy
+quiet
+cmd gamemode survival
+cmd mce reset gallery
+cmd gamerule doMobSpawning false
+cmd time set 13000
+cmd weather clear
+cmd forceload add 1385 385 1425 425
+cmd tp @s 1400 101 400 -90 8
+settle
+cmd kill @e[type=!player]
+cmd fill 1385 99 385 1425 99 425 minecraft:podzol
+cmd fill 1385 100 385 1425 107 425 minecraft:air
+cmd fill 1412 100 392 1412 104 392 minecraft:dark_oak_log
+cmd fill 1409 100 408 1409 105 408 minecraft:dark_oak_log
+cmd clear @s
+cmd tp @s 1400 100 400 -90 4
+settle
+hud on
+cmd mce dialogue start gallery:fear_hands
+wait 7
+shot h00
+wait 7
+shot h01
+wait 7
+shot h02
+wait 7
+shot h03
+wait 7
+shot h04
+wait 7
+shot h05
+wait 7
+shot h06
+wait 7
+shot h07
+wait 7
+shot h08
+wait 7
+shot h09
+wait 7
+shot h10
+wait 7
+shot h11
+cmd mce dialogue start gallery:fear_off
+wait 25
+cmd mce dialogue start gallery:fear_shadow
+wait 3
+shot s00
+wait 3
+shot s01
+wait 3
+shot s02
+wait 3
+shot s03
+wait 3
+shot s04
+wait 3
+shot s05
+wait 3
+shot s06
+wait 3
+shot s07
+wait 3
+shot s08
+wait 3
+shot s09
+wait 3
+shot s10
+wait 3
+shot s11
+wait 3
+shot s12
+wait 3
+shot s13
+wait 3
+shot s14
+wait 3
+shot s15
+wait 3
+shot s16
+wait 3
+shot s17
+wait 3
+shot s18
+wait 3
+shot s19
+wait 3
+shot s20
+wait 3
+shot s21
+wait 3
+shot s22
+wait 3
+shot s23
+cmd mce dialogue start gallery:fear_off
+wait 25
+cmd mce dialogue start gallery:fear_name
+wait 90
+shot n
+cmd mce dialogue start gallery:fear_off
+wait 25
+cmd mce dialogue start gallery:fear_flicker
+wait 4
+shot f00
+wait 4
+shot f01
+wait 4
+shot f02
+wait 4
+shot f03
+wait 4
+shot f04
+wait 4
+shot f05
+wait 4
+shot f06
+wait 4
+shot f07
+wait 4
+shot f08
+wait 4
+shot f09
+cmd mce dialogue start gallery:fear_off
+wait 25
+cmd mce dialogue start gallery:fear_behind
+wait 40
+cmd tp @s 1400 100 400 90 4
+wait 2
+shot b1
+wait 4
+shot b2
+wait 8
+shot b3
+cmd mce dialogue start gallery:fear_off
+wait 25
+cmd mce dialogue start gallery:fear_breath
+wait 40
+cmd mce dialogue start gallery:fear_off
+quit

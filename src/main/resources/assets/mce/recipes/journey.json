@@ -1,0 +1,88 @@
+{
+ "icon": "THING",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "take",
+    "nodes": [
+     {
+      "id": "take",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@take",
+      "next": "pack"
+     },
+     {
+      "id": "pack",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "bag",
+        "width": 4,
+        "height": 2,
+        "sizes": [
+         {
+          "item": "minecraft:bread",
+          "width": 2,
+          "height": 1
+         }
+        ]
+       },
+       {
+        "type": "give",
+        "item": "mce:backpack",
+        "count": 1
+       },
+       {
+        "type": "give",
+        "item": "minecraft:bread",
+        "count": 3
+       },
+       {
+        "type": "give",
+        "item": "minecraft:mushroom_stew",
+        "count": 1
+       },
+       {
+        "type": "hunger",
+        "days": 2,
+        "empty": [
+         {
+          "type": "message",
+          "text": "@hungry"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

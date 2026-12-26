@@ -1,0 +1,6 @@
+{ "schemaVersion": 1, "variables": [
+  { "id": "demo:reputation/lyra", "type": "int", "scope": "player", "default": 0, "min": -10, "max": 10 },
+  { "id": "demo:met_lyra", "type": "bool", "scope": "player", "default": false, "flag": true },
+  { "id": "demo:weather_mood", "type": "enum", "scope": "world", "values": ["calm", "storm"], "default": "calm" },
+  { "id": "demo:clues", "type": "float", "scope": "quest", "quest": "demo:find_lyra", "default": 0.5 },
+  { "id": "demo:last_words", "type": "string", "scope": "global", "default": "" } ] }

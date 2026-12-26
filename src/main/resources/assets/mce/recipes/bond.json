@@ -1,0 +1,167 @@
+{
+ "icon": "FACE",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/efe.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID",
+    "bond": {
+     "start": 25
+    },
+    "reacts": [
+     {
+      "to": "hit",
+      "says": [
+       "@ouch"
+      ],
+      "do": [
+       {
+        "type": "bond",
+        "npc": "NS:ID_friend",
+        "add": -10
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "ask",
+      "instead": [
+       {
+        "if": {
+         "op": ">=",
+         "args": [
+          {
+           "fn": "bond",
+           "npc": "NS:ID_friend"
+          },
+          40
+         ]
+        },
+        "text": "@warm"
+       },
+       {
+        "if": {
+         "op": "<",
+         "args": [
+          {
+           "fn": "bond",
+           "npc": "NS:ID_friend"
+          },
+          20
+         ]
+        },
+        "text": "@cold"
+       }
+      ]
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@help",
+        "next": "thanks",
+        "consequences": [
+         {
+          "type": "bond",
+          "npc": "NS:ID_friend",
+          "add": 20
+         }
+        ]
+       },
+       {
+        "text": "@laugh",
+        "next": "hurt",
+        "consequences": [
+         {
+          "type": "bond",
+          "npc": "NS:ID_friend",
+          "add": -10
+         }
+        ]
+       },
+       {
+        "text": "@key",
+        "next": "take",
+        "require": {
+         "op": ">=",
+         "args": [
+          {
+           "fn": "bond",
+           "npc": "NS:ID_friend"
+          },
+          40
+         ]
+        },
+        "showDisabled": true,
+        "disabledReason": "@not_yet",
+        "once": true,
+        "consequences": [
+         {
+          "type": "give",
+          "item": "minecraft:tripwire_hook",
+          "count": 1
+         }
+        ]
+       },
+       {
+        "text": "@bye",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "thanks",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@thanks",
+      "next": "end"
+     },
+     {
+      "id": "hurt",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hurt",
+      "next": "end"
+     },
+     {
+      "id": "take",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@take",
+      "next": "end"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

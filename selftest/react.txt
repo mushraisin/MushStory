@@ -1,0 +1,89 @@
+# A character answers to what the player does (D119)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd kill @e[type=item_display]
+cmd fill 190 99 105 260 99 135 minecraft:oak_planks
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd setblock 205 100 118 minecraft:chest[facing=west]
+cmd tp @s 200.5 100 120.5 -90 4
+settle
+wait 50
+cmd fill 200 104 114 209 104 126 minecraft:light[level=15]
+wait 30
+cmd clear @s
+cmd gamemode survival
+cmd difficulty peaceful
+cmd execute positioned 204.5 100 120.5 rotated -90 0 run mce npc spawn gallery:keeper
+wait 40
+shot a_calm
+cmd item replace entity @s weapon.mainhand with minecraft:iron_sword
+cmd tp @s 201.5 100 120.5 -75 4
+wait 24
+shot b_weapon
+wait 60
+shot c_weapon2
+wait 62
+shot d_weapon3
+state
+cmd item replace entity @s weapon.mainhand with minecraft:bow
+cmd tp @s 200.5 100 120.5 -90 8
+wait 20
+shot e_aim
+cmd item replace entity @s weapon.mainhand with minecraft:air
+cmd tp @s 201.5 100 120.5 -75 4
+wait 60
+shot f_calm
+cmd item replace entity @s weapon.mainhand with minecraft:poppy
+wait 25
+shot g_flower
+cmd item replace entity @s weapon.mainhand with minecraft:air
+wait 40
+cmd tp @s 202 100 120.5 -90 0
+wait 84
+shot h_stare
+cmd item replace entity @s weapon.mainhand with mce:flashlight
+wait 5
+press key.use
+wait 20
+shot i_light
+cmd item replace entity @s weapon.mainhand with minecraft:air
+cmd tp @s 202 100 119.0 -62 8
+wait 60
+cmd damage @s 14
+wait 40
+shot j_wound
+cmd effect give @s minecraft:instant_health 1 5
+wait 50
+cmd tp @s 203.2 100 118.5 -90 30
+wait 5
+press key.use
+wait 14
+shot k_steals
+key escape
+wait 6
+cmd tp @s 202.5 100 119.5 -90 10
+wait 4
+shot l_steals
+wait 60
+cmd tp @s 203.4 100 120.5 -90 4
+wait 8
+hold w 12
+wait 12
+shot m_bump
+wait 60
+cmd tp @s 202.6 100 120.5 -90 4
+wait 5
+press key.attack
+wait 5
+shot n_hit
+wait 18
+shot o_hit2
+quit

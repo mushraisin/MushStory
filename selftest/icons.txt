@@ -1,0 +1,75 @@
+# Icons, the quest arrow and the marker in the world (D33)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 -8 0 0
+cmd execute positioned 3 120 14 run mce npc spawn demo:lyra
+cmd execute positioned 3 120 14 run mce anchor set night_lesia
+cmd execute positioned -16 127 -30 run mce anchor set night_tent
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.dialogue
+wait 4
+shot i12_browser
+click 60 40
+click 60 40
+wait 15
+button mce.editor.talk.graph
+wait 8
+shot i13_graph
+click 314 346
+wait 5
+shot i14_tree
+key escape
+wait 5
+key escape
+wait 5
+key escape
+wait 5
+cmd mce quest start night:friend @s
+wait 12
+shot i01_started
+wait 70
+shot i02_ahead
+cmd tp @s 0 120 -8 120 10
+wait 5
+shot i03_behind
+cmd tp @s 0 120 -8 -70 -5
+wait 5
+shot i04_side
+cmd mce var set night:asked true @s
+wait 25
+shot i05_done
+cmd tp @s 0 120 -8 100 0
+wait 60
+shot i06_next
+cmd mce quest complete night:friend @s
+wait 12
+shot i07_completed
+cmd mce quest start demo:find_lyra @s
+wait 160
+shot i08_tracker
+press key.mce.journal
+wait 5
+shot i09_journal
+key escape
+cmd tp @s 3 120 11.5 0 10
+wait 10
+shot i10_prompt
+cmd tp @s 1.6 120 12 -42 4
+wait 6
+shot i10b_prompt
+cmd mce dialogue start demo:lyra_intro @s
+wait 50
+shot i11_next
+key escape
+quit

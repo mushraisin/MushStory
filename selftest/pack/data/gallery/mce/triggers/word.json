@@ -1,0 +1,4 @@
+{"schemaVersion":1,"shape":{"sphere":{"center":[0,0,0],"radius":0.1}},"anchor":"nowhere","repeat":"always","when":"use",
+ "actions":[{"type":"code","text":"mce.story.gallery.word","answer":"Млин","tries":2,
+  "right":[{"type":"title","text":"mce.story.gallery.wide.1","sub":"mce.story.gallery.word"}],
+  "wrong":[{"type":"note","note":"gallery:terminal","open":false}]}]}

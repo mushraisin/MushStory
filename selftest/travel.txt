@@ -1,0 +1,71 @@
+# A journey without its way, characters put and taken away, also thousands of blocks from here (D169, D170)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 11000
+cmd weather clear
+cmd forceload add 3000 3000 3030 3030
+cmd forceload add -4010 10 -3990 30
+settle
+wait 60
+cmd fill 3000 99 3000 3030 99 3030 minecraft:grass_block
+cmd fill 3000 100 3000 3030 110 3030 minecraft:air
+cmd fill 3010 100 3018 3020 104 3018 minecraft:spruce_planks
+cmd fill 3014 100 3018 3015 101 3018 minecraft:air
+cmd fill 3012 101 3018 3012 102 3018 minecraft:glass_pane
+cmd fill 3017 101 3018 3018 102 3018 minecraft:glass_pane
+cmd fill 3009 105 3017 3021 105 3020 minecraft:dark_oak_slab
+cmd setblock 3013 102 3017 minecraft:wall_torch[facing=north]
+cmd setblock 3016 102 3017 minecraft:wall_torch[facing=north]
+cmd fill 3004 100 3013 3004 105 3013 minecraft:spruce_log
+cmd fill 3025 100 3012 3025 106 3012 minecraft:spruce_log
+cmd execute positioned 3014.5 100 3008.5 rotated 0 0 run mce anchor set st_house
+cmd fill -4010 99 10 -3990 99 30 minecraft:smooth_sandstone
+cmd fill -4010 100 10 -3990 106 30 minecraft:air
+cmd execute positioned -3999.5 100 20.5 rotated 180 0 run mce anchor set st_camp
+cmd execute positioned -4004.5 100 15.5 rotated 0 0 run mce npc spawn gallery:kai
+wait 20
+cmd forceload remove all
+cmd fill -12 99 -12 12 99 12 minecraft:grass_block
+cmd fill -12 100 -12 12 106 12 minecraft:air
+cmd tp @s 0.5 100 0.5 0 5
+settle
+cmd execute positioned 1.5 100 3.5 rotated 160 0 run mce npc spawn gallery:alex
+cmd execute positioned -0.5 100 3.8 rotated 200 0 run mce npc spawn gallery:steve
+wait 40
+hud on
+cmd mce dialogue start gallery:journey
+wait 30
+shot t1_before
+key space
+wait 10
+key space
+wait 40
+shot t2_next
+key space
+wait 10
+key space
+wait 18
+shot t3_fade
+wait 30
+shot t4_dark
+wait 30
+shot t5_words
+wait 200
+shot t6_opens
+wait 20
+shot t7_there
+cmd execute as @e[type=mce:npc] at @s run tp @s ~ ~ ~
+wait 40
+shot t8_line
+key space
+wait 10
+key space
+wait 30
+shot t9_other
+key space
+wait 10
+key space
+wait 20

@@ -1,0 +1,138 @@
+# A scene made of steps: who does what (D120)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd kill @e[type=item_display]
+cmd fill 190 99 105 260 99 135 minecraft:oak_planks
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd setblock 206 100 117 minecraft:barrel
+cmd setblock 203 100 120 minecraft:oak_stairs[facing=west]
+cmd setblock 199 101 120 minecraft:barrier
+cmd tp @s 199.5 102 120.5 -90 34
+settle
+wait 50
+cmd fill 200 104 114 209 104 126 minecraft:light[level=15]
+wait 30
+cmd execute positioned 200.0 100 120.0 rotated -90 0 run mce anchor set steps
+cmd tp @s 200.5 101 120.5 -90 14
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type steps
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+shot s0_scale
+button mce.editor.time.step
+wait 10
+shot s1_open
+type Ти приніс ліхтар?
+wait 25
+shot s2_say
+key enter
+wait 5
+type Ще ні. Зараз візьму.
+wait 45
+shot s3_answer
+key enter
+wait 5
+state
+note kai takes the lantern
+click 40 304
+click 130 346
+wait 12
+shot t1_goes
+wait 40
+shot t2_takes
+key enter
+wait 3
+state
+click 225 290
+click 470 290
+wait 60
+shot t3_gives
+key enter
+wait 3
+click 225 318
+click 470 290
+wait 45
+shot t4_hugs
+key enter
+wait 3
+click 225 346
+click 470 290
+wait 18
+shot t5_pushes
+key enter
+wait 3
+click 40 290
+click 305 304
+wait 40
+shot t6_leaves
+key enter
+wait 3
+click 40 304
+click 130 332
+wait 25
+shot t7_moves
+click 305 290
+wait 25
+shot t8_sits
+key enter
+wait 5
+key escape
+wait 5
+shot t9_scale
+key ctrl+s
+wait 10
+note undo and a ready talk, then a chair shown in the world
+button mce.editor.time.step
+wait 5
+click 40 290
+click 370 276
+wait 60
+shot u1_talk
+click 305 276
+wait 5
+click 470 276
+wait 10
+cmd tp @s 200.5 101 120.5 -90 34
+wait 5
+shot u2_point
+press key.use
+wait 60
+shot u3_way
+wait 14
+shot u4_chair
+wait 10
+shot u4b_chair
+key enter
+wait 5
+key ctrl+z
+wait 5
+shot u5_undone
+key escape
+wait 5
+button mce.editor.time.test
+wait 30
+shot v1_play
+wait 60
+shot v2_play
+wait 70
+shot v3_play
+wait 50
+shot v4_play
+quit

@@ -1,0 +1,60 @@
+# By day at the camp: the light of the day, waiting until night; the same talk twice changes the relation once (D176, D177)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd difficulty peaceful
+cmd time set 9000
+cmd weather clear
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd clear @s
+settle
+cmd mce dialogue start gallery:camp
+wait 90
+shot a1_day
+key space
+wait 60
+shot a2_dusk
+wait 30
+shot a3_late
+wait 90
+shot a4_night
+mouse 320 190
+wait 10
+click 320 190
+wait 40
+shot b1_first
+key space
+wait 25
+shot b2_closed
+key 1
+wait 40
+shot b3_thanks
+key space
+wait 110
+shot b4_closer
+state
+mouse 320 190
+wait 10
+click 320 190
+wait 40
+shot c1_second
+key space
+wait 25
+shot c2_open
+key 1
+wait 40
+key space
+wait 60
+shot c3_same
+state
+key escape
+wait 50
+shot d1_up
+cmd time query daytime
+wait 10
+shot d2_time
+quit

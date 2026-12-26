@@ -1,0 +1,108 @@
+# The lesson about the wounded hero, done as it says; every step has to end by itself
+size 1280 720
+cmd gamemode survival
+cmd time set 6000
+cmd forceload add 385 385 425 425
+cmd tp @s 400 101 400 -90 5
+settle
+cmd fill 390 99 390 420 99 420 minecraft:grass_block
+cmd fill 390 100 390 420 106 420 minecraft:air
+cmd tp @s 400 100 400 -90 5
+settle
+press key.mce.editor
+wait 20
+button mce.editor.lesson.wounded
+wait 5
+shot l1_home
+button mce.editor.home.new.scene
+wait 5
+shot l2_name
+key enter
+wait 10
+shot l3_look
+note "next" on the card
+click 170 86
+wait 5
+shot l4_hit
+button mce.editor.cut.add
+wait 3
+shot l5_add
+type анімація
+key enter
+wait 5
+type хитається від
+key enter
+wait 5
+shot l6_second
+key right
+key right
+key right
+key right
+wait 5
+shot l7_fall
+button mce.editor.cut.add
+wait 3
+type анімація
+key enter
+wait 5
+type падає
+key enter
+wait 5
+shot l8_third
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+wait 5
+button mce.editor.cut.add
+wait 3
+type анімація
+key enter
+wait 5
+type встає зі спини
+key enter
+wait 5
+button mce.editor.cut.add
+wait 3
+type серце
+key enter
+wait 5
+shot l9_words
+button mce.editor.cut.add
+wait 3
+type слова внизу
+key enter
+wait 5
+type Вставай...
+key enter
+wait 5
+button mce.editor.cut.add
+wait 3
+type поранений
+key enter
+wait 5
+shot l10_where
+click 170 86
+wait 3
+key home
+button mce.editor.time.play
+wait 5
+shot l11_save
+button mce.editor.time.save
+wait 25
+shot l12_test
+button mce.editor.time.test
+wait 60
+shot l13_plays
+wait 60
+shot l14_walks
+state
+quit

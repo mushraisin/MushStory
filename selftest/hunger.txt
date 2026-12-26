@@ -1,0 +1,61 @@
+# The same meal fills less, meals give something for a while, an empty stomach (D100, D133)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration true
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 10
+cmd effect give @s minecraft:saturation 1 20
+cmd tp @s 1700 100 400 -90 5
+settle
+wait 30
+cmd damage @s 6 minecraft:generic
+cmd mce dialogue start gallery:hunger_low
+wait 30
+shot b1_low
+cmd item replace entity @s weapon.mainhand with minecraft:cooked_beef 8
+wait 5
+hold mouse.right 40
+wait 10
+cmd data get entity @s foodLevel
+shot b2_fed
+hold mouse.right 40
+wait 10
+cmd data get entity @s foodLevel
+hold mouse.right 40
+wait 10
+cmd data get entity @s foodLevel
+cmd item replace entity @s weapon.mainhand with minecraft:cooked_cod 3
+wait 5
+hold mouse.right 40
+wait 45
+cmd item replace entity @s weapon.mainhand with minecraft:bread 3
+wait 5
+hold mouse.right 40
+wait 45
+cmd item replace entity @s weapon.mainhand with minecraft:cooked_beef 3
+cmd attribute @s minecraft:generic.attack_damage get
+wait 50
+shot b2_gives
+press key.inventory
+wait 10
+mouse 366 344
+wait 5
+shot b3_bag
+key escape
+cmd mce dialogue start gallery:hunger_empty
+wait 60
+shot c1_empty
+cmd data get entity @s Health
+state
+quit

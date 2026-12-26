@@ -1,0 +1,52 @@
+# Memories out of the game: deeds, a moth on the way (D130)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd difficulty easy
+cmd time set 14500
+cmd weather clear
+cmd gamerule doMobSpawning false
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 10
+settle
+cmd fill 1785 99 385 1830 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1830 118 415 minecraft:air
+cmd clear @s
+settle
+wait 40
+cmd execute positioned 1804 100 400 rotated 90 0 run mce npc spawn mce:memory_courage
+cmd execute positioned 1804 100 402 rotated 90 0 run mce npc spawn mce:memory_kindness
+cmd execute positioned 1804 100 398 rotated 90 0 run mce npc spawn mce:memory_loss
+cmd execute positioned 1806 101 401 rotated 90 0 run mce npc spawn mce:memory_wonder
+cmd execute positioned 1806 101 399 rotated 90 0 run mce npc spawn mce:memory_work
+wait 40
+shot m1_moths
+wait 7
+shot m2_moths
+cmd tp @s 1802 101 400 -90 0
+wait 12
+shot m3_near
+cmd kill @e[type=mce:npc,distance=..30]
+cmd xp set @s 0
+cmd mce dialogue start gallery:grow_find
+wait 60
+shot w1_find
+cmd execute as @e[type=mce:npc,limit=1,sort=nearest] at @s run tp @p ~-1 ~-1 ~
+wait 30
+shot w2_touch
+press key.mce.journal
+wait 15
+shot w3_journal
+key escape
+wait 10
+cmd tp @s 1800.5 100 400.5 -90 30
+cmd setblock 1802 100 400 mce:still_bowl
+wait 30
+press key.use
+wait 60
+shot w4_wing
+key tab
+wait 10
+shot w5_deeds
+key escape
+quit

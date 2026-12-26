@@ -1,0 +1,6 @@
+{"schemaVersion":1,"duration":100,"anchor":"steps","letterbox":0.1,
+  "actors":[
+    {"id":"noor","npc":"gallery:noor","spawn":[3,0,-1]},
+    {"id":"kai","npc":"gallery:kai","spawn":[6,0,2]}],
+  "props":[{"id":"lantern","item":"minecraft:lantern"}],
+  "tracks":[{"type":"prop","target":"lantern","keys":[{"t":0,"pos":[6,1.03,-3],"rot":[-90,0,0]}]}]}

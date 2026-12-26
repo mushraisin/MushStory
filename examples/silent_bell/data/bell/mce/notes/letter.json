@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "title": "mce.story.bell.note.letter",
+  "pages": ["mce.story.bell.note.letter.1", "mce.story.bell.note.letter.2"],
+  "from": "mce.story.bell.note.letter.from"
+}

@@ -1,0 +1,72 @@
+{
+ "icon": "EYE",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "ask",
+    "nodes": [
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "look"
+     },
+     {
+      "id": "look",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "examine",
+        "item": "minecraft:clock",
+        "text": "@text",
+        "details": [
+         {
+          "side": "back",
+          "text": "@back"
+         },
+         {
+          "side": "bottom",
+          "text": "@bottom"
+         }
+        ],
+        "found": [
+         {
+          "type": "message",
+          "text": "@done_look"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

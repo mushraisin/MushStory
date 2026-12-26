@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "shop",
+     "text": "mce.story.gallery.line.goods",
+     "goods": [
+      {
+       "item": "minecraft:bread",
+       "count": 3,
+       "price": 2,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:iron_sword",
+       "price": 5,
+       "limit": 1,
+       "pay": "minecraft:emerald"
+      },
+      {
+       "item": "minecraft:emerald",
+       "price": 4,
+       "pay": "minecraft:wheat"
+      }
+     ],
+     "npc": "gallery:noor"
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

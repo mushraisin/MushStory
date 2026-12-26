@@ -1,0 +1,77 @@
+# The bag: pockets, a backpack, moves with the mouse (D102)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd item replace entity @s weapon.mainhand with mce:backpack
+settle
+wait 40
+press key.use
+wait 20
+cmd gamerule announceAdvancements false
+cmd give @s minecraft:iron_sword
+cmd give @s minecraft:iron_pickaxe
+cmd give @s minecraft:bow
+cmd give @s minecraft:bread 12
+cmd give @s mce:bandage 3
+cmd give @s minecraft:arrow 24
+cmd give @s minecraft:cooked_beef 8
+cmd give @s minecraft:ender_pearl 2
+cmd give @s minecraft:torch 32
+cmd give @s minecraft:iron_chestplate
+cmd give @s minecraft:diamond 5
+cmd give @s minecraft:coal 17
+cmd give @s minecraft:iron_shovel
+cmd tp @s 1700 100 400 -90 5
+settle
+wait 10
+press key.inventory
+wait 3
+shot a1_opens
+wait 20
+mouse 255 115
+wait 8
+shot a2_open
+note a thing from the pockets into the backpack
+click 255 115
+mouse 420 170
+wait 8
+shot b1_carried
+click 420 170
+wait 8
+shot b2_moved
+note shift: across
+mouse 395 144
+wait 5
+shot b3_over
+cmd give @s minecraft:shield
+cmd give @s minecraft:iron_axe
+cmd give @s minecraft:oak_boat
+cmd give @s minecraft:trident
+cmd give @s minecraft:iron_leggings
+cmd give @s minecraft:elytra
+cmd give @s minecraft:chest 3
+wait 10
+shot c1_full
+button mce.bag.sort
+wait 10
+shot c2_sorted
+cmd give @s minecraft:netherite_chestplate
+cmd item replace entity @s inventory.26 with minecraft:shield
+wait 20
+shot c3_loose
+key escape
+wait 10
+shot d1_closed
+state
+quit

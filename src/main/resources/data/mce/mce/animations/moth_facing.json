@@ -1,0 +1,6 @@
+{"schemaVersion": 1, "length": 120, "loop": true, "blend": 8,
+  "keys": [
+    {"t": 0, "rot": {"right_arm": [-78, 0, 0], "right_forearm": [-8, 0, 0], "left_arm": [4, 0, -4], "left_forearm": [-11, 0, 0], "head": [4, 0, -2]}},
+    {"t": 44, "ease": "easeInOut", "rot": {"right_arm": [-78, 0, 0], "right_forearm": [-8, 0, 0], "left_arm": [4, 0, -6], "left_forearm": [-11, 0, 0], "head": [7, 3, -1]}},
+    {"t": 80, "ease": "easeInOut", "rot": {"right_arm": [-78, 0, 0], "right_forearm": [-8, 0, 0], "left_arm": [4, 0, -5], "left_forearm": [-11, 0, 0], "head": [3, -2, -3]}},
+    {"t": 120, "ease": "easeInOut", "rot": {"right_arm": [-78, 0, 0], "right_forearm": [-8, 0, 0], "left_arm": [4, 0, -4], "left_forearm": [-11, 0, 0], "head": [4, 0, -2]}} ] }

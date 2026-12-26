@@ -1,0 +1,81 @@
+# Climbing a wall, a hook that pulls, a rope to swing on (D84)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 6000
+cmd forceload add 385 385 445 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 445 99 425 minecraft:grass_block
+cmd fill 385 100 385 445 107 412 minecraft:air
+cmd fill 385 108 385 445 114 412 minecraft:air
+cmd fill 404 100 396 408 105 404 minecraft:stone_bricks
+cmd fill 414 110 398 416 110 402 minecraft:oak_log
+cmd tp @s 402.5 100 400.5 -90 0
+cmd gamemode survival
+cmd clear @s
+wait 20
+settle
+hud on
+cmd mce dialogue start gallery:climb
+wait 40
+shot m01_told
+hold w 90
+hold space 4
+wait 22
+shot m02_climbs
+key f5
+wait 8
+shot m03_back
+key f5
+key f5
+wait 60
+shot m04_top
+cmd data get entity @s Pos
+cmd tp @s 402.5 100 400.5 -90 0
+wait 10
+hold w 14
+hold space 4
+wait 60
+shot m05_hangs
+wait 160
+shot m06_fell
+cmd data get entity @s Pos
+cmd mce dialogue start gallery:hook
+cmd tp @s 392.5 100 400.5 -90 -22
+wait 20
+shot m07_aim
+press key.mce.hook
+wait 5
+shot m08_rope
+wait 5
+key f5
+wait 3
+shot m09_flies
+key f5
+key f5
+wait 40
+shot m10_there
+cmd data get entity @s Pos
+cmd fill 404 100 396 408 105 404 minecraft:air
+cmd mce dialogue start gallery:swing
+cmd tp @s 405.5 100 400.5 -90 -45
+wait 30
+press key.mce.hook
+wait 6
+hold w 100
+wait 14
+key f5
+wait 4
+shot m11_swing
+wait 14
+shot m12_swing
+wait 14
+shot m13_swing
+cmd data get entity @s Pos
+hold space 3
+wait 6
+shot m14_let
+state
+quit

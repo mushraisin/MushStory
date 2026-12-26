@@ -1,0 +1,88 @@
+{
+ "color": "#FFC27A",
+ "power": 2.6,
+ "from": -4.45,
+ "to": 2.45,
+ "low": 1.55,
+ "top": 4.3,
+ "shelf": 1.0,
+ "candles": -0.7,
+ "label": -1.0,
+ "window": [3.5, 1.0, 6.5, 4.0],
+ "left": -7,
+ "back": -3,
+ "floor": -1,
+ "palette": {
+  "p": "minecraft:dark_oak_planks",
+  "s": "minecraft:spruce_planks",
+  "o": "minecraft:dark_oak_log[axis=y]",
+  "x": "minecraft:dark_oak_log[axis=x]",
+  "t": "minecraft:cyan_terracotta",
+  "g": "minecraft:light_blue_stained_glass_pane[east=true,west=true]",
+  "b": "minecraft:barrel[facing=south]",
+  "k": "minecraft:bookshelf",
+  "c": "minecraft:chest[facing=south]",
+  "l": "minecraft:lantern",
+  "f": "minecraft:potted_fern",
+  "B": "minecraft:barrel[facing=up]",
+  "S": "minecraft:dark_oak_stairs[facing=south,half=top]"
+ },
+ "layers": [
+  [
+   "               ",
+   "               ",
+   "ppppppppppppppp",
+   "ppppppppppppppp",
+   "sppppsppppspppp",
+   "ppppppppppppppp"
+  ],
+  [
+   "               ",
+   "               ",
+   "ppopppppppoppop",
+   "  kbpkkpbcp    ",
+   "           B   ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "ttotttttttogggo",
+   "   l     f     ",
+   "               ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "ttotttttttogggo",
+   "               ",
+   "               ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "ttotttttttogggo",
+   "               ",
+   "               ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "ttotttttttottto",
+   "  S       S    ",
+   "               ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "xxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxx",
+   "               ",
+   "               "
+  ]
+ ]
+}

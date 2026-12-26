@@ -1,0 +1,34 @@
+# Player B (not an operator): an important choice is voted on (D204)
+signal b_in
+await asked
+wait 10
+shot b1_asked
+await a_said
+wait 4
+shot b2_voice
+press key.hotbar.2
+wait 10
+signal b_said
+wait 4
+shot b3_decided
+wait 60
+shot b4_after
+await walk
+wait 110
+press key.hotbar.3
+wait 4
+shot b5_walk
+signal b_walk
+wait 60
+await scene
+wait 80
+shot b6_scene
+key a
+wait 8
+signal b_scene
+wait 8
+shot b7_scene
+wait 60
+signal b_end
+wait 150
+quit

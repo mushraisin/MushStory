@@ -1,0 +1,30 @@
+# What light costs (D76): twelve lamps with shadows at once in full HD
+size 1920 1080
+cmd gamemode creative
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 128 24 minecraft:air
+cmd fill -8 120 11 8 124 11 minecraft:bricks
+cmd setblock 0 120 7 minecraft:barrel
+cmd tp @s 0 120 0 0 0
+cmd mce anchor set lit_many
+cmd tp @s 0 121 -4 0 12
+hud off
+wait 60
+frames begin
+wait 80
+frames
+cmd mce var set gallery:lamps_on true
+wait 40
+frames begin
+wait 80
+frames
+shot c1_many
+quit

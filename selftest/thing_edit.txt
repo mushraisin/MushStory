@@ -1,0 +1,63 @@
+# A thing in a new scene, made in the editor (D35)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd clear @s
+cmd tp @s 207 101 205 0 5
+wait 30
+cmd fill 190 99 190 225 99 225 minecraft:grass_block
+cmd fill 205 100 209 209 103 215 minecraft:air
+cmd fill 206 100 209 208 100 209 minecraft:oak_planks
+cmd tp @s 207 100 205 0 20
+cmd item replace entity @s weapon.mainhand with minecraft:lantern
+wait 30
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.scene
+wait 3
+click 40 343
+wait 3
+type demo:selftest_thing
+key enter
+wait 5
+click 60 31
+wait 10
+note a shot from here, then a thing from the list
+button mce.editor.cut.shot
+wait 15
+button mce.editor.cut.add
+wait 3
+shot x01_pieces
+type предмет, блок
+key enter
+wait 3
+click 100 345
+wait 5
+shot x02_thing
+key k
+wait 6
+shot x03_here
+click 500 303
+wait 3
+button mce.editor.time.look_around
+wait 3
+cmd tp @s 207 100 205 0 35
+wait 8
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 8
+key k
+wait 5
+shot x04_second
+click 520 303
+wait 2
+click 300 303
+wait 5
+shot x04b_between
+key escape
+wait 5
+shot x05_doc
+quit

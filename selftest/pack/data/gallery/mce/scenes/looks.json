@@ -1,0 +1,226 @@
+{
+ "schemaVersion": 1,
+ "duration": 409,
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "rot": [
+      4,
+      0,
+      0
+     ],
+     "fov": 70
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "keys": [
+    {
+     "t": 0,
+     "action": "filter",
+     "look": "grey",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 13,
+     "action": "filter",
+     "look": "sepia",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 26,
+     "action": "filter",
+     "look": "cold",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 39,
+     "action": "filter",
+     "look": "warm",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 52,
+     "action": "filter",
+     "look": "noir",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 65,
+     "action": "filter",
+     "look": "dream",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 78,
+     "action": "filter",
+     "look": "danger",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 91,
+     "action": "filter",
+     "look": "faded",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 104,
+     "action": "filter",
+     "look": "vivid",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 117,
+     "action": "filter",
+     "look": "night",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 130,
+     "action": "filter",
+     "look": "horror",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 143,
+     "action": "filter",
+     "look": "tint",
+     "ticks": 13,
+     "blend": 0,
+     "color": "#ff7ac0"
+    },
+    {
+     "t": 156,
+     "action": "filter",
+     "look": "negative",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 169,
+     "action": "filter",
+     "look": "night_vision",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 182,
+     "action": "filter",
+     "look": "old_film",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 195,
+     "action": "filter",
+     "look": "vhs",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 208,
+     "action": "filter",
+     "look": "pixels",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 221,
+     "action": "filter",
+     "look": "drunk",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 234,
+     "action": "filter",
+     "look": "underwater",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 247,
+     "action": "filter",
+     "look": "sketch",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 260,
+     "action": "filter",
+     "look": "comic",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 273,
+     "action": "filter",
+     "look": "tunnel",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 286,
+     "action": "filter",
+     "look": "heat",
+     "ticks": 13,
+     "blend": 0
+    },
+    {
+     "t": 299,
+     "action": "filter",
+     "look": "old_film",
+     "ticks": 60,
+     "blend": 15
+    },
+    {
+     "t": 299,
+     "action": "filter",
+     "look": "tunnel",
+     "ticks": 100,
+     "power": 0,
+     "to": 1,
+     "blend": 0
+    },
+    {
+     "t": 344,
+     "action": "filter",
+     "look": "vivid",
+     "ticks": 60,
+     "blend": 15
+    },
+    {
+     "t": 399,
+     "action": "do",
+     "do": [
+      {
+       "type": "filter",
+       "look": "horror",
+       "blend": 10
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

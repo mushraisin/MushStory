@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "melody",
+     "notes": [
+      1,
+      3,
+      5
+     ],
+     "tries": 3,
+     "solved": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.riddle.yes"
+      }
+     ],
+     "lost": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.riddle.no"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+# A camera, traces of the past, the board with threads (D85)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 6000
+cmd forceload add 385 385 445 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 445 99 425 minecraft:grass_block
+cmd fill 385 100 385 445 107 412 minecraft:air
+cmd tp @s 400 100 400 -90 4
+cmd clear @s
+cmd gamemode survival
+settle
+hud on
+cmd execute positioned 406 100 400 rotated -90 0 run mce npc spawn gallery:ari
+cmd mce dialogue start gallery:case_photo
+wait 30
+shot s01_hint
+press key.mce.photo
+wait 12
+shot s02_camera
+press key.attack
+wait 2
+shot s03_flash
+wait 25
+shot s04_clue
+press key.mce.photo
+wait 40
+cmd mce dialogue start gallery:case_past
+wait 20
+hold v 90
+wait 40
+shot s05_traces
+cmd tp @s 409 100 402 -90 25
+wait 20
+shot s06_end
+wait 50
+shot s07_after
+cmd tp @s 400 100 400 -90 4
+cmd mce dialogue start gallery:case
+wait 40
+shot s08_board
+mouse 320 200
+drag @knife @coat
+wait 10
+button mce.board.check
+wait 10
+wait 30
+shot s09_thread
+drag @coat @face
+wait 8
+button mce.board.check
+wait 12
+wait 24
+shot s10_right
+wait 60
+shot s11_after
+state
+quit

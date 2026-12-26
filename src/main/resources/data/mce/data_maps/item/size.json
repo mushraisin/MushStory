@@ -1,0 +1,200 @@
+{
+  "values": {
+    "#minecraft:swords": {
+      "width": 1,
+      "height": 2
+    },
+    "#minecraft:shovels": {
+      "width": 1,
+      "height": 2
+    },
+    "minecraft:spyglass": {
+      "width": 1,
+      "height": 2
+    },
+    "minecraft:fishing_rod": {
+      "width": 1,
+      "height": 2
+    },
+    "minecraft:carrot_on_a_stick": {
+      "width": 1,
+      "height": 2
+    },
+    "minecraft:warped_fungus_on_a_stick": {
+      "width": 1,
+      "height": 2
+    },
+    "#minecraft:banners": {
+      "width": 1,
+      "height": 2
+    },
+    "#minecraft:doors": {
+      "width": 1,
+      "height": 2
+    },
+    "minecraft:end_rod": {
+      "width": 1,
+      "height": 2
+    },
+    "minecraft:lightning_rod": {
+      "width": 1,
+      "height": 2
+    },
+    "minecraft:blaze_rod": {
+      "width": 1,
+      "height": 2
+    },
+    "minecraft:bamboo": {
+      "width": 1,
+      "height": 2
+    },
+    "#minecraft:arrows": {
+      "width": 1,
+      "height": 2
+    },
+    "#minecraft:pickaxes": {
+      "width": 2,
+      "height": 2
+    },
+    "#minecraft:axes": {
+      "width": 2,
+      "height": 2
+    },
+    "#minecraft:hoes": {
+      "width": 2,
+      "height": 2
+    },
+    "#minecraft:head_armor": {
+      "width": 2,
+      "height": 2
+    },
+    "#minecraft:foot_armor": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:crossbow": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:elytra": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:saddle": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:leather_horse_armor": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:iron_horse_armor": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:golden_horse_armor": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:diamond_horse_armor": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:wolf_armor": {
+      "width": 2,
+      "height": 2
+    },
+    "#minecraft:beds": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:minecart": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:chest_minecart": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:furnace_minecart": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:hopper_minecart": {
+      "width": 2,
+      "height": 2
+    },
+    "minecraft:tnt_minecart": {
+      "width": 2,
+      "height": 2
+    },
+    "#c:shulker_boxes": {
+      "width": 2,
+      "height": 2
+    },
+    "#minecraft:chest_armor": {
+      "width": 2,
+      "height": 3
+    },
+    "#minecraft:leg_armor": {
+      "width": 2,
+      "height": 3
+    },
+    "minecraft:bow": {
+      "width": 2,
+      "height": 3
+    },
+    "minecraft:shield": {
+      "width": 2,
+      "height": 3
+    },
+    "minecraft:armor_stand": {
+      "width": 2,
+      "height": 3
+    },
+    "minecraft:trident": {
+      "width": 1,
+      "height": 3
+    },
+    "minecraft:mace": {
+      "width": 2,
+      "height": 2
+    },
+    "#minecraft:boats": {
+      "width": 3,
+      "height": 2
+    },
+    "mce:first_aid_kit": {
+      "width": 2,
+      "height": 2
+    },
+    "mce:satchel": {
+      "width": 2,
+      "height": 2
+    },
+    "mce:backpack": {
+      "width": 2,
+      "height": 3
+    },
+    "mce:hunter_backpack": {
+      "width": 3,
+      "height": 3
+    },
+    "mce:traveller_backpack": {
+      "width": 3,
+      "height": 3
+    },
+    "mce:rope_belt": {
+      "width": 2,
+      "height": 1
+    },
+    "mce:leather_belt": {
+      "width": 2,
+      "height": 1
+    },
+    "mce:traveller_belt": {
+      "width": 2,
+      "height": 1
+    }
+  }
+}

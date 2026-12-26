@@ -1,0 +1,89 @@
+{
+ "color": "#6FD6E8",
+ "power": 2.0,
+ "from": -3.95,
+ "to": 2.95,
+ "low": 1.55,
+ "top": 4.3,
+ "shelf": 1.0,
+ "candles": -0.5,
+ "label": -0.5,
+ "left": -7,
+ "back": -3,
+ "floor": -1,
+ "palette": {
+  "p": "minecraft:polished_deepslate",
+  "d": "minecraft:deepslate_bricks",
+  "r": "minecraft:cracked_deepslate_bricks",
+  "t": "minecraft:deepslate_tiles",
+  "k": "minecraft:cracked_deepslate_tiles",
+  "C": "minecraft:chiseled_deepslate",
+  "o": "minecraft:polished_basalt[axis=y]",
+  "L": "minecraft:soul_lantern[hanging=true]",
+  "n": "minecraft:chain[axis=y]",
+  "w": "minecraft:cobweb",
+  "S": "minecraft:deepslate_brick_stairs[facing=south,half=top]",
+  "u": "minecraft:decorated_pot[facing=south]",
+  "a": "minecraft:amethyst_cluster[facing=up]",
+  "B": "minecraft:bookshelf",
+  "m": "minecraft:gray_carpet"
+ },
+ "layers": [
+  [
+   "               ",
+   "               ",
+   "ddddddddddddddd",
+   "ttttttttttttttt",
+   "ttkttttktttttkt",
+   "tktttkttttktttt"
+  ],
+  [
+   "               ",
+   "               ",
+   "ddoddrdddddoddr",
+   "  pCpptpptpCpp ",
+   "               ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "drodddrddddorrd",
+   "  u        a   ",
+   "            m  ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "ddodrddddrdoddd",
+   "          L    ",
+   "               ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "rdodddddrddodrd",
+   "  w       nw   ",
+   "               ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "ddoddrdddddoddd",
+   "  S       nS   ",
+   "               ",
+   "               "
+  ],
+  [
+   "               ",
+   "               ",
+   "ttttttttttttttt",
+   "tBttttttttttttt",
+   "               ",
+   "               "
+  ]
+ ]
+}

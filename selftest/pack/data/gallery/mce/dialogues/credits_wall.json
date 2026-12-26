@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "credits",
+          "lines": [
+            {
+              "name": "mce.story.gallery.credits.name",
+              "role": "mce.story.gallery.credits.by"
+            },
+            {
+              "npc": "gallery:alex",
+              "role": "mce.story.gallery.credits.r_alex"
+            },
+            {
+              "npc": "gallery:kai",
+              "role": "mce.story.gallery.credits.r_kai",
+              "text": "mce.story.gallery.credits.t_kai"
+            },
+            {
+              "npc": "gallery:fox",
+              "role": "mce.story.gallery.credits.r_fox"
+            },
+            {
+              "npc": "gallery:zuri",
+              "name": "mce.story.gallery.credits.long",
+              "role": "mce.story.gallery.credits.r_zuri"
+            },
+            {
+              "role": "mce.story.gallery.credits.r_end",
+              "name": "mce.story.gallery.credits.end",
+              "text": "mce.story.gallery.credits.t_end"
+            }
+          ],
+          "then": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.credits.after"
+            }
+          ],
+          "look": {
+            "as": "wall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

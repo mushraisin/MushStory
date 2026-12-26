@@ -1,0 +1,109 @@
+# One script with everything: a talk, a choice, a cutscene and a quest, all made from the page (D150)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd tp @s 120 121 60 -90 5
+settle
+cmd fill 105 119 45 140 119 75 minecraft:grass_block
+cmd fill 105 120 45 140 130 75 minecraft:air
+cmd tp @s 120 120 60 -90 5
+settle
+wait 50
+cmd fill 105 126 45 140 126 75 minecraft:light[level=15]
+wait 30
+press key.mce.editor
+wait 12
+button mce.editor.home.new.dialogue
+wait 6
+type Міст
+key enter
+wait 40
+click 200 52
+wait 2
+key ctrl+a
+type Іван: Варта міняється опівночі.
+wait 3
+click 136 28
+wait 30
+key enter
+wait 3
+type Оля: Тоді треба вирішувати зараз.
+wait 3
+click 172 28
+wait 30
+button mce.editor.talk.choice
+wait 8
+type Ідемо через міст.
+key down
+wait 2
+type Почекаємо.
+wait 3
+shot 01_choice
+key up
+wait 3
+button mce.editor.talk.scene
+wait 12
+shot 02_scene
+note a new cutscene right from here: the first line of the list makes it
+key enter
+wait 20
+shot 03_name
+shot 04_timeline
+button mce.editor.time.back
+wait 6
+shot 05_leave
+key enter
+wait 25
+shot 06_back
+button mce.editor.talk.more_parts
+wait 10
+shot 07_add
+type завдан
+wait 5
+shot 08_find
+key enter
+wait 12
+shot 09_quest
+key enter
+wait 20
+shot 10_quest_new
+type Перейти міст
+key enter
+wait 5
+button mce.editor.save
+wait 25
+button gui.back
+wait 25
+shot 11_page
+note a second click opens the cutscene again
+click 200 118
+wait 2
+click 200 118
+wait 25
+shot 11b_opened
+button mce.editor.time.back
+wait 15
+note the whole of it in the game
+click 100 52
+wait 5
+button mce.editor.test
+wait 30
+shot 12_play
+wait 110
+shot 13_choice
+key 1
+wait 25
+shot 14_scene
+wait 100
+shot 15_quest
+press key.mce.editor
+wait 25
+shot 16_same_page
+key f1
+wait 4
+shot 17_help
+quit

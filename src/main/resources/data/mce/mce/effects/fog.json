@@ -1,0 +1,3 @@
+{"schemaVersion": 1, "ticks": 200,
+  "layers": [
+    {"shape": "smoke", "color": "#cfd6de", "alpha": 0.16, "size": 2.6, "sizeEnd": 4, "spin": 6, "count": 10, "life": 120, "from": "box", "area": [9, 0.6, 9], "way": [0.25, 0, 0], "wild": 0.12} ] }

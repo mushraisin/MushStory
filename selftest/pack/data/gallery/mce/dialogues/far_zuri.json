@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "line",
+      "text": "mce.story.gallery.far.zuri1",
+      "next": "b",
+      "speaker": "gallery:zuri"
+    },
+    {
+      "id": "b",
+      "type": "line",
+      "text": "mce.story.gallery.far.zuri2",
+      "next": "c",
+      "speaker": "gallery:zuri"
+    },
+    {
+      "id": "c",
+      "type": "choice",
+      "options": [
+        {
+          "text": "mce.story.gallery.far.zuri_wait",
+          "next": "d"
+        },
+        {
+          "text": "mce.story.gallery.far.zuri_go",
+          "next": "d"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "type": "line",
+      "text": "mce.story.gallery.far.zuri3",
+      "next": "end",
+      "speaker": "gallery:zuri"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

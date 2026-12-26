@@ -1,0 +1,75 @@
+# A dream, a memory, a nightmare (D97)
+size 1280 720
+cmd difficulty easy
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd effect clear @s
+cmd clear @s
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 171 400 -90 0
+cmd execute positioned 1800 170 400 rotated -90 0 run mce anchor set isle
+cmd fill 1794 169 394 1816 169 406 minecraft:grass_block
+cmd fill 1796 168 396 1814 168 404 minecraft:dirt
+cmd fill 1799 167 397 1811 167 403 minecraft:stone
+cmd fill 1803 166 399 1808 166 401 minecraft:stone
+cmd fill 1794 170 394 1816 178 406 minecraft:air
+cmd fill 1797 169 400 1812 169 400 minecraft:dirt_path
+cmd fill 1812 170 399 1812 172 401 minecraft:stone_bricks
+cmd fill 1812 170 400 1812 171 400 minecraft:air
+cmd setblock 1812 170 400 minecraft:oak_door[facing=west,half=lower]
+cmd setblock 1812 171 400 minecraft:oak_door[facing=west,half=upper]
+cmd setblock 1805 170 403 minecraft:cherry_log
+cmd setblock 1805 171 403 minecraft:cherry_log
+cmd setblock 1805 172 403 minecraft:cherry_log
+cmd fill 1803 173 401 1807 174 405 minecraft:cherry_leaves[persistent=true]
+cmd setblock 1806 170 397 minecraft:lantern
+cmd setblock 1803 170 404 minecraft:poppy
+cmd setblock 1809 170 396 minecraft:blue_orchid
+cmd fill 1780 149 395 1790 149 405 minecraft:oak_planks
+cmd fill 1780 150 395 1790 156 405 minecraft:air
+cmd tp @s 1785 150 400 -90 5
+settle
+cmd mce dialogue start gallery:dream
+wait 12
+shot a1_shut
+wait 26
+shot a2_opens
+wait 60
+shot a3_dream
+hold w 40
+hold space 60
+wait 28
+shot a4_jump
+wait 60
+cmd tp @s ~ ~ ~ -60 -25
+wait 10
+shot a5_up
+cmd mce dialogue start gallery:dream_off
+wait 60
+shot a6_awake
+cmd mce dialogue start gallery:dream_memory
+wait 14
+shot b1_flash
+wait 66
+shot b2_memory
+wait 110
+shot b3_back
+cmd time set 18000
+cmd mce dialogue start gallery:dream_nightmare
+wait 90
+shot c1_nightmare
+cmd tp @s 1800 150 400 -90 0
+wait 4
+shot c2_blink
+wait 20
+shot c3_again
+cmd tp @s ~ ~ ~ 0 -50
+wait 10
+shot c4_up
+cmd mce dialogue start gallery:dream_off
+wait 50
+state
+quit

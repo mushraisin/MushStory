@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "mce_medicine",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:red_dye"
+    },
+    {
+      "item": "mce:bandage"
+    },
+    {
+      "item": "mce:splint"
+    },
+    {
+      "item": "mce:salve"
+    },
+    {
+      "item": "mce:antiseptic"
+    }
+  ],
+  "result": {
+    "id": "mce:first_aid_kit",
+    "count": 1
+  }
+}

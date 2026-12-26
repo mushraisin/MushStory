@@ -1,0 +1,82 @@
+{
+ "icon": "LOOP",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "go",
+    "nodes": [
+     {
+      "id": "go",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@go",
+      "next": "begins"
+     },
+     {
+      "id": "begins",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "corridor",
+        "name": "corridor",
+        "turn": 90,
+        "walls": "minecraft:stone_bricks",
+        "rounds": [
+         {
+          "from": "minecraft:stone_bricks",
+          "to": "minecraft:cracked_stone_bricks",
+          "do": [
+           {
+            "type": "message",
+            "text": "@again"
+           }
+          ]
+         },
+         {
+          "unlit": true
+         },
+         {
+          "from": "minecraft:stone_bricks",
+          "to": "minecraft:mossy_stone_bricks"
+         }
+        ],
+        "then": [
+         {
+          "type": "message",
+          "text": "@out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

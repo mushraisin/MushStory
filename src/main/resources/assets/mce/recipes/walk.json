@@ -1,0 +1,109 @@
+{
+ "icon": "LEAD",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/alex.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "go",
+    "settings": {
+     "presentation": "hud"
+    },
+    "nodes": [
+     {
+      "id": "go",
+      "type": "lead",
+      "npc": "NS:ID_friend",
+      "path": [
+       [
+        0,
+        0,
+        8
+       ],
+       [
+        6,
+        0,
+        12
+       ],
+       [
+        6,
+        0,
+        20
+       ]
+      ],
+      "speed": 0.8,
+      "next": "a"
+     },
+     {
+      "id": "a",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@a",
+      "next": "b"
+     },
+     {
+      "id": "b",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@b",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "timeout": 200,
+      "timeoutNext": "quiet",
+      "options": [
+       {
+        "text": "@yes",
+        "next": "tale"
+       },
+       {
+        "text": "@no",
+        "next": "quiet"
+       }
+      ]
+     },
+     {
+      "id": "tale",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@tale",
+      "next": "end",
+      "ticks": 80
+     },
+     {
+      "id": "quiet",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@quiet",
+      "next": "end"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

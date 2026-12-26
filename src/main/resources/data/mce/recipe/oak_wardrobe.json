@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wardrobe",
+  "key": {
+    "p": {
+      "item": "minecraft:oak_planks"
+    },
+    "t": {
+      "item": "minecraft:oak_trapdoor"
+    },
+    "i": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "ppp",
+    "tit",
+    "ppp"
+  ],
+  "result": {
+    "id": "mce:oak_wardrobe",
+    "count": 1
+  }
+}

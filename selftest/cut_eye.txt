@@ -1,0 +1,101 @@
+# The editor of scenes (D184): the ready ways of a camera, a shot flown by hand, the view from aside
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd fill 190 99 105 230 99 135 minecraft:grass_block
+cmd fill 190 100 105 230 110 135 minecraft:air
+cmd fill 210 100 112 210 103 128 minecraft:stone_bricks
+cmd fill 200 99 126 230 99 128 minecraft:oak_planks
+cmd tp @s 199.5 100 120.5 -90 10
+settle
+wait 40
+cmd fill 198 105 110 212 105 127 minecraft:light[level=15]
+wait 30
+cmd execute positioned 202.0 100 120.0 rotated -90 0 run mce anchor set cut
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type cut
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+screen
+wait 60
+note the third shot goes around
+click 480 255
+wait 6
+click 603 75
+wait 14
+shot 01_around
+key space
+wait 30
+shot 02_around_plays
+key space
+note it follows
+click 497 104
+wait 14
+shot 03_follow
+note eyes
+click 550 104
+wait 14
+shot 04_eyes
+note someone else's
+click 603 129
+wait 4
+shot 04_whose
+key escape
+wait 2
+note pulling the picture says why not
+drag 200 100 230 100
+wait 8
+shot 05_eyes_told
+note the first shot is flown by hand
+click 150 255
+wait 6
+click 603 104
+wait 30
+shot 06_soon
+wait 40
+fly w
+wait 30
+shot 07_now
+lift w
+fly d
+wait 40
+lift d
+key space
+wait 14
+shot 08_filmed
+note a new shot from the free view
+key v
+wait 4
+fly s
+wait 14
+lift s
+fly e
+wait 10
+lift e
+drag 200 120 200 150
+wait 10
+click 214 239
+wait 14
+key c
+wait 14
+shot 09_new_shot
+key ctrl+z
+wait 6
+shot 10_undone
+quit

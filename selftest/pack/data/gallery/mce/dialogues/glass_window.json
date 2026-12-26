@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "glass",
+          "name": "mirror",
+          "kind": "window",
+          "room": "mt_glass",
+          "wide": 3,
+          "tall": 2,
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

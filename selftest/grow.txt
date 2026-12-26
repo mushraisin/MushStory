@@ -1,0 +1,55 @@
+# Memories are put into skills like coloured glass (D109)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+cmd mce dialogue start gallery:grow_wing
+wait 50
+shot g0_empty
+mouse 262 60
+wait 6
+drag 84 322 344 93
+wait 6
+shot g2_flows
+drag 117 322 246 230
+wait 10
+drag 150 322 340 24
+wait 10
+drag 184 322 356 47
+wait 10
+drag 217 322 327 126
+wait 10
+drag 251 322 343 70
+wait 10
+drag 284 322 296 207
+wait 10
+wait 30
+mouse 285 90
+wait 10
+shot g3_in
+mouse 600 20
+wait 8
+shot g3_all
+key escape
+wait 20
+shot g4_said
+cmd mce dialogue start gallery:grow_window
+wait 50
+shot h1
+key escape
+wait 5
+cmd mce dialogue start gallery:grow_jug
+wait 50
+shot j1
+mouse 230 150
+wait 10
+shot j2
+key escape
+quit

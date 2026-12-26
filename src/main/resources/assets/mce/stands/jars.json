@@ -1,0 +1,72 @@
+{
+ "lantern": "minecraft:soul_lantern",
+ "color": "#B4EEEC",
+ "palette": {
+  "d": "minecraft:deepslate_tiles",
+  "k": "minecraft:polished_deepslate",
+  "s": "minecraft:bookshelf",
+  "S": "minecraft:chiseled_bookshelf[facing=south,slot_0_occupied=true,slot_1_occupied=true,slot_3_occupied=true,slot_5_occupied=true]",
+  "C": "minecraft:warped_planks",
+  "b": "minecraft:brewing_stand[has_bottle_0=true,has_bottle_1=true]",
+  "a": "minecraft:amethyst_cluster[facing=up]",
+  "c": "minecraft:purple_candle[candles=3,lit=true]",
+  "o": "minecraft:warped_planks",
+  "g": "minecraft:tinted_glass",
+  "p": "minecraft:potted_warped_fungus",
+  "q": "minecraft:potted_blue_orchid",
+  "e": "minecraft:cauldron",
+  "x": "minecraft:warped_stem[axis=y]",
+  "f": "minecraft:chain[axis=y]",
+  "A": "minecraft:amethyst_block",
+  "T": "minecraft:chiseled_deepslate",
+  "n": "minecraft:purple_candle[candles=4,lit=true]",
+  "z": "minecraft:purple_carpet"
+ },
+ "layers": [
+  [
+   "  ddddddd  ",
+   " ddddddddd ",
+   "dddkdkdkddd",
+   "ddddddddddd",
+   "kdkdkdkdkdk",
+   " ddd ddddd ",
+   "   d  dd   "
+  ],
+  [
+   "           ",
+   " xsSsxSssx ",
+   "  o   ooo  ",
+   "           ",
+   " xTTTTTTTTx",
+   " e        A",
+   "           "
+  ],
+  [
+   "           ",
+   " xSssxsSsx ",
+   "  b   q p  ",
+   "           ",
+   " c  zzzzz  ",
+   "          a",
+   "           "
+  ],
+  [
+   "           ",
+   " xsSsxssSx ",
+   "           ",
+   "           ",
+   "           ",
+   "           ",
+   "           "
+  ],
+  [
+   "           ",
+   " ooooooooo ",
+   " x   x   x ",
+   "           ",
+   "           ",
+   "           ",
+   "           "
+  ]
+ ]
+}

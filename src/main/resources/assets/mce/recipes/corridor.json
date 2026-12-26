@@ -1,0 +1,76 @@
+{
+ "icon": "ALERT",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/efe.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "go",
+    "nodes": [
+     {
+      "id": "go",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@go",
+      "next": "dark"
+     },
+     {
+      "id": "dark",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "lights",
+        "how": "towards",
+        "radius": 24,
+        "seconds": 6,
+        "stay": 6,
+        "then": [
+         {
+          "type": "later",
+          "ticks": 60,
+          "do": [
+           {
+            "type": "scare",
+            "power": 0.8,
+            "then": [
+             {
+              "type": "message",
+              "text": "@over"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

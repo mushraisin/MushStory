@@ -1,0 +1,95 @@
+# Few slots at hand: the left hand, two large ones, three small ones; belts open more (D154)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd gamerule announceAdvancements false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd item replace entity @s hotbar.0 with minecraft:iron_axe
+cmd item replace entity @s hotbar.2 with minecraft:bread 12
+cmd item replace entity @s hotbar.3 with minecraft:compass
+cmd item replace entity @s hotbar.7 with minecraft:apple 5
+cmd tp @s 1700 100 400 -90 5
+settle
+wait 50
+shot a1_few
+state
+note the wheel goes past the closed ones
+press key.hotbar.5
+wait 8
+scroll 320 180 -1
+wait 8
+shot a2_wheel
+press key.hotbar.9
+wait 8
+shot a3_nine
+cmd item replace entity @s weapon.offhand with minecraft:torch 8
+wait 8
+shot a4_left
+note belts
+press key.hotbar.5
+wait 4
+cmd item replace entity @s hotbar.4 with mce:rope_belt
+wait 6
+press key.use
+wait 12
+shot b1_rope
+cmd item replace entity @s hotbar.4 with mce:traveller_belt
+wait 6
+press key.use
+wait 12
+shot b2_traveller
+cmd item replace entity @s hotbar.5 with minecraft:iron_sword
+cmd item replace entity @s hotbar.6 with minecraft:lantern
+cmd item replace entity @s hotbar.7 with minecraft:diamond 3
+cmd item replace entity @s hotbar.4 with minecraft:cooked_beef 4
+wait 12
+shot b3_hung
+press key.hotbar.6
+wait 10
+shot b4_drawn
+press key.hotbar.6
+wait 10
+shot b5_back
+note the bag with the belt
+press key.inventory
+wait 25
+shot c1_bag
+mouse 377 330
+wait 6
+shot c2_over
+key escape
+wait 10
+note seen from outside
+view front
+wait 15
+shot d1_front
+view third
+wait 15
+shot d2_behind
+view first
+cmd item replace entity @s weapon.offhand with minecraft:air
+cmd time set 18000
+wait 40
+shot e1_night
+cmd item replace entity @s hotbar.6 with minecraft:soul_lantern
+wait 30
+shot e2_soul
+view front
+wait 15
+shot e3_seen
+view first
+cmd item replace entity @s hotbar.6 with minecraft:air
+wait 20
+shot e4_out
+state
+quit

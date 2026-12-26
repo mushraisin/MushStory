@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "dream",
+     "anchor": "isle",
+     "far": 36,
+     "then": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.dream.awake"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

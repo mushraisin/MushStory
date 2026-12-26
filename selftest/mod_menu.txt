@@ -1,0 +1,10 @@
+# The main menu the mod brings itself (D208)
+leave
+wait 100
+shot m1_menu
+wait 90
+shot m2_menu
+size 960 540
+wait 40
+shot m3_small
+quit

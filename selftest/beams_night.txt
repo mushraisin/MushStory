@@ -1,0 +1,48 @@
+# The things of a riddle with beams from near and at night (D163)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd forceload add 385 385 445 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 445 99 425 minecraft:grass_block
+cmd fill 385 100 385 445 107 412 minecraft:air
+cmd clear @s
+cmd gamemode survival
+cmd mce dialogue start gallery:beams
+wait 20
+hud off
+cmd tp @s 406.6 100 399.4 -135 10
+settle
+shot n1_mirror
+cmd tp @s 400.6 101 400.4 -45 14
+settle
+shot n2_crystal
+cmd time set 18000
+cmd tp @s 400 100 393.6 -45 0
+wait 30
+shot n3_lamp
+cmd tp @s 407.5 100 398.5 -117 12
+settle
+press key.use
+wait 40
+cmd tp @s 398 100 405 -125 6
+settle
+frames begin
+wait 30
+frames end
+shot n4_all
+cmd tp @s 401.6 100 401.4 -45 14
+settle
+shot n5_crystal
+cmd tp @s 407 100 397.4 90 4
+settle
+shot n6_lens
+cmd time set 6000
+cmd tp @s 406.4 100 401.2 -55 22
+wait 30
+shot n7_wheel
+quit

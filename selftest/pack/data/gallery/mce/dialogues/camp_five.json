@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "camp",
+     "until": 9.5,
+     "people": [
+      {
+       "npc": "gallery:kai"
+      },
+      {
+       "npc": "gallery:zuri"
+      },
+      {
+       "npc": "gallery:alex"
+      },
+      {
+       "npc": "gallery:noor"
+      },
+      {
+       "npc": "gallery:efe"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+# Player B (not an operator): horror for two (D116)
+signal b_in
+await light
+wait 5
+shot b1_light_of_a
+signal b_light
+await light2
+shot b1_light_from_behind
+signal b_light2
+await lens
+wait 5
+shot b2_a_looks
+state
+signal b_lens
+await mirror
+wait 5
+shot b4_mirror
+signal b_mirror
+await statue
+shot b5_statue
+await statue_seen
+shot b5_statue_seen
+state
+signal b_statue
+await corridor
+shot b6_corridor
+await near_end
+hold w 60
+wait 62
+shot b6_middle
+state
+signal b_ready
+await second
+shot b6_moved
+state
+hold w 40
+wait 42
+shot b6_forward
+state
+signal b_second
+await corridor_end
+wait 5
+shot b6_end
+state
+signal b_end
+await hunt
+shot b7_hunt
+state
+signal b_hunt
+wait 5
+quit

@@ -1,0 +1,159 @@
+{
+ "icon": "WAIT",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/alex.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID",
+    "day": [
+     {
+      "at": 7,
+      "pos": [
+       4,
+       0,
+       0
+      ],
+      "anchor": "ID",
+      "turn": 180,
+      "anim": "mce:look_around"
+     },
+     {
+      "at": 12,
+      "pos": [
+       6,
+       0,
+       -4
+      ],
+      "anchor": "ID",
+      "turn": 90,
+      "anim": "mce:sit"
+     },
+     {
+      "at": 19,
+      "pos": [
+       3,
+       0,
+       5
+      ],
+      "anchor": "ID",
+      "turn": 180,
+      "anim": "mce:sit",
+      "dialogue": "NS:ID_night"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@evening",
+        "next": "evening"
+       },
+       {
+        "text": "@bye",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "evening",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "time",
+        "to": 19.5,
+        "seconds": 5
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID_night",
+   "doc": {
+    "entry": "late",
+    "nodes": [
+     {
+      "id": "late",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@late",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@morning",
+        "next": "morning"
+       },
+       {
+        "text": "@bye",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "morning",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "time",
+        "to": 7,
+        "seconds": 5,
+        "then": [
+         {
+          "type": "title",
+          "text": "@slept"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

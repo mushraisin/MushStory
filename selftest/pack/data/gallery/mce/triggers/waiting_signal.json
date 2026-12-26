@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "lever",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "message",
+   "text": "mce.story.gallery.waiting.signal"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+# A living mission (D147, D148): three talk among themselves and with the player, who is free
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 12400
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd kill @e[type=item_display]
+cmd clear @s
+cmd fill 190 99 105 260 99 135 minecraft:grass_block
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd fill 206 100 113 214 102 113 minecraft:spruce_planks
+cmd setblock 206 100 114 minecraft:spruce_log
+cmd setblock 205 100 120 minecraft:campfire[lit=true]
+cmd setblock 205 100 122 minecraft:spruce_stairs[facing=south]
+cmd setblock 207 100 122 minecraft:spruce_stairs[facing=south]
+cmd setblock 208 100 116 minecraft:spruce_slab[type=top]
+cmd setblock 209 100 116 minecraft:spruce_slab[type=top]
+cmd setblock 209 101 116 minecraft:candle[candles=3,lit=true]
+cmd setblock 212 100 114 minecraft:chest[facing=south]{Items:[{Slot:13b,id:"minecraft:lantern",count:1}]}
+cmd setblock 212 103 113 minecraft:lantern
+cmd tp @s 209.8 100 121.4 100 8
+settle
+wait 50
+cmd fill 200 104 112 216 104 126 minecraft:light[level=15]
+wait 30
+cmd execute positioned 200.0 100 120.0 rotated -90 0 run mce anchor set mission
+cmd execute positioned 207.6 100 120.6 run mce npc spawn gallery:kai
+cmd execute positioned 203.4 100 118.4 run mce npc spawn gallery:zuri
+cmd execute positioned 209.4 100 119.4 run mce npc spawn gallery:noor
+wait 20
+cmd mce dialogue start gallery:mission
+wait 16
+shot a01
+wait 16
+shot a02
+wait 16
+shot a03
+wait 20
+shot a04
+wait 20
+shot a05
+wait 20
+shot a06
+wait 20
+shot a07
+wait 20
+shot a08
+wait 20
+shot a09
+wait 20
+shot a10
+wait 20
+shot a11
+wait 20
+shot a12
+wait 20
+shot a13
+cmd tp @s 206.6 100 119.4 -140 8
+wait 20
+shot b01
+wait 25
+shot b02
+wait 25
+shot b03
+wait 25
+shot b04
+wait 25
+shot b05
+wait 25
+shot b06
+wait 25
+shot b07
+wait 25
+shot b08
+wait 25
+shot b09
+wait 25
+shot b10
+wait 25
+shot b11
+wait 25
+shot b12
+wait 25
+shot b13
+wait 25
+shot b14
+state
+cmd give @s minecraft:lantern
+wait 20
+shot c01
+wait 20
+shot c02
+wait 20
+shot c03
+wait 20
+shot c04
+wait 20
+shot c05
+wait 20
+shot c06
+wait 20
+shot c07
+wait 20
+shot c08
+wait 20
+shot c09
+wait 20
+shot c10
+wait 20
+shot c11
+wait 20
+shot c12
+cmd tp @s 209 100 120.5 -90 4
+hold w 8
+wait 16
+shot d01
+hold w 8
+wait 16
+shot d02
+hold w 8
+wait 16
+shot d03
+hold w 8
+wait 16
+shot d04
+hold w 8
+wait 16
+shot d05
+hold w 8
+wait 16
+shot d06
+hold w 8
+wait 16
+shot d07
+hold w 8
+wait 16
+shot d08
+hold w 8
+wait 16
+shot d09
+hold w 8
+wait 16
+shot d10
+hold w 8
+wait 16
+shot d11
+hold w 8
+wait 16
+shot d12
+hold w 8
+wait 16
+shot d13
+hold w 8
+wait 16
+shot d14
+state
+quit

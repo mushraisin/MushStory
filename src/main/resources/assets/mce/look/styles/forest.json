@@ -1,0 +1,91 @@
+{
+  "shadow": true,
+  "colors": {"gold": "#ffe08a", "text": "#f6f3e0", "soft": "#c6d3b4", "muted": "#93a586", "off": "#6d7b66", "panel": "#f2233325", "panel_low": "#f2131d19", "line": "#4c6340", "picked": "#40b8d970", "green": "#a6e36a", "red": "#ff8168", "blue": "#9fd8e6", "inset": "#d00c1410", "band": "#d8233325"},
+  "parts": {
+    "window": [
+      {"fill": [ "panel", "panel_low" ], "in": 8},
+      {"tile": "minecraft:textures/block/moss_block.png", "in": 8, "tint": "#305038", "alpha": 0.35},
+      {"shade": 4, "in": 8},
+      {"strip": "minecraft:textures/block/oak_log.png", "from": 3, "thick": 10},
+      {"nine": "forest/window", "border": 29, "out": 3, "hollow": true},
+      {"pic": "minecraft:textures/block/red_mushroom.png", "x": "middle", "y": "top", "dx": -8, "dy": -14, "least": 200},
+      {"pic": "minecraft:textures/block/brown_mushroom.png", "x": "middle", "y": "top", "dx": 6, "dy": -14, "least": 200},
+      {"pic": "minecraft:textures/block/poppy.png", "x": "right", "y": "top", "dx": -30, "dy": -14, "least": 200},
+      {"pic": "minecraft:textures/block/fern.png", "x": "right", "y": "top", "dx": -42, "dy": -14, "least": 200, "tint": "#b4ee74"},
+      {"pic": "minecraft:textures/block/oxeye_daisy.png", "x": "left", "y": "top", "dx": 26, "dy": -14, "least": 200}
+    ],
+    "panel": [
+      {"fill": [ "panel", "panel_low" ], "in": 4},
+      {"tile": "minecraft:textures/block/moss_block.png", "in": 4, "tint": "#305038", "alpha": 0.35},
+      {"shade": 2, "in": 4},
+      {"strip": "minecraft:textures/block/oak_log.png", "from": 5, "thick": 5},
+      {"nine": "forest/panel", "border": 8, "hollow": true}
+    ],
+    "panel_lit": [
+      {"fill": [ "panel", "panel_low" ], "in": 4},
+      {"tile": "minecraft:textures/block/moss_block.png", "in": 4, "tint": "#305038", "alpha": 0.35},
+      {"shade": 2, "in": 4},
+      {"nine": "forest/panel_lit", "border": 8, "hollow": true}
+    ],
+    "inset": [
+      {"fill": [ "#f00c1410", "#f0141f18" ], "in": 1},
+      {"frame": "#ff4c6340"}
+    ],
+    "button": [
+      {"tile": "minecraft:textures/block/spruce_planks.png", "tint": "#ffe6d2"},
+      {"nine": "forest/button", "border": 8},
+      {"pic": "forest/gem", "x": "left", "y": "middle", "dx": 2},
+      {"pic": "forest/gem", "x": "right", "y": "middle", "dx": -2}
+    ],
+    "button_lit": [
+      {"tile": "minecraft:textures/block/spruce_planks.png", "tint": "#ffe6d2"},
+      {"nine": "forest/button_lit", "border": 8},
+      {"pic": "forest/gem_lit", "x": "left", "y": "middle", "dx": 2},
+      {"pic": "forest/gem_lit", "x": "right", "y": "middle", "dx": -2}
+    ],
+    "button_picked": [
+      {"tile": "minecraft:textures/block/spruce_planks.png", "tint": "#ffe6d2"},
+      {"nine": "forest/button_picked", "border": 8},
+      {"pic": "forest/gem_lit", "x": "left", "y": "middle", "dx": 2},
+      {"pic": "forest/gem_lit", "x": "right", "y": "middle", "dx": -2}
+    ],
+    "button_off": [
+      {"tile": "minecraft:textures/block/spruce_planks.png", "tint": "#ffe6d2"},
+      {"nine": "forest/button_off", "border": 8}
+    ],
+    "plate": [
+      {"nine": "forest/plate", "border": 11}
+    ],
+    "medal": [
+      {"pic": "forest/medal"}
+    ],
+    "medal_small": [
+      {"pic": "forest/medal_small"}
+    ],
+    "bar": [
+      {"fill": [ "#ff0e0a12", "#ff221a24" ], "in": 2},
+      {"nine": "forest/bar", "border": 11}
+    ],
+    "bar_ends": [
+      {"pic": "forest/bar_end", "x": "left", "dx": -4},
+      {"pic": "forest/bar_end", "x": "right", "dx": 4}
+    ],
+    "letter": [
+      {"nine": "paper/leaf", "border": 8},
+      {"nine": "paper/lines", "border": 17, "hollow": true, "in": 5}
+    ],
+    "stone": [
+      {"tile": "minecraft:textures/block/stone.png", "tint": "#7c828e"},
+      {"shade": 7},
+      {"frame": "#ff14161c"},
+      {"frame": "#ff8d94a2", "in": 1},
+      {"frame": "#ff3a3e48", "in": 4}
+    ],
+    "screen": [
+      {"fill": [ "#ff0c1f19", "#ff07120f" ], "in": 3},
+      {"tile": "mce:textures/gui/tile/machine_scan.png", "size": 12, "in": 3},
+      {"shade": 4, "in": 3},
+      {"nine": "machine/panel", "border": 8, "hollow": true}
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "lens",
+          "item": "mce:camcorder",
+          "on": false
+        },
+        {
+          "type": "lens",
+          "item": "mce:spirit_glass",
+          "on": false
+        },
+        {
+          "type": "lens",
+          "item": "mce:scanner",
+          "on": false
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

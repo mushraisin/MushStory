@@ -1,0 +1,33 @@
+# How fast the window of the skills is beside the bare world and the wounds (D141)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+wait 40
+frames begin
+wait 60
+frames end
+cmd mce dialogue start gallery:grow_wing
+wait 50
+drag 84 322 262 60
+wait 6
+drag 117 322 285 90
+wait 20
+frames begin
+wait 60
+frames end
+shot s1
+mouse 285 90
+wait 5
+frames begin
+wait 60
+frames end
+key escape
+quit

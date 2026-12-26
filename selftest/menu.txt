@@ -1,0 +1,77 @@
+# The main menu made with the mouse, then used (D71)
+hud on
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.menu
+wait 10
+shot n1_first
+key f1
+wait 5
+shot n10_help
+key escape
+wait 5
+click 60 132
+wait 5
+shot n2_button
+drag 100 70 200 60
+wait 5
+shot n3_moved
+drop files/Night Hills.jpg
+wait 5
+button mce.editor.menu.back
+wait 5
+drop files/Night Hills.jpg
+wait 8
+shot n4_picture
+drop files/Menu Film.mp4
+wait 160
+shot n5_film
+wait 20
+shot n6_film_later
+click 60 132
+wait 5
+click 356 56
+wait 8
+shot n6b_acts
+click 347 75
+wait 8
+click 356 76
+wait 15
+shot n7_worlds
+click 357 112
+wait 5
+shot n8_world_picked
+button mce.editor.save
+wait 5
+shot n9_saved
+button mce.editor.menu.bare
+wait 5
+mouse 60 132
+wait 12
+shot na_bare
+key escape
+wait 5
+key escape
+wait 5
+sounds begin
+leave
+wait 60
+sounds
+key ctrl+e
+wait 10
+shot nb0_edit_title
+key escape
+wait 15
+shot nb_title
+mouse 60 132
+wait 15
+shot nc_title_hover
+click 60 132
+wait 200
+state
+screen
+hud on
+shot nd_new_game

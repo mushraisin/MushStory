@@ -1,0 +1,9 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "gizmos"
+version = "1.0.0"
+displayName = "Gizmos (self-test)"
+description = "Things of another mod for the self-tests of MCE."

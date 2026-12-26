@@ -1,0 +1,76 @@
+# A scene from nothing, with the mouse only (D184): two characters, shots, words, a choice
+size 1280 720
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 0
+wait 20
+press key.mce.editor
+wait 20
+button mce.editor.home.new.scene
+wait 10
+shot 00_name
+type Ніч біля мосту
+wait 4
+shot 00_named
+button mce.editor.home.make
+wait 30
+shot 01_empty
+button mce.editor.cut.shot
+wait 20
+shot 02_first
+key escape
+wait 5
+click 497 54
+wait 10
+shot 03_whom
+key enter
+wait 20
+shot 04_somebody
+drag 165 120 120 120
+wait 20
+shot 05_put
+key escape
+wait 4
+click 603 54
+wait 6
+type Хто тут?
+wait 4
+shot 06_words
+key enter
+wait 4
+key escape
+wait 4
+click 550 83
+wait 20
+shot 07_choice
+key escape
+wait 4
+key home
+key c
+wait 20
+shot 09_end
+key escape
+key home
+key v
+wait 4
+fly d
+wait 10
+lift d
+key c
+wait 20
+shot 10_over
+click 306 240
+wait 20
+shot 11_other
+key ctrl+s
+wait 20
+shot 08_saved
+quit

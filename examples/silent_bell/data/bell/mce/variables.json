@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "variables": [
+    {"id": "bell:accepted", "type": "bool", "scope": "player", "default": false, "flag": true},
+    {"id": "bell:heard_danko", "type": "bool", "scope": "player", "default": false, "flag": true},
+    {"id": "bell:house_open", "type": "bool", "scope": "player", "default": false, "flag": true},
+    {
+      "id": "bell:ending",
+      "type": "enum",
+      "scope": "player",
+      "values": ["none", "ring", "quiet"],
+      "default": "none"
+    }
+  ]
+}

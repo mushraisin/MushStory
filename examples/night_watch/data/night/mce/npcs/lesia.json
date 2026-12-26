@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "name": "mce.story.night.npc.lesia",
+  "nameColor": "#ffc2a1",
+  "model": {
+    "kind": "player",
+    "skin": "minecraft:textures/entity/player/slim/noor.png",
+    "slim": true
+  },
+  "nameplate": "near",
+  "idle": "mce:cross_arms",
+  "lookAt": {
+    "range": 10.0
+  },
+  "dialogue": "night:lesia",
+  "interaction": {
+    "prompt": "mce.story.night.npc.talk",
+    "range": 4.0
+  }
+}

@@ -1,0 +1,137 @@
+{
+ "icon": "WAIT",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/sunny.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID",
+    "talks": [
+     {
+      "dialogue": "NS:ID_night",
+      "require": {
+       "all": [
+        {
+         "fn": "hour",
+         "from": 20,
+         "to": 5
+        },
+        {
+         "fn": "weather",
+         "is": "rain"
+        }
+       ]
+      },
+      "often": "once",
+      "mark": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID_night",
+   "doc": {
+    "entry": "night",
+    "nodes": [
+     {
+      "id": "night",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@night",
+      "next": "open"
+     },
+     {
+      "id": "open",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "message",
+        "text": "@open"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "day",
+    "nodes": [
+     {
+      "id": "day",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@day",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@wait",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "trigger",
+   "id": "NS:ID_begins",
+   "doc": {
+    "when": "fact",
+    "require": {
+     "all": [
+      {
+       "fn": "heard",
+       "dialogue": "NS:ID"
+      },
+      {
+       "fn": "hour",
+       "from": 20,
+       "to": 5
+      },
+      {
+       "fn": "weather",
+       "is": "rain"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "type": "title",
+      "text": "@now",
+      "sub": "@look",
+      "look": {}
+     }
+    ]
+   }
+  }
+ ]
+}

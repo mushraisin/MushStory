@@ -1,0 +1,41 @@
+# Glass and light in front of water: the water stays behind them (D140). Seen from above, so that there is water behind.
+size 1280 720
+quiet
+hud off
+cmd gamerule sendCommandFeedback false
+cmd gamemode spectator
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd forceload add 380 380 460 460
+cmd tp @s 400 101 400 0 20
+settle
+cmd fill 385 97 385 415 97 415 minecraft:sand
+cmd fill 385 98 385 415 99 415 minecraft:water
+cmd fill 385 100 385 415 108 415 minecraft:air
+cmd execute positioned 400.5 100.2 401 run mce npc spawn mce:moth
+cmd tp @s 400.5 104 398 0 52
+wait 60
+shot w1_day
+cmd time set 18000
+wait 30
+shot w2_night
+cmd tp @s 400.5 102.6 399.2 0 40
+wait 20
+shot w3_near
+cmd kill @e[type=mce:npc]
+cmd time set 6000
+cmd gamemode creative
+cmd setblock 400 113 392 minecraft:barrier
+cmd tp @s 400.5 114 392.5 0 42
+wait 20
+cmd mce dialogue start gallery:dis_meteors
+wait 60
+shot w4_meteor
+wait 10
+shot w5_meteor
+wait 10
+shot w6_meteor
+wait 10
+shot w7_meteor
+quit

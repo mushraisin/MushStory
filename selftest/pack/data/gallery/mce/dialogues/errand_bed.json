@@ -1,0 +1,1 @@
+{"schemaVersion":1,"entry":"a","nodes":[{"id":"a","type":"do","next":"end","do":[{"type":"errand","npc":"gallery:noor","anchor":"errand","steps":[{"pos":[5,0.5,3]}]}]},{"id":"end","type":"end"}]}

@@ -1,0 +1,89 @@
+package dev.mce.editor;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.function.Consumer;
+import net.minecraft.client.resources.language.I18n;
+
+/** Changes the story on its map (D137): makes what comes next and ties it to what is there, one save after another. */
+final class ChainMaker {
+    private final EditorSession session;
+    private final String locale;
+    private final Deque<Runnable> left = new ArrayDeque<>();
+    private Consumer<DocTree> onDoc = t -> {};
+    /** The part of the map to look at in the end. */
+    final String node;
+
+    private ChainMaker(EditorSession session, String locale, String kind, String id) {
+        this.session = session;
+        this.locale = locale;
+        node = kind + " " + id;
+    }
+
+    /** @param from what it comes after, or null */
+    static ChainMaker next(EditorSession session, String locale, StoryGraph.Box from, DocTree made) {
+        ChainMaker m = new ChainMaker(session, locale, made.kind, made.id);
+        if (from != null && Chain.waits(from.kind(), made.kind)) made.doc.add("require", Chain.condition(from.id()));
+        m.left.add(() -> m.save(made));
+        if (from != null && !Chain.waits(from.kind(), made.kind)) m.tie(from, made.kind, made.id);
+        return m;
+    }
+
+    /** What is there already comes after {@code from}. */
+    static ChainMaker tie(EditorSession session, String locale, StoryGraph.Box from, StoryGraph.Box to) {
+        ChainMaker m = new ChainMaker(session, locale, to.kind(), to.id());
+        if (Chain.waits(from.kind(), to.kind()))
+            m.change(to.kind(), to.id(), t -> t.doc.add("require", Chain.condition(from.id())));
+        else m.tie(from, to.kind(), to.id());
+        return m;
+    }
+
+    static ChainMaker rename(EditorSession session, String locale, StoryGraph.Box what, String name) {
+        ChainMaker m = new ChainMaker(session, locale, what.kind(), what.id());
+        m.change(what.kind(), what.id(), t -> t.call(name));
+        return m;
+    }
+
+    private void tie(StoryGraph.Box from, String kind, String id) {
+        change(from.kind(), from.id(), t -> {
+            if (from.kind().equals("trigger")) empty(t);
+            Chain.link(from.kind(), t.doc, kind, id);
+        });
+    }
+
+    /** The words a new event says only so that it is not empty are not needed any more. */
+    private static void empty(DocTree t) {
+        JsonArray all = t.doc.getAsJsonArray("actions");
+        if (all.size() != 1
+                || !all.get(0).getAsJsonObject().get("type").getAsString().equals("message")) return;
+        String key = all.get(0).getAsJsonObject().get("text").getAsString();
+        if (I18n.get("mce.editor.first.place").equals(t.text.get(key))) all.remove(0);
+    }
+
+    private void change(String kind, String id, Consumer<DocTree> how) {
+        left.add(() -> {
+            onDoc = t -> {
+                how.accept(t);
+                save(t);
+            };
+            session.request("open", kind, id);
+        });
+    }
+
+    private void save(DocTree t) {
+        session.save(t.kind, t.id, t.doc, t.textPayload(locale));
+    }
+
+    /** @return false when all is done */
+    boolean go() {
+        Runnable r = left.poll();
+        if (r != null) r.run();
+        return r != null;
+    }
+
+    void document(JsonObject answer) {
+        onDoc.accept(DocTree.from(answer));
+    }
+}

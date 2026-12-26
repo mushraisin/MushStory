@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "settings": {
+  "film": true
+ },
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.say.happy",
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.say.sad",
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "type": "line",
+   "speaker": "gallery:steve",
+   "text": "mce.story.gallery.say.neutral",
+   "next": "w"
+  },
+  {
+   "id": "w",
+   "type": "camera",
+   "view": "wide",
+   "next": "d"
+  },
+  {
+   "id": "d",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.say.happy",
+   "next": "m"
+  },
+  {
+   "id": "m",
+   "type": "camera",
+   "view": "me",
+   "blend": 10,
+   "next": "n"
+  },
+  {
+   "id": "n",
+   "type": "animation",
+   "target": "player",
+   "anim": "mce:wave",
+   "wait": true,
+   "next": "e"
+  },
+  {
+   "id": "e",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.say.sad",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

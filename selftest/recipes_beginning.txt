@@ -1,0 +1,50 @@
+# A story that begins by itself (D132): the player comes, a talk, a night
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 800 780 840 820
+cmd tp @s 810 101 800 -90 5
+settle
+cmd fill 795 99 785 835 99 815 minecraft:grass_block
+cmd fill 795 100 785 835 108 815 minecraft:air
+cmd tp @s 810 100 800 -90 5
+settle
+press key.mce.editor
+wait 12
+shot b0_home
+button mce.recipe.beginning.title
+wait 5
+shot b1_card
+button mce.editor.home.make
+wait 45
+shot b2_made
+close
+wait 5
+wait 50
+shot b3_title
+wait 90
+shot b4_quest
+cmd execute at @e[type=mce:npc,limit=1,sort=nearest] run tp @s ~-2.5 ~ ~ -90 5
+wait 10
+press key.use
+wait 45
+shot b5_talk
+key space
+wait 15
+key space
+wait 40
+shot b6_sleep
+cmd gamemode survival
+cmd setblock 812 100 806 minecraft:red_bed[facing=south,part=head]
+cmd setblock 812 100 805 minecraft:red_bed[facing=south,part=foot]
+cmd time set 13500
+cmd tp @s 812.5 100 803.6 0 45
+wait 15
+press key.use
+wait 130
+shot b7_morning
+wait 40
+shot b8_title
+quit

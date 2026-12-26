@@ -1,0 +1,114 @@
+# A living talk written from nothing on the page of the script (D150)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 0 121 0 0 15
+settle
+cmd fill -12 119 -12 12 119 12 minecraft:grass_block
+cmd fill -12 120 -12 12 126 12 minecraft:air
+cmd setblock 3 120 4 minecraft:spruce_stairs[facing=south]
+cmd tp @s 0.5 120 -1.5 0 15
+cmd execute positioned 2 120 3 run mce npc spawn gallery:kai
+cmd execute positioned 0 120 3.5 run mce npc spawn gallery:noor
+cmd execute positioned -1.6 120 2.6 run mce npc spawn gallery:zuri
+cmd tp @s 0.5 120 -1.5 180 15
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.dialogue
+wait 8
+type fire
+key enter
+wait 40
+shot 01_new
+click 200 52
+wait 2
+key ctrl+a
+type Кай: Нарешті. Сідай ближче.
+key enter
+wait 4
+type Нур: Він довго йшов.
+key enter
+wait 4
+type Зурі: А ліхтар? Ти взяв ліхтар, як я просила, чи знову забув його на столі?
+wait 4
+shot 02_lines
+key ctrl+left
+key ctrl+left
+key ctrl+left
+key ctrl+left
+button mce.editor.deed.wait
+wait 4
+button mce.editor.deed.look
+wait 6
+shot 03_look
+button mce.editor.deed.pose
+wait 10
+shot 04_pose
+button mce.editor.talk.choice
+wait 8
+type Ось він.
+key down
+wait 2
+type Забув...
+wait 2
+key enter
+wait 4
+type Зурі: Так і знала.
+wait 4
+shot 05_choice
+click 14 122
+wait 2
+button mce.editor.talk.act
+wait 6
+shot 06_act
+button mce.editor.deed.face
+wait 16
+shot 07_acts
+button mce.editor.talk.until
+wait 6
+shot 08_until
+mouse 10 78
+wait 3
+shot 09_gap
+button mce.editor.save
+wait 25
+shot 10_saved
+drag 356 85 150 85
+wait 6
+shot 11_shifted
+drag 20 56 20 86
+wait 6
+shot 12_moved
+key ctrl+z
+wait 3
+click 200 52
+wait 2
+key ctrl+a
+key ctrl+c
+click 72 28
+wait 6
+shot 13_cast
+click 200 160
+wait 2
+key ctrl+z
+button mce.editor.save
+wait 25
+button mce.editor.talk.graph
+wait 6
+shot 14_scheme
+button mce.editor.talk.script
+wait 6
+click 20 52
+wait 4
+button mce.editor.test
+wait 70
+shot 15_play
+wait 70
+shot 16_play
+wait 60
+shot 17_play
+quit

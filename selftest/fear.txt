@@ -1,0 +1,52 @@
+# Fear: the dark, eyes, a figure, whispers (D94)
+size 1280 720
+cmd difficulty easy
+quiet
+cmd gamemode creative
+cmd gamerule doMobSpawning false
+cmd time set 18000
+cmd weather clear
+cmd forceload add 1385 385 1425 425
+cmd tp @s 1400 101 400 -90 8
+settle
+cmd kill @e[type=!player]
+cmd fill 1385 99 385 1425 99 425 minecraft:podzol
+cmd fill 1385 100 385 1425 107 425 minecraft:air
+cmd fill 1412 100 392 1412 104 392 minecraft:dark_oak_log
+cmd fill 1409 100 408 1409 105 408 minecraft:dark_oak_log
+cmd fill 1409 104 406 1413 106 410 minecraft:dark_oak_leaves keep
+cmd fill 1404 100 393 1404 104 393 minecraft:dark_oak_log
+cmd clear @s
+cmd tp @s 1400 100 400 -90 4
+cmd gamemode survival
+settle
+hud on
+cmd mce dialogue start gallery:fear
+wait 110
+shot a1
+wait 25
+shot a2
+wait 25
+shot a3
+wait 40
+shot a4
+wait 40
+shot a5
+wait 40
+shot a6
+wait 30
+shot a7
+cmd give @s minecraft:torch
+wait 120
+shot b_torch
+cmd clear @s
+cmd mce dialogue start gallery:fear_npc
+wait 130
+shot c_npc
+wait 20
+shot c_npc2
+cmd mce dialogue start gallery:fear_off
+wait 90
+shot d_off
+state
+quit

@@ -1,0 +1,42 @@
+# The bag in the editor (D102)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 13500
+cmd tp @s 0 100 0 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type bag.json
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot e1_form
+scroll 200 200 -8
+wait 8
+shot e2_down
+click 597 61
+wait 30
+shot e4_look
+wait 60
+shot e5_care
+key escape
+press key.mce.editor
+wait 25
+shot e7_back
+quit

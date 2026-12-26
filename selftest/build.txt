@@ -1,0 +1,57 @@
+# A place changes: a saved house grows, falls to ruin and comes to another anchor turned (D90)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode creative
+quiet
+cmd time set 4000
+cmd forceload add 600 600 660 640
+cmd tp @s 620 104 604 0 15
+settle
+cmd fill 600 99 600 660 99 640 minecraft:grass_block
+cmd fill 600 100 600 660 110 640 minecraft:air
+cmd execute positioned 620 100 612 rotated 0 0 run mce anchor set home
+cmd execute positioned 645 100 615 rotated 90 0 run mce anchor set there
+cmd fill 616 100 616 624 100 622 minecraft:mossy_cobblestone_slab
+cmd fill 616 100 616 616 101 616 minecraft:mossy_cobblestone
+cmd fill 624 100 622 624 102 622 minecraft:mossy_cobblestone
+cmd setblock 620 100 619 minecraft:cobweb
+cmd mce place save gallery:ruin 615 100 615 625 107 623
+cmd fill 616 100 616 624 104 622 minecraft:spruce_planks hollow
+cmd fill 616 100 616 616 104 616 minecraft:oak_log
+cmd fill 624 100 616 624 104 616 minecraft:oak_log
+cmd fill 615 105 615 625 105 623 minecraft:spruce_slab[type=top]
+cmd fill 616 105 616 624 105 622 minecraft:spruce_planks
+cmd fill 617 106 616 623 106 622 minecraft:spruce_slab
+cmd setblock 620 100 616 minecraft:oak_door[facing=south,half=lower]
+cmd setblock 620 101 616 minecraft:oak_door[facing=south,half=upper]
+cmd fill 617 102 616 618 102 616 minecraft:glass_pane
+cmd fill 622 102 616 623 102 616 minecraft:glass_pane
+cmd setblock 621 103 615 minecraft:wall_torch[facing=north]
+cmd setblock 617 100 617 minecraft:chest{Items:[{Slot:0b,id:"minecraft:apple",count:3}]}
+cmd mce place save gallery:house 615 100 615 625 107 623
+cmd mce dialogue start gallery:build_ruin
+wait 40
+shot b01_falls
+wait 60
+shot b02_ruin
+hud on
+cmd mce dialogue start gallery:build_house
+wait 25
+shot b03_rise
+wait 25
+shot b04_rise
+wait 60
+shot b05_house
+cmd execute if data block 617 100 617 Items[0] run say CHEST FULL
+wait 3
+cmd tp @s 632 103 607 -60 10
+settle
+cmd mce dialogue start gallery:build_there
+wait 28
+shot b06_there
+wait 60
+shot b07_there
+cmd tp @s 618 100 626 180 0
+wait 5
+state
+quit

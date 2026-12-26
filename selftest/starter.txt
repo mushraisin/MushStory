@@ -1,0 +1,106 @@
+# A story from nothing: the ready story, talk, quest, then edit with suggestions (D20)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 200 100 200 0 15
+cmd clear @s
+cmd fill 190 99 190 210 99 210 minecraft:grass_block
+cmd tp @s 200 100 200 0 15
+wait 60
+press key.mce.editor
+wait 5
+button mce.recipe.story.title
+wait 5
+type Нова історія
+wait 2
+shot 60_name_story
+key enter
+wait 140
+shot 61_story_ready
+shot 62_character
+note K while looking at the character opens it
+press key.mce.editor
+wait 25
+screen
+shot 63_npc_from_world
+note add a field from the list
+click 60 203
+wait 3
+type bark
+wait 2
+shot 64_fields
+key enter
+wait 5
+shot 65_bark_added
+type Добрий день!
+key enter
+wait 3
+note pick a skin by name, then save
+click 300 143
+wait 3
+type zuri
+wait 2
+shot 65b_skins
+key enter
+wait 3
+key ctrl+s
+wait 20
+shot 66_saved
+note > opens the talk the character points to
+click 608 76
+wait 20
+shot 66b_followed
+key escape
+wait 5
+key escape
+wait 5
+key escape
+wait 10
+note use the character: it starts the talk
+press key.use
+wait 40
+shot 67_talk
+key space
+wait 5
+key space
+wait 10
+shot 68_offer
+key 1
+wait 30
+shot 69_accepted
+key space
+wait 10
+key space
+wait 10
+cmd give @s minecraft:oak_log 4
+wait 30
+shot 70_quest_done
+note a new variable: the tab, New, [+], pick a type
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+key escape
+wait 5
+button mce.editor.kind.variables
+wait 2
+click 40 343
+wait 10
+shot 71_variables
+click 80 48
+wait 2
+shot 72_variable_types
+key down
+key down
+key enter
+wait 2
+key ctrl+s
+wait 20
+shot 73_variables_saved
+key escape
+wait 5
+key escape
+wait 5
+cmd mce validate
+quit

@@ -1,0 +1,63 @@
+# The seam of the corridor, frame by frame (D114)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd mce reset gallery
+cmd difficulty peaceful
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 0
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 190 99 105 260 99 135 minecraft:grass_block
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd tp @s 200.5 100 120.5 -90 0
+settle
+cmd mce dialogue start gallery:corridor
+wait 30
+hold w 130
+wait 78
+shot s00
+state
+wait 1
+shot s01
+state
+wait 1
+shot s02
+state
+wait 1
+shot s03
+state
+wait 1
+shot s04
+state
+wait 1
+shot s05
+state
+wait 1
+shot s06
+state
+wait 1
+shot s07
+state
+wait 1
+shot s08
+state
+wait 1
+shot s09
+state
+wait 1
+shot s10
+state
+wait 1
+shot s11
+state
+wait 1
+shot s12
+state
+wait 1
+shot s13
+state
+wait 1
+quit

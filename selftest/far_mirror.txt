@@ -1,0 +1,60 @@
+# A mirror: the mist is wiped away (D105)
+size 1280 720
+cmd gamemode survival
+quiet
+cmd time set 6000
+cmd difficulty peaceful
+cmd weather clear
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+settle
+cmd mce dialogue start gallery:far_mirror
+wait 15
+cmd item replace entity @s weapon.mainhand with mce:mirror
+wait 3
+press key.use
+wait 25
+shot a1_mist
+drag 160 130 280 180
+wait 8
+shot a2_wiped
+draw 150 80 300 90 140 120 310 135 140 160 310 180 140 205 310 225 140 250 310 270 150 295 290 310
+wait 25
+shot a3_seen
+wait 30
+key space
+wait 15
+shot a4_choice
+key 1
+wait 60
+key space
+wait 20
+shot a5_after
+key escape
+wait 10
+cmd give @s mce:mirror
+cmd mce dialogue start gallery:far_call_mirror
+wait 30
+shot b1_calls
+cmd item replace entity @s weapon.mainhand with mce:mirror
+wait 3
+press key.use
+wait 20
+shot b2_shard
+draw 150 80 300 90 140 120 310 135 140 160 310 180 140 205 310 225 140 250 310 270 150 295 290 310
+wait 40
+shot b3_shard_seen
+cmd mce dialogue stop @s
+wait 20
+size 960 540
+cmd mce dialogue start gallery:far_mirror_hand
+wait 15
+cmd item replace entity @s weapon.mainhand with mce:mirror
+wait 3
+press key.use
+wait 25
+shot c1_small
+quit

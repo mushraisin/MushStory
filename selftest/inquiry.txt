@@ -1,0 +1,70 @@
+# Questions: a face that lies, a clue that shows it (D85)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 6000
+cmd forceload add 385 385 445 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 445 99 425 minecraft:grass_block
+cmd fill 385 100 385 445 107 412 minecraft:air
+cmd tp @s 400 100 400 -90 4
+cmd clear @s
+cmd gamemode survival
+settle
+hud on
+cmd execute positioned 403 100 400 rotated -90 0 run mce npc spawn gallery:ari
+cmd mce dialogue start gallery:case
+wait 30
+close
+wait 5
+cmd mce dialogue start gallery:case_ask
+wait 60
+shot i01_truth
+key 1
+wait 4
+shot i02_flies
+wait 20
+shot i03_heard
+key space
+wait 30
+shot i04_calm
+wait 8
+shot i05_a
+wait 8
+shot i05_b
+wait 8
+shot i05_c
+wait 8
+shot i05_d
+wait 8
+shot i05_e
+key 2
+wait 30
+shot i06_caught
+key space
+wait 50
+mouse 250 300
+wait 5
+key 2
+wait 30
+shot i07_proof
+key space
+wait 50
+key 3
+wait 6
+mouse 350 260
+wait 3
+shot i08_clues
+frames begin
+wait 30
+frames end
+key 2
+wait 30
+shot i09_caught
+key space
+wait 20
+shot i11_won
+state
+quit

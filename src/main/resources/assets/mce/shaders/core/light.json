@@ -1,0 +1,25 @@
+{
+  "vertex": "mce:light",
+  "fragment": "mce:light",
+  "samplers": [{ "name": "Depth" }, { "name": "Grid" }, { "name": "Shapes" }, { "name": "Stain" }],
+  "uniforms": [
+    { "name": "Back", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },
+    { "name": "Fwd", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },
+    { "name": "At", "type": "float", "count": 3, "values": [0.0, 0.0, 0.0] },
+    { "name": "Tint", "type": "float", "count": 3, "values": [1.0, 1.0, 1.0] },
+    { "name": "Way", "type": "float", "count": 3, "values": [0.0, 1.0, 0.0] },
+    { "name": "Cone", "type": "float", "count": 2, "values": [-2.0, -2.0] },
+    { "name": "Room", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },
+    { "name": "Size", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "Columns", "type": "float", "count": 1, "values": [1.0] },
+    { "name": "Range", "type": "float", "count": 1, "values": [8.0] },
+    { "name": "Gain", "type": "float", "count": 1, "values": [1.0] },
+    { "name": "Full", "type": "float", "count": 1, "values": [1.0] },
+    { "name": "Haze", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "Pane", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },
+    { "name": "Stained", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "House", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "Rays", "type": "float", "count": 1, "values": [2.0] },
+    { "name": "Part", "type": "float", "count": 1, "values": [0.0] }
+  ]
+}

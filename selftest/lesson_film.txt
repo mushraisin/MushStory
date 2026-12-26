@@ -1,0 +1,74 @@
+# The lesson about the first cutscene (D184), done as it says; every step has to end by itself
+size 1280 720
+cmd gamemode survival
+cmd time set 6000
+cmd forceload add 385 385 425 425
+cmd tp @s 400 101 400 -90 5
+settle
+cmd fill 390 99 390 420 99 420 minecraft:grass_block
+cmd fill 390 100 390 420 106 420 minecraft:air
+cmd tp @s 400 100 400 -90 5
+settle
+press key.mce.editor
+wait 20
+button mce.editor.lesson.film
+wait 5
+shot 01_home
+button mce.editor.home.new.scene
+wait 5
+key enter
+wait 25
+shot 02_fly
+drag 260 100 230 105
+wait 25
+shot 03_body
+click 547 30
+wait 8
+key enter
+wait 25
+shot 04_place
+click 170 86
+wait 5
+shot 05_say
+click 550 75
+wait 10
+shot 06_steps
+type Нарешті.
+wait 5
+key enter
+wait 10
+key escape
+wait 10
+shot 07_time
+key home
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+key right
+wait 5
+shot 08_there
+button mce.editor.cut.shot
+wait 10
+shot 09_second
+drag 260 100 200 105
+wait 25
+shot 10_play
+key home
+key space
+wait 20
+shot 11_save
+key ctrl+s
+wait 20
+shot 12_test
+button mce.editor.time.test
+wait 60
+shot 13_game
+quit

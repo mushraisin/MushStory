@@ -1,0 +1,47 @@
+# An abacus: beads by mouse, typed digits, wrong, right, six wires, a small window (D158)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+wait 30
+cmd mce dialogue start gallery:code_beads
+wait 25
+shot b01_begin
+click 254 158
+wait 1
+shot b02_runs
+wait 10
+scroll 298 130 1
+scroll 298 130 1
+wait 8
+shot b03_mouse
+type 1812
+wait 12
+key enter
+wait 8
+shot b04_wrong
+wait 25
+frames begin
+wait 30
+frames end
+type 1874
+wait 12
+shot b05_typed
+click 320 260
+wait 8
+shot b06_right
+wait 50
+cmd mce dialogue start gallery:code_beads_six
+wait 25
+type 650321
+wait 14
+shot b07_six
+key escape
+wait 5
+size 960 540
+cmd mce dialogue start gallery:code_beads
+wait 25
+type 90
+wait 10
+shot b08_small
+key escape
+quit

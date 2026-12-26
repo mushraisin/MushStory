@@ -1,0 +1,36 @@
+{
+ "schemaVersion": 1,
+ "variables": [
+  {
+   "id": "gallery:lamps_on",
+   "type": "bool",
+   "scope": "player",
+   "default": false,
+   "flag": true
+  },
+  {
+   "id": "gallery:nights",
+   "type": "bool",
+   "scope": "player",
+   "default": false
+  },
+  {
+   "id": "gallery:own_name",
+   "type": "string",
+   "scope": "player",
+   "default": ""
+  },
+  {
+   "id": "gallery:pearls",
+   "type": "int",
+   "scope": "player",
+   "default": 2
+  },
+  {
+   "id": "gallery:far",
+   "type": "int",
+   "scope": "player",
+   "default": 0
+  }
+ ]
+}

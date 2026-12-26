@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "chase",
+     "kind": "fire",
+     "path": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       28,
+       0,
+       0
+      ]
+     ],
+     "grace": 20,
+     "then": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 2
+      }
+     ],
+     "caught": [
+      {
+       "type": "give",
+       "item": "minecraft:stick",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

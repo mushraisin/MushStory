@@ -1,0 +1,57 @@
+# The camera of a dialogue (D63)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 4
+wait 5
+wait 5
+cmd execute positioned -0.5 120 3.5 rotated 180 0 run mce npc spawn gallery:alex
+cmd execute positioned 2.5 120 3 rotated 150 0 run mce npc spawn gallery:steve
+wait 10
+cmd mce dialogue start gallery:film
+wait 7
+shot f0_going
+wait 45
+shot f1_both
+key space
+key space
+wait 40
+shot f2_face
+key space
+key space
+wait 40
+shot f3_shoulder
+key space
+key space
+wait 40
+shot f4_wide
+key space
+key space
+wait 25
+shot f5_me_waves
+wait 60
+shot f6_after_wave
+key space
+key space
+wait 4
+shot f7_back
+wait 12
+shot f8_eyes
+# walls around
+cmd fill -2 119 -2 4 123 5 minecraft:stone_bricks hollow
+cmd setblock 1 122 1 minecraft:light[level=15]
+wait 15
+cmd mce dialogue start gallery:film
+wait 45
+shot f9_room_both
+key space
+key space
+wait 40
+shot f10_room_face

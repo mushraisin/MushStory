@@ -1,0 +1,122 @@
+# Wounds, a fall, dressing (D96)
+size 1280 720
+cmd difficulty easy
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd item replace entity @s weapon.mainhand with mce:bandage 8
+cmd give @s mce:splint 3
+cmd give @s mce:salve 2
+cmd give @s mce:needle 5
+cmd give @s mce:tourniquet 2
+cmd give @s mce:antiseptic
+cmd give @s mce:painkiller 4
+cmd give @s mce:first_aid_kit
+cmd tp @s 1700 100 400 -90 5
+settle
+cmd mce dialogue start gallery:wounds
+wait 10
+cmd mce dialogue start gallery:wounds_leg
+wait 6
+shot a1_leg
+cmd mce dialogue start gallery:wounds_arm
+cmd mce dialogue start gallery:wounds_head
+wait 40
+shot a2_more
+view back
+wait 10
+shot a3_back
+view front
+wait 10
+shot a4_front
+view first
+wait 5
+press key.use
+wait 34
+shot b1_care
+mouse 312 62
+wait 20
+shot b2_head
+down 312 62
+wait 24
+shot b3_near
+mouse 378 144
+wait 2
+mouse 361 161
+wait 2
+mouse 320 168
+wait 2
+mouse 279 161
+wait 2
+mouse 262 144
+wait 2
+mouse 279 127
+wait 2
+mouse 320 120
+wait 2
+mouse 361 127
+wait 2
+mouse 378 144
+wait 2
+mouse 361 161
+wait 2
+mouse 320 168
+wait 2
+mouse 279 161
+wait 2
+shot b4_wind
+mouse 262 144
+wait 2
+mouse 279 127
+wait 2
+mouse 320 120
+wait 2
+mouse 361 127
+wait 2
+mouse 378 144
+wait 2
+mouse 361 161
+wait 2
+mouse 320 168
+wait 2
+mouse 279 161
+wait 2
+mouse 262 144
+wait 2
+mouse 279 127
+wait 2
+mouse 320 120
+wait 2
+mouse 361 127
+wait 2
+mouse 378 144
+wait 2
+mouse 361 161
+wait 2
+mouse 320 168
+wait 2
+mouse 279 161
+wait 2
+shot b5_head
+up 320 144
+wait 26
+shot b6_after
+key escape
+wait 20
+cmd mce dialogue start gallery:wounds_heal
+wait 40
+shot c1_closed
+cmd tp @s 1700 109 400 -90 5
+wait 45
+shot c2_fell
+state
+quit

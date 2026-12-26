@@ -1,0 +1,149 @@
+{
+ "icon": "LOCK",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@door",
+        "next": "door"
+       },
+       {
+        "text": "@desk",
+        "next": "desk"
+       },
+       {
+        "text": "@ship",
+        "next": "ship"
+       }
+      ]
+     },
+     {
+      "id": "door",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "code",
+        "text": "@ask_door",
+        "answer": "1847",
+        "right": [
+         {
+          "type": "message",
+          "text": "@open"
+         },
+         {
+          "type": "sound",
+          "sound": "minecraft:block.iron_door.open"
+         }
+        ],
+        "wrong": [
+         {
+          "type": "message",
+          "text": "@no"
+         }
+        ],
+        "look": "rings"
+       }
+      ]
+     },
+     {
+      "id": "desk",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "code",
+        "text": "@ask_desk",
+        "answer": "МЕТЕЛИК",
+        "right": [
+         {
+          "type": "message",
+          "text": "@open"
+         },
+         {
+          "type": "sound",
+          "sound": "minecraft:block.iron_door.open"
+         }
+        ],
+        "wrong": [
+         {
+          "type": "message",
+          "text": "@no"
+         }
+        ],
+        "look": "typewriter"
+       }
+      ]
+     },
+     {
+      "id": "ship",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "code",
+        "text": "@ask_ship",
+        "answer": "375",
+        "right": [
+         {
+          "type": "message",
+          "text": "@open"
+         },
+         {
+          "type": "sound",
+          "sound": "minecraft:block.iron_door.open"
+         }
+        ],
+        "wrong": [
+         {
+          "type": "message",
+          "text": "@no"
+         }
+        ],
+        "look": "abacus"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

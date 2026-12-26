@@ -1,0 +1,66 @@
+# Pictures, words and sounds of the mechanics made otherwise (D197)
+hud on
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.theme
+wait 10
+shot t1_page
+click 60 145
+wait 5
+shot t2_group
+click 160 60
+wait 5
+shot t3_picked
+button mce.editor.theme.paint
+wait 8
+shot t4_paint
+drag 400 150 440 190
+wait 3
+shot t5_line
+button mce.editor.save
+wait 5
+button gui.back
+wait 5
+shot t6_changed
+click 560 206
+wait 5
+shot t7_recolour
+button mce.editor.theme.usual
+wait 5
+button mce.editor.theme.colors
+wait 5
+click 60 60
+wait 3
+click 300 42
+wait 5
+shot t70_colors
+click 230 90
+wait 3
+shot t71_colour_changed
+key escape
+wait 3
+button mce.editor.theme.undo
+wait 3
+button mce.editor.theme.words
+wait 8
+shot t8_words
+click 300 60
+wait 5
+key ctrl+a
+type Тестові слова
+wait 2
+button mce.editor.theme.write
+wait 6
+shot t9_word_changed
+button mce.editor.theme.usual
+wait 5
+button mce.editor.theme.sounds
+wait 8
+click 300 62
+wait 5
+shot t10_sounds
+button gui.back
+wait 60
+shot t11_home
+quit

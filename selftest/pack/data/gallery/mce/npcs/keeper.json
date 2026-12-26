@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.react.name",
+ "nameplate": "never",
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/wide/efe.png"
+ },
+ "reacts": [
+  {
+   "to": "hit",
+   "says": [
+    "mce.story.gallery.react.hit"
+   ]
+  },
+  {
+   "to": "aim",
+   "says": [
+    "mce.story.gallery.react.aim"
+   ]
+  },
+  {
+   "to": "weapon",
+   "again": 3,
+   "last": [
+    {
+     "type": "message",
+     "text": "mce.story.gallery.react.called"
+    }
+   ],
+   "says": [
+    "mce.story.gallery.react.weapon1",
+    "mce.story.gallery.react.weapon2",
+    "mce.story.gallery.react.weapon3"
+   ]
+  },
+  {
+   "to": "steals",
+   "says": [
+    "mce.story.gallery.react.steals"
+   ]
+  },
+  {
+   "to": "bump",
+   "says": [
+    "mce.story.gallery.react.bump"
+   ]
+  },
+  {
+   "to": "light",
+   "says": [
+    "mce.story.gallery.react.light"
+   ]
+  },
+  {
+   "to": "wound",
+   "says": [
+    "mce.story.gallery.react.wound"
+   ]
+  },
+  {
+   "to": "holds",
+   "item": "#minecraft:flowers",
+   "mood": "happy",
+   "anim": "mce:nod",
+   "says": [
+    "mce.story.gallery.react.flower"
+   ]
+  },
+  {
+   "to": "stare",
+   "says": [
+    "mce.story.gallery.react.stare"
+   ]
+  }
+ ]
+}

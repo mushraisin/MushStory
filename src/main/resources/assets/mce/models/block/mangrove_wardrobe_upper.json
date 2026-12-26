@@ -1,0 +1,10 @@
+{
+  "parent": "mce:block/wardrobe_upper",
+  "textures": {
+    "planks": "minecraft:block/mangrove_planks",
+    "frame": "minecraft:block/stripped_mangrove_log",
+    "back": "minecraft:block/mangrove_planks",
+    "slat": "minecraft:block/stripped_mangrove_log",
+    "handle": "minecraft:block/anvil"
+  }
+}

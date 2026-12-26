@@ -1,0 +1,36 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "skills"
+    },
+    {
+     "type": "boss",
+     "npc": "gallery:brute",
+     "item": "minecraft:iron_axe",
+     "health": 100,
+     "phases": [
+      {
+       "pause": 200,
+       "moves": [
+        {
+         "kind": "strike"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

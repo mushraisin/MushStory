@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "title",
+          "text": "mce.story.gallery.title.two",
+          "sub": "mce.story.gallery.title.sub",
+          "ticks": 130,
+          "look": {
+            "as": "carved",
+            "wall": "minecraft:stone_bricks",
+            "letters": "minecraft:glowstone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

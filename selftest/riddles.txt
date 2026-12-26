@@ -1,0 +1,56 @@
+# A lock, a melody, a rune (D86)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 6000
+cmd forceload add 385 385 445 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 445 99 425 minecraft:grass_block
+cmd fill 385 100 385 445 107 412 minecraft:air
+cmd tp @s 400 100 400 -90 4
+cmd clear @s
+cmd gamemode survival
+settle
+hud on
+cmd give @s minecraft:tripwire_hook 2
+cmd mce dialogue start gallery:lock
+wait 20
+shot l01_lock
+mouse 200 150
+wait 3
+key space
+wait 6
+shot l02_turns
+wait 10
+shot l03_strain
+wait 40
+key space
+wait 28
+shot l04_lost
+wait 50
+cmd mce dialogue start gallery:melody
+wait 38
+shot m01_listen
+wait 40
+shot m02_mine
+key 1
+wait 6
+key 3
+wait 3
+shot m03_play
+key 5
+wait 12
+shot m04_done
+wait 40
+cmd mce dialogue start gallery:rune
+wait 20
+shot r01_rune
+draw 320 120 391 246 249 246 320 120
+wait 8
+shot r02_done
+wait 40
+shot r03_after
+state
+quit

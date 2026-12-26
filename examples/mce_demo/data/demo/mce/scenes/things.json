@@ -1,0 +1,54 @@
+{ "schemaVersion": 1, "duration": 240, "letterbox": 0.1, "actors": [{"id": "lyra", "npc": "demo:lyra", "spawn": [-3, 0, 3]}], "props": [{"id": "cart", "entity": "minecraft:minecart"}, {"id": "load", "block": "minecraft:barrel[facing=up]"}, {"id": "bridge", "blocks": {"from": [4, 0, -1], "to": [6, 0, 1]}, "pivot": [-1.5, 0, 0]}, {"id": "book", "item": "minecraft:enchanted_book"}, {"id": "apple", "item": "minecraft:apple"}, {"id": "lamp", "block": "minecraft:lantern[hanging=true]", "pivot": [0, 1.2, 0]}],
+  "tracks": [
+    { "type": "camera", "keys": [
+      {"t": 0, "pos": [3, 3, -6.5], "target": [3, 0.9, 0], "fov": 62, "smooth": true},
+      {"t": 240, "pos": [4.5, 2.4, -5.5], "target": [4, 0.9, 0], "fov": 58, "smooth": true} ] },
+    { "type": "prop", "target": "cart", "keys": [
+      {"t": 0, "pos": [-2, 0, 2.6], "smooth": true},
+      {"t": 110, "pos": [7, 0, 2.6], "smooth": true},
+      {"t": 170, "pos": [8, 0, 1], "rot": [0, -120, 0], "smooth": true},
+      {"t": 220, "pos": [7.6, 0, -1.5], "rot": [0, -90, 0], "smooth": true} ] },
+    { "type": "prop", "target": "load", "keys": [
+      {"t": 0, "on": "cart", "pos": [-1.3, 0, 0], "scale": 0.8} ] },
+    { "type": "prop", "target": "bridge", "keys": [
+      {"t": 0, "rot": [-85, 0, 0]},
+      {"t": 20, "rot": [-85, 0, 0], "ease": "easeIn"},
+      {"t": 60, "rot": [0, 0, 0], "ease": "easeOut"},
+      {"t": 66, "rot": [-4, 0, 0], "ease": "easeIn"},
+      {"t": 72, "rot": [0, 0, 0]} ] },
+    { "type": "prop", "target": "book", "keys": [
+      {"t": 0, "pos": [1, 0.8, -1], "ease": "linear"},
+      {"t": 120, "pos": [1, 1.8, -1], "rot": [0, 1080, 0], "scale": 1.6, "ease": "easeInOut"},
+      {"t": 160, "block": [5, 0, 0], "pos": [0, 0.4, 0], "rot": [0, 1080, 0]} ] },
+    { "type": "prop", "target": "apple", "keys": [
+      {"t": 0, "on": "lyra", "at": "right_hand"},
+      {"t": 120, "on": "lyra", "at": "right_hand"},
+      {"t": 150, "block": [5, 0, 0], "pos": [0, 0.3, 0.8], "rot": [0, 90, 0]} ] },
+    { "type": "prop", "target": "lamp", "keys": [
+      {"t": 0, "pos": [2.5, 2, 0.5], "rot": [0, 0, 30]},
+      {"t": 20, "pos": [2.5, 2, 0.5], "rot": [0, 0, -30]},
+      {"t": 40, "pos": [2.5, 2, 0.5], "rot": [0, 0, 24]},
+      {"t": 60, "pos": [2.5, 2, 0.5], "rot": [0, 0, -18]},
+      {"t": 80, "pos": [2.5, 2, 0.5], "rot": [0, 0, 10]},
+      {"t": 100, "pos": [2.5, 2, 0.5]} ] },
+    { "type": "actor", "target": "lyra", "keys": [
+      {"t": 0, "with": "cart", "pos": [0, 0.1, 0], "rot": [0, 0, 0], "lookAt": "actor:bridge"},
+      {"t": 240, "with": "cart", "pos": [0, 0.1, 0], "rot": [0, 0, 0], "lookAt": "actor:book"} ] },
+    { "type": "anim", "target": "lyra", "keys": [
+      {"t": 0, "anim": "mce:sit", "loop": true},
+      {"t": 4, "anim": "mce:offer_hand", "part": "upper", "loop": true} ] },
+    { "type": "audio", "keys": [
+      {"t": 60, "sound": "minecraft:block.wood.place", "pitch": 0.6} ] },
+    { "type": "event", "keys": [
+      {"t": 0, "action": "fade", "hold": 4, "out": 16},
+      {"t": 60, "action": "shake", "power": 0.3, "ticks": 10} ] },
+    { "type": "world", "keys": [
+      {"t": 0, "action": "block", "pos": [4, 0, -1], "block": "minecraft:spruce_planks"},
+      {"t": 0, "action": "block", "pos": [4, 0, 0], "block": "minecraft:stripped_spruce_log[axis=x]"},
+      {"t": 0, "action": "block", "pos": [4, 0, 1], "block": "minecraft:spruce_planks"},
+      {"t": 0, "action": "block", "pos": [5, 0, -1], "block": "minecraft:spruce_planks"},
+      {"t": 0, "action": "block", "pos": [5, 0, 0], "block": "minecraft:stripped_spruce_log[axis=x]"},
+      {"t": 0, "action": "block", "pos": [5, 0, 1], "block": "minecraft:spruce_planks"},
+      {"t": 0, "action": "block", "pos": [6, 0, -1], "block": "minecraft:spruce_planks"},
+      {"t": 0, "action": "block", "pos": [6, 0, 0], "block": "minecraft:stripped_spruce_log[axis=x]"},
+      {"t": 0, "action": "block", "pos": [6, 0, 1], "block": "minecraft:spruce_planks"} ] } ] }

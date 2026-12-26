@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "entry": "start",
+ "settings": {
+  "presentation": "hud"
+ },
+ "nodes": [
+  {
+   "id": "start",
+   "type": "start",
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "type": "choice",
+   "options": [
+    {
+     "text": "mce.story.gallery.line.give",
+     "next": "end",
+     "consequences": [
+      {
+       "type": "together",
+       "npc": "gallery:steve",
+       "how": "give",
+       "item": "minecraft:bread",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "text": "mce.story.gallery.line.not_now",
+     "next": "end"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

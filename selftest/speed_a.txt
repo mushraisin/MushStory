@@ -1,0 +1,216 @@
+# How fast every window and effect is (D141); made for tools/speed.py
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 14000
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+wait 40
+note bare
+frames begin
+wait 30
+frames end
+note far_radio
+cmd mce dialogue start gallery:far_radio
+wait 50
+frames begin
+wait 25
+frames end
+shot far_radio
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note far_phone
+cmd mce dialogue start gallery:far_phone
+wait 50
+frames begin
+wait 25
+frames end
+shot far_phone
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note far_mirror
+cmd mce dialogue start gallery:far_mirror
+wait 50
+frames begin
+wait 25
+frames end
+shot far_mirror
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note far_phone_flip
+cmd mce dialogue start gallery:far_phone_flip
+wait 50
+frames begin
+wait 25
+frames end
+shot far_phone_flip
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note map_table
+cmd mce dialogue start gallery:map_table
+wait 50
+frames begin
+wait 25
+frames end
+shot map_table
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note map_night
+cmd mce dialogue start gallery:map_night
+wait 50
+frames begin
+wait 25
+frames end
+shot map_night
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note map_paper
+cmd mce dialogue start gallery:map_paper
+wait 50
+frames begin
+wait 25
+frames end
+shot map_paper
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note comic
+cmd mce dialogue start gallery:comic
+wait 50
+frames begin
+wait 25
+frames end
+shot comic
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note comic_noir
+cmd mce dialogue start gallery:comic_noir
+wait 50
+frames begin
+wait 25
+frames end
+shot comic_noir
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note credits
+cmd mce dialogue start gallery:credits
+wait 50
+frames begin
+wait 25
+frames end
+shot credits
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note credits_wall
+cmd mce dialogue start gallery:credits_wall
+wait 50
+frames begin
+wait 25
+frames end
+shot credits_wall
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note previously
+cmd mce dialogue start gallery:previously
+wait 50
+frames begin
+wait 25
+frames end
+shot previously
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note previously_wall
+cmd mce dialogue start gallery:previously_wall
+wait 50
+frames begin
+wait 25
+frames end
+shot previously_wall
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note title_light
+cmd mce dialogue start gallery:title_light
+wait 50
+frames begin
+wait 25
+frames end
+shot title_light
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note title_wall
+cmd mce dialogue start gallery:title_wall
+wait 50
+frames begin
+wait 25
+frames end
+shot title_wall
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note camp
+cmd mce dialogue start gallery:camp
+wait 50
+frames begin
+wait 25
+frames end
+shot camp
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note grow_window
+cmd mce dialogue start gallery:grow_window
+wait 50
+frames begin
+wait 25
+frames end
+shot grow_window
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note grow_jug
+cmd mce dialogue start gallery:grow_jug
+wait 50
+frames begin
+wait 25
+frames end
+shot grow_jug
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+quit

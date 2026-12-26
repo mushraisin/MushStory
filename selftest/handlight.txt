@@ -1,0 +1,78 @@
+# Lights in the hand: a flashlight, an oil lamp, a candle, a plain torch (D111)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd difficulty peaceful
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 121 400 -90 0
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd fill 1794 99 394 1816 104 408 minecraft:stone_bricks hollow
+cmd fill 1795 99 395 1815 99 407 minecraft:dark_oak_planks
+cmd fill 1806 100 397 1806 103 397 minecraft:oak_log
+cmd fill 1806 100 404 1806 103 404 minecraft:oak_log
+cmd fill 1811 100 400 1811 101 401 minecraft:bookshelf
+cmd setblock 1809 100 403 minecraft:chest
+cmd tp @s 1799 100 401 -90 4
+wait 60
+cmd clear @s
+cmd item replace entity @s hotbar.4 with mce:flashlight
+cmd item replace entity @s hotbar.0 with mce:oil_lamp
+cmd item replace entity @s hotbar.1 with mce:candle
+cmd item replace entity @s hotbar.2 with minecraft:torch 5
+cmd give @s mce:battery 3
+cmd give @s mce:oil 2
+press key.hotbar.5
+wait 20
+shot a0_off
+press key.use
+wait 20
+shot a1_beam
+cmd item replace entity @s hotbar.4 with mce:flashlight[mce:left=0.1f,mce:lit=true]
+wait 60
+shot a2_low
+until failed
+wait 10
+shot a3_failed
+press key.attack
+wait 6
+press key.attack
+wait 6
+press key.attack
+wait 20
+shot a4_again
+cmd item replace entity @s hotbar.4 with mce:flashlight[mce:left=0f]
+wait 30
+shot a5_empty
+press key.use
+wait 30
+shot a6_filled
+press key.hotbar.1
+wait 20
+press key.use
+wait 20
+shot b1_lamp
+press key.hotbar.2
+wait 20
+press key.use
+wait 20
+shot c1_candle
+view front
+wait 15
+shot c3_front
+press key.hotbar.1
+wait 20
+shot b2_front
+press key.hotbar.5
+wait 20
+shot a7_front
+cmd tp @s ~ ~ ~ -90 -20
+view back
+wait 15
+shot a8_back
+quit

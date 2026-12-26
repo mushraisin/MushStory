@@ -1,0 +1,43 @@
+# A chase, its picture and the look over the shoulder (D162)
+size 1280 720
+cmd gamemode creative
+cmd gamerule sendCommandFeedback false
+cmd gamerule doMobSpawning false
+cmd forceload add 385 385 440 420
+cmd tp @s 400 101 400 -90 12
+wait 90
+cmd fill 385 94 390 440 99 410 minecraft:stone
+cmd fill 385 99 390 440 99 410 minecraft:grass_block
+cmd fill 385 100 390 440 107 410 minecraft:air
+cmd time set 6000
+cmd tp @s 400 100 400 -90 12
+cmd gamemode survival
+cmd clear @s
+wait 30
+hud on
+cmd mce dialogue start gallery:chase
+wait 26
+shot k1_start
+hold w 200
+wait 34
+shot k2_run
+hold c 26
+wait 12
+frames begin
+wait 8
+frames end
+shot k3_back
+wait 30
+hold w 0
+wait 14
+shot k4_near
+wait 20
+shot k5_near
+wait 26
+shot k6_caught
+wait 9
+shot k7_caught
+wait 12
+shot k8_again
+state
+quit

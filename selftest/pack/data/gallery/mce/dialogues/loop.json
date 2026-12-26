@@ -1,0 +1,36 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "loop",
+     "from": 17,
+     "to": 18,
+     "anchor": "yard",
+     "pos": [
+      0,
+      0,
+      4
+     ],
+     "forget": [],
+     "again": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

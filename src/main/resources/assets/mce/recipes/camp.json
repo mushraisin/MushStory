@@ -1,0 +1,138 @@
+{
+ "icon": "STAR",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID_talk",
+   "doc": {
+    "entry": "ask",
+    "nodes": [
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "answer"
+     },
+     {
+      "id": "answer",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@north",
+        "next": "closer"
+       },
+       {
+        "text": "@silent",
+        "next": "away"
+       }
+      ]
+     },
+     {
+      "id": "closer",
+      "type": "do",
+      "next": "glad",
+      "do": [
+       {
+        "type": "bond",
+        "npc": "NS:ID_friend",
+        "add": 30
+       }
+      ]
+     },
+     {
+      "id": "glad",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@glad",
+      "next": "end"
+     },
+     {
+      "id": "away",
+      "type": "do",
+      "next": "cold",
+      "do": [
+       {
+        "type": "bond",
+        "npc": "NS:ID_friend",
+        "add": -10
+       }
+      ]
+     },
+     {
+      "id": "cold",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@cold",
+      "next": "end"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "sit",
+    "nodes": [
+     {
+      "id": "sit",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@sit",
+      "next": "camp"
+     },
+     {
+      "id": "camp",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "camp",
+        "people": [
+         {
+          "npc": "NS:ID_friend",
+          "talk": "NS:ID_talk"
+         }
+        ],
+        "slept": [
+         {
+          "type": "message",
+          "text": "@morning"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

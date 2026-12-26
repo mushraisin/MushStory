@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "when": "fact",
+ "require": {
+  "all": [
+   {
+    "fn": "heard",
+    "dialogue": "gallery:r_rain"
+   },
+   {
+    "fn": "hour",
+    "from": 20,
+    "to": 5
+   },
+   {
+    "fn": "weather",
+    "is": "rain"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "type": "title",
+   "text": "mce.story.gallery.r_rain.now",
+   "sub": "mce.story.gallery.r_rain.look",
+   "look": {}
+  }
+ ]
+}

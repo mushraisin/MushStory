@@ -1,0 +1,33 @@
+# Player A (operator): two players overhear one talk (D122), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode survival @a
+cmd difficulty peaceful
+cmd fill 0 -61 -8 28 -61 8 minecraft:oak_planks
+cmd tp DevA 11 -60 0 -90 8
+cmd tp DevB 3 -60 0 -90 0
+cmd execute positioned 16 -60 -2 run mce npc spawn gallery:noor
+cmd execute positioned 16 -60 3 run mce npc spawn gallery:kai
+wait 30
+cmd mce dialogue start gallery:chat @a
+signal begun
+wait 140
+shot a1
+wait 90
+shot a2
+wait 90
+shot a3
+state
+signal more
+await b_done
+wait 10
+cmd mce reset gallery DevA
+wait 60
+shot a4_left
+signal alone
+await b_end
+cmd stop
+quit

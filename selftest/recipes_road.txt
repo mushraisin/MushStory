@@ -1,0 +1,52 @@
+# The recipe with a journey, as an author takes it (D169)
+size 1280 720
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 9000
+cmd weather clear
+cmd forceload add 900 780 940 820
+cmd tp @s 905 101 800 -90 5
+settle
+cmd fill 895 99 785 940 99 815 minecraft:grass_block
+cmd fill 895 100 785 940 108 815 minecraft:air
+cmd fill 922 100 794 940 101 806 minecraft:stone
+cmd tp @s 905 100 800 -90 5
+settle
+press key.mce.editor
+wait 12
+button mce.recipe.road.title
+wait 5
+shot r1_recipe
+button mce.editor.home.make
+wait 5
+until window none
+wait 20
+shot r2_made
+press key.use
+wait 30
+key space
+wait 8
+key space
+wait 40
+shot r3_kai
+key space
+wait 8
+key space
+wait 70
+shot r4_dark
+wait 130
+shot r5_there
+press key.mce.editor
+wait 12
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+key ctrl+f
+type road
+wait 5
+click 60 38
+wait 4
+click 60 38
+wait 30
+shot r6_page

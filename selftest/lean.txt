@@ -1,0 +1,55 @@
+# Poses that lean on something: every character goes exactly to its block first (D164)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 120 -6 0 8
+wait 20
+cmd fill -12 119 -8 12 119 8 minecraft:smooth_stone
+cmd fill -12 120 -8 12 126 8 minecraft:air
+cmd fill -10 120 4 -4 122 4 minecraft:spruce_planks
+cmd setblock 0 120 2 minecraft:crafting_table
+cmd setblock 3 120 2 minecraft:spruce_planks
+cmd setblock 6 120 1 minecraft:oak_log
+cmd setblock 6 121 1 minecraft:oak_log
+cmd setblock 6 122 1 minecraft:oak_log
+settle
+cmd execute positioned -9.3 120 2.7 rotated 180 0 run mce npc spawn gallery:alex
+cmd execute positioned -7.2 120 2.4 rotated 180 0 run mce npc spawn gallery:steve
+cmd execute positioned -5.0 120 2.6 rotated 180 0 run mce npc spawn gallery:makena
+cmd execute positioned 0.8 120 0.4 rotated 180 0 run mce npc spawn gallery:noor
+cmd execute positioned 3.2 120 0.3 rotated 180 0 run mce npc spawn gallery:zuri
+cmd execute positioned 7.6 120 0.2 rotated 180 0 run mce npc spawn gallery:sunny
+wait 30
+shot a0
+cmd mce anim play @e[type=mce:npc,x=-9.3,y=120,z=2.7,distance=..0.9] mce:idle_lean
+cmd mce anim play @e[type=mce:npc,x=-7.2,y=120,z=2.4,distance=..0.9] mce:wall_press
+cmd mce anim play @e[type=mce:npc,x=-5,y=120,z=2.6,distance=..0.9] mce:sit_wall
+cmd mce anim play @e[type=mce:npc,x=0.8,y=120,z=0.4,distance=..0.9] mce:lean_table
+cmd mce anim play @e[type=mce:npc,x=3.2,y=120,z=0.3,distance=..0.9] mce:work_table
+cmd mce anim play @e[type=mce:npc,x=7.6,y=120,z=0.2,distance=..0.9] mce:lean_door
+wait 14
+shot a1
+wait 12
+shot a2
+wait 60
+shot a3
+hud off
+cmd tp @s -10.9 120 2.2 -60 12
+wait 8
+shot b1
+cmd tp @s -7.2 120 2.2 0 12
+wait 8
+shot b2
+cmd tp @s -6.4 120 3.4 -90 25
+wait 8
+shot b3
+cmd tp @s -1.4 120 0.8 -90 12
+wait 8
+shot b4
+cmd tp @s 1.9 120 0.9 -90 12
+wait 8
+shot b5
+cmd tp @s 6.6 120 -0.6 0 5
+wait 8
+shot b6
+hud on
+quit

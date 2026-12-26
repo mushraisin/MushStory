@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "next": "end",
+   "do": [
+    {
+     "type": "stand",
+     "npc": "gallery:alex",
+     "anchor": "st_camp",
+     "anim": "mce:sit"
+    },
+    {
+     "type": "stand",
+     "npc": "gallery:steve",
+     "how": "away"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

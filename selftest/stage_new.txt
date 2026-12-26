@@ -1,0 +1,40 @@
+# A new talk with nobody in it yet, then a character far away: the picture of the world stays useful (D185)
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 0 120 0 -90 10
+wait 60
+cmd fill -8 119 -8 16 119 14 minecraft:grass_block
+cmd fill -8 120 -8 16 126 14 minecraft:air
+cmd execute positioned 3 120 1 rotated -90 0 run mce npc spawn gallery:kai
+cmd execute positioned 3 120 -1.5 rotated -90 0 run mce npc spawn gallery:noor
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.dialogue
+wait 8
+type fire
+key enter
+wait 40
+shot a01
+click 200 52
+wait 2
+key ctrl+a
+type Кай: Нарешті. Сідай ближче.
+key enter
+wait 4
+type Нур: Він довго йшов.
+wait 20
+shot a02
+# the other one in the picture: a right click asks what Noor does with him
+right 499 104
+wait 6
+shot a03
+key escape
+wait 4
+key f1
+wait 10
+shot a04
+key escape
+wait 4
+quit

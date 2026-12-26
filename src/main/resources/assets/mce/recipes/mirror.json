@@ -1,0 +1,76 @@
+{
+ "icon": "MIRROR",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/makena.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_guest",
+   "doc": {
+    "name": "@guest",
+    "nameplate": "never",
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/zuri.png"
+    }
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "look",
+    "nodes": [
+     {
+      "id": "look",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@look",
+      "next": "hangs"
+     },
+     {
+      "id": "hangs",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "glass",
+        "name": "mirror",
+        "turn": 90,
+        "guest": "NS:ID_guest",
+        "looks": 3,
+        "then": [
+         {
+          "type": "message",
+          "text": "@nobody"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

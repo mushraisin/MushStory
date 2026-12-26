@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "entry": "start",
+  "participants": [
+    "night:taras"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "next": "where"
+    },
+    {
+      "id": "where",
+      "type": "branch",
+      "cases": [
+        {
+          "if": {
+            "fn": "flag",
+            "id": "night:home"
+          },
+          "next": "after"
+        },
+        {
+          "if": {
+            "fn": "flag",
+            "id": "night:found"
+          },
+          "next": "again"
+        }
+      ],
+      "else": "hello"
+    },
+    {
+      "id": "hello",
+      "type": "line",
+      "speaker": "night:taras",
+      "text": "mce.story.night.taras.hello",
+      "mood": "surprised",
+      "anim": "mce:surprised",
+      "next": "leg"
+    },
+    {
+      "id": "leg",
+      "type": "line",
+      "speaker": "night:taras",
+      "text": "mce.story.night.taras.leg",
+      "mood": "sad",
+      "anim": "mce:shake_head",
+      "next": "how"
+    },
+    {
+      "id": "again",
+      "type": "line",
+      "speaker": "night:taras",
+      "text": "mce.story.night.taras.again",
+      "mood": "asking",
+      "anim": "mce:nod",
+      "next": "how"
+    },
+    {
+      "id": "how",
+      "type": "choice",
+      "options": [
+        {
+          "text": "mce.story.night.how.lean",
+          "next": "end",
+          "consequences": [
+            {
+              "type": "set",
+              "var": "night:found",
+              "value": true
+            },
+            {
+              "type": "together",
+              "npc": "night:taras",
+              "how": "support"
+            }
+          ]
+        },
+        {
+          "text": "mce.story.night.how.back",
+          "next": "end",
+          "consequences": [
+            {
+              "type": "set",
+              "var": "night:found",
+              "value": true
+            },
+            {
+              "type": "together",
+              "npc": "night:taras",
+              "how": "back"
+            }
+          ]
+        },
+        {
+          "text": "mce.story.night.how.wait",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "type": "line",
+      "speaker": "night:taras",
+      "text": "mce.story.night.taras.after",
+      "mood": "sly",
+      "anim": "mce:nod",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

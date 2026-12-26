@@ -1,0 +1,49 @@
+# What the player sees at 480x270 units: talks, choices, the journal, a code, a thing, a note
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+size 960 540
+wait 20
+cmd mce quest start demo:find_lyra
+wait 10
+shot p01_banner
+cmd mce dialogue start demo:lyra_intro
+wait 30
+key space
+wait 10
+shot p02_line
+key space
+wait 6
+key space
+wait 6
+key space
+wait 6
+key space
+wait 25
+shot p03_choice
+cmd mce dialogue stop
+wait 10
+cmd mce dialogue start gallery:z_code
+wait 25
+shot p04_code
+key escape
+wait 5
+cmd mce dialogue start gallery:examine
+wait 25
+shot p05_thing
+key escape
+wait 5
+press key.mce.journal
+wait 10
+shot p06_journal
+key escape
+wait 5
+cmd mce note give gallery:diary
+wait 15
+shot p07_note
+key escape
+wait 5
+cmd mce scene play demo:sword
+wait 120
+hud on
+shot p08_answers

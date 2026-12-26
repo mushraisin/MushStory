@@ -1,0 +1,39 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "duel",
+     "npc": "gallery:brute",
+     "lives": 10,
+     "foe": 7,
+     "time": 40,
+     "item": "minecraft:iron_sword",
+     "won": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 1
+      }
+     ],
+     "lost": [
+      {
+       "type": "give",
+       "item": "minecraft:stick",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

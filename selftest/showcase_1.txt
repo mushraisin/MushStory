@@ -1,0 +1,79 @@
+# made by tools/make_showcase.py
+settle
+cmd function show:go/boss
+wait 115
+shot 00_boss
+key escape
+cmd function show:go/companion
+wait 115
+shot 03_companion
+key escape
+cmd function show:go/hook
+wait 115
+shot 06_hook
+key escape
+cmd function show:go/wind
+wait 115
+shot 09_wind
+key escape
+cmd function show:go/case
+wait 115
+shot 12_case
+key escape
+cmd function show:go/focus
+wait 115
+shot 15_focus
+key escape
+cmd function show:go/twin
+wait 115
+shot 18_twin
+key escape
+cmd function show:go/lights
+wait 115
+shot 21_lights
+key escape
+cmd function show:go/statue
+wait 115
+shot 24_statue
+key escape
+cmd function show:go/corridor
+wait 115
+shot 27_corridor
+key escape
+cmd function show:go/bag
+wait 115
+shot 30_bag
+key escape
+cmd function show:go/camp
+wait 115
+shot 33_camp
+key escape
+cmd function show:go/offer
+wait 115
+shot 36_offer
+key escape
+cmd function show:go/chat
+wait 115
+shot 39_chat
+key escape
+cmd function show:go/mirror
+wait 115
+shot 42_mirror
+key escape
+cmd function show:go/title
+wait 115
+shot 45_title
+key escape
+cmd function show:go/comic
+wait 115
+shot 48_comic
+key escape
+cmd function show:go/style
+wait 115
+shot 51_style
+key escape
+cmd function show:go/steps
+wait 115
+shot 54_steps
+key escape
+quit

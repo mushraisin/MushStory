@@ -1,0 +1,63 @@
+# An author winds a scene (D189): back, on, stop, a change in the editor, once more; then the list of moments
+size 1280 720
+cmd gamemode creative
+quiet
+config rewind true
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 190 99 105 230 99 135 minecraft:grass_block
+cmd fill 190 100 105 230 110 135 minecraft:air
+cmd tp @s 199.5 100 120.5 -90 10
+settle
+wait 20
+cmd mce scene play gallery:sky_cut @s
+wait 30
+shot 01_begins
+wait 110
+shot 02_plain
+press key.mce.scene_back
+wait 8
+shot 03_back
+press key.mce.scene_on
+wait 6
+press key.mce.scene_on
+wait 8
+shot 04_on
+press key.mce.scene_hold
+wait 10
+shot 05_held
+press key.mce.scene_on
+wait 8
+shot 06_second
+press key.mce.editor
+wait 70
+shot 07_editor
+key escape
+wait 10
+key escape
+wait 10
+key escape
+wait 10
+close
+wait 20
+shot 08_after
+press key.mce.scene_again
+wait 20
+shot 09_again
+press key.mce.scene_hold
+wait 6
+press key.mce.scene_hold
+wait 6
+cmd mce scene stop @a
+wait 20
+shot 10_stopped
+wait 200
+press key.mce.editor
+wait 20
+button mce.editor.home.state
+wait 30
+shot 11_state
+quit

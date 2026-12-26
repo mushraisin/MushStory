@@ -1,0 +1,7 @@
+{ "schemaVersion": 2, "name": "mce.story.demo.npc.lyra", "nameColor": "#7fd3ff", "unknownName": "mce.story.demo.npc.stranger",
+  "model": { "kind": "player", "skin": "demo:mce/skins/lyra.png", "slim": true },
+  "portraits": { "neutral": "demo:mce/portraits/lyra_neutral.png" },
+  "nameplate": "always", "lookAt": { "range": 8.0 }, "dialogue": "demo:lyra_intro",
+  "interaction": { "prompt": "mce.story.demo.npc.lyra.talk", "range": 4.0 },
+  "barks": [ { "text": "mce.story.demo.npc.lyra.bark", "cooldown": 400, "require": { "not": { "fn": "flag", "id": "demo:met_lyra" } } } ],
+  "patrol": { "points": [ [0, 0, 0], [4, 0, 0] ], "speed": 0.4 } }

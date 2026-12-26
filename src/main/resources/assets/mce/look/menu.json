@@ -1,0 +1,93 @@
+{
+  "on": true,
+  "back": "film",
+  "file": "book.avi",
+  "color": "#02040a",
+  "dim": 0.0,
+  "parts": [
+    {
+      "kind": "picture",
+      "file": "logo.png",
+      "sideX": -1,
+      "sideY": 0,
+      "x": 36,
+      "y": -64,
+      "w": 146,
+      "h": 75,
+      "intro": "soft",
+      "outro": "soft"
+    },
+    {
+      "kind": "button",
+      "text": "mce.menu.do.continue",
+      "sideX": -1,
+      "sideY": 0,
+      "x": 36,
+      "y": -8,
+      "w": 120,
+      "h": 18,
+      "frame": false,
+      "do": "continue"
+    },
+    {
+      "kind": "button",
+      "text": "mce.menu.do.worlds",
+      "sideX": -1,
+      "sideY": 0,
+      "x": 36,
+      "y": 12,
+      "w": 120,
+      "h": 18,
+      "frame": false,
+      "do": "worlds"
+    },
+    {
+      "kind": "button",
+      "text": "mce.menu.do.servers",
+      "sideX": -1,
+      "sideY": 0,
+      "x": 36,
+      "y": 32,
+      "w": 120,
+      "h": 18,
+      "frame": false,
+      "do": "servers"
+    },
+    {
+      "kind": "button",
+      "text": "mce.menu.do.mods",
+      "sideX": -1,
+      "sideY": 0,
+      "x": 36,
+      "y": 52,
+      "w": 120,
+      "h": 18,
+      "frame": false,
+      "do": "mods"
+    },
+    {
+      "kind": "button",
+      "text": "mce.menu.do.options",
+      "sideX": -1,
+      "sideY": 0,
+      "x": 36,
+      "y": 72,
+      "w": 120,
+      "h": 18,
+      "frame": false,
+      "do": "options"
+    },
+    {
+      "kind": "button",
+      "text": "mce.menu.do.quit",
+      "sideX": -1,
+      "sideY": 0,
+      "x": 36,
+      "y": 92,
+      "w": 120,
+      "h": 18,
+      "frame": false,
+      "do": "quit"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "wounds",
+     "hits": true,
+     "harms": [
+      {
+       "by": "minecraft:zombie",
+       "kind": "broken",
+       "part": "arm_left",
+       "power": 3,
+       "chance": 1.0
+      },
+      {
+       "by": "minecraft:wolf",
+       "part": "leg_right",
+       "power": 1,
+       "chance": 1.0
+      },
+      {
+       "by": "minecraft:arrow",
+       "part": "head",
+       "chance": 1.0
+      },
+      {
+       "by": "minecraft:cactus",
+       "chance": 0.0
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

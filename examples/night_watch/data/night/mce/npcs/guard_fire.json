@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "name": "mce.story.night.npc.guard",
+  "model": {
+    "kind": "player",
+    "skin": "minecraft:textures/entity/player/wide/steve.png"
+  },
+  "nameplate": "never",
+  "patrol": {
+    "points": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        -5,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        8
+      ]
+    ],
+    "loop": true,
+    "speed": 0.55,
+    "wait": 60
+  },
+  "senses": {
+    "sight": 11,
+    "angle": 100,
+    "hearing": 6,
+    "notice": 35,
+    "forget": 100,
+    "chase": 1.1,
+    "suspect": {
+      "text": "mce.story.night.guard.suspect"
+    },
+    "spot": {
+      "text": "mce.story.night.guard.spot"
+    },
+    "lose": {
+      "text": "mce.story.night.guard.lose"
+    },
+    "caught": {
+      "text": "mce.story.night.guard.caught",
+      "do": [
+        {
+          "type": "together",
+          "how": "apart"
+        },
+        {
+          "type": "teleport",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "anchor": "night_start"
+        },
+        {
+          "type": "message",
+          "text": "mce.story.night.out"
+        }
+      ]
+    }
+  }
+}

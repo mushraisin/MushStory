@@ -1,0 +1,107 @@
+# The editor of scenes (D184): what a character does in a scene, from the card with the mouse only
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd fill 190 99 105 230 99 135 minecraft:grass_block
+cmd fill 190 100 105 230 110 135 minecraft:air
+cmd fill 210 100 112 210 103 128 minecraft:stone_bricks
+cmd fill 200 99 126 230 99 128 minecraft:oak_planks
+cmd tp @s 199.5 100 120.5 -90 10
+settle
+wait 40
+cmd fill 198 105 110 212 105 127 minecraft:light[level=15]
+wait 30
+cmd execute positioned 202.0 100 120.0 rotated -90 0 run mce anchor set cut
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type cut
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+screen
+wait 60
+note a character is picked in the picture itself
+click 220 111
+wait 8
+shot 01_picked
+note goes to a place that is clicked
+button mce.editor.cut.last
+wait 6
+click 60 287
+wait 4
+click 497 75
+wait 20
+shot 02_go
+key escape
+wait 4
+note says
+click 60 287
+wait 4
+click 550 75
+wait 6
+type Почекай мене тут.
+wait 6
+key enter
+wait 5
+key escape
+wait 6
+shot 04_said
+note a line is picked and written anew
+click 535 355
+wait 6
+shot 05_line
+click 540 71
+wait 3
+type І не шуми, бо тут зовсім недалеко хтось ходить.
+wait 3
+shot 06_typed
+key enter
+wait 3
+note a movement
+scroll 300 330 9
+wait 3
+click 60 287
+wait 4
+click 603 75
+wait 25
+shot 07_anims
+key escape
+wait 6
+note a thing, first into a hand, then hidden
+scroll 300 330 9
+wait 3
+click 60 341
+wait 6
+shot 08_thing
+click 550 75
+wait 6
+shot 09_whom
+key enter
+wait 10
+shot 10_hand
+click 603 75
+wait 8
+shot 11_hidden
+note the menu of a line
+key ctrl+z
+right 60 308
+wait 6
+shot 12_line
+key escape
+wait 3
+key delete
+quit

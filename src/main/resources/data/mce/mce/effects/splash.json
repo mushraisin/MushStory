@@ -1,0 +1,4 @@
+{"schemaVersion": 1, "ticks": 20,
+  "layers": [
+    {"shape": "drop", "color": "#9ed4ff", "colorEnd": "#5fa8e8", "alpha": 0.9, "size": 0.14, "sizeEnd": 0.06, "count": 40, "burst": true, "life": 20, "area": [0.3, 0, 0.3], "way": [0, 3.4, 0], "wild": 1.8, "fall": 11},
+    {"shape": "ring", "flat": true, "color": "#d6efff", "alpha": 0.6, "size": 0.2, "sizeEnd": 1.6, "count": 1, "burst": true, "life": 12} ] }

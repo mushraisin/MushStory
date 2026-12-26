@@ -1,0 +1,82 @@
+# Characters talk to each other, the player overhears (D122)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd kill @e[type=item_display]
+cmd fill 190 99 105 260 99 135 minecraft:oak_planks
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd setblock 199 101 120 minecraft:barrier
+cmd tp @s 199.5 102 120.5 -90 14
+settle
+wait 50
+cmd fill 200 104 114 230 104 126 minecraft:light[level=15]
+wait 30
+cmd execute positioned 200.0 100 120.0 rotated -90 0 run mce anchor set chat
+cmd execute positioned 213.5 100 118.5 run mce npc spawn gallery:noor
+cmd execute positioned 217.5 100 122.5 run mce npc spawn gallery:kai
+cmd tp @s 199.5 100 120.5 -90 0
+wait 10
+cmd mce dialogue start gallery:chat
+wait 60
+note far away: nothing is understood
+shot a1_far
+cmd tp @s 203.5 100 120.5 -90 0
+wait 40
+shot a2_dust
+wait 30
+shot a3_dust
+cmd tp @s 206.5 100 120.5 -90 0
+wait 20
+shot a4_half
+wait 60
+shot a5_half
+cmd tp @s 210.5 100 121.5 -90 -5
+wait 30
+shot a6_near
+wait 60
+shot a7_near
+wait 60
+shot a8_near
+wait 60
+shot a9_near
+wait 60
+shot a10_near
+cmd tp @s 210.5 100 121.5 90 0
+wait 30
+shot b1_behind
+cmd tp @s 210.5 100 121.5 -40 0
+wait 40
+shot b2_aside
+cmd mce dialogue start gallery:chat_off
+wait 10
+cmd tp @s 206.5 100 120.5 -90 0
+cmd time set 18000
+cmd fill 200 104 114 230 104 126 minecraft:air
+cmd setblock 214 100 117 minecraft:lantern
+wait 20
+cmd mce dialogue start gallery:chat
+wait 60
+shot b3_night
+wait 20
+shot b4_night
+cmd mce dialogue start gallery:chat_off
+wait 10
+cmd tp @s 204 100 120.5 -90 0
+cmd mce dialogue start gallery:chat_bars
+wait 60
+shot c1_bars
+cmd mce dialogue start gallery:chat_off
+wait 10
+cmd mce dialogue start gallery:chat_wave
+wait 60
+shot c2_wave
+cmd mce dialogue start gallery:chat_off
+wait 10
+quit

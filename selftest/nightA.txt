@@ -1,0 +1,157 @@
+# Player A (operator): horror for two (D116), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 18000
+cmd weather clear
+cmd gamemode survival @a
+cmd difficulty peaceful
+cmd fill 10 -61 -6 34 -56 8 minecraft:stone_bricks hollow
+cmd fill 11 -61 -5 33 -61 7 minecraft:dark_oak_planks
+cmd fill 22 -60 -3 22 -57 -3 minecraft:oak_log
+cmd tp DevA 13 -60 1 -90 4
+cmd tp DevB 16 -60 3 90 4
+cmd item replace entity DevA hotbar.0 with mce:flashlight
+cmd item replace entity DevA hotbar.1 with mce:camcorder
+cmd item replace entity DevA hotbar.2 with mce:scanner
+cmd give DevA mce:battery 4
+press key.hotbar.1
+wait 40
+note A has a light, B sees it
+press key.use
+wait 20
+signal light
+shot a1_light
+await b_light
+cmd execute as DevB at @s run tp @s 15 -60 3 -90 4
+wait 20
+signal light2
+await b_light2
+cmd execute as DevB at @s run tp @s 16 -60 3 90 4
+note A looks through the camera at somebody only A can see there
+press key.use
+wait 10
+press key.hotbar.2
+wait 10
+cmd execute positioned 20 -60 0 run mce npc spawn gallery:noor
+cmd mce dialogue start gallery:lens DevA
+wait 30
+shot a2_nobody
+press key.use
+wait 30
+signal lens
+shot a2_camera
+state
+await b_lens
+press key.use
+wait 10
+press key.hotbar.3
+wait 10
+press key.use
+wait 30
+shot a3_scanner_sees_b
+press key.use
+wait 10
+cmd mce dialogue start gallery:lens_off DevA
+cmd kill @e[type=mce:npc]
+note a mirror for both
+cmd time set 6000
+cmd fill 11 -56 -5 33 -56 7 minecraft:air
+cmd item replace entity DevA hotbar.0 with minecraft:air
+press key.hotbar.1
+cmd tp DevB 31.5 -60 2.6 -90 2
+wait 10
+cmd tp DevA 30.5 -60 0.5 -90 2
+wait 60
+cmd mce dialogue start gallery:glass @a
+wait 40
+signal mirror
+shot a4_mirror
+await b_mirror
+cmd mce dialogue start gallery:glass_off @a
+note one statue after both
+cmd fill 10 -61 -6 34 -56 8 minecraft:air
+cmd fill 10 -61 -6 34 -61 8 minecraft:grass_block
+cmd tp DevA 13 -60 1 -90 4
+cmd tp DevB 13 -60 4 -90 4
+wait 20
+cmd execute positioned 30 -60 1 run mce npc spawn gallery:noor
+wait 10
+cmd mce dialogue start gallery:statue @a
+wait 40
+shot a5_statue_far
+cmd tp DevA ~ ~ ~ 90 4
+wait 40
+cmd tp DevA ~ ~ ~ -90 4
+wait 6
+shot a5_still_because_of_b
+cmd execute as DevB at @s run tp @s ~ ~ ~ 90 4
+cmd tp DevA ~ ~ ~ 90 4
+wait 22
+cmd tp DevA ~ ~ ~ -90 4
+wait 6
+shot a5_nearer
+signal statue
+wait 6
+cmd execute as DevB at @s run tp @s ~ ~ ~ -90 4
+wait 10
+signal statue_seen
+await b_statue
+cmd mce reset gallery DevA
+cmd mce reset gallery DevB
+wait 10
+cmd kill @e[type=mce:npc]
+note one corridor for both
+cmd tp DevB 12 -60 1 -90 0
+cmd tp DevA 13 -60 1 -90 0
+wait 20
+cmd mce dialogue start gallery:corridor DevA
+wait 10
+cmd mce dialogue start gallery:corridor DevB
+wait 30
+signal corridor
+shot a6_corridor
+hold w 90
+wait 92
+shot a6_near_end
+state
+signal near_end
+await b_ready
+hold w 30
+wait 32
+state
+shot a6_second
+wait 5
+cmd tp DevA ~ ~ ~ 90 0
+wait 4
+shot a6_b_behind
+signal second
+await b_second
+hold w 20
+wait 22
+cmd tp DevA ~ ~ ~ -90 0
+wait 6
+state
+shot a6_then
+signal corridor_end
+await b_end
+cmd mce reset gallery DevA
+cmd mce reset gallery DevB
+note somebody looks for both
+wait 20
+cmd tp DevA 13 -60 1 -90 0
+cmd tp DevB 13 -60 12 -90 0
+wait 10
+cmd execute positioned 26 -60 6 rotated 90 0 run mce npc spawn gallery:noor
+wait 5
+cmd mce dialogue start gallery:hunt @a
+wait 80
+shot a7_hunt
+state
+wait 60
+shot a7_hunt2
+state
+signal hunt
+await b_hunt
+cmd stop
+quit

@@ -1,0 +1,3 @@
+{ "schemaVersion": 1, "variables": [
+  { "id": "seed:a", "type": "bool", "scope": "world", "default": false },
+  { "id": "seed:a", "type": "bool", "scope": "world", "default": true } ] }

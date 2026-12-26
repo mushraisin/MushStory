@@ -1,0 +1,63 @@
+# A radio: a signal is looked for on the band (D105)
+size 1280 720
+cmd gamemode survival
+quiet
+cmd time set 6000
+cmd difficulty peaceful
+cmd weather clear
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+settle
+cmd mce dialogue start gallery:far_radio
+wait 15
+shot a0_hint
+cmd item replace entity @s weapon.mainhand with mce:radio
+wait 3
+press key.use
+wait 25
+shot a1_noise
+scroll 200 200 32
+wait 12
+shot a2_closer
+scroll 200 200 5
+wait 45
+shot a3_heard
+scroll 200 200 -2
+wait 10
+shot a4_worse
+scroll 200 200 2
+wait 40
+key space
+wait 20
+shot a5_choice
+key 1
+wait 70
+key space
+wait 20
+shot a6_after
+key escape
+wait 10
+cmd mce dialogue start gallery:far_call_radio
+wait 30
+shot b1_calls
+cmd item replace entity @s weapon.mainhand with mce:radio
+wait 3
+press key.use
+wait 20
+scroll 200 200 25
+wait 60
+shot b2_cabinet
+cmd mce dialogue stop @s
+wait 20
+size 960 540
+cmd mce dialogue start gallery:far_radio_hand
+wait 10
+cmd item replace entity @s weapon.mainhand with mce:radio
+wait 3
+press key.use
+wait 25
+shot c1_small
+quit

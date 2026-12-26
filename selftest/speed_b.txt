@@ -1,0 +1,304 @@
+# How fast every window and effect is (D141); made for tools/speed.py
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 14000
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+wait 40
+note bare
+frames begin
+wait 30
+frames end
+note heroes
+cmd mce dialogue start gallery:heroes
+wait 50
+frames begin
+wait 25
+frames end
+shot heroes
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note wounds
+cmd mce dialogue start gallery:wounds
+wait 50
+frames begin
+wait 25
+frames end
+shot wounds
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note bag
+cmd mce dialogue start gallery:bag
+wait 50
+frames begin
+wait 25
+frames end
+shot bag
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note lens
+cmd mce dialogue start gallery:lens
+wait 50
+frames begin
+wait 25
+frames end
+shot lens
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note fear
+cmd mce dialogue start gallery:fear
+wait 50
+frames begin
+wait 25
+frames end
+shot fear
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note focus
+cmd mce dialogue start gallery:focus
+wait 50
+frames begin
+wait 25
+frames end
+shot focus
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note examine
+cmd mce dialogue start gallery:examine
+wait 50
+frames begin
+wait 25
+frames end
+shot examine
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note lock
+cmd mce dialogue start gallery:lock
+wait 50
+frames begin
+wait 25
+frames end
+shot lock
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note boss
+cmd mce dialogue start gallery:boss
+wait 50
+frames begin
+wait 25
+frames end
+shot boss
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note duel
+cmd mce dialogue start gallery:duel
+wait 50
+frames begin
+wait 25
+frames end
+shot duel
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note dream
+cmd mce dialogue start gallery:dream
+wait 50
+frames begin
+wait 25
+frames end
+shot dream
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note corridor
+cmd mce dialogue start gallery:corridor
+wait 50
+frames begin
+wait 25
+frames end
+shot corridor
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note glass
+cmd mce dialogue start gallery:glass
+wait 50
+frames begin
+wait 25
+frames end
+shot glass
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note lights_on
+cmd mce dialogue start gallery:lights_on
+wait 50
+frames begin
+wait 25
+frames end
+shot lights_on
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note dis_blizzard
+cmd mce dialogue start gallery:dis_blizzard
+wait 50
+frames begin
+wait 25
+frames end
+shot dis_blizzard
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note dis_sand
+cmd mce dialogue start gallery:dis_sand
+wait 50
+frames begin
+wait 25
+frames end
+shot dis_sand
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note dis_meteors
+cmd mce dialogue start gallery:dis_meteors
+wait 50
+frames begin
+wait 25
+frames end
+shot dis_meteors
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note dis_storm
+cmd mce dialogue start gallery:dis_storm
+wait 50
+frames begin
+wait 25
+frames end
+shot dis_storm
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note dis_fog
+cmd mce dialogue start gallery:dis_fog
+wait 50
+frames begin
+wait 25
+frames end
+shot dis_fog
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note wind
+cmd mce dialogue start gallery:wind
+wait 50
+frames begin
+wait 25
+frames end
+shot wind
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note water
+cmd mce dialogue start gallery:water
+wait 50
+frames begin
+wait 25
+frames end
+shot water
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note statue
+cmd mce dialogue start gallery:statue
+wait 50
+frames begin
+wait 25
+frames end
+shot statue
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note twin
+cmd mce dialogue start gallery:twin
+wait 50
+frames begin
+wait 25
+frames end
+shot twin
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note hunt
+cmd mce dialogue start gallery:hunt
+wait 50
+frames begin
+wait 25
+frames end
+shot hunt
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note film
+cmd mce dialogue start gallery:film
+wait 50
+frames begin
+wait 25
+frames end
+shot film
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+note offer
+cmd mce dialogue start gallery:offer
+wait 50
+frames begin
+wait 25
+frames end
+shot offer
+key escape
+wait 8
+cmd mce reset @s
+wait 4
+quit

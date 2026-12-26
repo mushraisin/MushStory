@@ -1,0 +1,186 @@
+{
+ "icon": "PLAY",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/alex.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID_talk"
+   }
+  },
+  {
+   "kind": "quest",
+   "id": "NS:ID_rest",
+   "doc": {
+    "title": "@rest",
+    "description": "@rest_why",
+    "giver": "NS:ID_friend",
+    "objectives": [
+     {
+      "id": "sleep",
+      "kind": "custom",
+      "text": "@rest_goal",
+      "event": "NS:ID_slept"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "quest",
+   "id": "NS:ID_find",
+   "doc": {
+    "title": "@find",
+    "description": "@find_why",
+    "objectives": [
+     {
+      "id": "talk",
+      "kind": "talk",
+      "text": "@find_goal",
+      "npc": "NS:ID_friend"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID_talk",
+   "doc": {
+    "entry": "start",
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "next": "check"
+     },
+     {
+      "id": "check",
+      "type": "branch",
+      "else": "hello",
+      "cases": [
+       {
+        "if": {
+         "op": "==",
+         "args": [
+          {
+           "fn": "quest_state",
+           "id": "NS:ID_rest"
+          },
+          "completed"
+         ]
+        },
+        "next": "morning"
+       },
+       {
+        "if": {
+         "op": "==",
+         "args": [
+          {
+           "fn": "quest_state",
+           "id": "NS:ID_rest"
+          },
+          "active"
+         ]
+        },
+        "next": "wait"
+       }
+      ]
+     },
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "give"
+     },
+     {
+      "id": "give",
+      "type": "quest",
+      "quest": "NS:ID_rest",
+      "action": "start",
+      "next": "end"
+     },
+     {
+      "id": "wait",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@wait",
+      "next": "end"
+     },
+     {
+      "id": "morning",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@morning",
+      "next": "end",
+      "mood": "happy"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "trigger",
+   "id": "NS:ID_morning",
+   "doc": {
+    "when": "does",
+    "does": "sleep",
+    "require": {
+     "op": "==",
+     "args": [
+      {
+       "fn": "quest_state",
+       "id": "NS:ID_rest"
+      },
+      "active"
+     ]
+    },
+    "actions": [
+     {
+      "type": "quest",
+      "quest": "NS:ID_rest",
+      "action": "complete"
+     },
+     {
+      "type": "title",
+      "text": "@next",
+      "look": {}
+     }
+    ]
+   }
+  },
+  {
+   "kind": "trigger",
+   "id": "NS:ID",
+   "doc": {
+    "when": "join",
+    "actions": [
+     {
+      "type": "title",
+      "text": "@day",
+      "look": {}
+     },
+     {
+      "type": "quest",
+      "quest": "NS:ID_find",
+      "action": "start"
+     }
+    ]
+   }
+  }
+ ]
+}

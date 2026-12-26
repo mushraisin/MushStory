@@ -1,0 +1,47 @@
+# The recipe "Another land in the sky" (D186): made with two clicks, then the author walks ahead
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd tp @s 200 121 120 -90 5
+settle
+wait 60
+cmd fill 185 99 100 245 99 140 minecraft:grass_block
+cmd fill 185 100 100 245 112 140 minecraft:air
+cmd tp @s 200 100 120.5 -90 0
+settle
+wait 20
+press key.mce.editor
+wait 12
+scroll 400 200 -8
+wait 4
+shot a_list
+button mce.recipe.skies.title
+wait 5
+shot b_recipe
+button mce.editor.home.make
+until window TimelineScreen
+wait 30
+shot b_scene
+close
+wait 60
+shot c_before
+wait 70
+shot c_before_2
+hold w 70
+wait 80
+shot d_begins
+wait 80
+shot e_face
+wait 60
+shot f_breaks
+wait 60
+shot g_near
+wait 50
+shot h_away
+wait 160
+shot i_after
+quit

@@ -1,0 +1,60 @@
+# Light put into a scene with the mouse (D76): from the shelf, turned, made narrower, another colour later
+size 1280 720
+cmd gamemode creative
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:smooth_stone
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd fill -8 120 9 8 126 9 minecraft:stone_bricks
+cmd setblock 1 120 5 minecraft:barrel
+cmd tp @s 0 120 0 0 5
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.scene
+wait 3
+click 40 343
+wait 3
+type demo:selftest_lights
+key enter
+wait 5
+click 60 31
+wait 10
+key t
+wait 6
+button mce.editor.thing.light
+wait 4
+shot le1_shelf
+click 24 65
+wait 10
+shot le2_lamp
+key t
+wait 6
+button mce.editor.thing.light
+wait 4
+click 330 65
+wait 10
+shot le3_spot
+click 507 202
+wait 5
+wait 5
+shot le4_form
+button mce.editor.standing
+wait 8
+shot le5_stands
+button mce.editor.save
+wait 10
+shot le6_saved
+key escape
+wait 5
+key escape
+wait 30
+shot le7_world
+quit

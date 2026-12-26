@@ -1,0 +1,42 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "zone",
+     "name": "yard",
+     "on": false
+    },
+    {
+     "type": "zone",
+     "name": "room",
+     "anchor": "zone_test",
+     "shape": {
+      "box": {
+       "min": [
+        5,
+        -1,
+        -4
+       ],
+       "max": [
+        9,
+        5,
+        4
+       ]
+      }
+     },
+     "enter": false
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+# How much a frame costs: an empty stage, characters, a scene, the time scale
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 120 0 0 10
+wait 20
+cmd fill -20 119 -20 20 119 20 minecraft:smooth_stone
+cmd tp @s 0 120 -6 0 10
+cmd mce anchor set demo_stage
+wait 160
+frames begin
+wait 160
+frames empty
+cmd execute positioned 0 120 2 run mce npc spawn demo:lyra
+cmd execute positioned 1 120 2 run mce npc spawn demo:lyra
+cmd execute positioned 2 120 2 run mce npc spawn demo:lyra
+cmd execute positioned 3 120 2 run mce npc spawn demo:lyra
+cmd execute positioned 4 120 2 run mce npc spawn demo:lyra
+cmd execute positioned -1 120 2 run mce npc spawn demo:lyra
+cmd execute positioned -2 120 2 run mce npc spawn demo:lyra
+cmd execute positioned -3 120 2 run mce npc spawn demo:lyra
+wait 40
+frames begin
+wait 160
+frames eight_characters
+shot 1_eight
+cmd kill @e[type=mce:npc]
+wait 20
+cmd summon villager -3 120 2 {NoAI:1b}
+cmd summon villager -2 120 2 {NoAI:1b}
+cmd summon villager -1 120 2 {NoAI:1b}
+cmd summon villager 0 120 2 {NoAI:1b}
+cmd summon villager 1 120 2 {NoAI:1b}
+cmd summon villager 2 120 2 {NoAI:1b}
+cmd summon villager 3 120 2 {NoAI:1b}
+cmd summon villager 4 120 2 {NoAI:1b}
+wait 40
+frames begin
+wait 160
+frames eight_villagers
+cmd kill @e[type=villager]
+wait 20
+cmd mce scene play demo:film @s
+wait 20
+frames begin
+wait 160
+frames scene
+shot 2_scene
+quit

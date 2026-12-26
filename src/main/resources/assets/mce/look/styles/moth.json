@@ -1,0 +1,118 @@
+{
+  "shadow": true,
+  "colors": {"gold": "#a9d6f7", "text": "#e6eff7", "soft": "#a3b7ca", "muted": "#71869c", "off": "#4a5b6d", "panel": "#f4081420", "panel_low": "#f403080f", "line": "#2f5478", "picked": "#401d6a9c", "green": "#7fdcb8", "red": "#ff7f8c", "blue": "#b9b8ff", "inset": "#e003070d", "band": "#d8081420"},
+  "signs": "moth",
+  "letter": "#ffe6eff7",
+  "edge": "#ff030812",
+  "crest": 57,
+  "world": {"gold": "#bfe2ff", "text": "#f2f8fd", "soft": "#c2d3e4", "band": "#d805101b"},
+  "parts": {
+    "window": [
+      {"fill": [ "#f4081522", "#f402060c" ], "in": 3},
+      {"tile": "mce:textures/gui/tile/moth_dust.png", "size": 96, "in": 3},
+      {"nine": "moth/window", "border": 27, "hollow": true},
+      {"pic": "mce:textures/gui/tile/moth_light.png", "size": 128, "frames": 32, "ticks": 2, "x": "right", "y": "top", "dx": 20, "dy": -40, "least": 200}
+    ],
+    "panel": [
+      {"fill": [ "#f0081522", "#f0030910" ], "in": 2},
+      {"tile": "mce:textures/gui/tile/moth_dust.png", "size": 96, "in": 2},
+      {"nine": "moth/panel", "border": 8, "hollow": true},
+      {"pic": "mce:textures/gui/tile/moth_corner.png", "size": 64, "x": "right", "y": "top", "least": 66}
+    ],
+    "panel_lit": [
+      {"fill": [ "#f00a1f33", "#f0050f1a" ], "in": 2},
+      {"tile": "mce:textures/gui/tile/moth_dust.png", "size": 96, "in": 2},
+      {"nine": "moth/panel_lit", "border": 8, "hollow": true},
+      {"pic": "mce:textures/gui/tile/moth_corner.png", "size": 64, "x": "right", "y": "top", "least": 66}
+    ],
+    "inset": [
+      {"fill": [ "#ff02060c", "#ff081522" ], "in": 1},
+      {"frame": "#ff2a4a69"}
+    ],
+    "button": [
+      {"nine": "moth/button", "border": 8},
+      {"pic": "moth/gem", "x": "left", "y": "middle", "dx": 2, "least": 44},
+      {"pic": "moth/gem", "x": "right", "y": "middle", "dx": -2, "least": 44}
+    ],
+    "button_lit": [
+      {"nine": "moth/button_lit", "border": 8},
+      {"pic": "moth/gem_lit", "x": "left", "y": "middle", "dx": 2, "least": 44},
+      {"pic": "moth/gem_lit", "x": "right", "y": "middle", "dx": -2, "least": 44}
+    ],
+    "button_picked": [
+      {"nine": "moth/button_picked", "border": 8},
+      {"pic": "moth/gem_lit", "x": "left", "y": "middle", "dx": 2, "least": 44},
+      {"pic": "moth/gem_lit", "x": "right", "y": "middle", "dx": -2, "least": 44}
+    ],
+    "button_off": [
+      {"nine": "moth/button_off", "border": 8}
+    ],
+    "plate": [
+      {"nine": "moth/plate", "border": 11}
+    ],
+    "medal": [
+      {"pic": "moth/medal"}
+    ],
+    "medal_small": [
+      {"pic": "moth/medal_small"}
+    ],
+    "bar": [
+      {"fill": [ "#ff03070d", "#ff0a1826" ], "in": 2},
+      {"nine": "moth/bar", "border": 11}
+    ],
+    "bar_ends": [
+      {"pic": "moth/bar_end", "x": "left", "dx": -4},
+      {"pic": "moth/bar_end", "x": "right", "dx": 4}
+    ],
+    "letter": [
+      {"nine": "paper/leaf", "border": 8},
+      {"nine": "paper/lines", "border": 17, "hollow": true, "in": 5}
+    ],
+    "stone": [
+      {"tile": "minecraft:textures/block/stone.png", "tint": "#7c828e"},
+      {"shade": 7},
+      {"frame": "#ff14161c"},
+      {"frame": "#ff8d94a2", "in": 1},
+      {"frame": "#ff3a3e48", "in": 4}
+    ],
+    "screen": [
+      {"fill": [ "#ff0c1f19", "#ff07120f" ], "in": 3},
+      {"tile": "mce:textures/gui/tile/machine_scan.png", "size": 12, "in": 3},
+      {"shade": 4, "in": 3},
+      {"nine": "machine/panel", "border": 8, "hollow": true}
+    ],
+    "ribbon": [
+      {"nine": "moth/ribbon", "border": 40}
+    ],
+    "key": [
+      {"nine": "moth/key", "border": 3}
+    ],
+    "key_down": [
+      {"nine": "moth/key_down", "border": 3}
+    ],
+    "pointer_0": [
+      {"pic": "moth/pointer_0"}
+    ],
+    "pointer_1": [
+      {"pic": "moth/pointer_1"}
+    ],
+    "pointer_2": [
+      {"pic": "moth/pointer_2"}
+    ],
+    "pointer_3": [
+      {"pic": "moth/pointer_3"}
+    ],
+    "pointer_4": [
+      {"pic": "moth/pointer_4"}
+    ],
+    "pointer_5": [
+      {"pic": "moth/pointer_5"}
+    ],
+    "pointer_6": [
+      {"pic": "moth/pointer_6"}
+    ],
+    "pointer_7": [
+      {"pic": "moth/pointer_7"}
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+# Something goes from hand to hand (D117)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd mce reset gallery
+cmd clear @s
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 0
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 190 99 105 260 99 135 minecraft:grass_block
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd fill 208 100 114 208 103 126 minecraft:spruce_planks
+cmd fill 199 99 114 208 99 126 minecraft:dark_oak_planks
+cmd setblock 207 100 117 minecraft:bookshelf
+cmd setblock 207 101 117 minecraft:bookshelf
+cmd setblock 207 100 118 minecraft:barrel
+cmd tp @s 200.5 100 120.5 -90 10
+wait 60
+cmd fill 199 104 114 207 104 126 minecraft:light[level=15]
+wait 20
+cmd execute positioned 206.0 100 120.5 run mce npc spawn gallery:noor
+wait 10
+cmd mce dialogue start gallery:offer
+wait 20
+shot a1_comes
+wait 40
+state
+shot a2_offers
+press key.use
+wait 6
+shot a3_reach
+wait 6
+shot a3_reach2
+wait 6
+shot a4_passes
+wait 5
+shot a4_passes2
+wait 6
+shot a5_back
+wait 25
+state
+shot a6_seen
+press key.use
+wait 6
+shot a7_away
+wait 20
+state
+shot a8_taken
+cmd give @s minecraft:bread 12
+cmd give @s minecraft:iron_ingot 3
+cmd give @s minecraft:iron_sword
+cmd give @s minecraft:golden_apple 2
+cmd give @s minecraft:compass
+cmd give @s minecraft:oak_log 9
+cmd mce dialogue start gallery:ask
+wait 40
+state
+shot b1_asks
+press key.use
+wait 4
+shot b2_unrolls
+wait 12
+state
+shot b3_open
+scroll 640 360 -1
+wait 2
+scroll 640 360 -1
+wait 12
+state
+shot b4_bread
+scroll 640 360 -1
+wait 8
+shot b4_few
+press key.use
+wait 4
+state
+scroll 640 360 -1
+wait 12
+scroll 640 360 -1
+wait 8
+state
+shot b5_likes
+press key.use
+wait 6
+shot b6_gives
+wait 8
+shot b6_gives2
+wait 12
+shot b7_given
+wait 20
+shot b8_looks
+wait 40
+state
+shot b9_asks_more
+press key.use
+wait 16
+press key.use
+wait 14
+state
+shot c1_not_this
+wait 40
+note once more, seen from aside
+cmd mce dialogue start gallery:ask_any
+wait 60
+cmd tp @s ~ ~ ~ -50 0
+view third
+wait 5
+press key.use
+wait 14
+shot d1_leather
+scroll 640 360 -1
+wait 6
+press key.use
+wait 12
+shot d2_gives
+wait 30
+shot d3_looks
+view first
+quit

@@ -1,0 +1,23 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "build",
+     "build": "gallery:mce/builds/ruin.nbt",
+     "how": "fall",
+     "seconds": 3
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+# Things to look through: in the dark, at the hidden and through walls (D115)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd mce reset gallery
+cmd difficulty peaceful
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 121 400 -90 0
+settle
+cmd kill @e[type=!player,distance=..60]
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd fill 1794 99 394 1816 104 408 minecraft:stone_bricks hollow
+cmd fill 1795 99 395 1815 99 407 minecraft:dark_oak_planks
+cmd fill 1806 100 397 1806 103 397 minecraft:oak_log
+cmd fill 1806 100 404 1806 103 404 minecraft:oak_log
+cmd fill 1811 100 400 1811 101 401 minecraft:bookshelf
+cmd setblock 1809 100 403 minecraft:chest
+cmd tp @s 1799 100 401 -90 4
+wait 40
+cmd clear @s
+cmd item replace entity @s hotbar.0 with mce:camcorder
+cmd item replace entity @s hotbar.1 with mce:spirit_glass
+cmd item replace entity @s hotbar.2 with mce:scanner
+cmd give @s mce:battery 3
+cmd execute positioned 1803 100 398 rotated 180 0 run mce anchor set lens_wall
+cmd execute positioned 1808 100 398 run mce npc spawn gallery:noor
+press key.hotbar.1
+wait 10
+cmd mce dialogue start gallery:lens
+wait 30
+shot a0_dark
+press key.use
+wait 4
+shot a1_rises
+wait 20
+shot a2_night
+scroll 640 360 4
+wait 10
+shot a3_near
+cmd item replace entity @s hotbar.0 with mce:camcorder[mce:left=0.004f,mce:lit=true]
+wait 30
+shot a4_low
+wait 40
+shot a5_empty
+press key.use
+wait 30
+shot a6_filled
+press key.attack
+wait 12
+shot a7_down
+press key.hotbar.2
+wait 10
+press key.use
+wait 30
+shot b1_spirit
+cmd tp @s 1804 100 400 -112 4
+wait 40
+shot b2_close
+cmd tp @s 1803 100 402 -170 0
+wait 40
+shot b3_words
+press key.use
+wait 12

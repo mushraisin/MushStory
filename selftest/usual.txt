@@ -1,0 +1,75 @@
+# How a player goes when nobody asks for anything (D144)
+size 1280 720
+cmd gamemode survival
+quiet
+cmd time set 6000
+cmd weather clear
+cmd effect give @s minecraft:resistance infinite 9 true
+cmd effect give @s minecraft:saturation infinite 9 true
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd fill 224 100 119 224 106 121 minecraft:oak_planks
+cmd fill 223 100 119 223 106 121 minecraft:ladder[facing=west]
+cmd fill 200 98 126 212 99 134 minecraft:water
+cmd fill 199 97 125 213 97 135 minecraft:stone
+cmd tp @s 200 100 120 -90 5
+settle
+view third
+wait 30
+shot stand
+hold w 60
+wait 14
+shot go_1
+wait 3
+shot go_2
+wait 3
+shot go_3
+wait 3
+shot go_4
+wait 50
+view front
+cmd tp @s 200 100 120 -90 5
+wait 15
+hold w 40
+wait 16
+shot front_1
+wait 3
+shot front_2
+wait 3
+shot front_3
+wait 24
+cmd tp @s 200 100 120 -90 5
+wait 10
+view third
+hold a 30
+wait 14
+shot side_1
+wait 4
+shot side_2
+wait 20
+cmd tp @s 200 100 120 -90 5
+wait 10
+hold w 40
+hold left.control 40
+wait 16
+shot run_1
+wait 3
+shot run_2
+wait 3
+shot run_3
+wait 25
+cmd tp @s 200 100 120 -90 5
+wait 10
+view front
+hold left.shift 70
+wait 12
+shot sneak_still
+hold w 40
+wait 16
+shot sneak_1
+wait 8
+shot sneak_2
+wait 40

@@ -1,0 +1,35 @@
+# A shop in the editor, looked at from the form (D166)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 13000
+cmd fill -12 99 -12 12 99 12 minecraft:grass_block
+cmd fill -12 100 -12 12 107 12 minecraft:air
+cmd tp @s 0 100 0 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type z_shop
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+shot e1_graph
+click 60 45
+wait 10
+shot e2_form
+button mce.editor.test
+wait 70
+shot e3_look
+key escape
+wait 40
+shot e4_back
+state
+quit

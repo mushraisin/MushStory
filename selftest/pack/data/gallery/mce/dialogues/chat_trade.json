@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "chat",
+          "id": "trade",
+          "speech": [
+            {
+              "npc": "gallery:noor",
+              "say": "mce.story.gallery.chat.b1",
+              "mood": "asking"
+            },
+            {
+              "npc": "gallery:kai",
+              "say": "mce.story.gallery.chat.b2"
+            },
+            {
+              "npc": "gallery:noor",
+              "say": "mce.story.gallery.chat.b3",
+              "item": "minecraft:emerald"
+            },
+            {
+              "npc": "gallery:kai",
+              "say": "mce.story.gallery.chat.b4",
+              "item": "minecraft:lantern",
+              "mood": "happy"
+            }
+          ],
+          "then": [
+            {
+              "type": "chat",
+              "id": "trade",
+              "speech": [
+                {
+                  "npc": "gallery:noor",
+                  "say": "mce.story.gallery.chat.c1",
+                  "mood": "angry"
+                },
+                {
+                  "npc": "gallery:kai",
+                  "say": "mce.story.gallery.chat.c2",
+                  "mood": "angry"
+                },
+                {
+                  "npc": "gallery:noor",
+                  "say": "mce.story.gallery.chat.c3",
+                  "mood": "angry",
+                  "anim": "mce:point"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

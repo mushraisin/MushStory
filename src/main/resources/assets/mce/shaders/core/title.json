@@ -1,0 +1,15 @@
+{
+  "vertex": "minecraft:position_tex_color",
+  "fragment": "mce:title",
+  "samplers": [{ "name": "Sampler0" }],
+  "uniforms": [
+    { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },
+    { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },
+    { "name": "Size", "type": "float", "count": 2, "values": [640.0, 360.0] },
+    { "name": "Letters", "type": "float", "count": 4, "values": [0.0, 0.0, 1.0, 1.0] },
+    { "name": "Dot", "type": "float", "count": 1, "values": [6.0] },
+    { "name": "Light", "type": "float", "count": 4, "values": [0.0, 0.0, 1.0, 1.0] },
+    { "name": "Tint", "type": "float", "count": 3, "values": [0.34, 0.58, 1.0] },
+    { "name": "Shown", "type": "float", "count": 1, "values": [1.0] }
+  ]
+}

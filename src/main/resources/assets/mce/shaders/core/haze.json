@@ -1,0 +1,156 @@
+{
+ "vertex": "mce:heaven",
+ "fragment": "mce:haze",
+ "samplers": [
+  {
+   "name": "Depth"
+  },
+  {
+   "name": "Solid"
+  }
+ ],
+ "uniforms": [
+  {
+   "name": "Back",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Low",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Middle",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "High",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Glow",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "GlowAt",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Cloud",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Clouds",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.4
+   ]
+  },
+  {
+   "name": "Light",
+   "type": "float",
+   "count": 3,
+   "values": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Much",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Far",
+   "type": "float",
+   "count": 1,
+   "values": [
+    200.0
+   ]
+  },
+  {
+   "name": "Part",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  },
+  {
+   "name": "Before",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  },
+  {
+   "name": "Tone",
+   "type": "float",
+   "count": 2,
+   "values": [
+    0.0,
+    2.0
+   ]
+  }
+ ]
+}

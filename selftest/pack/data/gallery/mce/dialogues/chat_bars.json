@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "chat",
+          "id": "secret",
+          "speech": [
+            {
+              "npc": "gallery:noor",
+              "say": "mce.story.gallery.chat.a1",
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.chat.key"
+                }
+              ]
+            },
+            {
+              "npc": "gallery:kai",
+              "say": "mce.story.gallery.chat.a2",
+              "mood": "afraid",
+              "quiet": true
+            },
+            {
+              "npc": "gallery:noor",
+              "say": "mce.story.gallery.chat.a3",
+              "mood": "sly"
+            },
+            {
+              "npc": "gallery:kai",
+              "say": "mce.story.gallery.chat.a4"
+            }
+          ],
+          "hear": 14,
+          "trace": "bars",
+          "again": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

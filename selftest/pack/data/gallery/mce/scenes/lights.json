@@ -1,0 +1,226 @@
+{
+ "schemaVersion": 1,
+ "duration": 240,
+ "actors": [
+  {
+   "id": "lyra",
+   "npc": "demo:lyra",
+   "spawn": [
+    3,
+    0,
+    0
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "spot",
+   "light": {
+    "color": "#fff2dc",
+    "power": 4,
+    "range": 18,
+    "cone": 40
+   }
+  },
+  {
+   "id": "sun",
+   "light": {
+    "color": "#ffd08a",
+    "power": 5,
+    "range": 20,
+    "cone": 50,
+    "edge": 0.2,
+    "haze": 1.8
+   }
+  },
+  {
+   "id": "lantern",
+   "item": "minecraft:lantern",
+   "light": {
+    "color": "#ff8a3c",
+    "power": 1.6,
+    "range": 9,
+    "flicker": 0.3
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -5,
+      2.6,
+      -2.5
+     ],
+     "target": [
+      4,
+      1.2,
+      0.6
+     ],
+     "fov": 70
+    }
+   ]
+  },
+  {
+   "type": "actor",
+   "target": "lyra",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      3,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "spot",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      2,
+      5.5,
+      -2.5
+     ],
+     "rot": [
+      65,
+      60,
+      0
+     ],
+     "power": 4,
+     "color": "#fff2dc"
+    },
+    {
+     "t": 60,
+     "pos": [
+      2,
+      5.5,
+      -2.5
+     ],
+     "rot": [
+      65,
+      60,
+      0
+     ]
+    },
+    {
+     "t": 100,
+     "pos": [
+      2,
+      5.5,
+      -2.5
+     ],
+     "rot": [
+      65,
+      60,
+      0
+     ],
+     "color": "#ff3cac"
+    },
+    {
+     "t": 110,
+     "pos": [
+      2,
+      5.5,
+      -2.5
+     ],
+     "rot": [
+      65,
+      60,
+      0
+     ],
+     "power": 0
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "sun",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      3,
+      4.5,
+      9
+     ],
+     "rot": [
+      25,
+      -90,
+      0
+     ],
+     "power": 0
+    },
+    {
+     "t": 60,
+     "pos": [
+      3,
+      4.5,
+      9
+     ],
+     "rot": [
+      25,
+      -90,
+      0
+     ],
+     "power": 0
+    },
+    {
+     "t": 120,
+     "pos": [
+      3,
+      4.5,
+      9
+     ],
+     "rot": [
+      25,
+      -90,
+      0
+     ],
+     "power": 5
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "lantern",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      5,
+      1.2,
+      -3
+     ],
+     "power": 0
+    },
+    {
+     "t": 140,
+     "pos": [
+      5,
+      1.2,
+      -3
+     ]
+    },
+    {
+     "t": 150,
+     "on": "lyra",
+     "at": "right_hand",
+     "power": 1.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "c": {
+      "item": "minecraft:coal"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    },
+    "h": {
+      "item": "minecraft:honeycomb"
+    }
+  },
+  "pattern": [
+    " i ",
+    "chc",
+    " i "
+  ],
+  "result": {
+    "id": "mce:oil",
+    "count": 2
+  }
+}

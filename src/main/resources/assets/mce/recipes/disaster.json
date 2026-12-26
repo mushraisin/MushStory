@@ -1,0 +1,97 @@
+{
+ "icon": "WARNING",
+ "group": "world",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "scene",
+   "id": "NS:ID",
+   "doc": {
+    "duration": 100,
+    "anchor": "ID",
+    "tracks": [
+     {
+      "type": "camera",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         -5,
+         2.2,
+         0
+        ],
+        "rot": [
+         -20,
+         0,
+         0
+        ],
+        "fov": 70
+       },
+       {
+        "t": 100,
+        "pos": [
+         -3.5,
+         1.8,
+         0
+        ],
+        "rot": [
+         -32,
+         0,
+         0
+        ],
+        "fov": 62,
+        "ease": "smooth"
+       }
+      ]
+     },
+     {
+      "type": "event",
+      "keys": [
+       {
+        "t": 5,
+        "action": "do",
+        "do": [
+         {
+          "type": "disaster",
+          "kind": "quake",
+          "power": 0.5,
+          "seconds": 5
+         }
+        ]
+       },
+       {
+        "t": 60,
+        "action": "do",
+        "do": [
+         {
+          "type": "disaster",
+          "kind": "meteors",
+          "power": 0.8,
+          "seconds": 45,
+          "harm": true,
+          "then": [
+           {
+            "type": "message",
+            "text": "@over"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "subtitle",
+      "keys": [
+       {
+        "t": 62,
+        "text": "@warn",
+        "ticks": 36
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:bread",
+    "minecraft:baked_potato",
+    {
+      "id": "#c:foods/bread",
+      "required": false
+    }
+  ]
+}

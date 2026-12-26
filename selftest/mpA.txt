@@ -1,0 +1,163 @@
+# Player A (operator) of the two-player test, see tools/mptest.sh
+await b_in
+cmd datapack list
+cmd mce validate
+cmd mce var list
+cmd gamerule doDaylightCycle false
+cmd tp DevB 3 -60 0
+cmd tp DevA 0 -60 0
+wait 10
+cmd mce var set demo:met_lyra true DevA
+cmd mce var set demo:met_lyra true DevB
+cmd mce anchor set crash_site
+cmd mce npc spawn demo:lyra
+cmd item replace entity DevA weapon.mainhand with mce:traveller_backpack
+wait 20
+press key.use
+cmd tp DevA -8.5 -60 0.5 0 0
+cmd tp DevB -8.5 -60 -2.5 0 5
+wait 15
+signal packed
+wait 15
+cmd tp DevA 0 -60 0
+cmd tp DevB 3 -60 0
+shot 1_together
+note a camp of one player, the other one looks at it
+cmd time set 14000
+cmd mce dialogue start gallery:camp DevA
+wait 60
+signal camp
+shot 1b_camp
+await camp_seen
+key space
+wait 50
+shot 1c_sleep
+wait 130
+state
+shot 1d_morning
+cmd time set 6000
+cmd tp DevA 0 -60 0
+wait 10
+note one scene for both
+cmd mce scene play demo:tour
+wait 60
+signal scene1
+state
+shot 2_scene
+wait 220
+state
+note B leaves and comes back while the scene runs
+cmd mce scene play demo:tour
+wait 10
+signal scene2
+await b_back
+state
+shot 3_after_join
+wait 260
+state
+note a choice with the cursor for two: B answers for both
+cmd mce scene play demo:sword @a
+until control 0
+wait 12
+signal sword_asks
+state
+shot 3b_choice
+await sword_said
+wait 25
+state
+shot 3c_answered
+until no scene
+note moving things for two
+cmd mce scene play demo:things @a
+until tick 8
+signal things
+wait 5
+shot 3d_things
+state
+until no scene
+note a scene too large for one packet
+cmd mce scene play big:crowd @a
+until big:crowd
+wait 30
+signal crowd
+state
+shot 3e_crowd
+wait 10
+cmd mce scene stop @a
+until no scene
+signal a_done
+await b_done
+note a character only those see who met Lyra (seenIf): first nobody, then A, then both
+cmd tp DevA 0 -60 0 0 0
+cmd tp DevB 2 -60 0 0 0
+cmd mce var set demo:met_lyra false DevA
+cmd mce var set demo:met_lyra false DevB
+cmd execute positioned 1 -60 5 rotated 180 0 run mce npc spawn gallery:secret
+wait 30
+shot 3f_nobody
+cmd mce var set demo:met_lyra true DevA
+wait 40
+shot 3g_only_a
+signal secret_a
+await secret_b
+cmd mce var set demo:met_lyra true DevB
+wait 40
+signal secret_both
+cmd mce var set demo:met_lyra false DevA
+wait 30
+shot 3h_gone_for_a
+await secret_done
+cmd mce dialogue stop @a
+note a spectator only watches: what B presses does not count
+cmd gamemode spectator DevB
+cmd mce scene play demo:sword @a
+until control 0
+wait 12
+signal watch_sword
+await b_pressed
+wait 10
+state
+shot 3i_still_asks
+key 1
+wait 6
+signal a_answered
+until no scene
+cmd gamemode creative DevB
+note B is dead when a shared scene begins, and watches it
+wait 10
+cmd kill DevB
+wait 25
+cmd mce scene play demo:tour
+wait 30
+signal b_dead
+until no scene
+await b_alive
+note two operators, one story: the second one is told it is taken
+cmd op DevB
+wait 10
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 4
+click 40 343
+wait 2
+type demo:from_a
+key enter
+wait 5
+key ctrl+s
+wait 20
+shot 4_editor_a
+signal a_editing
+await b_tried
+key escape
+wait 10
+signal a_closed
+await b_saved
+cmd mce dialogue start gallery:stays DevB
+signal music_on
+await b_heard
+wait 20
+cmd stop
+quit

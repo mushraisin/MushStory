@@ -1,0 +1,35 @@
+# Opening the ready scene of the demo from the list and looking at what can be changed in it
+size 1280 720
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 400 101 400 0 5
+wait 60
+cmd fill 390 99 390 412 99 420 minecraft:grass_block
+cmd fill 390 100 390 412 106 420 minecraft:air
+cmd tp @s 400 100 400 0 5
+wait 30
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type wounded
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+shot q1_list
+shot q3_time
+button mce.editor.time.play
+wait 40
+shot q4_plays
+button mce.editor.time.pause
+wait 3
+shot q5_paused
+key ctrl+s
+wait 10
+shot q6_saved
+quit

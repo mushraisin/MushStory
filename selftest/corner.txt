@@ -1,0 +1,62 @@
+# A counter and a wall the author has built, shown in the windows of trade and of clues (D172)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1000 1000 1030 1030
+settle
+wait 40
+cmd fill 1000 99 1000 1030 99 1030 minecraft:oak_planks
+cmd fill 1000 100 1000 1030 108 1030 minecraft:air
+cmd fill 1012 100 1002 1012 105 1016 minecraft:bricks
+cmd fill 1011 100 1003 1011 100 1005 minecraft:barrel[facing=west]
+cmd setblock 1011 100 1012 minecraft:chest[facing=west]
+cmd setblock 1011 100 1013 minecraft:crafting_table
+cmd setblock 1011 101 1013 minecraft:potted_poppy
+cmd fill 1011 102 1003 1011 102 1015 minecraft:spruce_slab[type=top]
+cmd setblock 1011 103 1004 minecraft:cake
+cmd setblock 1011 103 1007 minecraft:decorated_pot
+cmd setblock 1011 103 1010 minecraft:brewing_stand
+cmd setblock 1011 103 1013 minecraft:lantern
+cmd fill 1008 100 1003 1008 100 1015 minecraft:smooth_stone
+cmd fill 1008 100 1003 1008 104 1003 minecraft:oak_log
+cmd fill 1008 100 1015 1008 104 1015 minecraft:oak_log
+cmd fill 1008 105 1002 1008 105 1016 minecraft:oak_stairs[facing=east]
+cmd execute positioned 1006.5 100 1009.5 rotated -90 0 run mce anchor set st_counter
+cmd fill 1002 100 1024 1022 106 1024 minecraft:deepslate_bricks
+cmd fill 1004 101 1024 1020 104 1024 minecraft:stripped_birch_log[axis=y]
+cmd fill 1006 100 1023 1018 100 1023 minecraft:bookshelf
+cmd setblock 1005 100 1023 minecraft:stone
+cmd setblock 1005 101 1023 minecraft:lantern
+cmd fill 1019 100 1023 1019 102 1023 minecraft:oak_log
+cmd execute positioned 1012.5 100 1021.5 rotated 0 0 run mce anchor set st_wall
+cmd tp @s 1006.5 100 1009.5 -90 5
+settle
+wait 60
+hud off
+shot c1_built
+cmd tp @s 1012.5 100 1021 0 0
+wait 30
+shot c2_wall
+cmd forceload remove all
+hud on
+cmd tp @s 0.5 100 0.5 0 5
+settle
+wait 60
+cmd mce dialogue start gallery:corner_shop
+wait 100
+shot c3_shop
+key escape
+wait 40
+cmd mce dialogue start gallery:corner_board
+wait 120
+shot c4_board
+drag @said @knife
+wait 8
+button mce.board.check
+wait 60
+shot c5_check
+quit

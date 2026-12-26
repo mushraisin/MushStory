@@ -1,0 +1,58 @@
+# The recipe with three locks (D158)
+size 1280 720
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 185 99 105 235 99 135 minecraft:grass_block
+cmd fill 185 100 105 235 112 135 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+press key.mce.editor
+wait 12
+scroll 400 200 -14
+wait 4
+shot r_list
+button mce.recipe.code.title
+wait 5
+shot r_recipe
+button mce.editor.home.make
+wait 5
+until window none
+wait 20
+press key.use
+wait 40
+shot r_talk
+key space
+wait 10
+key space
+wait 20
+shot r_choice
+key 2
+wait 40
+shot r_typed
+type метелик
+wait 5
+key enter
+wait 45
+hud on
+shot r_after
+hud off
+press key.use
+wait 40
+key space
+wait 10
+key space
+wait 20
+key 3
+wait 40
+type 375
+wait 14
+shot r_beads
+key enter
+wait 40
+quit

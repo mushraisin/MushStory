@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "beams",
+     "from": {
+      "pos": [
+       3,
+       0,
+       -3
+      ],
+      "turn": -90
+     },
+     "mirrors": [
+      {
+       "pos": [
+        9,
+        0,
+        -3
+       ],
+       "turn": 22.5
+      },
+      {
+       "pos": [
+        9,
+        0,
+        3
+       ],
+       "turn": 135
+      }
+     ],
+     "crystals": [
+      {
+       "pos": [
+        4,
+        0,
+        3
+       ]
+      }
+     ],
+     "color": "#8fe6ff",
+     "solved": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.riddle.yes"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

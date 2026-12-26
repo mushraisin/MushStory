@@ -1,0 +1,2 @@
+{ "schemaVersion": 2, "name": "mce.story.demo.npc.marko", "nameColor": "#ffcf8a",
+  "model": { "kind": "player", "skin": "demo:mce/skins/marko.png" }, "nameplate": "near" }

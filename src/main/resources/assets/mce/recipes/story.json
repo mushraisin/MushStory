@@ -1,0 +1,161 @@
+{
+ "icon": "STAR",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/alex.png",
+     "slim": true
+    },
+    "unknownName": "@unknown",
+    "nameColor": "#7ec8ff",
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "quest",
+   "id": "NS:ID_task",
+   "doc": {
+    "title": "@task",
+    "description": "@why",
+    "giver": "NS:ID_friend",
+    "objectives": [
+     {
+      "id": "wood",
+      "kind": "collect",
+      "text": "@goal",
+      "item": "#minecraft:logs",
+      "count": 4
+     }
+    ],
+    "rewards": [
+     {
+      "item": "mce:fragment",
+      "count": 2
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "start",
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "next": "check"
+     },
+     {
+      "id": "check",
+      "type": "branch",
+      "else": "hello",
+      "cases": [
+       {
+        "if": {
+         "op": "==",
+         "args": [
+          {
+           "fn": "quest_state",
+           "id": "NS:ID_task"
+          },
+          "completed"
+         ]
+        },
+        "next": "thanks"
+       },
+       {
+        "if": {
+         "op": "==",
+         "args": [
+          {
+           "fn": "quest_state",
+           "id": "NS:ID_task"
+          },
+          "active"
+         ]
+        },
+        "next": "remind"
+       }
+      ]
+     },
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "offer",
+      "introduce": true
+     },
+     {
+      "id": "offer",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@yes",
+        "next": "accept"
+       },
+       {
+        "text": "@no",
+        "next": "bye"
+       }
+      ]
+     },
+     {
+      "id": "accept",
+      "type": "quest",
+      "quest": "NS:ID_task",
+      "action": "start",
+      "next": "go"
+     },
+     {
+      "id": "go",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@go",
+      "next": "end",
+      "mood": "happy"
+     },
+     {
+      "id": "bye",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@bye",
+      "next": "end",
+      "mood": "sad"
+     },
+     {
+      "id": "remind",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@remind",
+      "next": "end"
+     },
+     {
+      "id": "thanks",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@thanks",
+      "next": "end",
+      "mood": "happy"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

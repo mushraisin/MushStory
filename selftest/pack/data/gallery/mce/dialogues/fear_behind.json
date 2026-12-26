@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "fear",
+          "rise": 0,
+          "calm": 0,
+          "add": 55,
+          "meter": true,
+          "visions": [
+            {
+              "kind": "behind",
+              "from": 1,
+              "every": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

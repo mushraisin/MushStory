@@ -1,0 +1,50 @@
+# What happens while nobody looks, in the editor (D112)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type unseen
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot e1_doc
+click 597 60
+wait 20
+wait 40
+shot e2_trial
+press key.mce.editor
+wait 10
+key escape
+wait 5
+key escape
+wait 10
+key ctrl+f
+key ctrl+a
+type statue
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot e3_statue
+click 597 60
+wait 50
+shot e4_trial
+quit

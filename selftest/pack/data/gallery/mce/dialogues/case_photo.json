@@ -1,0 +1,33 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "photo",
+     "subjects": [
+      {
+       "id": "face",
+       "text": "mce.story.gallery.case.face",
+       "npc": "gallery:ari",
+       "do": [
+        {
+         "type": "message",
+         "text": "mce.story.gallery.case.won"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

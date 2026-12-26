@@ -1,0 +1,22 @@
+{ "schemaVersion": 1, "duration": 240, "letterbox": 0.1,
+  "tracks": [
+    { "type": "camera", "keys": [
+      { "t": 0, "shot": "behind", "pos": [-4, 3, -3], "target": "player" },
+      { "t": 80, "shot": "side", "pos": [-1, 2.5, 4], "target": "player", "hold": 10 },
+      { "t": 140, "shot": "face", "pos": [3, 1.7, 0], "target": "player", "fov": 50, "cut": true },
+      { "t": 220, "shot": "push", "pos": [2.2, 1.65, 0], "target": "player", "fov": 45 } ] },
+    { "type": "audio", "keys": [
+      { "t": 0, "sound": "minecraft:ambient.cave", "category": "ambient", "volume": 0.4 },
+      { "t": 100, "sound": "minecraft:block.lantern.place", "pos": [2, 0, 0] } ] },
+    { "type": "world", "keys": [
+      { "t": 20, "action": "time", "time": 12500 },
+      { "t": 60, "action": "weather", "weather": "rain" },
+      { "t": 100, "action": "block", "pos": [2, 0, 0], "block": "minecraft:lantern" } ] },
+    { "type": "event", "keys": [
+      { "t": 140, "action": "flash", "ticks": 6 },
+      { "t": 150, "action": "shake", "power": 0.3, "ticks": 15 },
+      { "t": 200, "action": "fade", "in": 20, "hold": 10, "out": 10 } ] },
+    { "type": "subtitle", "keys": [
+      { "t": 20, "text": "mce.story.demo.tour.1", "speaker": "demo:lyra", "ticks": 60 },
+      { "t": 90, "text": "mce.story.demo.tour.2", "ticks": 50 },
+      { "t": 150, "text": "mce.story.demo.tour.3", "speaker": "demo:lyra", "ticks": 50 } ] } ] }

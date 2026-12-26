@@ -1,0 +1,47 @@
+# The demo clip: walking hand in hand, a handshake, a touch seen first person, a hug, her eyes
+cmd gamemode creative
+cmd time set 4000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 0
+wait 20
+note the demo clip
+cmd mce scene play demo:film @s
+wait 50
+shot f01_walk
+wait 10
+shot f02_walk
+wait 35
+shot f03_near
+wait 55
+shot f04_handshake
+wait 22
+shot f05_handshake_end
+wait 72
+shot f06_first
+wait 22
+shot f07_first_touch
+wait 60
+shot f08_before_hug
+wait 30
+shot f09_hug
+wait 35
+shot f10_hug_side
+wait 45
+shot f11_her_eyes
+wait 25
+shot f12_her_eyes
+wait 60
+shot f13_leave
+wait 50
+shot f14_leave
+wait 60
+shot f15_after
+state
+quit

@@ -1,0 +1,87 @@
+# Sounds from files: music of the story, a voice, a sound in a scene (D64)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+sounds begin
+wait 40
+cmd mce dialogue start gallery:heard
+wait 30
+note the theme plays, loud 0.5
+sounds
+key space
+key space
+wait 10
+key space
+key space
+wait 90
+note the theme still plays: it is longer than its file
+sounds
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 4
+key ctrl+f
+type heard
+wait 4
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+note pick a line and pull a voice onto it
+click 240 40
+wait 4
+shot s1_line
+drop files/Hello there.ogg
+wait 30
+shot s2_voice
+sounds
+note the list of sounds, heard while pointed at
+click 80 40
+wait 4
+click 540 74
+wait 5
+shot s3_list
+mouse 460 105
+wait 15
+shot s4_pointed
+sounds
+key escape
+wait 5
+drop files/wrong.mp3
+wait 5
+shot s5_wrong
+drop files/bell.wav
+wait 30
+shot s6_wav
+button mce.editor.save
+wait 20
+shot s7_saved
+button mce.editor.test
+wait 30
+wait 12
+note the voice with the theme
+shot s8_test
+sounds
+key escape
+wait 10
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+note a sound pulled into a scene plays at the time mark
+button mce.editor.kind.scene
+wait 4
+key ctrl+f
+type film
+wait 4
+click 60 45
+click 60 45
+wait 10
+button mce.editor.timeline
+wait 40
+drop files/bell.wav
+wait 30
+shot s9_scene

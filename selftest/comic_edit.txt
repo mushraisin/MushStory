@@ -1,0 +1,122 @@
+# A comic is made in the world, on its own page (D108)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 14500
+cmd gamerule doDaylightCycle false
+cmd forceload add 1780 380 1840 430
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd setblock 1800 100 402 minecraft:campfire
+cmd fill 1794 100 408 1799 103 412 minecraft:spruce_planks
+cmd fill 1795 100 409 1798 103 411 minecraft:air
+cmd fill 1793 104 407 1800 104 413 minecraft:dark_oak_slab
+cmd setblock 1797 101 408 minecraft:glass
+cmd setblock 1797 102 409 minecraft:lantern
+cmd fill 1804 100 409 1804 107 409 minecraft:spruce_log
+cmd fill 1802 104 407 1806 105 411 minecraft:spruce_leaves[persistent=true]
+cmd fill 1803 106 408 1805 107 410 minecraft:spruce_leaves[persistent=true]
+cmd fill 1809 100 412 1809 109 412 minecraft:spruce_log
+cmd fill 1807 105 410 1811 106 414 minecraft:spruce_leaves[persistent=true]
+cmd fill 1808 107 411 1810 109 413 minecraft:spruce_leaves[persistent=true]
+cmd setblock 1802 100 405 minecraft:barrel
+cmd execute positioned 1798.3 100 403 rotated 20 0 run mce npc spawn gallery:noor
+cmd execute positioned 1801.9 100 403.2 rotated 340 0 run mce npc spawn gallery:kai
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type comic_make
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+click 583 60
+wait 10
+shot e1_empty
+click 250 70
+wait 3
+shot e2_picked
+button mce.editor.comic.take
+wait 5
+cmd tp @s 1800.2 100 394.5 0 -4
+wait 15
+shot e3_frame
+press key.attack
+wait 20
+shot e4_taken
+click 480 70
+button mce.editor.comic.take
+wait 5
+cmd tp @s 1797.6 100 401.0 -10 0
+wait 15
+press key.attack
+wait 20
+click 160 180
+button mce.editor.comic.take
+wait 5
+cmd tp @s 1802.4 100 401.2 12 0
+wait 15
+press key.attack
+wait 20
+click 400 180
+button mce.editor.comic.take
+wait 5
+cmd fill 1794 105 408 1799 105 412 minecraft:fire
+cmd setblock 1796 104 407 minecraft:netherrack
+cmd tp @s 1799.5 101 401.5 20 -10
+cmd particle minecraft:explosion 1796.5 104 408 1.6 1 1 0.1 12
+wait 6
+press key.attack
+wait 20
+click 320 280
+button mce.editor.comic.take
+wait 5
+cmd tp @s 1801 100.5 393 5 0
+wait 15
+press key.attack
+wait 20
+shot e5_all
+note a bubble by the right button, its words at once, another kind, pulled aside
+click 200 180
+button mce.editor.comic.words
+wait 3
+type Хто там?
+wait 2
+shot e5a_words
+drag 157 160 180 185
+wait 3
+shot e5b_moved
+key enter
+key ctrl+z
+key ctrl+s
+wait 20
+shot e5c_saved
+button mce.editor.tip.look
+wait 60
+shot e6_plays
+key space
+key space
+key space
+key space
+key space
+key space
+key space
+key space
+key space
+key space
+key space
+key space
+wait 30
+shot e7_read
+quit

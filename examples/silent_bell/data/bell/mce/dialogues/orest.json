@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "entry": "start",
+  "participants": ["bell:orest"],
+  "nodes": [
+    {"id": "start", "type": "start", "next": "where"},
+    {
+      "id": "where",
+      "type": "branch",
+      "cases": [
+        {"if": {"var": "bell:ending", "op": "==", "value": "ring"}, "next": "after_ring"},
+        {"if": {"var": "bell:ending", "op": "==", "value": "quiet"}, "next": "after_quiet"},
+        {"if": {"fn": "flag", "id": "bell:heard_danko"}, "next": "well"},
+        {"if": {"fn": "flag", "id": "bell:accepted"}, "next": "remind"}
+      ],
+      "else": "hello"
+    },
+    {
+      "id": "hello",
+      "type": "line",
+      "speaker": "bell:orest",
+      "text": "mce.story.bell.orest.hello", "anim": "mce:bow",
+      "next": "name"
+    },
+    {
+      "id": "name",
+      "type": "line",
+      "speaker": "bell:orest",
+      "text": "mce.story.bell.orest.name", "anim": "mce:talk",
+      "introduce": true,
+      "next": "ask"
+    },
+    {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+        {"text": "mce.story.bell.orest.ask.help", "next": "trail"},
+        {"text": "mce.story.bell.orest.ask.why", "next": "why", "once": true}
+      ]
+    },
+    {"id": "why", "type": "line", "speaker": "bell:orest", "text": "mce.story.bell.orest.why", "anim": "mce:shake_head", "next": "ask"},
+    {
+      "id": "trail",
+      "type": "line",
+      "speaker": "bell:orest",
+      "text": "mce.story.bell.orest.trail", "anim": "mce:point",
+      "next": "accept"
+    },
+    {"id": "accept", "type": "set", "var": "bell:accepted", "value": true, "next": "end"},
+    {
+      "id": "remind",
+      "type": "line",
+      "speaker": "bell:orest",
+      "text": "mce.story.bell.orest.remind", "anim": "mce:point",
+      "next": "end"
+    },
+    {
+      "id": "well",
+      "type": "line",
+      "speaker": "bell:orest",
+      "text": "mce.story.bell.orest.well", "anim": "mce:think",
+      "next": "tell"
+    },
+    {
+      "id": "tell",
+      "type": "choice",
+      "options": [
+        {
+          "text": "mce.story.bell.orest.tell.give",
+          "next": "take",
+          "icon": "minecraft:iron_ingot",
+          "require": {"fn": "has_item", "item": "minecraft:iron_ingot"}
+        },
+        {"text": "mce.story.bell.orest.tell.nothing", "next": "nothing"}
+      ]
+    },
+    {
+      "id": "take",
+      "type": "give",
+      "item": "minecraft:iron_ingot",
+      "count": 1,
+      "take": true,
+      "next": "thanks"
+    },
+    {
+      "id": "thanks",
+      "type": "line",
+      "speaker": "bell:orest",
+      "text": "mce.story.bell.orest.thanks", "anim": "mce:bow",
+      "next": "set_ring"
+    },
+    {"id": "set_ring", "type": "set", "var": "bell:ending", "value": "ring", "next": "play_ring"},
+    {"id": "play_ring", "type": "scene", "scene": "bell:ring", "wait": false, "next": "end"},
+    {
+      "id": "nothing",
+      "type": "line",
+      "speaker": "bell:orest",
+      "text": "mce.story.bell.orest.nothing", "anim": "mce:look_around",
+      "next": "set_quiet"
+    },
+    {"id": "set_quiet", "type": "set", "var": "bell:ending", "value": "quiet", "next": "play_quiet"},
+    {"id": "play_quiet", "type": "scene", "scene": "bell:quiet", "wait": false, "next": "end"},
+    {
+      "id": "after_ring",
+      "type": "line",
+      "speaker": "bell:orest",
+      "text": "mce.story.bell.orest.after_ring", "anim": "mce:cheer",
+      "next": "end"
+    },
+    {
+      "id": "after_quiet",
+      "type": "line",
+      "speaker": "bell:orest",
+      "text": "mce.story.bell.orest.after_quiet", "anim": "mce:nod",
+      "next": "end"
+    },
+    {"id": "end", "type": "end"}
+  ]
+}

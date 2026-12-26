@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "next": "end",
+   "do": [
+    {
+     "type": "growth"
+    },
+    {
+     "type": "memory_moth",
+     "text": "mce.story.gallery.grow.one",
+     "kind": "work"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "schemaVersion": 1,
+ "duration": 160,
+ "actors": [
+  {
+   "id": "alex",
+   "npc": "gallery:alex",
+   "spawn": [
+    4,
+    0,
+    -1
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "orb",
+   "item": "minecraft:amethyst_shard"
+  }
+ ],
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -1.5,
+      1.9,
+      0
+     ],
+     "rot": [
+      6,
+      0,
+      0
+     ],
+     "fov": 60
+    }
+   ]
+  },
+  {
+   "type": "actor",
+   "target": "alex",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      4,
+      0,
+      -2.2
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "t": 80,
+     "pos": [
+      4,
+      0,
+      2
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "orb",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      5,
+      2.4,
+      -2
+     ]
+    },
+    {
+     "t": 80,
+     "pos": [
+      5,
+      2.4,
+      2.4
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "keys": [
+    {
+     "t": 0,
+     "action": "effect",
+     "effect": "mce:stardust",
+     "on": "alex",
+     "at": "right_hand",
+     "ticks": 80
+    },
+    {
+     "t": 0,
+     "action": "effect",
+     "effect": "mce:fire",
+     "on": "orb",
+     "ticks": 80,
+     "scale": 0.4
+    },
+    {
+     "t": 10,
+     "action": "effect",
+     "effect": "mce:portal",
+     "pos": [
+      6,
+      1.6,
+      0
+     ],
+     "ticks": 100
+    },
+    {
+     "t": 90,
+     "action": "effect",
+     "effect": "mce:explosion",
+     "pos": [
+      4,
+      0.8,
+      2
+     ]
+    },
+    {
+     "t": 100,
+     "action": "effect",
+     "effect": "mce:snow",
+     "pos": [
+      4,
+      4,
+      0
+     ],
+     "ticks": 60
+    }
+   ]
+  }
+ ]
+}

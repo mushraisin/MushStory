@@ -1,0 +1,107 @@
+# Hands and feet tied to something: in an animation and in a scene (D47)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 0
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.animation
+wait 5
+click 40 343
+wait 3
+type demo:selftest_squat
+key enter
+wait 5
+note both feet to the ground
+scroll 60 150 -1
+scroll 60 150 -1
+wait 2
+click 60 208
+wait 2
+click 570 137
+wait 3
+shot t01_foot
+scroll 60 150 -5
+wait 2
+click 60 230
+wait 2
+click 570 137
+wait 3
+note the left hand to the head at 0, then the body goes down at 20
+scroll 60 150 5
+scroll 60 150 5
+scroll 60 150 5
+wait 2
+drag 345 145 345 62
+wait 2
+click 570 149
+wait 3
+shot t02_hand
+click 330 243
+click 60 32
+wait 2
+click 176 34
+wait 2
+mouse 320 130
+key g
+key y
+mouse 320 155
+wait 2
+click 320 155
+wait 2
+click 60 65
+mouse 320 130
+key r
+mouse 250 130
+click 250 130
+wait 3
+shot t03_down
+note half of the way
+click 200 243
+wait 3
+shot t04_half
+key ctrl+s
+wait 30
+key escape
+wait 8
+note in a scene: the right hand to a spot
+button mce.editor.kind.scene
+wait 3
+click 40 343
+wait 3
+type demo:selftest_tie
+key enter
+wait 30
+key p
+wait 12
+drag 284 162 250 110
+wait 4
+click 570 137
+wait 5
+shot t05_scene_spot
+key right
+key right
+key right
+key right
+wait 4
+click 60 34
+wait 2
+mouse 320 150
+key g
+key x
+mouse 360 150
+click 360 150
+wait 5
+shot t06_scene_moved
+key escape
+wait 5
+shot t07_scene_tracks
+quit

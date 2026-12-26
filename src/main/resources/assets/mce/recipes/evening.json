@@ -1,0 +1,486 @@
+{
+ "icon": "SCENE",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_zuri",
+   "doc": {
+    "name": "@zuri",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/zuri.png",
+     "slim": true
+    }
+   }
+  },
+  {
+   "kind": "quest",
+   "id": "NS:ID_wood",
+   "doc": {
+    "title": "@task",
+    "description": "@why",
+    "giver": "NS:ID_friend",
+    "objectives": [
+     {
+      "id": "wood",
+      "kind": "collect",
+      "text": "@goal",
+      "item": "#minecraft:logs",
+      "count": 2,
+      "consume": true
+     }
+    ]
+   }
+  },
+  {
+   "kind": "scene",
+   "id": "NS:ID",
+   "doc": {
+    "duration": 150,
+    "anchor": "ID",
+    "letterbox": 0.1,
+    "actors": [
+     {
+      "id": "kai",
+      "npc": "NS:ID_friend"
+     },
+     {
+      "id": "zuri",
+      "npc": "NS:ID_zuri"
+     }
+    ],
+    "tracks": [
+     {
+      "type": "camera",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         1.2,
+         1.9,
+         -4.2
+        ],
+        "rot": [
+         6,
+         42,
+         0
+        ],
+        "fov": 58
+       },
+       {
+        "t": 74,
+        "pos": [
+         1.7,
+         1.8,
+         -3.7
+        ],
+        "rot": [
+         5,
+         40,
+         0
+        ],
+        "fov": 56,
+        "ease": "smooth"
+       },
+       {
+        "t": 75,
+        "pos": [
+         2.6,
+         1.7,
+         1.2
+        ],
+        "rot": [
+         2,
+         16,
+         0
+        ],
+        "fov": 50,
+        "ease": "step"
+       },
+       {
+        "t": 150,
+        "pos": [
+         2.9,
+         1.7,
+         1.2
+        ],
+        "rot": [
+         2,
+         14,
+         0
+        ],
+        "fov": 48,
+        "ease": "smooth"
+       }
+      ]
+     },
+     {
+      "type": "actor",
+      "target": "player",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         2,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "type": "actor",
+      "target": "kai",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         5.4,
+         0,
+         -1.7
+        ],
+        "rot": [
+         0,
+         145,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "type": "actor",
+      "target": "zuri",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         5.4,
+         0,
+         1.7
+        ],
+        "rot": [
+         0,
+         -145,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "type": "anim",
+      "target": "kai",
+      "keys": [
+       {
+        "t": 6,
+        "anim": "mce:point_far"
+       }
+      ]
+     },
+     {
+      "type": "anim",
+      "target": "zuri",
+      "keys": [
+       {
+        "t": 0,
+        "anim": "mce:hug_self"
+       }
+      ]
+     },
+     {
+      "type": "subtitle",
+      "keys": [
+       {
+        "t": 8,
+        "text": "@edge",
+        "speaker": "NS:ID_friend",
+        "ticks": 60
+       },
+       {
+        "t": 84,
+        "text": "@careful",
+        "speaker": "NS:ID_zuri",
+        "ticks": 50
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "camp",
+    "settings": {
+     "presentation": "hud",
+     "autoAdvance": true,
+     "far": 14,
+     "calls": [
+      "@c1"
+     ]
+    },
+    "nodes": [
+     {
+      "id": "camp",
+      "type": "do",
+      "do": [
+       {
+        "type": "block",
+        "pos": [
+         5,
+         0,
+         0
+        ],
+        "anchor": "ID",
+        "block": "minecraft:campfire[lit=false]"
+       }
+      ],
+      "next": "places"
+     },
+     {
+      "id": "places",
+      "type": "act",
+      "next": "wolves",
+      "acts": [
+       {
+        "act": "come",
+        "who": "NS:ID_zuri",
+        "pos": [
+         9,
+         0,
+         4
+        ],
+        "anchor": "ID"
+       },
+       {
+        "act": "go",
+        "who": "NS:ID_friend",
+        "pos": [
+         5.4,
+         0,
+         -1.7
+        ],
+        "anchor": "ID",
+        "meanwhile": true
+       },
+       {
+        "act": "go",
+        "who": "NS:ID_zuri",
+        "pos": [
+         5.4,
+         0,
+         1.7
+        ],
+        "anchor": "ID"
+       }
+      ]
+     },
+     {
+      "id": "wolves",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@wolves",
+      "next": "far",
+      "acts": [
+       {
+        "act": "look",
+        "to": "NS:ID_zuri"
+       },
+       {
+        "act": "move",
+        "at": 1,
+        "anim": "mce:listen"
+       }
+      ],
+      "to": "NS:ID_zuri"
+     },
+     {
+      "id": "far",
+      "type": "line",
+      "speaker": "NS:ID_zuri",
+      "text": "@far",
+      "next": "ask",
+      "acts": [
+       {
+        "act": "pose",
+        "anim": "mce:hug_self"
+       }
+      ],
+      "to": "NS:ID_friend"
+     },
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "answer",
+      "acts": [
+       {
+        "act": "look",
+        "to": "player"
+       }
+      ],
+      "to": "player"
+     },
+     {
+      "id": "answer",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@yes",
+        "next": "show"
+       },
+       {
+        "text": "@no",
+        "next": "later"
+       }
+      ]
+     },
+     {
+      "id": "later",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@later",
+      "next": "end",
+      "to": "player"
+     },
+     {
+      "id": "show",
+      "type": "scene",
+      "scene": "NS:ID",
+      "next": "start"
+     },
+     {
+      "id": "start",
+      "type": "quest",
+      "quest": "NS:ID_wood",
+      "action": "start",
+      "next": "bring"
+     },
+     {
+      "id": "bring",
+      "type": "until",
+      "npc": "NS:ID_friend",
+      "every": 14,
+      "says": [
+       "@r1",
+       "@r2"
+      ],
+      "next": "lit",
+      "when": {
+       "op": "==",
+       "args": [
+        {
+         "fn": "quest_state",
+         "id": "NS:ID_wood"
+        },
+        "completed"
+       ]
+      }
+     },
+     {
+      "id": "lit",
+      "type": "do",
+      "do": [
+       {
+        "type": "block",
+        "pos": [
+         5,
+         0,
+         0
+        ],
+        "anchor": "ID",
+        "block": "minecraft:campfire[lit=true]"
+       },
+       {
+        "type": "sound",
+        "sound": "minecraft:item.flintandsteel.use"
+       }
+      ],
+      "next": "warm"
+     },
+     {
+      "id": "warm",
+      "type": "line",
+      "speaker": "NS:ID_zuri",
+      "text": "@warm",
+      "next": "sit",
+      "acts": [
+       {
+        "act": "pose",
+        "anim": "mce:warm_hands"
+       }
+      ],
+      "to": "NS:ID_friend"
+     },
+     {
+      "id": "sit",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@sit",
+      "next": "rest",
+      "acts": [
+       {
+        "act": "look",
+        "to": "player"
+       }
+      ],
+      "to": "player"
+     },
+     {
+      "id": "rest",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "act",
+        "npc": "NS:ID_friend",
+        "anim": "mce:sit_fire",
+        "loop": true
+       },
+       {
+        "type": "act",
+        "npc": "NS:ID_zuri",
+        "anim": "mce:sit_hug_knees",
+        "loop": true
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

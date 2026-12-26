@@ -1,0 +1,96 @@
+{
+ "schemaVersion": 1,
+ "duration": 240,
+ "anchor": "ghosts",
+ "letterbox": 0.1,
+ "mode": "per_player",
+ "actors": [
+  {
+   "id": "kai",
+   "npc": "gallery:kai"
+  }
+ ],
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -3.6,
+      1.5,
+      0.2
+     ],
+     "rot": [
+      2,
+      0,
+      0
+     ],
+     "fov": 60
+    },
+    {
+     "t": 240,
+     "pos": [
+      -3.0,
+      1.5,
+      0.2
+     ],
+     "rot": [
+      2,
+      0,
+      0
+     ],
+     "fov": 60
+    }
+   ]
+  },
+  {
+   "type": "actor",
+   "target": "player",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      0,
+      -1.1
+     ],
+     "rot": [
+      0,
+      80,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "actor",
+   "target": "kai",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.4,
+      0,
+      1.1
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "anim",
+   "target": "kai",
+   "keys": [
+    {
+     "t": 0,
+     "anim": "mce:cross_arms"
+    }
+   ]
+  }
+ ]
+}

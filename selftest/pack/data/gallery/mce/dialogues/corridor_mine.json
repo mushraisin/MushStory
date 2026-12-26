@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "corridor",
+          "name": "corridor",
+          "anchor": "mt_hall",
+          "endless": true,
+          "rounds": [
+            {},
+            {
+              "from": "minecraft:bookshelf",
+              "to": "minecraft:chiseled_bookshelf"
+            },
+            {
+              "unlit": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

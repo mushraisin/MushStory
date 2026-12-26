@@ -1,0 +1,7 @@
+{ "schemaVersion": 1, "entry": "start", "settings": { "presentation": "hud" }, "nodes": [
+  { "id": "start", "type": "start", "next": "look" },
+  { "id": "look", "type": "choice", "options": [ { "text": "mce.story.gallery.line.look", "next": "end", "consequences": [
+    { "type": "effect", "effect": "mce:aura", "npc": "gallery:alex" },
+    { "type": "effect", "effect": "mce:portal", "pos": [4, 1.6, -1.5] },
+    { "type": "filter", "look": "dream", "ticks": 80 } ] } ] },
+  { "id": "end", "type": "end" } ] }

@@ -1,0 +1,5 @@
+{"schemaVersion": 1, "ticks": 200,
+  "layers": [
+    {"shape": "square", "color": "#ffc46b", "colorEnd": "#c22a10", "size": 0.09, "sizeEnd": 0.03, "glow": true, "count": 46, "life": 90, "from": "box", "area": [14, 2, 14], "way": [0.4, 1.6, 0.2], "wild": 0.5, "sway": 0.6},
+    {"shape": "soft", "color": "#ff7a2c", "alpha": 0.16, "size": 0.7, "glow": true, "count": 14, "life": 70, "from": "box", "area": [14, 2, 14], "way": [0.4, 1.2, 0.2], "wild": 0.4, "sway": 0.5},
+    {"shape": "square", "color": "#5a5654", "colorEnd": "#2c2a2a", "alpha": 0.8, "size": 0.08, "spin": 90, "count": 24, "life": 110, "from": "box", "area": [14, 3, 14], "way": [0.5, 1.1, 0.2], "wild": 0.5, "sway": 0.7} ] }

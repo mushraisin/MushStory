@@ -1,0 +1,54 @@
+# The recipe of the one who looks for the player (D110)
+size 1280 720
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+press key.mce.editor
+wait 12
+scroll 400 200 -22
+wait 4
+shot r_list
+button mce.recipe.hunt.title
+wait 5
+shot r_recipe
+button mce.editor.home.make
+wait 5
+until window none
+wait 20
+press key.use
+wait 40
+shot r_warn
+key space
+key space
+wait 30
+cmd setblock 197 100 120 mce:oak_wardrobe[facing=east,half=lower]
+cmd setblock 197 101 120 mce:oak_wardrobe[facing=east,half=upper]
+press key.use
+wait 40
+key space
+key space
+wait 20
+shot r_ask
+key 1
+wait 40
+shot r_hide
+key space
+key space
+wait 60
+cmd tp @s 198.6 100 120.5 90 0
+wait 5
+press key.use
+wait 60
+shot r_in
+wait 100
+shot r_in2
+quit

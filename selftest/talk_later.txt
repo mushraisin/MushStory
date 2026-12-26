@@ -1,0 +1,45 @@
+# Words changed while a talk is being saved stay marked, and leaving during a save asks nothing
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+settle
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type nell_first
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 40
+shot a1_open
+click 200 52
+key ctrl+a
+wait 3
+type One
+wait 4
+button mce.editor.save
+type two
+shot a2_going
+wait 40
+shot a3_still_marked
+button gui.back
+wait 6
+shot a4_asks
+key escape
+wait 4
+button mce.editor.save
+button gui.back
+wait 40
+shot a5_left
+click 60 38
+wait 4
+click 60 38
+wait 40
+shot a6_kept
+quit

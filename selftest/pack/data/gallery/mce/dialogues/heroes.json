@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "heroes",
+     "cast": [
+      {
+       "hero": "me",
+       "about": "mce.story.gallery.heroes.camp",
+       "doing": "mce:sit"
+      },
+      {
+       "hero": "gallery:alex",
+       "about": "mce.story.gallery.heroes.pier",
+       "anchor": "pier",
+       "items": [
+        {
+         "item": "minecraft:fishing_rod"
+        },
+        {
+         "item": "minecraft:cod",
+         "count": 3
+        }
+       ],
+       "health": 16
+      },
+      {
+       "hero": "gallery:kai",
+       "about": "mce.story.gallery.heroes.tower",
+       "doing": "mce:cross_arms",
+       "anchor": "tower",
+       "items": [
+        {
+         "item": "minecraft:bow"
+        },
+        {
+         "item": "minecraft:arrow",
+         "count": 24
+        }
+       ],
+       "power": 1.5
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

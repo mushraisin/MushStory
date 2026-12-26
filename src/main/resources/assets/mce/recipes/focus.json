@@ -1,0 +1,99 @@
+{
+ "icon": "EYE",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "give"
+     },
+     {
+      "id": "give",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "focus",
+        "seconds": 8,
+        "refill": 16
+       },
+       {
+        "type": "vision",
+        "traces": [
+         {
+          "path": [
+           [
+            2,
+            0,
+            2
+           ],
+           [
+            8,
+            0,
+            3
+           ],
+           [
+            14,
+            0,
+            -2
+           ]
+          ],
+          "anchor": "ID",
+          "do": [
+           {
+            "type": "message",
+            "text": "@found"
+           }
+          ]
+         },
+         {
+          "path": [
+           [
+            14,
+            0,
+            -3
+           ]
+          ],
+          "anchor": "ID",
+          "text": "@mark"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

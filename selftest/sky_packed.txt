@@ -1,0 +1,17 @@
+# A pack of Iris is on (MODS=...): the own sky, clouds, shadows and lamps step aside (D198); the first page of the editor
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 8 100 8 -40 5
+settle
+wait 80
+shot s1_noon
+cmd time set 11800
+cmd tp @s 8 100 8 90 -4
+wait 40
+shot s2_dusk
+press key.mce.editor
+wait 20
+shot s3_home
+quit

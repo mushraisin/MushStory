@@ -1,0 +1,40 @@
+# Player B (not an operator): one character gives things to both (D117)
+signal b_in
+await offers
+wait 5
+shot b1_waits
+state
+signal b_offers
+await reach
+shot b2_sees_a
+wait 14
+shot b3_sees_a
+signal b_reach
+await turned
+wait 20
+shot b4_mine
+state
+press key.use
+wait 60
+shot b5_have
+press key.use
+wait 20
+state
+signal b_took
+await asks
+wait 5
+shot b6_asks
+state
+press key.use
+wait 14
+shot b7_roll
+press key.use
+wait 100
+shot b8_gave
+state
+signal b_gave
+await last
+wait 5
+signal b_last
+wait 5
+quit

@@ -1,0 +1,100 @@
+{
+ "icon": "NPC",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/efe.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "ask",
+    "settings": {
+     "film": true
+    },
+    "nodes": [
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "how"
+     },
+     {
+      "id": "how",
+      "type": "choice",
+      "options": [
+       {
+        "by": "nod",
+        "next": "yes"
+       },
+       {
+        "by": "shake",
+        "next": "no"
+       },
+       {
+        "by": "away",
+        "next": "away"
+       },
+       {
+        "by": "silent",
+        "next": "silent"
+       }
+      ]
+     },
+     {
+      "id": "yes",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@yes",
+      "next": "end",
+      "mood": "happy"
+     },
+     {
+      "id": "no",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@no",
+      "next": "end"
+     },
+     {
+      "id": "away",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@away",
+      "next": "end",
+      "mood": "angry"
+     },
+     {
+      "id": "silent",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@silent",
+      "next": "end",
+      "mood": "sad"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

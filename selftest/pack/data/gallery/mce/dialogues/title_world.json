@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "title",
+          "text": "mce.story.gallery.title.one",
+          "sub": "mce.story.gallery.title.sub",
+          "ticks": 130,
+          "look": {
+            "as": "world",
+            "letters": "minecraft:amethyst_block"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+cmd gamemode creative
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+key ctrl+f
+type vote
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 40
+shot e1_dialogue
+click 100 68
+wait 10
+shot e2_choice
+key escape
+wait 10
+click 320 186
+wait 10
+quit

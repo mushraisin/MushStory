@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "wounds",
+     "hits": true,
+     "cures": [
+      {
+       "item": "minecraft:honeycomb",
+       "way": "rub",
+       "kind": "burn",
+       "seconds": 2
+      },
+      {
+       "item": "minecraft:string",
+       "way": "stitch",
+       "kind": "cut",
+       "seconds": 3
+      }
+     ],
+     "healed": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.wounds.healed"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

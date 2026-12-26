@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "inquiry",
+     "npc": "gallery:ari",
+     "claims": [
+      {
+       "text": "mce.story.gallery.case.bell"
+      },
+      {
+       "text": "mce.story.gallery.case.home",
+       "lie": true
+      },
+      {
+       "text": "mce.story.gallery.case.river",
+       "lie": true,
+       "proof": "coat",
+       "truth": "mce.story.gallery.case.yes"
+      }
+     ],
+     "won": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.case.won"
+      }
+     ],
+     "lost": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.case.lost"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

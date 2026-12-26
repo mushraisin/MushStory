@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "duration": 600,
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "cut": true,
+     "pos": [
+      -6,
+      1.2,
+      0
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "fov": 64
+    },
+    {
+     "t": 118,
+     "cut": true,
+     "pos": [
+      -9,
+      1.6,
+      2
+     ],
+     "rot": [
+      -24,
+      -6,
+      0
+     ],
+     "fov": 60
+    },
+    {
+     "t": 250,
+     "cut": true,
+     "pos": [
+      -5,
+      1.2,
+      -2
+     ],
+     "rot": [
+      -28,
+      4,
+      0
+     ],
+     "fov": 70
+    }
+   ]
+  },
+  {
+   "type": "actor",
+   "target": "player",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      -10,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sky",
+   "keys": [
+    {
+     "t": 0,
+     "look": "ash",
+     "clouds": 0.45,
+     "turn": -18
+    },
+    {
+     "t": 240,
+     "look": "ash",
+     "clouds": 0.45,
+     "turn": -18
+    },
+    {
+     "t": 300,
+     "look": "blood"
+    }
+   ]
+  },
+  {
+   "type": "planet",
+   "target": "planet",
+   "keys": [
+    {
+     "t": 0,
+     "near": 0.35,
+     "turn": 12,
+     "up": 28
+    },
+    {
+     "t": 300,
+     "near": 0.62,
+     "turn": 8,
+     "up": 36
+    }
+   ]
+  },
+  {
+   "type": "audio",
+   "keys": [
+    {
+     "t": 0,
+     "sound": "gallery:mce/sounds/skies.ogg",
+     "category": "music",
+     "from": 512
+    }
+   ]
+  }
+ ]
+}

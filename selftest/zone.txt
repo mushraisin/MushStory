@@ -1,0 +1,71 @@
+# D181: rules of a place: nothing breaks, nobody leaves, nobody comes in; where one comes back to
+size 1280 720
+quiet
+wait 20
+cmd gamemode creative
+cmd forceload add 1185 545 1230 575
+cmd difficulty normal
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd clear @s
+cmd tp @s 1200.5 160 560.5 -90 0
+settle
+cmd fill 1185 159 548 1225 159 572 minecraft:grass_block
+cmd fill 1185 160 548 1225 175 572 minecraft:air
+cmd setblock 1203 160 560 minecraft:barrel
+cmd setblock 1203 161 560 minecraft:stone
+cmd execute positioned 1200.5 160 560.5 rotated -90 0 run mce anchor set zone_test
+cmd give @s minecraft:oak_planks 8
+wait 60
+cmd gamemode survival
+cmd mce dialogue start gallery:zone_house
+wait 30
+cmd tp @s 1200.5 160 560.5 -90 0
+press key.attack
+wait 5
+shot a_break
+wait 50
+cmd tp @s 1200.5 160 560.5 -90 25
+wait 5
+press key.use
+wait 10
+shot b_use
+wait 50
+cmd summon minecraft:zombie 1202.5 160 562.5
+wait 15
+shot c_monster
+wait 30
+shot d_gone
+cmd mce dialogue start gallery:zone_off
+wait 10
+cmd mce dialogue start gallery:zone_stay
+wait 20
+cmd tp @s 1200.5 160 560.5 0 0
+wait 5
+hold w 60
+wait 45
+shot e_edge
+frames begin
+wait 12
+frames end
+cmd mce dialogue start gallery:zone_out
+wait 20
+cmd tp @s 1202.5 160 562.5 -90 0
+wait 60
+hold w 60
+wait 45
+shot f_outside
+cmd mce dialogue start gallery:zone_back
+wait 20
+cmd tp @s 1190.5 160 552.5 0 0
+wait 10
+cmd kill @s
+wait 40
+shot g_dead
+button deathScreen.respawn
+wait 40
+shot h_back
+state
+quit

@@ -1,0 +1,49 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "air",
+     "on": false
+    },
+    {
+     "type": "current",
+     "on": false
+    },
+    {
+     "type": "current",
+     "name": "wind",
+     "path": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       9,
+       0
+      ],
+      [
+       10,
+       9,
+       0
+      ]
+     ],
+     "width": 2.5,
+     "power": 6,
+     "water": false
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

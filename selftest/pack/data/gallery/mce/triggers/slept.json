@@ -1,0 +1,16 @@
+{
+ "schemaVersion": 1,
+ "when": "does",
+ "does": "sleep",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "message",
+   "text": "mce.story.gallery.slept.once"
+  }
+ ],
+ "require": {
+  "fn": "flag",
+  "id": "gallery:nights"
+ }
+}

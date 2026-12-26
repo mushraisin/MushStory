@@ -1,0 +1,51 @@
+# Actors of a scene are put right at the block they lean on (D164)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd fill 190 99 105 230 99 135 minecraft:oak_planks
+cmd fill 190 100 105 230 112 135 minecraft:air
+cmd fill 204 100 119 204 102 122 minecraft:stone_bricks
+cmd setblock 203 100 117 minecraft:crafting_table
+wait 60
+cmd fill 198 104 114 206 104 126 minecraft:light[level=15]
+wait 30
+cmd execute positioned 200.0 100 120.0 rotated -90 0 run mce anchor set leaning
+cmd tp @s 197.5 101 119 -90 14
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type gallery:lean_scene
+wait 3
+click 60 38
+wait 4
+click 60 38
+wait 30
+shot s1_apart
+click 200 320
+wait 10
+shot s2_key
+note Put at the block: the line under the movement
+click 540 207
+wait 12
+shot s3_wall
+click 200 333
+wait 10
+shot s4_other
+click 540 207
+wait 12
+shot s5_table
+click 400 290
+wait 10
+shot s6_later

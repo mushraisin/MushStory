@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "speaker": "gallery:nell",
+   "text": "mce.story.gallery.nell.met",
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "type": "line",
+   "speaker": "gallery:nell",
+   "text": "mce.story.gallery.nell.pearls",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

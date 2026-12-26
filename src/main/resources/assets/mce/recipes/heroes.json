@@ -1,0 +1,118 @@
+{
+ "icon": "MIRROR",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/noor.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_scout",
+   "doc": {
+    "name": "@ahead",
+    "nameplate": "near",
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    }
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "ask",
+    "nodes": [
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "choose"
+     },
+     {
+      "id": "choose",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "heroes",
+        "offer": [],
+        "must": true,
+        "cast": [
+         {
+          "hero": "me",
+          "about": "@here",
+          "doing": "mce:sit"
+         },
+         {
+          "hero": "NS:ID_friend",
+          "about": "@friend",
+          "near": "mce:wave",
+          "taken": "mce:nod",
+          "items": [
+           {
+            "item": "minecraft:iron_sword"
+           }
+          ]
+         },
+         {
+          "hero": "NS:ID_scout",
+          "about": "@scout",
+          "doing": "mce:cross_arms",
+          "anchor": "ID",
+          "pos": [
+           14,
+           0,
+           3
+          ],
+          "items": [
+           {
+            "item": "minecraft:bow"
+           },
+           {
+            "item": "minecraft:arrow",
+            "count": 16
+           }
+          ]
+         }
+        ],
+        "then": [
+         {
+          "type": "message",
+          "text": "@after"
+         },
+         {
+          "type": "heroes",
+          "offer": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

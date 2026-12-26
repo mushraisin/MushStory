@@ -1,0 +1,100 @@
+{
+ "icon": "EYE",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/efe.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "warn",
+    "nodes": [
+     {
+      "id": "warn",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@warn",
+      "next": "dark"
+     },
+     {
+      "id": "dark",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "give",
+        "item": "minecraft:torch",
+        "count": 1
+       },
+       {
+        "type": "time",
+        "to": 23,
+        "seconds": 3
+       },
+       {
+        "type": "fear",
+        "rise": 40,
+        "calm": 20,
+        "visions": [
+         {
+          "kind": "whisper",
+          "from": 30,
+          "every": 14,
+          "text": "@behind"
+         },
+         {
+          "kind": "eyes",
+          "from": 40,
+          "every": 10
+         },
+         {
+          "kind": "steps",
+          "from": 50,
+          "every": 20
+         },
+         {
+          "kind": "knock",
+          "from": 60,
+          "every": 40
+         },
+         {
+          "kind": "figure",
+          "from": 70,
+          "every": 25
+         }
+        ],
+        "full": [
+         {
+          "type": "message",
+          "text": "@full"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

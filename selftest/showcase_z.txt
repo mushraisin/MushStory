@@ -1,0 +1,28 @@
+# Stands that had something wrong in the walk of 2026-12-23; needs WORLD=run/showcase/world EXTRA_PACK=run/showcase/mce_showcase
+settle
+cmd function show:go/heroes
+wait 130
+shot a0_stand
+press key.mce.heroes
+wait 50
+shot a1_choice
+key escape
+wait 20
+cmd function show:go/camp
+wait 150
+shot a2_camp
+cmd mce dialogue start gallery:camp_night
+wait 100
+shot a3_night
+cmd function show:go/dream
+wait 150
+shot a4_dream
+cmd function show:go/title
+wait 130
+shot a5_title
+cmd function show:go/duel
+wait 130
+shot a6_duel
+wait 60
+shot a7_duel
+quit

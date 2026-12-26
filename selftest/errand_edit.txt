@@ -1,0 +1,81 @@
+# What characters do, shown in the world (D118)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd kill @e[type=item_display]
+cmd fill 190 99 105 260 99 135 minecraft:oak_planks
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd setblock 202 100 116 minecraft:chest[facing=south]
+cmd setblock 205 100 116 minecraft:crafting_table
+cmd setblock 207 100 116 minecraft:anvil[facing=east]
+cmd setblock 201 100 116 minecraft:lectern[facing=south]
+cmd setblock 206 100 118 minecraft:oak_fence
+cmd setblock 206 101 118 minecraft:candle[candles=3]
+cmd setblock 203 100 120 minecraft:oak_stairs[facing=west]
+cmd setblock 204 100 120 minecraft:bookshelf
+cmd setblock 201 100 123 minecraft:campfire[lit=true]
+cmd setblock 207 100 123 minecraft:water_cauldron[level=3]
+cmd setblock 205 100 123 minecraft:red_bed[facing=east,part=foot]
+cmd setblock 206 100 123 minecraft:red_bed[facing=east,part=head]
+cmd setblock 199 101 120 minecraft:barrier
+cmd tp @s 199.5 102 120.5 -90 24
+settle
+wait 50
+cmd fill 200 104 114 209 104 126 minecraft:light[level=15]
+wait 30
+cmd execute positioned 200.0 100 120.0 rotated -90 0 run mce anchor set errand
+cmd execute positioned 203.5 100 118.5 run mce npc spawn gallery:noor
+wait 10
+cmd tp @s 200.5 101 120.5 -90 14
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type errand_new
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot e1_doc
+click 440 159
+wait 10
+shot e2_ways
+click 355 183
+wait 15
+shot e3_first
+cmd tp @s 200.5 101 120.5 -124 22
+wait 5
+shot e4_chest
+press key.use
+wait 5
+cmd tp @s 200.5 101 120.5 -90 25
+wait 5
+scroll 320 180 -1
+wait 3
+shot e5_other
+scroll 320 180 1
+press key.use
+wait 5
+cmd tp @s 200.5 101 120.5 -62 18
+wait 5
+press key.use
+wait 5
+shot e6_marks
+press key.mce.editor
+wait 15
+shot e7_steps
+quit

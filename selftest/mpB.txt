@@ -1,0 +1,123 @@
+# Player B (not an operator) of the two-player test
+signal b_in
+note the backpack of the other player is seen
+await packed
+wait 6
+shot 0_backpack
+await camp
+wait 10
+shot 0b_camp_of_a
+state
+signal camp_seen
+wait 60
+shot 0c_night_of_a
+await scene1
+state
+shot 1_scene
+await scene2
+state
+rejoin
+wait 1
+state
+signal b_back
+wait 10
+state
+shot 2_joined_late
+await sword_asks
+wait 4
+shot 2b_choice
+mouse 390 90
+wait 12
+key 2
+wait 4
+signal sword_said
+wait 20
+state
+shot 2c_answered
+await things
+wait 5
+shot 2d_things
+state
+await crowd
+state
+shot 2e_crowd
+await a_done
+state
+note not an operator: no editor
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 5
+screen
+shot 3_no_editor
+signal b_done
+await secret_a
+shot 2f_not_for_b
+signal secret_b
+await secret_both
+shot 2g_for_b
+signal secret_done
+await watch_sword
+key 2
+wait 5
+state
+shot 2h_spectator
+signal b_pressed
+await a_answered
+wait 4
+state
+await b_dead
+wait 10
+screen
+state
+shot 2i_dead_watches
+until no scene
+wait 10
+screen
+shot 2j_death_window
+click 320 172
+wait 20
+screen
+state
+shot 2k_alive_again
+signal b_alive
+await a_editing
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 4
+click 40 343
+wait 2
+type demo:from_b
+key enter
+wait 5
+key ctrl+s
+wait 20
+shot 4_locked
+signal b_tried
+await a_closed
+key ctrl+s
+wait 20
+shot 5_saved
+signal b_saved
+await music_on
+sounds begin
+wait 60
+key escape
+key escape
+key escape
+note the theme and the night look; then the same after coming back, and later 7 gold
+sounds
+shot 6_stays
+rejoin
+wait 80
+sounds begin
+sounds
+shot 7_still
+wait 80
+shot 8_later
+signal b_heard
+wait 5
+quit

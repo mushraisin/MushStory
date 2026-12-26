@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "errand",
+          "npc": "gallery:noor",
+          "anchor": "errand",
+          "steps": [
+            {
+              "pos": [
+                2.0,
+                0.5,
+                -4.0
+              ],
+              "say": "mce.story.gallery.errand.chest",
+              "item": "minecraft:book"
+            },
+            {
+              "pos": [
+                5.0,
+                0.5,
+                -4.0
+              ],
+              "seconds": 5
+            },
+            {
+              "pos": [
+                6.0,
+                1.5,
+                -2.0
+              ]
+            },
+            {
+              "pos": [
+                4.0,
+                0.5,
+                0.0
+              ],
+              "how": "put",
+              "item": "minecraft:clock"
+            },
+            {
+              "pos": [
+                3.0,
+                0.5,
+                0.0
+              ],
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.errand.sat"
+                }
+              ],
+              "seconds": 4
+            },
+            {
+              "pos": [
+                4.0,
+                0.5,
+                0.0
+              ],
+              "how": "take"
+            },
+            {
+              "pos": [
+                1.0,
+                0.5,
+                3.0
+              ],
+              "seconds": 4
+            },
+            {
+              "pos": [
+                5.0,
+                0.5,
+                3.0
+              ]
+            }
+          ],
+          "then": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.errand.then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

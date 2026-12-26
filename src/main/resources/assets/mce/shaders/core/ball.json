@@ -1,0 +1,185 @@
+{
+ "vertex": "mce:heaven",
+ "fragment": "mce:ball",
+ "samplers": [
+  {
+   "name": "Land"
+  },
+  {
+   "name": "Strip"
+  }
+ ],
+ "uniforms": [
+  {
+   "name": "Back",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "name": "Core",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Sun",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Air",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Day",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Dark",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Turn",
+   "type": "matrix3x3",
+   "count": 9,
+   "values": [
+    1.0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "name": "Radius",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Crack",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Mist",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Lights",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Pixel",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Veil",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Fine",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Rough",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Tint",
+   "type": "float",
+   "count": 3,
+   "values": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Tone",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  }
+ ]
+}

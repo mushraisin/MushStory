@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "glass",
+          "name": "mirror",
+          "guest": "gallery:noor",
+          "looks": 2,
+          "then": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.glass.seen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

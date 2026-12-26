@@ -1,0 +1,94 @@
+{
+ "icon": "UP",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/alex.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@hands",
+        "next": "climb"
+       },
+       {
+        "text": "@hook",
+        "next": "rope"
+       }
+      ]
+     },
+     {
+      "id": "climb",
+      "type": "do",
+      "next": "so",
+      "do": [
+       {
+        "type": "climb",
+        "seconds": 8
+       }
+      ]
+     },
+     {
+      "id": "so",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@so",
+      "next": "end"
+     },
+     {
+      "id": "rope",
+      "type": "do",
+      "next": "take",
+      "do": [
+       {
+        "type": "hook",
+        "length": 20
+       }
+      ]
+     },
+     {
+      "id": "take",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@take",
+      "next": "end"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

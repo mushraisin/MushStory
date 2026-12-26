@@ -1,0 +1,23 @@
+# The looks of a boss and of a duel are chosen in the editor (D160, D161)
+size 1280 720
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 400 101 400 180 15
+wait 60
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+key ctrl+f
+type boss_horns
+wait 10
+click 60 38
+wait 4
+click 60 38
+wait 30
+shot f01_boss
+key escape
+wait 20
+state
+quit

@@ -1,0 +1,40 @@
+# Memories of the player: on a wall (D107)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 1000
+cmd tp @s 200 90 120 -90 15
+settle
+cmd mce dialogue start gallery:moment_one
+wait 25
+cmd time set 13200
+cmd tp @s 200 90 120 40 10
+wait 20
+cmd mce dialogue start gallery:moment_two
+wait 25
+cmd time set 12300
+cmd tp @s 200 90 120 120 15
+wait 20
+cmd mce dialogue start gallery:moment_three
+wait 25
+cmd mce dialogue start gallery:previously_wall
+wait 40
+shot p1_name
+wait 47
+shot p2_comes
+wait 45
+shot p3_first
+key space
+wait 85
+shot p4_second
+key space
+wait 85
+shot p5_third
+key space
+wait 16
+shot p6_into
+wait 22
+shot p7_back
+wait 30
+shot p8_there
+quit

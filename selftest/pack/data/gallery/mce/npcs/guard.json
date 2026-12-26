@@ -1,0 +1,35 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.guard",
+ "nameplate": "never",
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/wide/efe.png"
+ },
+ "senses": {
+  "sight": 14,
+  "angle": 110,
+  "hearing": 7,
+  "notice": 30,
+  "forget": 60,
+  "chase": 1.0,
+  "suspect": {
+   "text": "mce.story.gallery.guard.suspect"
+  },
+  "spot": {
+   "text": "mce.story.gallery.guard.spot"
+  },
+  "lose": {
+   "text": "mce.story.gallery.guard.lose"
+  },
+  "caught": {
+   "text": "mce.story.gallery.guard.caught",
+   "do": [
+    {
+     "type": "message",
+     "text": "mce.story.gallery.guard.out"
+    }
+   ]
+  }
+ }
+}

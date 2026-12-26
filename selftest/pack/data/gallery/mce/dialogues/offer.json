@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "offer",
+          "npc": "gallery:noor",
+          "item": "minecraft:clock",
+          "title": "mce.story.gallery.offer.title",
+          "text": "mce.story.gallery.offer.text",
+          "taken": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.offer.taken"
+            }
+          ],
+          "refused": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.offer.refused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

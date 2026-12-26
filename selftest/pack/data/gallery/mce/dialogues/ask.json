@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "ask",
+          "npc": "gallery:noor",
+          "all": true,
+          "wants": [
+            {
+              "item": "minecraft:golden_apple",
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.offer.apple"
+                }
+              ]
+            },
+            {
+              "item": "minecraft:iron_ingot",
+              "count": 5,
+              "mood": "lively",
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.offer.iron"
+                }
+              ]
+            },
+            {
+              "item": "minecraft:compass",
+              "keep": true,
+              "mood": "surprised",
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.offer.compass"
+                }
+              ]
+            }
+          ],
+          "other": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.offer.other"
+            }
+          ],
+          "refused": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.offer.refused"
+            }
+          ],
+          "then": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.offer.all"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

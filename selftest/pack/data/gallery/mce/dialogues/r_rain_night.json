@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "entry": "night",
+ "nodes": [
+  {
+   "id": "night",
+   "type": "line",
+   "speaker": "gallery:r_rain_friend",
+   "text": "mce.story.gallery.r_rain.night",
+   "next": "open"
+  },
+  {
+   "id": "open",
+   "type": "do",
+   "next": "end",
+   "do": [
+    {
+     "type": "message",
+     "text": "mce.story.gallery.r_rain.open"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

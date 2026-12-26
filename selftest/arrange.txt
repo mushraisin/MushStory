@@ -1,0 +1,29 @@
+# The shop arranged with the mouse, in its own window (D209)
+cmd gamemode creative
+cmd time set 6000
+cmd give @s minecraft:emerald 10
+wait 20
+press key.mce.editor
+wait 20
+button mce.editor.home.theme
+wait 20
+button mce.editor.arrange.off
+wait 5
+shot a1_theme
+close
+cmd mce dialogue start gallery:z_shop
+wait 40
+shot a2_shop
+drag 320 300 250 285
+drag right 320 300 300 300
+wait 20
+shot a3_camera
+scroll 600 250 -4
+wait 20
+shot a4_farther
+click 370 30
+wait 10
+mouse 330 200
+wait 10
+shot a5_done
+quit

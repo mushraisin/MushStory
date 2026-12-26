@@ -1,0 +1,95 @@
+# Eyes, brows and the mouth moved, resized and turned: in an animation and right in a scene (D58)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 0
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.animation
+wait 5
+click 40 343
+wait 3
+type demo:selftest_face
+key enter
+wait 5
+click 60 98
+wait 4
+shot a01_right_eye
+note the eye goes up, grows by a corner, turns by the dot
+key right
+key right
+key right
+key right
+key right
+drag 298 132 294 124
+wait 3
+shot a02_moved
+drag 312 131 322 142
+wait 3
+shot a03_bigger
+note small pupils, then the mouth
+click 60 76
+wait 3
+drag 545 169 505 169
+wait 3
+shot a04_pupils
+click 60 153
+wait 3
+shot a05_mouth
+drag 331 159 320 165
+wait 3
+shot a06_mouth_moved
+click 60 131
+wait 3
+shot a07_no_brows
+note on a character that has brows
+button mce.editor.pose.who
+wait 3
+shot a07b_who
+type danko
+key enter
+wait 25
+click 60 142
+wait 3
+shot a07c_character
+note played halfway
+key left
+key left
+key left
+wait 3
+shot a08_between
+key f1
+wait 3
+shot a09_help
+key f1
+key ctrl+s
+wait 10
+key escape
+key escape
+wait 5
+note the same in a scene
+button mce.editor.kind.scene
+wait 3
+click 40 343
+wait 3
+type demo:selftest_face
+key enter
+wait 20
+key p
+wait 12
+click 60 98
+wait 12
+shot a10_scene_eye
+click 60 153
+wait 12
+shot a11_scene_mouth

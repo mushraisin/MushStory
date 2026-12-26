@@ -1,0 +1,38 @@
+# The camera of a dialogue in the editor (D63)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 4
+key ctrl+f
+type film
+wait 4
+click 60 45
+click 60 45
+wait 15
+shot e0_graph
+mouse 560 325
+wait 25
+shot e1_way
+click 560 325
+wait 5
+shot e2_walk
+click 560 325
+wait 3
+click 560 325
+wait 3
+button mce.editor.talk.graph
+wait 8
+button mce.editor.graph.add_node
+wait 4
+type каме
+wait 4
+shot e3_add
+key enter
+wait 6
+shot e4_added

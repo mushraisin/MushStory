@@ -1,0 +1,97 @@
+# Eyes, brows and a mouth on any skin: found, marked, switched off (D57)
+cmd gamemode spectator
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 200 100 200 0 6
+wait 40
+cmd fill 190 99 190 210 99 210 minecraft:grass_block
+cmd gamemode creative
+cmd tp @s 200 100 200 0 6
+wait 10
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.npc
+wait 5
+click 40 343
+wait 2
+type demo:face
+key enter
+wait 10
+drop files/big_eyes.png
+wait 30
+button mce.editor.face.open
+wait 5
+shot f01_open
+button mce.editor.face.look_around
+wait 12
+shot f02_looks
+button mce.editor.face.look_around
+button mce.editor.value.happy
+wait 10
+shot f03_happy
+button mce.editor.value.sad
+wait 10
+shot f04_sad
+button mce.editor.value.angry
+button mce.editor.face.talk
+wait 11
+shot f05_talk
+wait 3
+shot f06_talk
+wait 3
+shot f07_talk
+note a wide mouth by hand
+button mce.editor.face.part.mouth
+drag 80 260 200 262
+wait 3
+shot f08_mouth
+key ctrl+z
+wait 3
+click 405 114
+wait 3
+shot f09_off
+click 405 114
+key ctrl+s
+wait 25
+shot f10_saved
+key escape
+wait 5
+shot f11_doc
+note a fine skin with one eye
+drop files/pirate.png
+wait 30
+button mce.editor.face.open
+wait 5
+shot f12_pirate
+button mce.editor.face.part.eyes
+button mce.editor.face.both
+drag 46 140 100 210
+wait 3
+shot f13_one_eye
+button mce.editor.face.part.mouth
+drag 80 238 178 240
+button mce.editor.face.part.brows
+drag 46 108 100 112
+button mce.editor.value.surprised
+button mce.editor.face.look_around
+wait 10
+shot f14_pirate_talks
+button mce.editor.face.look_around
+click 405 74
+wait 2
+drag 340 120 380 118
+wait 3
+shot f16_color
+key escape
+click 405 101
+wait 2
+click 330 215
+wait 3
+shot f17_brow_color
+key escape
+key f1
+wait 3
+shot f15_help

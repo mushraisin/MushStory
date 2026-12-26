@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "corridor",
+          "name": "corridor",
+          "walls": "minecraft:stone_bricks",
+          "rounds": [
+            {
+              "from": "minecraft:stone_bricks",
+              "to": "minecraft:cracked_stone_bricks"
+            },
+            {
+              "unlit": true,
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.corridor.again"
+                }
+              ]
+            },
+            {
+              "from": "minecraft:stone_bricks",
+              "to": "minecraft:mossy_stone_bricks"
+            }
+          ],
+          "then": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.corridor.out"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

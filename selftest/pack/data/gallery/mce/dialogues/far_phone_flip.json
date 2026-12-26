@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "device",
+          "by": "phone",
+          "look": "flip",
+          "contacts": [
+            {
+              "npc": "gallery:zuri",
+              "talk": "gallery:far_zuri"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

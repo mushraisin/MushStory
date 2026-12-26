@@ -1,0 +1,32 @@
+# The window of the skills in windows of other sizes
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 200 100 120 -90 5
+settle
+cmd fill 198 99 118 202 99 122 minecraft:grass_block
+cmd tp @s 200 100 120 -90 5
+cmd mce dialogue start gallery:grow_wing
+wait 24
+drag 100 322 356 47
+wait 12
+drag 134 322 340 24
+wait 12
+drag 168 322 327 126
+mouse 600 20
+wait 20
+shot a_usual
+size 854 480
+wait 20
+shot b_small
+size 1920 1080
+wait 20
+shot c_large
+size 1000 750
+wait 20
+shot d_high
+size 1720 720
+wait 20
+shot e_wide
+quit

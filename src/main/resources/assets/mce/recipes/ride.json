@@ -1,0 +1,82 @@
+{
+ "icon": "MOVE",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/alex.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "go",
+    "nodes": [
+     {
+      "id": "go",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@go",
+      "next": "ride"
+     },
+     {
+      "id": "ride",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "ride",
+        "path": [
+         [
+          0,
+          0,
+          0
+         ],
+         [
+          12,
+          0,
+          0
+         ],
+         [
+          24,
+          0,
+          6
+         ]
+        ],
+        "anchor": "ID",
+        "carrier": "minecraft:minecart",
+        "speed": 7,
+        "npc": "NS:ID_friend",
+        "then": [
+         {
+          "type": "message",
+          "text": "@there"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

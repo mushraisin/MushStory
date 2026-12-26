@@ -1,0 +1,42 @@
+# Every kind of disaster, one after another (D90)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode creative
+quiet
+cmd time set 4500
+cmd weather clear
+cmd tp @s 0 120 0 0 8
+settle
+cmd execute at @s run spreadplayers ~ ~ 0 8 false @s
+cmd execute at @s run tp @s ~ ~4 ~ 0 6
+cmd execute at @s run fill ~-7 ~-3 ~-7 ~7 ~10 ~12 minecraft:air replace #minecraft:leaves
+settle
+hud on
+cmd execute at @s run tp @s ~ ~ ~ 0 -18
+cmd mce dialogue start gallery:dis_meteors
+wait 40
+shot d_meteors_1
+wait 14
+shot d_meteors_2
+wait 14
+shot d_meteors_3
+wait 14
+shot d_meteors_4
+wait 14
+shot d_meteors_5
+wait 14
+shot d_meteors_6
+wait 14
+shot d_meteors_7
+cmd execute at @s run tp @s ~ ~ ~ 0 0
+cmd mce dialogue start gallery:dis_off
+wait 70
+shot d_after
+cmd time set 3000
+cmd execute at @s run tp @s ~ ~ ~ -90 -40
+cmd mce dialogue start gallery:dis_eclipse
+wait 70
+shot d_eclipse
+cmd mce dialogue start gallery:dis_off
+wait 5
+quit

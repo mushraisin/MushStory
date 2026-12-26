@@ -1,0 +1,8 @@
+{"schemaVersion": 1, "length": 44, "blend": 7,
+  "keys": [
+    {"t": 0, "rot": {"right_arm": [-160, 0, 20], "head": [0, 0, 4]}},
+    {"t": 8, "rot": {"right_arm": [-160, 0, 48]}},
+    {"t": 16, "rot": {"right_arm": [-160, 0, 8]}},
+    {"t": 24, "rot": {"right_arm": [-160, 0, 48]}},
+    {"t": 32, "rot": {"right_arm": [-160, 0, 8]}},
+    {"t": 44, "rot": {"right_arm": [-160, 0, 20], "head": [0, 0, 4]}} ] }

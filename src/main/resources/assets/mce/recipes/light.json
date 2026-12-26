@@ -1,0 +1,115 @@
+{
+ "icon": "SPARK",
+ "group": "world",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "scene",
+   "id": "NS:ID",
+   "doc": {
+    "duration": 80,
+    "anchor": "ID",
+    "always": true,
+    "props": [
+     {
+      "id": "lamp",
+      "light": {
+       "color": "#ffb45a",
+       "power": 2,
+       "range": 8
+      }
+     },
+     {
+      "id": "beam",
+      "light": {
+       "color": "#bfe0ff",
+       "power": 4,
+       "range": 18,
+       "cone": 30
+      }
+     }
+    ],
+    "tracks": [
+     {
+      "type": "prop",
+      "target": "lamp",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         3,
+         1.8,
+         2
+        ],
+        "smooth": true
+       },
+       {
+        "t": 40,
+        "pos": [
+         3,
+         2.3,
+         2
+        ],
+        "smooth": true
+       },
+       {
+        "t": 80,
+        "pos": [
+         3,
+         1.8,
+         2
+        ],
+        "smooth": true
+       }
+      ]
+     },
+     {
+      "type": "prop",
+      "target": "beam",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         5,
+         5,
+         -2
+        ],
+        "rot": [
+         60,
+         50,
+         0
+        ]
+       },
+       {
+        "t": 40,
+        "pos": [
+         5,
+         5,
+         -2
+        ],
+        "rot": [
+         60,
+         -50,
+         0
+        ]
+       },
+       {
+        "t": 80,
+        "pos": [
+         5,
+         5,
+         -2
+        ],
+        "rot": [
+         60,
+         50,
+         0
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

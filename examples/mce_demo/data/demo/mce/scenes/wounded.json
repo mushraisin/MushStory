@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "duration": 150,
+  "letterbox": 0.12,
+  "skippable": true,
+  "tracks": [
+    {
+      "type": "camera",
+      "keys": [
+        {
+          "t": 0,
+          "shot": "front",
+          "pos": [
+            3.4,
+            1.5,
+            -1.4
+          ],
+          "target": [
+            0,
+            1.2,
+            0
+          ],
+          "fov": 52,
+          "smooth": true,
+          "sway": 0.4
+        },
+        {
+          "t": 70,
+          "pos": [
+            3.0,
+            1.0,
+            -1.9
+          ],
+          "target": [
+            0,
+            0.7,
+            0
+          ],
+          "fov": 46,
+          "smooth": true,
+          "sway": 0.5
+        },
+        {
+          "t": 150,
+          "pos": [
+            2.2,
+            1.5,
+            -2.3
+          ],
+          "target": [
+            0,
+            1.3,
+            0
+          ],
+          "fov": 50,
+          "smooth": true,
+          "sway": 0.4
+        }
+      ]
+    },
+    {
+      "type": "actor",
+      "target": "player",
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "anim",
+      "target": "player",
+      "keys": [
+        {
+          "t": 18,
+          "anim": "mce:stagger"
+        },
+        {
+          "t": 32,
+          "anim": "mce:fall"
+        },
+        {
+          "t": 88,
+          "anim": "mce:get_up",
+          "blend": 10
+        },
+        {
+          "t": 130,
+          "anim": "mce:wounded",
+          "loop": true,
+          "blend": 14
+        }
+      ]
+    },
+    {
+      "type": "audio",
+      "keys": [
+        {
+          "t": 18,
+          "sound": "minecraft:entity.arrow.hit_player"
+        },
+        {
+          "t": 19,
+          "sound": "minecraft:entity.player.hurt"
+        }
+      ]
+    },
+    {
+      "type": "subtitle",
+      "keys": [
+        {
+          "t": 96,
+          "text": "mce.story.demo.wounded.think",
+          "ticks": 46
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "keys": [
+        {
+          "t": 18,
+          "action": "shake",
+          "power": 0.6,
+          "ticks": 10
+        },
+        {
+          "t": 30,
+          "action": "do",
+          "do": [
+            {
+              "type": "heart",
+              "rate": 118,
+              "power": 0.9,
+              "faint": true
+            }
+          ]
+        },
+        {
+          "t": 146,
+          "action": "do",
+          "do": [
+            {
+              "type": "heart",
+              "rate": 84,
+              "power": 0.6,
+              "faint": true
+            },
+            {
+              "type": "move",
+              "gait": "mce:limp",
+              "idle": "mce:wounded",
+              "speed": 0.45,
+              "blend": 50,
+              "pos": [9, 0, 0],
+              "text": "mce.story.demo.wounded.go",
+              "then": [
+                {
+                  "type": "heart_stop"
+                },
+                {
+                  "type": "title",
+                  "text": "mce.story.demo.wounded.end"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

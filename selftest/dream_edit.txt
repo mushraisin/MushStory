@@ -1,0 +1,32 @@
+# A dream in the editor: the form and the look (D97)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 13500
+cmd tp @s 0 100 0 0 15
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type dream_nightmare
+wait 5
+click 60 38
+wait 4
+click 60 38
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot e1_form
+click 597 61
+wait 90
+shot e4_look
+press key.mce.editor
+wait 40
+shot e7_back
+quit

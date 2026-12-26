@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "lens",
+          "item": "mce:camcorder",
+          "minutes": 3,
+          "hidden": [
+            {
+              "npc": "gallery:noor",
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.lens.noor"
+                }
+              ]
+            },
+            {
+              "text": "mce.story.gallery.lens.wall",
+              "anchor": "lens_wall",
+              "size": 0.45,
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.lens.read"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lens",
+          "item": "mce:spirit_glass",
+          "hidden": [
+            {
+              "npc": "gallery:noor",
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.lens.noor"
+                }
+              ]
+            },
+            {
+              "text": "mce.story.gallery.lens.wall",
+              "anchor": "lens_wall",
+              "size": 0.45,
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.lens.read"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lens",
+          "item": "mce:scanner",
+          "hidden": [
+            {
+              "npc": "gallery:noor",
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.lens.noor"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

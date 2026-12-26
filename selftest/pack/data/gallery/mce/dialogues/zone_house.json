@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "zone",
+     "name": "house",
+     "anchor": "zone_test",
+     "shape": {
+      "box": {
+       "min": [
+        -4,
+        -1,
+        -4
+       ],
+       "max": [
+        4,
+        5,
+        4
+       ]
+      }
+     },
+     "break": false,
+     "build": false,
+     "use": false,
+     "fight": false,
+     "monsters": false
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

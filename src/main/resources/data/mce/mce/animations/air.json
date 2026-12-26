@@ -1,0 +1,12 @@
+{"schemaVersion": 1, "length": 20, "hold": true, "blend": 3,
+  "keys": [
+    {"t": 0, "ease": "smooth", "rot": {"body": [4, 0, 0], "chest": [-6, 0, 0], "head": [-4, 0, 0], "right_arm": [-34, 0, 16], "right_forearm": [-26, 0, 0], "left_arm": [22, 0, -14], "left_forearm": [-44, 0, 0], "right_leg": [-46, 0, 2], "right_shin": [62, 0, 0], "left_leg": [14, 0, -2], "left_shin": [18, 0, 0]}},
+    {"t": 3, "ease": "smooth", "rot": {"left_arm": [16.6, 0, -15.5]}},
+    {"t": 7, "ease": "smooth", "rot": {"left_arm": [-0.14, 0, -20.8]}},
+    {"t": 8, "ease": "smooth", "rot": {"chest": [2.1, 0, 0]}},
+    {"t": 10, "ease": "smooth", "rot": {"body": [3, 0, 0], "right_arm": [-26, 0, 30], "right_forearm": [-40, 0, 0], "left_forearm": [-46, 0, 0], "right_shin": [58, 0, 0], "left_leg": [-4, 0, -2], "left_shin": [36, 0, 0]}},
+    {"t": 11, "ease": "smooth", "rot": {"left_arm": [-15.3, 0, -28.5]}},
+    {"t": 12, "ease": "smooth", "rot": {"right_leg": [-37.5, 0, 2], "right_shin": [54.6, 0, 0]}},
+    {"t": 14, "ease": "smooth", "rot": {"right_arm": [-33.7, 0, 45.6]}},
+    {"t": 17, "ease": "smooth", "rot": {"right_arm": [-43.2, 0, 59.5], "left_arm": [-35.9, 0, -55.4]}},
+    {"t": 20, "ease": "smooth", "rot": {"body": [12, 0, 0], "chest": [9, 0, 0], "head": [4, 0, 0], "right_arm": [-48, 0, 66], "right_forearm": [-34, 0, 0], "left_arm": [-40, 0, -62], "left_forearm": [-38, 0, 0], "right_leg": [-26, 0, 2], "right_shin": [34, 0, 0], "left_leg": [-10, 0, -2], "left_shin": [22, 0, 0]}} ] }

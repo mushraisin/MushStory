@@ -1,0 +1,42 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "examine",
+     "item": "minecraft:clock",
+     "text": "mce.story.gallery.exam.about",
+     "details": [
+      {
+       "side": "back",
+       "text": "mce.story.gallery.exam.back"
+      },
+      {
+       "side": "front",
+       "text": "mce.story.gallery.exam.front"
+      },
+      {
+       "side": "bottom"
+      }
+     ],
+     "found": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 3
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

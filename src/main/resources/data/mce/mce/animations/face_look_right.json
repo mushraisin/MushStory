@@ -1,0 +1,16 @@
+{"schemaVersion": 1, "length": 120, "loop": true,
+  "keys": [
+    {"t": 0, "ease": "smooth", "face": {"look": [0.95, 0, 0], "lids": [0, 0, 0]}},
+    {"t": 27, "ease": "smooth", "face": {"lids": [0, 0, 0]}},
+    {"t": 28, "ease": "smooth", "face": {"lids": [0.27, 0.27, 0]}},
+    {"t": 29, "ease": "smooth", "face": {"lids": [0.89, 0.89, 0]}},
+    {"t": 30, "ease": "smooth", "face": {"lids": [0.87, 0.87, 0]}},
+    {"t": 31, "ease": "smooth", "face": {"lids": [0.32, 0.32, 0]}},
+    {"t": 32, "ease": "smooth", "face": {"lids": [0, 0, 0]}},
+    {"t": 85, "ease": "smooth", "face": {"lids": [0, 0, 0]}},
+    {"t": 86, "ease": "smooth", "face": {"lids": [0.47, 0.47, 0]}},
+    {"t": 87, "ease": "smooth", "face": {"lids": [1, 1, 0]}},
+    {"t": 88, "ease": "smooth", "face": {"lids": [0.69, 0.69, 0]}},
+    {"t": 89, "ease": "smooth", "face": {"lids": [0.14, 0.14, 0]}},
+    {"t": 90, "ease": "smooth", "face": {"lids": [0, 0, 0]}},
+    {"t": 120, "ease": "smooth", "face": {"lids": [0, 0, 0]}} ] }

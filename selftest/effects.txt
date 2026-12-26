@@ -1,0 +1,87 @@
+# Every ready effect in the world (D61), two at once, some on somebody and one in the hand of the player
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 4
+cmd time set 14500
+cmd fill -8 120 9 8 124 9 minecraft:spruce_planks
+wait 5
+cmd mce effect mce:fire at 1.6 120 5
+wait 33
+cmd mce effect mce:explosion at -1.6 120.8 5
+wait 5
+shot 01_fire_explosion
+wait 24
+cmd mce effect mce:smoke at 1.6 120 5
+wait 32
+cmd mce effect mce:sparks at -1.6 120.5 5
+wait 6
+shot 02_smoke_sparks
+wait 24
+cmd mce effect mce:fog at 1.6 120 5
+wait 1
+cmd mce effect mce:aura at -1.6 120 5
+wait 38
+shot 03_fog_aura
+wait 24
+cmd mce effect mce:magic at 1.6 120 5
+wait 30
+cmd mce effect mce:splash at -1.6 120 5
+wait 8
+shot 04_magic_splash
+wait 24
+cmd mce effect mce:portal at 1.6 121.5 5
+wait 30
+cmd mce effect mce:dust at -1.6 120 5
+wait 8
+shot 05_portal_dust
+wait 24
+cmd mce effect mce:healing at 1.6 120 5
+wait 1
+cmd mce effect mce:hearts at -1.6 120 5
+wait 38
+shot 06_healing_hearts
+wait 24
+cmd mce effect mce:notes at 1.6 120 5
+wait 1
+cmd mce effect mce:stardust at -1.6 121.2 5
+wait 38
+shot 07_notes_stardust
+wait 24
+cmd mce effect mce:snow at 1.6 124 5
+wait 1
+cmd mce effect mce:bubbles at -1.6 120 5
+wait 38
+shot 08_snow_bubbles
+wait 24
+cmd mce effect mce:rain at 1.6 124 5
+wait 1
+cmd mce effect mce:fireflies at -1.6 121 5
+wait 38
+shot 09_rain_fireflies
+wait 24
+cmd mce effect mce:leaves at 1.6 123 5
+wait 1
+cmd mce effect mce:petals at -1.6 123 5
+wait 38
+shot 10_leaves_petals
+wait 24
+cmd execute positioned -1 120 3.4 rotated 180 0 run mce npc spawn gallery:alex
+wait 20
+cmd time set 6000
+cmd mce effect mce:aura on @e[type=mce:npc]
+cmd mce effect mce:stardust on @s right_hand
+wait 30
+shot 40_on_npc
+key f5
+wait 5
+shot 41_hand
+key f5
+key f5

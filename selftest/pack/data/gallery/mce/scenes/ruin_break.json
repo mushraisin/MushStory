@@ -1,0 +1,160 @@
+{
+ "schemaVersion": 1,
+ "duration": 260,
+ "anchor": "ruin",
+ "props": [
+  {
+   "id": "top",
+   "blocks": {
+    "from": [
+     58,
+     8,
+     -32
+    ],
+    "to": [
+     71,
+     40,
+     -19
+    ]
+   }
+  },
+  {
+   "id": "house",
+   "blocks": {
+    "from": [
+     28,
+     -17,
+     7
+    ],
+    "to": [
+     43,
+     14,
+     20
+    ]
+   },
+   "breaks": "fall"
+  },
+  {
+   "id": "near",
+   "blocks": {
+    "from": [
+     26,
+     -17,
+     -20
+    ],
+    "to": [
+     42,
+     8,
+     -6
+    ]
+   },
+   "breaks": "blast"
+  }
+ ],
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -2,
+      8,
+      -4
+     ],
+     "rot": [
+      2,
+      8,
+      0
+     ],
+     "fov": 70
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "top",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "linear"
+    },
+    {
+     "t": 200,
+     "apart": 1
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "house",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "linear"
+    },
+    {
+     "t": 200,
+     "apart": 1
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "near",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "linear"
+    },
+    {
+     "t": 200,
+     "apart": 1
+    }
+   ]
+  },
+  {
+   "type": "actor",
+   "target": "player",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sky",
+   "keys": [
+    {
+     "t": 0,
+     "look": "ash",
+     "clouds": 0.35,
+     "haze": 170,
+     "turn": -20
+    }
+   ]
+  },
+  {
+   "type": "planet",
+   "target": "earth",
+   "keys": [
+    {
+     "t": 0,
+     "near": 0.42,
+     "turn": 16,
+     "up": 34
+    }
+   ]
+  }
+ ]
+}

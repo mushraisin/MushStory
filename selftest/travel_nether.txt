@@ -1,0 +1,47 @@
+# A journey into another dimension, with those who come along (D170)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd time set 11000
+cmd weather clear
+cmd execute in minecraft:the_nether run forceload add 500 500 530 530
+wait 100
+cmd execute in minecraft:the_nether run fill 500 69 500 530 69 530 minecraft:crimson_nylium
+cmd execute in minecraft:the_nether run fill 500 70 500 530 80 530 minecraft:air
+cmd execute in minecraft:the_nether run fill 508 70 518 520 74 518 minecraft:nether_bricks
+cmd execute in minecraft:the_nether run fill 513 70 518 514 72 518 minecraft:air
+cmd execute in minecraft:the_nether run setblock 511 72 517 minecraft:shroomlight
+cmd execute in minecraft:the_nether run setblock 516 72 517 minecraft:shroomlight
+cmd execute in minecraft:the_nether positioned 514 70 508.5 rotated 0 0 run mce anchor set st_house
+cmd execute in minecraft:the_nether run forceload remove all
+cmd fill -12 99 -12 12 99 12 minecraft:grass_block
+cmd fill -12 100 -12 12 106 12 minecraft:air
+cmd tp @s 0.5 100 0.5 0 5
+settle
+cmd execute positioned 1.5 100 3.5 rotated 160 0 run mce npc spawn gallery:alex
+cmd execute positioned -0.5 100 3.8 rotated 200 0 run mce npc spawn gallery:steve
+wait 40
+hud on
+cmd mce dialogue start gallery:journey
+wait 30
+key space
+wait 10
+key space
+wait 40
+key space
+wait 10
+key space
+wait 60
+shot n1_dark
+wait 160
+shot n2_there
+cmd execute as @e[type=mce:npc] at @s run tp @s ~ ~ ~
+wait 40
+key space
+wait 10
+key space
+wait 30
+shot n3_other
+quit

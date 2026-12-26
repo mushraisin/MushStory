@@ -1,0 +1,56 @@
+# What does not go as written, and a scene from the middle (D125)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd kill @e[type=item_display]
+cmd fill 190 99 105 260 99 135 minecraft:oak_planks
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd tp @s 199.5 102 120.5 -90 24
+settle
+wait 50
+cmd fill 200 104 114 209 104 126 minecraft:light[level=15]
+wait 30
+cmd execute positioned 200.0 100 120.0 rotated -90 0 run mce anchor set errand
+cmd execute positioned 203.5 100 118.5 run mce npc spawn gallery:noor
+wait 10
+cmd tp @s 200.5 101 120.5 -90 14
+cmd execute positioned 200 100 120 rotated -90 0 run mce anchor set steps
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 8
+key ctrl+f
+type doubts
+wait 5
+click 60 45
+click 60 45
+wait 25
+shot d0_list
+mouse 560 164
+wait 3
+shot d1_tip
+wait 3
+click 616 133
+wait 5
+shot d2_only
+click 540 150
+wait 8
+shot d3_there
+mouse 560 12
+wait 3
+shot d3b_hint
+button mce.editor.time.test
+wait 12
+shot d4_game
+wait 60
+shot d5_later
+quit

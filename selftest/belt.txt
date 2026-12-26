@@ -1,0 +1,60 @@
+# The belt at the bottom of the screen: every state (D101)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd xp set @s 7 levels
+cmd xp set @s 9 points
+cmd item replace entity @s hotbar.0 with minecraft:iron_sword
+cmd item replace entity @s hotbar.1 with minecraft:bow[damage=200]
+cmd item replace entity @s hotbar.2 with minecraft:bread 12
+cmd item replace entity @s hotbar.3 with mce:bandage 3
+cmd item replace entity @s hotbar.4 with minecraft:cooked_beef 8
+cmd item replace entity @s hotbar.8 with minecraft:torch 32
+cmd effect give @s minecraft:instant_health 1 10
+cmd tp @s 1700 100 400 -90 5
+settle
+wait 50
+shot a1_full
+press key.hotbar.1
+wait 12
+shot a2_first
+press key.hotbar.4
+wait 2
+shot a3_moves
+cmd item replace entity @s weapon.offhand with minecraft:shield
+cmd item replace entity @s armor.chest with minecraft:diamond_chestplate
+wait 20
+shot a4_armour
+cmd damage @s 9 minecraft:generic
+wait 4
+shot b1_blow
+wait 30
+shot b2_after
+cmd effect give @s minecraft:poison 4
+wait 20
+shot b3_poison
+cmd effect clear @s
+cmd effect give @s minecraft:absorption 60 1
+wait 30
+shot b4_gold
+cmd effect clear @s
+cmd damage @s 9 minecraft:generic
+cmd damage @s 5 minecraft:generic
+wait 60
+shot b5_little
+cmd time set 18000
+wait 10
+shot b6_night
+state
+quit

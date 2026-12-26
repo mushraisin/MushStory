@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "line",
+      "text": "mce.story.gallery.far.kai1",
+      "next": "b",
+      "speaker": "gallery:kai"
+    },
+    {
+      "id": "b",
+      "type": "choice",
+      "options": [
+        {
+          "text": "mce.story.gallery.far.kai_yes",
+          "next": "c"
+        },
+        {
+          "text": "mce.story.gallery.far.kai_no",
+          "next": "c"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "type": "line",
+      "text": "mce.story.gallery.far.kai2",
+      "next": "end",
+      "speaker": "gallery:kai"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+# A player jumps, falls, hits, climbs, swims and stands for long (D144)
+size 1280 720
+cmd gamemode survival
+quiet
+cmd time set 6000
+cmd weather clear
+cmd effect give @s minecraft:resistance infinite 9 true
+cmd effect give @s minecraft:saturation infinite 9 true
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd fill 224 100 119 224 106 121 minecraft:oak_planks
+cmd fill 223 100 119 223 106 121 minecraft:ladder[facing=west]
+cmd fill 200 98 126 212 99 134 minecraft:water
+cmd fill 199 97 125 213 97 135 minecraft:stone
+cmd tp @s 200 100 120 -90 5
+settle
+view front
+wait 20
+hold space 3
+wait 3
+shot jump_up
+wait 4
+shot jump_top
+wait 4
+shot jump_down
+wait 3
+shot jump_land
+wait 20
+cmd tp @s 200 104 120 -90 5
+wait 8
+shot fall
+wait 3
+shot landed
+wait 20
+cmd item replace entity @s weapon.mainhand with minecraft:iron_sword
+wait 5
+hold mouse.left 5
+wait 3
+shot blow
+wait 20
+cmd item replace entity @s weapon.mainhand with minecraft:bow
+cmd give @s minecraft:arrow 5
+wait 5
+hold mouse.right 30
+wait 20
+shot bow
+wait 20
+cmd item replace entity @s weapon.mainhand with minecraft:air
+view third
+cmd tp @s 222.3 100 120.5 -90 0
+wait 10
+hold w 60
+wait 25
+shot climb_1
+wait 6
+shot climb_2
+wait 40
+view front
+cmd tp @s 206 99 130 -90 5
+wait 40
+shot water
+cmd tp @s 200 100 120 -90 5
+view first
+wait 20
+shot own_eyes
+view front
+wait 175
+shot long
+wait 20
+shot long_2

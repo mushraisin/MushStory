@@ -1,0 +1,69 @@
+# Dialogues on a canvas (D32)
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 100 0 0 15
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 4
+screen
+shot 40_browser
+click 40 343
+wait 2
+type demo:selftest_graph
+key enter
+wait 12
+button mce.editor.talk.graph
+wait 8
+screen
+shot g0_new
+note pull the arrow of the first node to an empty place: a choice there
+drag 170 41 300 150
+wait 4
+shot g1_kinds
+key down
+key down
+key enter
+wait 4
+shot g2_choice
+type Show me the way
+key enter
+note its second option leads to a new line
+drag 450 175 480 230
+wait 3
+key down
+key enter
+wait 4
+type Not today.
+key enter
+wait 3
+shot g3_words
+note move the line, then save and look at a big one
+drag 520 232 380 250
+wait 3
+key ctrl+s
+wait 20
+shot g4_saved
+key escape
+wait 10
+click 60 40
+click 60 40
+wait 20
+button mce.editor.talk.graph
+wait 8
+shot g5_big
+click 226 346
+wait 5
+click 300 120
+wait 3
+shot g6_picked
+note pick the line node: its fields at the right
+click 200 60
+wait 4
+shot g7_form
+quit

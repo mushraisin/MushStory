@@ -1,0 +1,48 @@
+# D180: the state of the story, seen and changed
+size 1280 720
+quiet
+wait 20
+cmd gamemode creative
+cmd time set 6000
+wait 20
+press key.mce.editor
+wait 20
+shot a_home
+button mce.editor.home.state
+wait 20
+shot b_state
+button mce.editor.state.story
+wait 10
+type галер
+wait 5
+shot c_stories
+key enter
+wait 30
+shot d_gallery
+button mce.editor.state.no
+wait 30
+shot e_yes
+key ctrl+f
+click 560 16
+type pearls
+wait 20
+click 571 64
+wait 8
+type 5
+wait 4
+shot f_write
+key enter
+wait 30
+shot f_number
+click 560 16
+key end
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+type нелл
+wait 30
+shot g_nell
+quit

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "errand",
+          "npc": "gallery:noor",
+          "anchor": "errand",
+          "again": true,
+          "steps": [
+            {
+              "pos": [
+                5.0,
+                0.5,
+                -4.0
+              ],
+              "seconds": 3
+            },
+            {
+              "pos": [
+                7.0,
+                0.5,
+                -4.0
+              ],
+              "seconds": 3
+            },
+            {
+              "pos": [
+                7.0,
+                0.5,
+                3.0
+              ],
+              "seconds": 3
+            },
+            {
+              "pos": [
+                1.0,
+                0.5,
+                -4.0
+              ],
+              "seconds": 3
+            },
+            {
+              "pos": [
+                3.0,
+                1.5,
+                -4.0
+              ],
+              "how": "out"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

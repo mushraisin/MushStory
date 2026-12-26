@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.mce.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AbstractClientPlayerMixin",
+    "AbstractContainerScreenMixin",
+    "CameraMixin",
+    "CampfireBlockMixin",
+    "ClientLevelMixin",
+    "EntityRenderDispatcherMixin",
+    "GameRendererMixin",
+    "GuiGraphicsMixin",
+    "GuiPaintMixin",
+    "HandLightMixin",
+    "IrisPassMixin",
+    "IrisWeatherMixin",
+    "LevelRendererMixin",
+    "LightTextureMixin",
+    "ModelPartMixin",
+    "OptionsMixin",
+    "PlayerModelMixin",
+    "SectionsMixin",
+    "SodiumLightMixin",
+    "SoundBufferLibraryMixin",
+    "SoundEngineMixin",
+    "SoundManagerMixin",
+    "WindowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

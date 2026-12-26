@@ -1,0 +1,55 @@
+# An event of coming to a place: round, as wide as the wheel says, or between two corners (D142)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd tp @s 0 121 0 0 0
+settle
+cmd fill -8 119 -8 8 119 12 minecraft:stone_bricks
+cmd fill -8 120 9 8 123 9 minecraft:oak_planks
+cmd setblock 1 120 4 minecraft:barrel[facing=up]
+cmd tp @s 0.5 120 0.5 0 20
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+click 240 60
+wait 8
+button mce.editor.home.make
+wait 10
+shot r0_world
+scroll 320 180 3
+wait 5
+shot r1_wide
+press key.use
+wait 30
+shot r2_form
+click 400 62
+wait 5
+shot r3_ways
+note between two corners
+key down
+key down
+wait 2
+key enter
+wait 10
+press key.attack
+wait 5
+cmd tp @s 0.5 120 0.5 30 30
+wait 8
+press key.use
+wait 5
+shot r4_corners
+press key.mce.editor
+wait 10
+shot r5_area
+note the numbers are there for who wants them
+click 30 62
+wait 4
+shot r6_numbers
+button mce.editor.save
+wait 20
+shot r7_saved
+quit

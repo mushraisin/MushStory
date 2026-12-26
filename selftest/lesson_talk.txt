@@ -1,0 +1,76 @@
+# The lesson about a living talk (D150), done as it says; the characters are made out of names on the page
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd tp @s 60 121 60 -90 5
+settle
+cmd fill 50 119 48 76 119 72 minecraft:grass_block
+cmd fill 50 120 48 76 128 72 minecraft:air
+cmd tp @s 60 120 60 -90 5
+settle
+press key.mce.editor
+wait 12
+button mce.editor.lesson.talk
+wait 5
+shot l0_home
+button mce.editor.home.new.dialogue
+wait 6
+shot l1_name
+key ctrl+a
+type Біля млина
+key enter
+wait 40
+shot l2_words
+click 200 52
+wait 2
+key ctrl+a
+type Іван: Де всі? Ми домовлялися на світанку.
+wait 4
+shot l3_stranger
+click 136 28
+wait 30
+shot l4_made
+key enter
+wait 4
+type Оля Коваль: Спить іще половина села.
+wait 4
+shot l5_second
+click 172 28
+wait 30
+shot l6_pause
+click 120 52
+wait 3
+button mce.editor.deed.wait
+wait 6
+shot l7_look
+button mce.editor.deed.look
+wait 8
+shot l8_pose
+button mce.editor.deed.pose
+wait 10
+shot l9_act
+button mce.editor.talk.act
+wait 8
+shot l10_until
+button mce.editor.talk.until
+wait 8
+shot l11_save
+button mce.editor.save
+wait 30
+shot l12_test
+click 20 52
+wait 4
+button mce.editor.test
+wait 50
+shot l13_play
+wait 60
+shot l14_play
+wait 60
+shot l15_play
+press key.mce.editor
+wait 20
+shot l16_back
+quit

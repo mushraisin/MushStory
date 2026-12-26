@@ -1,0 +1,105 @@
+{
+ "icon": "CAMERA",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/noor.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_guest",
+   "doc": {
+    "name": "@guest",
+    "nameplate": "never",
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/zuri.png"
+    }
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "take",
+    "nodes": [
+     {
+      "id": "take",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@take",
+      "next": "give"
+     },
+     {
+      "id": "give",
+      "type": "do",
+      "next": "ask",
+      "do": [
+       {
+        "type": "give",
+        "item": "mce:camcorder",
+        "count": 1
+       },
+       {
+        "type": "give",
+        "item": "mce:battery",
+        "count": 2
+       },
+       {
+        "type": "time",
+        "to": 23,
+        "seconds": 3
+       },
+       {
+        "type": "lens",
+        "item": "mce:camcorder",
+        "hidden": [
+         {
+          "npc": "NS:ID_guest",
+          "pos": [
+           -5,
+           0,
+           4
+          ],
+          "do": [
+           {
+            "type": "message",
+            "text": "@seen"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "end"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

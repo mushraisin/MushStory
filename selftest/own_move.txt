@@ -1,0 +1,43 @@
+# A ready movement is changed from the scene that uses it; the copy belongs to the story (D138)
+size 1280 720
+cmd gamemode survival
+cmd time set 6000
+cmd forceload add 385 385 425 425
+cmd tp @s 400 101 400 -90 5
+settle
+cmd fill 390 99 390 420 99 420 minecraft:grass_block
+cmd fill 390 100 390 420 106 420 minecraft:air
+cmd tp @s 400 100 400 -90 5
+settle
+press key.mce.editor
+wait 20
+button mce.editor.home.new.scene
+wait 5
+key enter
+wait 15
+key a
+wait 3
+type анімація
+key enter
+wait 5
+type махає
+key enter
+wait 5
+shot o1_ready
+click 520 63
+wait 40
+shot o2_poses
+click 300 243
+wait 3
+drag 291 122 262 70
+wait 3
+shot o3_changed
+key ctrl+s
+wait 20
+key escape
+wait 25
+shot o4_scene
+click 520 63
+wait 30
+shot o5_again
+quit

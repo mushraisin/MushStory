@@ -1,0 +1,34 @@
+# The first window: taking a ready thing, naming it, and what comes out
+size 1280 720
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 400 101 400 0 5
+wait 60
+cmd fill 390 99 390 412 99 420 minecraft:grass_block
+cmd fill 390 100 390 412 106 420 minecraft:air
+cmd tp @s 400 100 400 0 5
+wait 30
+press key.mce.editor
+wait 20
+shot h1_home
+button mce.recipe.wounded.title
+wait 6
+shot h2_name
+button mce.editor.home.make
+wait 30
+shot h3_wounded
+key escape
+wait 5
+key escape
+wait 10
+shot h4_back
+scroll 400 200 -10
+wait 5
+shot h5_scrolled
+close
+wait 5
+press key.mce.editor
+wait 15
+button mce.editor.home.new.scene
+wait 5
+quit

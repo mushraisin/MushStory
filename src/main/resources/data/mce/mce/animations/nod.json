@@ -1,0 +1,13 @@
+{"schemaVersion": 1, "length": 24, "blend": 2,
+  "keys": [
+    {"t": 0, "ease": "smooth", "rot": {"chest": [0, 0, 0], "head": [0, 0, 0]}, "face": {"lids": [0.45, 0.45, 0], "brows": [0.4, 0.4, 0], "mouth": [0, 0.3, 0]}},
+    {"t": 2, "ease": "smooth", "rot": {"head": [-5.6, 0, 0]}},
+    {"t": 3, "ease": "smooth", "rot": {"head": [-4.2, 0, 0]}, "face": {"brows": [0.4, 0.4, 0]}},
+    {"t": 4, "ease": "smooth", "rot": {"head": [3.2, 0, 0]}},
+    {"t": 6, "ease": "smooth", "rot": {"chest": [3.9, 0, 0], "head": [18.4, 0, 0]}},
+    {"t": 7, "ease": "smooth", "rot": {"head": [17.6, 0, 0]}, "face": {"lids": [0.45, 0.45, 0]}},
+    {"t": 10, "ease": "smooth", "rot": {"chest": [1.12, 0, 0], "head": [-0.5, 0, 0]}},
+    {"t": 11, "ease": "smooth", "rot": {"head": [-0.15, 0, 0]}, "face": {"lids": [0, 0, 0]}},
+    {"t": 14, "ease": "smooth", "rot": {"chest": [1.96, 0, 0], "head": [10.7, 0, 0]}},
+    {"t": 15, "ease": "smooth", "face": {"mouth": [0, 0.3, 0]}},
+    {"t": 24, "ease": "smooth", "rot": {"chest": [0, 0, 0], "head": [0, 0, 0]}, "face": {"lids": [0, 0, 0], "brows": [0, 0, 0], "mouth": [0, 0, 0]}} ] }

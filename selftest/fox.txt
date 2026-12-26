@@ -1,0 +1,49 @@
+# A character with a 3D model from a Blockbench file (D59): pulled in, shown, saved, seen in the world
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamemode spectator
+cmd tp @s 200 100 200 0 10
+wait 40
+cmd fill 190 99 190 210 99 210 minecraft:grass_block
+cmd gamemode creative
+cmd tp @s 200 100 200 0 10
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.npc
+wait 5
+click 40 343
+wait 2
+type demo:fox
+key enter
+wait 10
+drop files/not_a_skin.png
+wait 10
+drop files/Лисичка.bbmodel
+wait 30
+shot g01_dropped
+click 575 315
+wait 10
+shot g02_next
+click 575 315
+wait 25
+shot g03_sits
+drag 560 150 620 140
+wait 5
+shot g04_turned
+key ctrl+s
+wait 30
+button mce.editor.test
+wait 40
+cmd tp @s ~ ~ ~-1 0 25
+wait 10
+shot g05_in_world
+cmd mce npc list
+wait 5
+cmd mce validate
+wait 10
+shot g06_validate

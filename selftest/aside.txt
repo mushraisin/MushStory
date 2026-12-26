@@ -1,0 +1,44 @@
+# A window the player has opened goes away when a scene begins; the choice of the scene is seen
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 14000
+cmd weather clear
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+settle
+press key.inventory
+wait 10
+state
+cmd mce scene play demo:sword @s
+until window ChoiceScreen
+shot a_choice
+key 2
+until no scene
+wait 10
+press key.mce.journal
+wait 10
+state
+cmd mce scene play demo:sword @s
+until window ChoiceScreen
+key 2
+until no scene
+wait 10
+note in the dark one sleeps at a camp, there is nothing to wait for; a scene there has the picture for itself
+cmd mce dialogue start gallery:camp
+wait 70
+shot b_camp
+cmd mce scene play demo:sword @s
+until window ChoiceScreen
+shot c_choice
+key 2
+until no scene
+wait 30
+shot d_camp
+key space
+wait 60
+shot e_sleeps
+quit

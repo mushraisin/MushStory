@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "device",
+          "by": "radio",
+          "look": "handset",
+          "contacts": [
+            {
+              "npc": "gallery:kai",
+              "talk": "gallery:far_kai",
+              "at": 91
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

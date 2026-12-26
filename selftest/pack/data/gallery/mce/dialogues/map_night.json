@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "map",
+          "look": "night",
+          "open": true,
+          "places": [
+            {
+              "id": "camp",
+              "name": "mce.story.gallery.map.camp",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "icon": "minecraft:campfire",
+              "known": true,
+              "about": "mce.story.gallery.map.camp.about"
+            },
+            {
+              "id": "tower",
+              "name": "mce.story.gallery.map.tower",
+              "pos": [
+                -70,
+                0,
+                -48
+              ],
+              "known": true,
+              "about": "mce.story.gallery.map.tower.about"
+            },
+            {
+              "id": "harbour",
+              "name": "mce.story.gallery.map.harbour",
+              "pos": [
+                84,
+                0,
+                30
+              ],
+              "icon": "minecraft:bell",
+              "known": true
+            },
+            {
+              "id": "mine",
+              "name": "mce.story.gallery.map.mine",
+              "pos": [
+                30,
+                0,
+                -78
+              ],
+              "icon": "minecraft:iron_pickaxe",
+              "known": true,
+              "travel": false,
+              "about": "mce.story.gallery.map.mine.about"
+            },
+            {
+              "id": "shrine",
+              "name": "mce.story.gallery.map.shrine",
+              "pos": [
+                -40,
+                0,
+                66
+              ],
+              "icon": "minecraft:amethyst_block",
+              "near": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

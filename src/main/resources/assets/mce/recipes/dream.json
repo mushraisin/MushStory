@@ -1,0 +1,120 @@
+{
+ "icon": "EYE",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/makena.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID_awake",
+   "doc": {
+    "entry": "awake",
+    "nodes": [
+     {
+      "id": "awake",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@awake",
+      "next": "answer"
+     },
+     {
+      "id": "answer",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@moon",
+        "next": "moon"
+       },
+       {
+        "text": "@nothing",
+        "next": "nothing"
+       }
+      ]
+     },
+     {
+      "id": "moon",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@moon2",
+      "next": "end"
+     },
+     {
+      "id": "nothing",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@nothing2",
+      "next": "end"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "ask",
+    "nodes": [
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "sleep"
+     },
+     {
+      "id": "sleep",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "dream",
+        "kind": "dream",
+        "seconds": 20,
+        "then": [
+         {
+          "type": "dialogue",
+          "dialogue": "NS:ID_awake"
+         }
+        ]
+       },
+       {
+        "type": "later",
+        "ticks": 120,
+        "do": [
+         {
+          "type": "message",
+          "text": "@voice"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

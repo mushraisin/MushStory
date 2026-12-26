@@ -1,0 +1,106 @@
+{
+ "icon": "WALK",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/makena.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_kai",
+   "doc": {
+    "name": "@kai",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    }
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "go",
+    "nodes": [
+     {
+      "id": "go",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@go",
+      "next": "yes"
+     },
+     {
+      "id": "yes",
+      "type": "line",
+      "speaker": "NS:ID_kai",
+      "text": "@yes",
+      "next": "way"
+     },
+     {
+      "id": "way",
+      "type": "do",
+      "next": "there",
+      "do": [
+       {
+        "type": "skip",
+        "text": "@later",
+        "pos": [
+         24,
+         0,
+         0
+        ],
+        "hour": 20,
+        "with": [
+         {
+          "npc": "NS:ID_friend"
+         },
+         {
+          "npc": "NS:ID_kai"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "there",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@there",
+      "next": "wait"
+     },
+     {
+      "id": "wait",
+      "type": "line",
+      "speaker": "NS:ID_kai",
+      "text": "@wait",
+      "next": "end"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

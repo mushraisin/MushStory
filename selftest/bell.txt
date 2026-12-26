@@ -1,0 +1,40 @@
+# The example story "The Silent Bell" up to the camp (bell_camp.txt goes on), played like a player would
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -3 119 -3 3 119 3 minecraft:stone
+cmd tp @s 0 120 0 0 0
+wait 10
+cmd function bell:start
+until scene bell:
+wait 40
+shot 90_intro_tower
+wait 110
+shot 91_intro_orest
+until no scene
+wait 10
+shot 92_square
+cmd tp @s 3 120 3 0 5
+wait 10
+press key.use
+wait 50
+shot 93_orest
+key space
+wait 5
+key space
+wait 50
+key space
+wait 10
+key 1
+wait 50
+key space
+wait 20
+cmd tp @s 0 120 10 0 5
+wait 40
+shot 95_walk
+wait 110
+shot 96_walk_end
+wait 60
+state
+quit

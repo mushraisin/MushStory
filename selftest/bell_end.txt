@@ -1,0 +1,55 @@
+# Both endings of "The Silent Bell", and starting over in between
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -3 119 -3 3 119 3 minecraft:stone
+cmd tp @s 0 120 0 0 0
+wait 10
+cmd function bell:start
+wait 30
+cmd mce scene stop
+cmd mce var set bell:accepted true
+wait 30
+cmd mce dialogue stop
+cmd mce var set bell:heard_danko true
+cmd give @s minecraft:iron_ingot
+wait 20
+cmd mce dialogue start bell:orest
+wait 50
+shot a0_give
+key space
+wait 5
+key 1
+wait 50
+key space
+wait 60
+shot a1_ring
+wait 125
+shot a2_answer
+wait 70
+shot a3_quest_done
+note start over: the old progress must not matter
+cmd mce reset bell
+wait 10
+cmd mce var list
+cmd mce dialogue start bell:orest
+wait 40
+shot a4_from_zero
+key escape
+cmd mce dialogue stop
+cmd clear @s minecraft:iron_ingot
+cmd mce var set bell:accepted true
+cmd mce var set bell:heard_danko true
+wait 5
+cmd mce dialogue start bell:orest
+wait 50
+key space
+wait 5
+shot a5_nothing
+key 1
+wait 50
+key space
+wait 130
+shot a6_quiet
+quit

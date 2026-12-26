@@ -1,0 +1,32 @@
+# Snow and sand cover the land and go away again (D135)
+size 1280 720
+cmd difficulty peaceful
+cmd gamemode creative
+quiet
+cmd time set 4500
+cmd weather clear
+cmd tp @s 0 120 0 0 8
+settle
+cmd execute at @s run spreadplayers ~ ~ 0 8 false @s
+cmd execute at @s run tp @s ~ ~5 ~ 0 24
+cmd execute at @s run fill ~-7 ~-4 ~-7 ~7 ~10 ~12 minecraft:air replace #minecraft:leaves
+wait 20
+shot k0_before
+cmd mce dialogue start gallery:dis_blizzard
+wait 90
+shot k1_across
+cmd execute at @s run tp @s ~ ~ ~ -45 12
+wait 40
+shot k2_along
+cmd execute at @s run tp @s ~ ~ ~ 45 16
+wait 80
+shot k3_other
+cmd mce dialogue start gallery:dis_off
+wait 60
+shot k4_after
+note after a while nothing of it is left
+cmd tick sprint 5000
+wait 100
+shot k5_as_before
+cmd execute at @s run fill ~-14 ~-12 ~-14 ~14 ~8 ~14 minecraft:air replace minecraft:snow
+quit

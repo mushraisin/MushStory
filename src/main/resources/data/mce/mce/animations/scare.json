@@ -1,0 +1,16 @@
+{"schemaVersion": 1, "length": 24, "blend": 1,
+  "keys": [
+    {"t": 0, "ease": "smooth", "rot": {"body": [10, 0, 0], "chest": [8, 0, 0], "head": [6, 0, 4], "right_arm": [-54, 0, 40], "right_forearm": [-84, 0, 0], "left_arm": [-54, 0, -40], "left_forearm": [-84, 0, 0], "right_leg": [-53.3, 10, 0.45], "right_shin": [75.2, 0, 0], "left_leg": [-35.3, -14, -6.4], "left_shin": [92.2, 0, 0]}, "pos": {"root": [0, -2.2, 0]}, "face": {"lids": [-0.6, -0.6, 0], "brows": [0.7, 0.7, 0.8], "mouth": [1, -0.6, 0.4]}},
+    {"t": 1, "ease": "smooth", "rot": {"right_arm": [-63.9, 4.5, 32.5], "left_arm": [-64.8, -4.9, -31.8], "left_forearm": [-73.5, 0, 0]}},
+    {"t": 2, "ease": "smooth", "rot": {"head": [-10.1, 0, 6.5], "right_arm": [-81.6, 12.6, 19], "left_arm": [-82.7, -13.2, -18.2]}},
+    {"t": 3, "ease": "smooth", "rot": {"head": [-18, 0, 7.7], "right_arm": [-98, 20.5, 6.6], "left_arm": [-98.7, -20.9, -6], "left_forearm": [-33.9, 0, 0]}},
+    {"t": 4, "ease": "smooth", "rot": {"chest": [11.9, 0, 0], "head": [-19.8, 0.17, 7.4], "right_arm": [-103.9, 24.2, 2], "right_forearm": [-26, 0, 0], "left_arm": [-103.9, -24.2, -2], "left_forearm": [-26.1, 0, 0]}},
+    {"t": 6, "ease": "smooth", "rot": {"chest": [9.1, 0, 0], "head": [-14.8, 4.3, -6.7]}},
+    {"t": 7, "ease": "smooth", "rot": {"head": [-14.1, 4.7, -8.3], "right_arm": [-98, 26, 2], "right_forearm": [-40, 0, 0], "left_arm": [-98, -26, -2], "left_forearm": [-40, 0, 0]}},
+    {"t": 8, "ease": "smooth", "rot": {"head": [-15.6, 0.89, -1.19]}},
+    {"t": 9, "ease": "smooth", "rot": {"head": [-17.5, -3.7, 7.5]}},
+    {"t": 10, "ease": "smooth", "rot": {"chest": [5.1, 0, 0], "head": [-17.9, -4.7, 9.4]}},
+    {"t": 11, "ease": "smooth", "rot": {"head": [-16.4, -1.71, 3]}},
+    {"t": 12, "ease": "smooth", "rot": {"head": [-14.5, 1.93, -4.7]}},
+    {"t": 13, "ease": "smooth", "rot": {"chest": [8, 0, 0], "head": [-14, 3, -7]}},
+    {"t": 24, "ease": "smooth", "rot": {"chest": [8, 0, 0], "head": [-16, 0, 7], "right_arm": [-98, 26, 2], "right_forearm": [-40, 0, 0], "left_arm": [-98, -26, -2], "left_forearm": [-40, 0, 0]}} ] }

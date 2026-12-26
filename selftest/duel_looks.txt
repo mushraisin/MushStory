@@ -1,0 +1,44 @@
+# A duel: many swords, and the plain look (D161)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 6000
+cmd forceload add 385 385 425 425
+cmd tp @s 400 101 400 -90 8
+wait 100
+cmd kill @e[type=mce:npc]
+cmd fill 385 99 385 425 99 425 minecraft:grass_block
+cmd fill 385 100 385 425 107 425 minecraft:air
+cmd tp @s 400 100 400 -90 14
+cmd gamemode survival
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:iron_sword
+wait 80
+hud on
+cmd mce dialogue start gallery:duel_many
+wait 30
+frames begin
+wait 40
+frames end
+shot e01_many
+until duel BLOW
+wait 20
+frames begin
+wait 10
+frames end
+shot e02_many
+until duel AFTER
+wait 2
+shot e03_cut
+until duel BLOW
+hold {duel} 3
+until duel AFTER
+wait 1
+shot e04_star
+cmd kill @e[type=mce:npc]
+wait 40
+cmd mce dialogue start gallery:duel_plain
+until duel BLOW
+wait 20
+shot e05_plain
+quit

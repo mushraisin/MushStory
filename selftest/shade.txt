@@ -1,0 +1,42 @@
+# Shadows of lamps: a fence, stairs, leaves, coloured glass, characters (D174)
+size 1280 720
+quiet
+hud off
+cmd gamemode creative
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd forceload add 2180 380 2220 420
+cmd tp @s 2200 121 400 0 0
+settle
+wait 60
+cmd fill 2182 99 386 2218 99 418 minecraft:grass_block
+cmd fill 2182 100 386 2218 112 418 minecraft:air
+cmd setblock 2200 100 403 minecraft:oak_fence
+cmd fill 2203 100 401 2203 100 405 minecraft:oak_fence[north=true,south=true]
+cmd fill 2196 100 404 2196 100 406 minecraft:stone_brick_stairs[facing=west]
+cmd setblock 2197 100 402 minecraft:barrel
+cmd fill 2198 100 407 2200 100 407 minecraft:oak_trapdoor[facing=south,open=true,half=bottom]
+cmd fill 2201 99 409 2210 104 414 minecraft:stone_bricks hollow
+cmd fill 2202 99 410 2209 99 413 minecraft:dark_oak_planks
+cmd fill 2203 101 409 2203 102 409 minecraft:red_stained_glass
+cmd fill 2204 101 409 2204 102 409 minecraft:yellow_stained_glass
+cmd fill 2205 101 409 2205 102 409 minecraft:lime_stained_glass
+cmd fill 2206 101 409 2206 102 409 minecraft:light_blue_stained_glass
+cmd fill 2207 101 409 2207 102 409 minecraft:magenta_stained_glass
+cmd fill 2190 100 407 2190 106 407 minecraft:oak_log
+cmd fill 2188 102 405 2194 103 410 minecraft:oak_leaves[persistent=true]
+cmd fill 2190 100 407 2190 106 407 minecraft:oak_log
+cmd tp @s 2200 100 400 -90 0
+settle
+wait 160
+cmd mce scene play gallery:shade @s
+wait 60
+shot s1_yard
+wait 100
+shot s2_glass
+wait 100
+shot s3_tree
+wait 100
+shot s4_near

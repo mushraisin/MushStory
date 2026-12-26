@@ -1,0 +1,22 @@
+# Animals of a scene move their legs only when they go; a chapter brings its music
+cmd gamemode creative
+cmd time set 4000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 0
+wait 20
+sounds begin
+cmd mce dialogue start gallery:z_chapter
+wait 130
+sounds
+shot h1
+wait 6
+shot h2
+wait 60
+shot h3_stand

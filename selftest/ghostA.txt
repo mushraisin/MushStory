@@ -1,0 +1,33 @@
+# Players who take no part in a scene (D151): A watches, B stands and walks before the camera
+await b_in
+size 1280 720
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd tp DevA -8 -60 9 -90 0
+cmd execute positioned 0 -60 0 rotated -90 0 run mce anchor set ghosts
+cmd tp DevB 0.6 -60 0.4 90 10
+cmd item replace entity DevB weapon.mainhand with iron_sword
+cmd item replace entity DevB armor.head with golden_helmet
+wait 20
+cmd mce scene play gallery:ghosts DevA
+until gallery:ghosts
+wait 20
+shot 1_ghost
+signal walk
+wait 14
+shot 2_walks
+wait 20
+cmd time set 18000
+cmd tp DevB 0.6 -60 0.4 90 10
+wait 20
+shot 3_night
+until no scene
+wait 5
+cmd tp DevA -3.4 -60 0.2 -90 5
+wait 15
+shot 4_after
+signal done
+wait 10
+cmd stop
+quit

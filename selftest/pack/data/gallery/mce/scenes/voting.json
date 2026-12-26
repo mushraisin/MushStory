@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "duration": 80,
+ "anchor": "voting",
+ "actors": [
+  {
+   "id": "noor",
+   "npc": "gallery:noor",
+   "spawn": [
+    3,
+    0,
+    0
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -1,
+      1.8,
+      0
+     ],
+     "rot": [
+      4,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "keys": [
+    {
+     "t": 10,
+     "action": "control",
+     "text": "mce.story.gallery.vote.ask",
+     "cursor": true,
+     "vote": {
+      "time": 200
+     },
+     "keys": [
+      {
+       "key": "left",
+       "text": "mce.story.gallery.vote.bridge",
+       "then": {
+        "do": [
+         {
+          "type": "message",
+          "text": "mce.story.gallery.vote.to_bridge"
+         }
+        ]
+       }
+      },
+      {
+       "key": "right",
+       "text": "mce.story.gallery.vote.woods",
+       "then": {
+        "do": [
+         {
+          "type": "message",
+          "text": "mce.story.gallery.vote.to_woods"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

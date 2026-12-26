@@ -1,0 +1,44 @@
+# Fear in the editor: its window, every vision, the look (D94)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 18000
+cmd forceload add 1585 385 1635 425
+cmd tp @s 1600 101 400 -90 0
+settle
+cmd fill 1597 99 397 1625 104 403 minecraft:deepslate_bricks hollow
+cmd setblock 1603 103 400 minecraft:lantern[hanging=true]
+cmd setblock 1610 103 400 minecraft:lantern[hanging=true]
+cmd tp @s 1599 100 400 -90 0
+settle
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 5
+key ctrl+f
+type lights_flicker.json
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+wait 5
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 60 45
+wait 10
+shot e1_form
+click 597 61
+wait 45
+shot e4_look
+wait 40
+shot e5_look
+press key.mce.editor
+wait 25
+shot e7_back
+quit

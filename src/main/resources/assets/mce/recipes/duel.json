@@ -1,0 +1,85 @@
+{
+ "icon": "CHOICE",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/alex.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "offer"
+     },
+     {
+      "id": "offer",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@yes",
+        "next": "go"
+       },
+       {
+        "text": "@no",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "go",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "duel",
+        "npc": "NS:ID_friend",
+        "lives": 3,
+        "foe": 3,
+        "time": 26,
+        "item": "minecraft:iron_sword",
+        "won": [
+         {
+          "type": "message",
+          "text": "@won"
+         }
+        ],
+        "lost": [
+         {
+          "type": "message",
+          "text": "@lost"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

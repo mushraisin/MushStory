@@ -1,0 +1,18 @@
+# Player B (not an operator): two players overhear one talk (D122)
+signal b_in
+await begun
+wait 140
+shot b1
+wait 90
+shot b2
+wait 90
+shot b3
+state
+await more
+signal b_done
+await alone
+wait 60
+shot b4_alone
+signal b_end
+wait 150
+quit

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "name": "mce.story.bell.npc.danko",
+  "unknownName": "mce.story.bell.npc.boy",
+  "nameColor": "#9be38a",
+  "model": {"kind": "player", "skin": "bell:mce/skins/danko.png", "slim": true},
+  "idle": "mce:sit",
+  "nameplate": "near",
+  "lookAt": {"range": 8.0},
+  "dialogue": "bell:danko",
+  "interaction": {"prompt": "mce.story.bell.npc.talk", "range": 4.0}
+}

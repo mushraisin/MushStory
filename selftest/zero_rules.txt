@@ -1,0 +1,16 @@
+# The settings of a whole story: found on the first screen, everything permanent in one list (D146)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd tp @s 0 121 0 0 15
+settle
+press key.mce.editor
+wait 12
+shot 01_home
+button mce.editor.home.rules
+wait 25
+shot 02_rules
+click 250 160
+wait 8
+shot 03_choose
+quit

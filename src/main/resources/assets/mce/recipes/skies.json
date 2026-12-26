@@ -1,0 +1,594 @@
+{
+ "icon": "PLANET",
+ "group": "film",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "scene",
+   "id": "NS:ID",
+   "doc": {
+    "duration": 380,
+    "anchor": "ID",
+    "letterbox": 0.11,
+    "tracks": [
+     {
+      "type": "camera",
+      "keys": [
+       {
+        "t": 0,
+        "cut": true,
+        "pos": [
+         10.2,
+         1.3,
+         1.4
+        ],
+        "rot": [
+         -15,
+         -8,
+         0
+        ],
+        "fov": 66,
+        "ease": "linear"
+       },
+       {
+        "t": 79,
+        "pos": [
+         13.2,
+         1.2,
+         1.1
+        ],
+        "rot": [
+         -24,
+         -5,
+         0
+        ],
+        "fov": 66
+       },
+       {
+        "t": 80,
+        "cut": true,
+        "pos": [
+         20.6,
+         1.15,
+         -0.9
+        ],
+        "rot": [
+         -8,
+         163,
+         0
+        ],
+        "fov": 46,
+        "ease": "linear"
+       },
+       {
+        "t": 139,
+        "pos": [
+         20.0,
+         1.25,
+         -0.7
+        ],
+        "rot": [
+         -6,
+         163,
+         0
+        ],
+        "fov": 42
+       },
+       {
+        "t": 140,
+        "cut": true,
+        "pos": [
+         14.8,
+         0.7,
+         1.2
+        ],
+        "rot": [
+         -22,
+         -10,
+         0
+        ],
+        "fov": 70,
+        "ease": "linear"
+       },
+       {
+        "t": 239,
+        "pos": [
+         15.9,
+         0.8,
+         1.0
+        ],
+        "rot": [
+         -36,
+         -5,
+         0
+        ],
+        "fov": 78
+       },
+       {
+        "t": 240,
+        "cut": true,
+        "pos": [
+         12.5,
+         0.9,
+         0.9
+        ],
+        "rot": [
+         -20,
+         -3,
+         0
+        ],
+        "fov": 68,
+        "ease": "linear"
+       },
+       {
+        "t": 379,
+        "pos": [
+         6,
+         1.1,
+         0.8
+        ],
+        "rot": [
+         -17,
+         -1,
+         0
+        ],
+        "fov": 66
+       }
+      ]
+     },
+     {
+      "type": "actor",
+      "target": "player",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         13.4,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "gait": "mce:walk_calm",
+        "ease": "linear"
+       },
+       {
+        "t": 66,
+        "pos": [
+         17.6,
+         0,
+         0
+        ],
+        "rot": [
+         -10,
+         0,
+         0
+        ]
+       },
+       {
+        "t": 86,
+        "pos": [
+         17.6,
+         0,
+         0
+        ],
+        "rot": [
+         -14,
+         0,
+         0
+        ]
+       },
+       {
+        "t": 110,
+        "pos": [
+         17.6,
+         0,
+         0
+        ],
+        "rot": [
+         -34,
+         0,
+         0
+        ]
+       },
+       {
+        "t": 170,
+        "pos": [
+         17.6,
+         0,
+         0
+        ],
+        "rot": [
+         -36,
+         0,
+         0
+        ],
+        "gait": "mce:back_away"
+       },
+       {
+        "t": 192,
+        "pos": [
+         16.8,
+         0,
+         0
+        ],
+        "rot": [
+         -34,
+         0,
+         0
+        ]
+       },
+       {
+        "t": 380,
+        "pos": [
+         16.8,
+         0,
+         0
+        ],
+        "rot": [
+         -40,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "type": "anim",
+      "target": "player",
+      "keys": [
+       {
+        "t": 0,
+        "anim": "mce:breathe",
+        "loop": true
+       },
+       {
+        "t": 170,
+        "anim": "mce:stagger"
+       },
+       {
+        "t": 200,
+        "anim": "mce:awe",
+        "loop": true
+       }
+      ]
+     },
+     {
+      "type": "sky",
+      "keys": [
+       {
+        "t": 0,
+        "look": "ash",
+        "clouds": 0.45,
+        "haze": 220
+       },
+       {
+        "t": 150,
+        "look": "ash",
+        "clouds": 0.45,
+        "haze": 220,
+        "ease": "easeIn"
+       },
+       {
+        "t": 184,
+        "look": "blood",
+        "clouds": 0.5,
+        "haze": 200
+       }
+      ]
+     },
+     {
+      "type": "planet",
+      "target": "planet",
+      "keys": [
+       {
+        "t": 0,
+        "spin": 32,
+        "tilt": -10,
+        "turn": 3,
+        "near": 0.32,
+        "up": 30,
+        "sun": 40
+       },
+       {
+        "t": 150,
+        "spin": 32,
+        "tilt": -10,
+        "turn": 3,
+        "near": 0.4,
+        "up": 33,
+        "sun": 40
+       },
+       {
+        "t": 260,
+        "spin": 32,
+        "tilt": -10,
+        "turn": 3,
+        "near": 0.74,
+        "up": 45,
+        "crack": 0.2,
+        "sun": 46
+       },
+       {
+        "t": 380,
+        "spin": 32,
+        "tilt": -10,
+        "turn": 3,
+        "near": 0.88,
+        "up": 50,
+        "crack": 0.4,
+        "sun": 46
+       }
+      ]
+     },
+     {
+      "type": "audio",
+      "keys": [
+       {
+        "t": 0,
+        "sound": "minecraft:music.end",
+        "category": "music",
+        "fadeIn": 30,
+        "fadeOut": 60
+       },
+       {
+        "t": 168,
+        "sound": "minecraft:entity.generic.explode",
+        "category": "sfx",
+        "pitch": 0.5,
+        "volume": 0.8
+       },
+       {
+        "t": 246,
+        "sound": "minecraft:entity.generic.explode",
+        "category": "sfx",
+        "pitch": 0.5,
+        "volume": 0.5
+       }
+      ]
+     },
+     {
+      "type": "event",
+      "keys": [
+       {
+        "t": 0,
+        "action": "effect",
+        "effect": "mce:ash",
+        "pos": [
+         16,
+         3,
+         0
+        ],
+        "ticks": 380
+       },
+       {
+        "t": 140,
+        "action": "shake",
+        "power": 0.1,
+        "ticks": 28
+       },
+       {
+        "t": 168,
+        "action": "flash",
+        "color": "#ffe2c0",
+        "ticks": 14
+       },
+       {
+        "t": 168,
+        "action": "shake",
+        "power": 0.5,
+        "ticks": 40
+       },
+       {
+        "t": 190,
+        "action": "effect",
+        "effect": "mce:embers",
+        "pos": [
+         22,
+         0,
+         0
+        ],
+        "ticks": 190
+       },
+       {
+        "t": 246,
+        "action": "shake",
+        "power": 0.3,
+        "ticks": 40
+       },
+       {
+        "t": 318,
+        "action": "fade",
+        "color": "#fff8ee",
+        "in": 34,
+        "hold": 6,
+        "out": 20
+       },
+       {
+        "t": 374,
+        "action": "do",
+        "do": [
+         {
+          "type": "music"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "trigger",
+   "id": "NS:ID_edge",
+   "doc": {
+    "shape": {
+     "box": {
+      "min": [
+       12,
+       -3,
+       -6
+      ],
+      "max": [
+       18,
+       5,
+       6
+      ]
+     }
+    },
+    "anchor": "ID",
+    "actions": [
+     {
+      "type": "scene",
+      "scene": "NS:ID"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "scene",
+   "id": "NS:ID_before",
+   "doc": {
+    "duration": 1200,
+    "anchor": "ID",
+    "always": true,
+    "when": {
+     "not": {
+      "fn": "happened",
+      "event": "NS:ID_edge"
+     }
+    },
+    "tracks": [
+     {
+      "type": "sky",
+      "keys": [
+       {
+        "t": 0,
+        "look": "ash",
+        "clouds": 0.45,
+        "haze": 220
+       }
+      ]
+     },
+     {
+      "type": "planet",
+      "target": "planet",
+      "keys": [
+       {
+        "t": 0,
+        "spin": 32,
+        "tilt": -10,
+        "turn": 3,
+        "near": 0.32,
+        "up": 30,
+        "sun": 40
+       }
+      ]
+     },
+     {
+      "type": "event",
+      "keys": [
+       {
+        "t": 0,
+        "action": "effect",
+        "effect": "mce:ash",
+        "pos": [
+         14,
+         3,
+         0
+        ],
+        "ticks": 1200
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "scene",
+   "id": "NS:ID_after",
+   "doc": {
+    "duration": 1200,
+    "anchor": "ID",
+    "always": true,
+    "when": {
+     "fn": "happened",
+     "event": "NS:ID_edge"
+    },
+    "tracks": [
+     {
+      "type": "sky",
+      "keys": [
+       {
+        "t": 0,
+        "look": "blood",
+        "clouds": 0.5,
+        "haze": 200
+       }
+      ]
+     },
+     {
+      "type": "planet",
+      "target": "planet",
+      "keys": [
+       {
+        "t": 0,
+        "spin": 32,
+        "tilt": -10,
+        "turn": 3,
+        "near": 0.88,
+        "up": 50,
+        "crack": 0.4,
+        "sun": 46
+       }
+      ]
+     },
+     {
+      "type": "event",
+      "keys": [
+       {
+        "t": 0,
+        "action": "effect",
+        "effect": "mce:ash",
+        "pos": [
+         14,
+         3,
+         0
+        ],
+        "ticks": 1200
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "trigger",
+   "id": "NS:ID_music",
+   "doc": {
+    "shape": {
+     "sphere": {
+      "center": [
+       0,
+       0,
+       0
+      ],
+      "radius": 48
+     }
+    },
+    "anchor": "ID",
+    "actions": [
+     {
+      "type": "music",
+      "sound": "minecraft:music.end",
+      "volume": 0.8,
+      "fade": 40
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "duration": 240,
+  "anchor": "bell_tower",
+  "letterbox": 0.12,
+  "tracks": [
+    {
+      "type": "camera",
+      "keys": [
+        {"t": 0, "target": "player", "perspective": "first", "fov": 80},
+        {"t": 52, "pos": [-5, 3, -0.6], "target": "anchor:bell_top", "cut": true, "fov": 55},
+        {"t": 150, "pos": [-11, 5, 3], "target": "anchor:bell_top", "hold": 10},
+        {"t": 240, "pos": [-14, 11, 10], "target": "anchor:bell_top"}
+      ]
+    },
+    {
+      "type": "anim",
+      "target": "player",
+      "keys": [{"t": 0, "anim": "bell:pull_rope"}, {"t": 110, "anim": "mce:look_around"}]
+    },
+    {"type": "world", "keys": [{"t": 0, "action": "time", "time": 12800}]},
+    {
+      "type": "audio",
+      "keys": [
+        {"t": 20, "sound": "minecraft:block.bell.use", "category": "sfx", "volume": 1.0, "pitch": 0.8},
+        {"t": 60, "sound": "minecraft:block.bell.use", "category": "sfx", "volume": 1.0, "pitch": 0.8},
+        {"t": 100, "sound": "minecraft:block.bell.use", "category": "sfx", "volume": 1.0, "pitch": 0.8},
+        {"t": 170, "sound": "minecraft:block.bell.use", "category": "sfx", "volume": 0.3, "pitch": 1.2}
+      ]
+    },
+    {
+      "type": "event",
+      "keys": [
+        {"t": 20, "action": "shake", "power": 0.12, "ticks": 8},
+        {"t": 60, "action": "shake", "power": 0.12, "ticks": 8},
+        {"t": 100, "action": "shake", "power": 0.12, "ticks": 8},
+        {"t": 215, "action": "fade", "color": "#000000", "in": 20, "hold": 10, "out": 10},
+        {"t": 236, "action": "do", "do": [{"type": "ending", "ending": "bell:loud"}]}
+      ]
+    },
+    {
+      "type": "subtitle",
+      "keys": [
+        {"t": 30, "text": "mce.story.bell.ring.1", "ticks": 70},
+        {"t": 175, "text": "mce.story.bell.ring.2", "ticks": 55}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# Rules of a story, the choice of when something begins, the painter with its colours (D197, D202)
+cmd gamemode creative
+cmd tp @s 8 130 8 -90 0
+settle
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.theme
+wait 10
+click 60 145
+wait 5
+click 160 60
+wait 5
+button mce.editor.theme.paint
+wait 8
+shot r1_paint
+button gui.back
+wait 5
+key escape
+wait 5
+press key.mce.editor
+wait 12
+button mce.editor.home.rules
+wait 20
+scroll 300 200 -30
+wait 4
+shot r2_rules
+key escape
+wait 5
+click 320 186
+wait 12
+shot r2b_home
+button mce.recipe.beginning.title
+wait 5
+button mce.editor.home.make
+wait 60
+close
+wait 10
+press key.mce.editor
+wait 12
+button mce.editor.home.packs
+wait 10
+shot r3_files
+button mce.editor.packs.save
+wait 30
+shot r4_saved
+button mce.editor.packs.over
+wait 4
+button mce.editor.packs.sure
+wait 30
+shot r5_put
+quit

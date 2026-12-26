@@ -1,0 +1,53 @@
+# A padlock with rings: turned with the mouse, typed, wrong, right, a word, a long answer (D158)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+wait 30
+cmd mce dialogue start gallery:code_door
+wait 25
+shot c01_begin
+mouse 222 214
+scroll 222 214 1
+wait 1
+shot c02_turns
+wait 12
+drag 273 214 273 232
+wait 3
+shot c03_dragged
+type 9999
+wait 14
+shot c04_typed
+wait 6
+shot c05_wrong
+wait 20
+shot c06_two_left
+frames begin
+wait 30
+frames end
+type 3710
+wait 26
+shot c07_right
+wait 9
+shot c08_falls
+wait 30
+hud on
+shot c09_after
+hud off
+cmd mce dialogue start gallery:code_word
+wait 25
+type сон
+wait 8
+shot c10_word
+type це
+wait 60
+cmd mce dialogue start gallery:code_long
+wait 25
+shot c11_long
+key escape
+wait 5
+size 1920 1080
+cmd mce dialogue start gallery:code_door
+wait 25
+shot c12_small
+key escape
+quit

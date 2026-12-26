@@ -1,0 +1,244 @@
+{
+ "schemaVersion": 1,
+ "duration": 240,
+ "anchor": "cut",
+ "actors": [
+  {
+   "id": "noor",
+   "npc": "gallery:noor"
+  },
+  {
+   "id": "kai",
+   "npc": "gallery:kai"
+  }
+ ],
+ "props": [
+  {
+   "id": "lantern",
+   "block": "minecraft:lantern"
+  }
+ ],
+ "tracks": [
+  {
+   "type": "camera",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -2.5,
+      2.2,
+      -3.5
+     ],
+     "rot": [
+      14,
+      42,
+      0
+     ],
+     "fov": 60
+    },
+    {
+     "t": 70,
+     "cut": true,
+     "pos": [
+      0.5,
+      1.7,
+      2.4
+     ],
+     "rot": [
+      2,
+      -35,
+      0
+     ],
+     "fov": 50
+    },
+    {
+     "t": 125,
+     "pos": [
+      1.6,
+      1.6,
+      1.8
+     ],
+     "rot": [
+      2,
+      -40,
+      0
+     ],
+     "fov": 45
+    },
+    {
+     "t": 150,
+     "cut": true,
+     "pos": [
+      5,
+      1.8,
+      -2.5
+     ],
+     "target": "actor:kai",
+     "fov": 55
+    }
+   ]
+  },
+  {
+   "type": "actor",
+   "target": "noor",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      2,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "lookAt": "actor:kai"
+    }
+   ]
+  },
+  {
+   "type": "actor",
+   "target": "kai",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      4,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ],
+     "lookAt": "actor:noor"
+    },
+    {
+     "t": 130,
+     "pos": [
+      4,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 200,
+     "pos": [
+      4,
+      0,
+      3
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "anim",
+   "target": "kai",
+   "keys": [
+    {
+     "t": 60,
+     "anim": "mce:wave"
+    },
+    {
+     "t": 110,
+     "anim": "mce:none"
+    }
+   ]
+  },
+  {
+   "type": "anim",
+   "target": "noor",
+   "keys": [
+    {
+     "t": 10,
+     "anim": "mce:point"
+    },
+    {
+     "t": 60,
+     "anim": "mce:none"
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "lantern",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      3,
+      0,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "subtitle",
+   "keys": [
+    {
+     "t": 10,
+     "text": "mce.story.gallery.cut.1",
+     "ticks": 50,
+     "speaker": "gallery:noor"
+    },
+    {
+     "t": 76,
+     "text": "mce.story.gallery.cut.2",
+     "ticks": 44,
+     "speaker": "gallery:kai"
+    },
+    {
+     "t": 152,
+     "text": "mce.story.gallery.cut.3",
+     "ticks": 50,
+     "speaker": "gallery:noor"
+    }
+   ]
+  },
+  {
+   "type": "audio",
+   "keys": [
+    {
+     "t": 20,
+     "sound": "minecraft:ambient.cave"
+    },
+    {
+     "t": 130,
+     "sound": "minecraft:block.wood.step"
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "keys": [
+    {
+     "t": 0,
+     "action": "fade",
+     "in": 0,
+     "hold": 5,
+     "out": 20
+    },
+    {
+     "t": 150,
+     "action": "shake",
+     "ticks": 20,
+     "power": 0.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "music",
+     "sound": "gallery:mce/sounds/theme.ogg",
+     "volume": 0.5,
+     "fade": 10
+    },
+    {
+     "type": "filter",
+     "look": "night"
+    },
+    {
+     "type": "later",
+     "ticks": 160,
+     "do": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 7
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

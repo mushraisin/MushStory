@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "heroes",
+     "offer": [],
+     "then": [
+      {
+       "type": "dialogue",
+       "dialogue": "gallery:heroes_again"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+# A corridor longer than it is (D114)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd mce reset gallery
+cmd difficulty peaceful
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 0
+settle
+cmd kill @e[type=mce:npc]
+cmd fill 190 99 105 260 99 135 minecraft:grass_block
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd tp @s 200.5 100 120.5 -90 0
+settle
+cmd mce dialogue start gallery:corridor
+wait 30
+shot a1_outside
+hold w 90
+wait 92
+shot a2_near_end
+state
+hold w 14
+wait 16
+shot a3_second
+state
+hold w 65
+wait 67
+shot a4_second_end
+hold w 25
+wait 27
+shot a5_dark
+state
+cmd tp @s ~ ~ ~ 90 0
+wait 3
+shot a6_back
+cmd tp @s ~ ~ ~ -90 0
+hold w 75
+wait 77
+shot a7_last
+state
+hold w 40
+wait 42
+shot a8_out
+state
+hold w 60
+wait 62
+cmd tp @s ~ ~ ~ 90 0
+wait 20
+shot a9_from_outside
+cmd mce dialogue start gallery:corridor_off
+wait 10
+shot b1_gone
+quit

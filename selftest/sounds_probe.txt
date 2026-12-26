@@ -1,0 +1,19 @@
+# The music of the story keeps its channel, also after the player turned music off and on (D64)
+cmd gamemode creative
+sounds begin
+wait 40
+cmd mce dialogue start gallery:heard
+wait 30
+note one streaming channel
+sounds
+wait 120
+note still one, played once
+sounds
+sounds music 0
+wait 30
+note none
+sounds
+sounds music 1
+wait 30
+note one again
+sounds

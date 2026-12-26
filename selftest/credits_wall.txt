@@ -1,0 +1,31 @@
+# The credits (D107)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd tp @s 200 120 200 0 0
+settle
+cmd mce dialogue start gallery:credits_wall
+wait 70
+shot c1_name
+key space
+wait 28
+shot c2_way
+wait 60
+shot c3_alex
+key space
+wait 95
+shot c4_kai
+key space
+wait 95
+shot c5_fox
+key space
+wait 95
+shot c6_long
+key space
+wait 95
+shot c7_end
+wait 45
+shot c8_dusk
+wait 60
+shot c9_there
+quit

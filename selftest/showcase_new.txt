@@ -1,0 +1,204 @@
+# made by tools/make_showcase.py
+settle
+cmd gamemode spectator
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule keepInventory true
+cmd gamerule commandBlockOutput false
+cmd gamerule sendCommandFeedback false
+cmd tp @s 5997 103 6000 -90 0
+wait 100
+cmd function show:build_hall
+wait 200
+cmd function show:build_hall
+wait 60
+cmd function show:go/bond
+wait 130
+shot 00_bond
+key escape
+wait 10
+key escape
+close
+cmd function show:go/rain
+wait 130
+shot 01_rain
+key escape
+wait 10
+key escape
+close
+cmd function show:go/nell
+wait 130
+shot 02_nell
+key escape
+wait 10
+key escape
+close
+cmd function show:go/bowl
+wait 130
+shot 03_bowl
+key escape
+wait 10
+key escape
+close
+cmd function show:go/yard
+wait 130
+shot 04_yard
+key escape
+wait 10
+key escape
+close
+cmd function show:go/rest
+wait 130
+shot 05_rest
+key escape
+wait 10
+key escape
+close
+cmd function show:go/journey
+wait 130
+shot 06_journey
+key escape
+wait 10
+key escape
+close
+cmd function show:go/stands
+wait 130
+shot 07_stands
+key escape
+wait 10
+key escape
+close
+cmd function show:go/free
+wait 130
+shot 08_free
+key escape
+wait 10
+key escape
+close
+cmd function show:go/shop
+wait 130
+shot 09_shop
+key escape
+wait 10
+key escape
+close
+cmd function show:go/pieces
+wait 130
+shot 10_pieces
+key escape
+wait 10
+key escape
+close
+cmd function show:go/own
+wait 130
+shot 11_own
+key escape
+wait 10
+key escape
+close
+cmd function show:go/camera
+wait 130
+shot 12_camera
+key escape
+wait 10
+key escape
+close
+cmd function show:go/board
+wait 130
+shot 13_board
+key escape
+wait 10
+key escape
+close
+cmd function show:go/ask
+wait 130
+shot 14_ask
+key escape
+wait 10
+key escape
+close
+cmd function show:go/table
+wait 130
+shot 15_table
+key escape
+wait 10
+key escape
+close
+cmd function show:go/codes
+wait 130
+shot 16_codes
+key escape
+wait 10
+key escape
+close
+cmd function show:go/light
+wait 130
+shot 17_light
+key escape
+wait 10
+key escape
+close
+cmd function show:go/giant
+wait 130
+shot 18_giant
+key escape
+wait 10
+key escape
+close
+cmd function show:go/blades
+wait 130
+shot 19_blades
+key escape
+wait 10
+key escape
+close
+cmd function show:go/run
+wait 130
+shot 20_run
+key escape
+wait 10
+key escape
+close
+cmd function show:go/move
+wait 130
+shot 21_move
+key escape
+wait 10
+key escape
+close
+cmd function show:go/slots
+wait 130
+shot 22_slots
+key escape
+wait 10
+key escape
+close
+cmd function show:go/lamp
+wait 130
+shot 23_lamp
+key escape
+wait 10
+key escape
+close
+cmd function show:go/shade
+wait 130
+shot 24_shade
+key escape
+wait 10
+key escape
+close
+cmd function show:go/write
+wait 130
+shot 25_write
+key escape
+wait 10
+key escape
+close
+cmd scoreboard players set @s show_last -1
+cmd function show:hub
+wait 100
+shot zz_hall
+cmd forceload remove all
+wait 40
+quit

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "a": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "w": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    "dad",
+    "dwd",
+    " d "
+  ],
+  "result": {
+    "id": "mce:still_bowl",
+    "count": 1
+  }
+}

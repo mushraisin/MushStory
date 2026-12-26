@@ -1,0 +1,75 @@
+{
+ "icon": "CHOICE",
+ "group": "talk",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/ari.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "ask",
+    "nodes": [
+     {
+      "id": "ask",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "choice"
+     },
+     {
+      "id": "choice",
+      "type": "choice",
+      "vote": {
+       "time": 400,
+       "tie": "random"
+      },
+      "options": [
+       {
+        "text": "@bridge",
+        "next": "bridge"
+       },
+       {
+        "text": "@woods",
+        "next": "woods"
+       }
+      ]
+     },
+     {
+      "id": "bridge",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@to_bridge",
+      "next": "end"
+     },
+     {
+      "id": "woods",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@to_woods",
+      "next": "end"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

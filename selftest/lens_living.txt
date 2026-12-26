@@ -1,0 +1,90 @@
+# Things to look through: who lives, what they look like in a hand, any own thing (D115)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd mce reset gallery
+cmd difficulty peaceful
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 121 400 -90 0
+settle
+cmd kill @e[type=!player,distance=..60]
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd fill 1794 99 394 1816 104 408 minecraft:stone_bricks hollow
+cmd fill 1795 99 395 1815 99 407 minecraft:dark_oak_planks
+cmd fill 1806 100 397 1806 103 397 minecraft:oak_log
+cmd fill 1806 100 404 1806 103 404 minecraft:oak_log
+cmd fill 1811 100 400 1811 101 401 minecraft:bookshelf
+cmd setblock 1809 100 403 minecraft:chest
+cmd tp @s 1799 100 401 -90 4
+wait 40
+cmd clear @s
+cmd item replace entity @s hotbar.0 with mce:camcorder
+cmd item replace entity @s hotbar.1 with mce:spirit_glass
+cmd item replace entity @s hotbar.2 with mce:scanner
+cmd give @s mce:battery 3
+cmd execute positioned 1803 100 398 rotated 180 0 run mce anchor set lens_wall
+cmd fill 1810 100 395 1810 103 407 minecraft:stone_bricks
+cmd summon minecraft:cow 1813 100 400 {NoAI:1b,Rotation:[90f,0f]}
+cmd summon minecraft:villager 1807 100 403 {NoAI:1b,Rotation:[90f,0f]}
+cmd summon minecraft:zombie_horse 1813 100 404 {NoAI:1b,Rotation:[40f,0f]}
+cmd summon minecraft:armor_stand 1805 100 398
+cmd execute positioned 1808 100 398 run mce npc spawn gallery:noor
+cmd mce dialogue start gallery:lens
+press key.hotbar.3
+wait 30
+shot a0_hand
+press key.use
+wait 30
+shot a1_living
+wait 14
+shot a2_wave
+press key.use
+wait 14
+view front
+press key.use
+wait 14
+shot a3_none
+view first
+cmd time set 6000
+cmd tp @s 1790 100 401 -90 4
+wait 20
+press key.hotbar.1
+wait 12
+shot b1_cam
+press key.hotbar.2
+wait 12
+shot b2_glass
+press key.hotbar.3
+wait 12
+shot b3_scanner
+cmd item replace entity @s hotbar.0 with mce:camcorder[mce:lit=true]
+cmd item replace entity @s hotbar.1 with mce:spirit_glass[mce:lit=true]
+cmd item replace entity @s hotbar.2 with mce:scanner[mce:lit=true]
+view front
+press key.hotbar.1
+wait 12
+shot b4_front
+press key.hotbar.2
+wait 12
+shot b5_front
+press key.hotbar.3
+wait 12
+shot b6_front
+view first
+cmd mce dialogue start gallery:lens_own
+cmd item replace entity @s hotbar.0 with minecraft:spyglass
+press key.hotbar.1
+wait 12
+press key.use
+wait 30
+shot c1_own
+press key.use
+wait 10
+cmd mce dialogue start gallery:lens_off
+wait 5
+state

@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "code",
+     "text": "mce.story.gallery.code.beads",
+     "right": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.code.right"
+      }
+     ],
+     "wrong": [],
+     "answer": "1874",
+     "look": "abacus"
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

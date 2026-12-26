@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "call",
+          "by": "mirror",
+          "look": "shard",
+          "npc": "gallery:alex",
+          "talk": "gallery:far_alex",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

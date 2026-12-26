@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "bell:main",
+  "title": "mce.story.bell.title",
+  "author": "MCE Team",
+  "version": "1.0.0",
+  "mce": ">=1.0",
+  "start": {"scene": "bell:intro"},
+  "chapters": [{"id": "evening", "title": "mce.story.bell.chapter", "entry": {"scene": "bell:intro"}}],
+  "endings": [
+    {"id": "loud", "title": "mce.story.bell.end.loud", "text": "mce.story.bell.end.loud.text"},
+    {"id": "silent", "title": "mce.story.bell.end.silent", "text": "mce.story.bell.end.silent.text"}
+  ]
+}

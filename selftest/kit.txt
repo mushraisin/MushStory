@@ -1,0 +1,79 @@
+# Notes, a code lock, a door, titles, hints over blocks, the journal (D42) in "The Silent Bell" and the test pack
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -3 119 -3 3 119 3 minecraft:stone
+cmd tp @s 0 120 0 0 0
+wait 10
+cmd function bell:start
+until tick 190
+shot k1_title_in_scene
+until no scene
+wait 10
+shot k2_title_after
+wait 60
+cmd tp @s 5 120 12.5 -90 40
+wait 10
+shot k3_prompt_stone
+press key.use
+wait 14
+shot k4_stone
+key escape
+wait 5
+cmd tp @s -3.5 120 15.5 90 20
+wait 10
+shot k5_prompt_lock
+press key.use
+wait 10
+type 12
+wait 4
+shot k6_lock
+type 34
+wait 4
+shot k7_wrong
+wait 14
+type 1847
+wait 5
+shot k8_right
+wait 20
+shot k9_door_open
+cmd tp @s -7.8 120 15.5 90 35
+wait 10
+shot k10_prompt_letter
+press key.use
+wait 14
+shot k11_letter
+key right
+wait 6
+shot k12_letter_2
+key right
+wait 6
+cmd mce note give gallery:diary
+wait 14
+shot k13_long
+key right
+wait 4
+shot k14_long_2
+key escape
+wait 4
+cmd mce trigger fire gallery:word
+wait 10
+type мли
+wait 3
+shot k15_word
+type х
+wait 5
+shot k16_word_left
+wait 12
+type млин
+wait 30
+shot k17_big_title
+wait 70
+press key.mce.journal
+wait 10
+shot k18_journal_tasks
+click 240 18
+wait 10
+shot k19_journal_notes
+quit

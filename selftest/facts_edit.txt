@@ -1,0 +1,43 @@
+# D178: a new event out of what comes true, and conditions chosen by what they are about
+size 1280 720
+quiet
+wait 20
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1185 425 1230 455
+cmd tp @s 1200.5 160 440.5 -90 10
+settle
+cmd fill 1190 159 428 1225 159 452 minecraft:grass_block
+cmd fill 1190 160 428 1225 175 452 minecraft:air
+cmd fill 1206 160 434 1206 164 446 minecraft:stone_bricks
+cmd setblock 1205 161 440 minecraft:lever[face=wall,facing=west]
+cmd tp @s 1202.5 160 440.5 -90 0
+wait 60
+press key.mce.editor
+wait 20
+button mce.editor.home.new.trigger
+wait 12
+shot a_when
+scroll 320 200 -30
+wait 10
+shot b_facts
+button mce.editor.when.any
+wait 10
+shot c_menu
+type дощ
+wait 5
+shot d_search
+key escape
+wait 5
+scroll 320 200 -3
+button mce.editor.when.if.powered
+wait 10
+shot e_name
+key enter
+wait 30
+shot f_point
+press key.use
+wait 30
+shot g_form
+quit

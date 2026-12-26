@@ -1,0 +1,4 @@
+{"schemaVersion": 1, "ticks": 200,
+  "layers": [
+    {"shape": "soft", "color": "#e8ff8a", "colorEnd": "#b6e84a", "size": 0.16, "sizeEnd": 0.1, "glow": true, "count": 6, "life": 80, "from": "box", "area": [6, 1.8, 6], "wild": 0.25, "sway": 0.6},
+    {"shape": "soft", "color": "#d8ff6a", "alpha": 0.18, "size": 0.6, "glow": true, "count": 5, "life": 80, "from": "box", "area": [6, 1.8, 6], "wild": 0.25, "sway": 0.6} ] }

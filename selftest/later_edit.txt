@@ -1,0 +1,42 @@
+# The actions of D65 are made with the mouse: a character walks, shows an animation, something happens later
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 4
+key ctrl+f
+type heard
+wait 4
+click 60 45
+click 60 45
+wait 15
+button mce.editor.talk.graph
+wait 8
+click 80 40
+wait 4
+click 440 116
+wait 5
+shot l1_list
+type later
+wait 3
+shot l2_later
+key escape
+wait 2
+click 440 116
+wait 4
+type згодом
+wait 3
+shot l3_words
+key enter
+wait 5
+shot l4_added
+click 440 116
+wait 4
+type персонаж
+wait 3
+shot l5_npc

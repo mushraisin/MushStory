@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "chat",
+          "id": "walk",
+          "moves": "walk",
+          "anchor": "chat",
+          "path": [
+            [
+              2,
+              0,
+              -2
+            ],
+            [
+              12,
+              0,
+              -2
+            ],
+            [
+              12,
+              0,
+              5
+            ],
+            [
+              4,
+              0,
+              5
+            ]
+          ],
+          "speech": [
+            {
+              "npc": "gallery:noor",
+              "say": "mce.story.gallery.chat.a1",
+              "do": [
+                {
+                  "type": "message",
+                  "text": "mce.story.gallery.chat.key"
+                }
+              ]
+            },
+            {
+              "npc": "gallery:kai",
+              "say": "mce.story.gallery.chat.a2",
+              "mood": "afraid",
+              "quiet": true
+            },
+            {
+              "npc": "gallery:noor",
+              "say": "mce.story.gallery.chat.a3",
+              "mood": "sly"
+            },
+            {
+              "npc": "gallery:kai",
+              "say": "mce.story.gallery.chat.a4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

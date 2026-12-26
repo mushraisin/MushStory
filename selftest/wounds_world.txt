@@ -1,0 +1,78 @@
+# Wounds in the game itself, no story asks for them (D99)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration true
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd attribute @s minecraft:generic.max_health base set 200
+cmd effect give @s minecraft:instant_health 1 10
+cmd tp @s 1700 100 400 -90 5
+settle
+wait 30
+cmd damage @s 4 minecraft:fall
+wait 15
+note a light fall seldom hurts
+cmd damage @s 14 minecraft:fall
+wait 12
+shot a1_fell
+wait 30
+cmd summon minecraft:zombie 1703 100 402 {NoAI:1b,Tags:["foe"]}
+wait 5
+cmd damage @s 15 minecraft:mob_attack by @e[tag=foe,limit=1]
+wait 15
+cmd damage @s 15 minecraft:mob_attack by @e[tag=foe,limit=1]
+wait 15
+shot a2_blow
+cmd kill @e[tag=foe]
+cmd setblock 1700 100 400 minecraft:fire
+wait 70
+cmd fill 1698 100 398 1702 101 402 minecraft:air
+wait 20
+shot a3_fire
+view front
+wait 10
+shot a4_front
+view first
+wait 5
+press key.mce.wounds
+wait 40
+shot b1_nothing
+key escape
+wait 40
+cmd give @s minecraft:white_wool 2
+cmd recipe give @s mce:rag
+wait 10
+press key.inventory
+wait 10
+shot c1_bag
+key escape
+cmd loot give @s loot mce:medicines/ruin
+cmd loot give @s loot mce:medicines/ruin
+cmd loot give @s loot mce:medicines/ruin
+cmd loot give @s loot mce:medicines/house
+cmd loot give @s loot mce:medicines/rags
+cmd setblock 1705 100 400 minecraft:chest[facing=west]{LootTable:"minecraft:chests/abandoned_mineshaft"}
+cmd loot give @s loot minecraft:chests/abandoned_mineshaft
+wait 15
+shot c2_found
+press key.mce.wounds
+wait 40
+shot b2_window
+key escape
+wait 40
+cmd gamerule mceWounds false
+wait 40
+shot d1_off
+cmd gamerule mceWounds true
+state
+quit

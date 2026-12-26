@@ -1,0 +1,5 @@
+{"schemaVersion": 1, "ticks": 100,
+  "layers": [
+    {"shape": "soft", "color": "#b06bff", "colorEnd": "#3a1a8a", "alpha": 0.9, "size": 0.35, "sizeEnd": 0.05, "glow": true, "count": 70, "life": 30, "from": "ring", "area": [3, 2.4, 3], "out": -1, "swirl": 0.35},
+    {"shape": "soft", "color": "#6a2be0", "alpha": 0.5, "size": 1.6, "sizeEnd": 1.1, "glow": true, "count": 5, "life": 30},
+    {"shape": "star", "color": "#f0dcff", "size": 0.14, "sizeEnd": 0.02, "glow": true, "count": 16, "life": 24, "from": "ring", "area": [2.4, 2, 2.4], "out": -0.9, "swirl": 0.35} ] }

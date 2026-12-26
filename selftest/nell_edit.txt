@@ -1,0 +1,56 @@
+# D179, D180: the form of that character, values put into a text, the state of the story
+size 1280 720
+quiet
+wait 20
+cmd gamemode creative
+cmd forceload add 1185 505 1230 535
+cmd difficulty peaceful
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd time set 6000
+cmd weather clear
+cmd clear @s
+cmd tp @s 1200.5 160 520.5 -90 0
+settle
+cmd fill 1190 159 508 1225 159 532 minecraft:grass_block
+cmd fill 1190 160 508 1225 175 532 minecraft:air
+cmd execute positioned 1203.5 160 520.5 rotated 90 0 run mce npc spawn gallery:nell
+cmd tp @s 1200.5 160 520.5 -90 0
+wait 60
+press key.mce.editor
+wait 40
+shot a_form
+scroll 320 200 -6
+wait 10
+shot b_more
+key escape
+wait 20
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+key ctrl+f
+type nell_met
+click 60 38
+wait 4
+click 60 38
+wait 30
+shot c_page
+click 200 51
+wait 3
+click 200 51
+wait 10
+key end
+shot d_write
+button mce.editor.talk.slot
+wait 10
+shot e_values
+key enter
+wait 10
+key escape
+wait 10
+key escape
+wait 20
+shot f_back
+quit

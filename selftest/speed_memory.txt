@@ -1,0 +1,64 @@
+# How fast everything about memories is (D141); made for tools/speed.py
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 14000
+cmd forceload add 180 100 220 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 105 235 99 135 minecraft:grass_block
+cmd fill 195 100 105 235 112 135 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+wait 40
+note bare
+frames begin
+wait 40
+frames end
+note moment_taken
+cmd mce dialogue start gallery:moment_one
+wait 6
+frames begin
+wait 30
+frames end
+shot moment_taken
+cmd mce dialogue start gallery:moment_two
+wait 25
+cmd mce dialogue start gallery:moment_three
+wait 25
+note previously_name
+cmd mce dialogue start gallery:previously
+wait 10
+frames begin
+wait 40
+frames end
+shot previously_name
+note previously_comes
+wait 30
+frames begin
+wait 40
+frames end
+shot previously_comes
+note previously_picture
+wait 10
+frames begin
+wait 40
+frames end
+shot previously_picture
+key space
+wait 50
+note previously_second
+frames begin
+wait 40
+frames end
+shot previously_second
+key escape
+wait 30
+note memory_moth
+cmd mce dialogue start gallery:grow_find
+wait 30
+frames begin
+wait 40
+frames end
+shot memory_moth
+quit

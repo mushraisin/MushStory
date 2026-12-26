@@ -1,0 +1,24 @@
+{ "schemaVersion": 1, "duration": 400, "letterbox": 0.1, "skippable": true,
+  "actors": [ { "id": "lyra", "npc": "demo:lyra", "spawn": [6, 0, 0] } ],
+  "tracks": [
+    { "type": "camera", "keys": [
+      { "t": 0, "target": "player", "perspective": "first", "fov": 80 },
+      { "t": 300, "pos": [3, 1.7, -4], "rot": [4, 90, 0], "cut": true },
+      { "t": 350, "pos": [8, 2.2, 3], "rot": [12, -160, 0], "perspective": "first", "cut": true } ] },
+    { "type": "actor", "target": "player", "keys": [
+      { "t": 0, "pos": [0, 0, 0] },
+      { "t": 180, "pos": [0, 0, 0], "lookAt": "actor:lyra" },
+      { "t": 250, "pos": [4, 0, 0], "lookAt": "actor:lyra" } ] },
+    { "type": "actor", "target": "lyra", "keys": [ { "t": 0, "pos": [6, 0, 0], "rot": [0, 180, 0], "lookAt": "player" } ] },
+    { "type": "anim", "target": "player", "keys": [
+      { "t": 0, "anim": "mce:lie" },
+      { "t": 50, "anim": "mce:get_up" },
+      { "t": 102, "anim": "mce:look_hands" },
+      { "t": 185, "anim": "mce:none" },
+      { "t": 255, "anim": "mce:wave" },
+      { "t": 345, "anim": "mce:cheer" } ] },
+    { "type": "anim", "target": "lyra", "keys": [
+      { "t": 0, "anim": "mce:cross_arms" },
+      { "t": 240, "anim": "mce:wave" },
+      { "t": 290, "anim": "mce:clap" } ] },
+    { "type": "event", "keys": [ { "t": 0, "action": "fade", "color": "#000000", "in": 0, "hold": 8, "out": 20 } ] } ] }

@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "boss",
+     "npc": "gallery:brute",
+     "item": "minecraft:iron_axe",
+     "health": 12,
+     "won": [
+      {
+       "type": "give",
+       "item": "minecraft:gold_ingot",
+       "count": 2
+      }
+     ],
+     "lost": [
+      {
+       "type": "give",
+       "item": "minecraft:stick",
+       "count": 1
+      }
+     ],
+     "phases": [
+      {
+       "moves": [
+        {
+         "kind": "leap",
+         "ready": 60
+        }
+       ]
+      },
+      {
+       "below": 50,
+       "title": "mce.story.gallery.line.stone_guard",
+       "pause": 10,
+       "moves": [
+        {
+         "kind": "charge",
+         "ready": 60
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

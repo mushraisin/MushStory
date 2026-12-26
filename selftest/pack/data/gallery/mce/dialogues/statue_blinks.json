@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "statue",
+          "npc": "gallery:noor",
+          "material": "minecraft:mossy_cobblestone",
+          "blinks": 2,
+          "caught": [
+            {
+              "type": "message",
+              "text": "mce.story.gallery.statue.caught"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

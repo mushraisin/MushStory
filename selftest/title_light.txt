@@ -1,0 +1,26 @@
+# Letters of metal, a light behind them (D134)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce dialogue start gallery:title_light
+wait 5
+shot l0
+wait 21
+shot l1
+wait 20
+shot l2
+wait 35
+shot l3
+wait 38
+shot l4
+wait 40
+cmd mce dialogue start gallery:title_light_two
+wait 45
+shot m1
+wait 40
+shot m2
+wait 60
+quit

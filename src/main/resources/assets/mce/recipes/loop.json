@@ -1,0 +1,113 @@
+{
+ "icon": "LOOP",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/steve.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@ask",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@again",
+        "next": "how",
+        "require": {
+         "fn": "looped"
+        }
+       },
+       {
+        "text": "@start",
+        "next": "start"
+       },
+       {
+        "text": "@stop",
+        "next": "stop"
+       },
+       {
+        "text": "@bye",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "how",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@how",
+      "next": "ask",
+      "mood": "surprised"
+     },
+     {
+      "id": "start",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "loop",
+        "from": 7,
+        "to": 9,
+        "anchor": "ID",
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "again": [
+         {
+          "type": "title",
+          "text": "@back"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "stop",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "loop",
+        "on": false
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

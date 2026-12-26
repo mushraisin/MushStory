@@ -1,0 +1,116 @@
+{
+ "icon": "GIVE",
+ "group": "talk",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/kai.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "ask"
+     },
+     {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+       {
+        "text": "@show",
+        "next": "goods"
+       },
+       {
+        "text": "@where",
+        "next": "near"
+       },
+       {
+        "text": "@bye",
+        "next": "end"
+       }
+      ]
+     },
+     {
+      "id": "goods",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "shop",
+        "text": "@wares",
+        "npc": "NS:ID_friend",
+        "goods": [
+         {
+          "item": "minecraft:bread",
+          "count": 3,
+          "price": 2
+         },
+         {
+          "item": "minecraft:lantern",
+          "price": 5,
+          "limit": 1
+         },
+         {
+          "item": "minecraft:iron_sword",
+          "price": 12,
+          "limit": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "near",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@near",
+      "next": "lay"
+     },
+     {
+      "id": "lay",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "scatter",
+        "count": 20,
+        "radius": 7,
+        "then": [
+         {
+          "type": "message",
+          "text": "@found"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

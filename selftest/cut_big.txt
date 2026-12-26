@@ -1,0 +1,77 @@
+# Real scenes with many keys on the scale (D184): the sword on the table, the wounded, from the demo
+size 1280 720
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd tp @s 0 121 0 0 0
+wait 40
+cmd fill -20 119 -14 20 119 24 minecraft:grass_block
+cmd fill -20 120 -14 20 126 24 minecraft:air
+cmd tp @s 0 120 0 0 0
+wait 20
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type sword
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 40
+shot 1_sword
+key ctrl+a
+wait 4
+shot 2_all
+key escape
+wait 3
+scroll 300 300 -3
+wait 4
+shot 3_down
+key space
+wait 60
+shot 4_plays
+key space
+wait 4
+key escape
+wait 6
+screen
+cmd tp @s 0 120 0 0 0
+key escape
+wait 6
+key escape
+wait 6
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type wounded
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 40
+shot 5_wounded
+click 7 287
+wait 8
+shot 6_open
+key space
+wait 80
+shot 7_plays
+key space
+wait 4
+key tab
+wait 4
+drag 320 175 320 90
+wait 40
+shot 8_tall
+quit

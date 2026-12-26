@@ -1,0 +1,46 @@
+# A resident keeps their hours and opens a door on the way (D88)
+size 1280 720
+cmd difficulty easy
+cmd gamemode creative
+cmd time set 1000
+cmd gamerule doMobSpawning false
+cmd forceload add 385 385 425 425
+cmd tp @s 400 101 400 -90 8
+settle
+cmd kill @e[type=!player]
+cmd fill 385 99 385 425 99 425 minecraft:grass_block
+cmd fill 385 100 385 425 107 425 minecraft:air
+cmd clear @s
+cmd fill 397 100 396 391 103 404 minecraft:oak_planks hollow
+cmd fill 392 103 397 396 103 403 minecraft:oak_slab
+cmd setblock 397 100 400 minecraft:oak_door[facing=west,half=lower]
+cmd setblock 397 101 400 minecraft:oak_door[facing=west,half=upper]
+cmd setblock 393 102 402 minecraft:lantern
+cmd fill 404 100 405 404 100 405 minecraft:oak_stairs[facing=south]
+cmd setblock 394 101 401 minecraft:blue_bed[facing=west,part=foot]
+cmd setblock 393 101 401 minecraft:blue_bed[facing=west,part=head]
+cmd execute positioned 400 100 400 rotated 0 0 run mce anchor set yard
+cmd execute positioned 400 100 400 run mce npc spawn gallery:resident
+cmd tp @s 408 101 393 45 12
+settle
+hud on
+wait 30
+shot d01_morning
+cmd mce dialogue start gallery:day_noon
+wait 24
+shot d02_flies
+wait 70
+shot d03_noon
+cmd mce dialogue start gallery:day_evening
+wait 66
+cmd tp @s 401 100 397 65 8
+wait 8
+shot d04_door
+wait 45
+cmd effect give @s minecraft:night_vision infinite 1 true
+cmd tp @s 395.7 101 398.6 45 28
+wait 60
+wait 30
+shot d05_home
+state
+quit

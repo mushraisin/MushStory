@@ -1,0 +1,81 @@
+{
+ "icon": "NPC",
+ "group": "world",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/wide/efe.png",
+     "slim": false
+    },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "npc",
+   "id": "NS:ID_stone",
+   "doc": {
+    "name": "@stone",
+    "nameplate": "never",
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/ari.png"
+    }
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "warn",
+    "nodes": [
+     {
+      "id": "warn",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@warn",
+      "next": "stands"
+     },
+     {
+      "id": "stands",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "statue",
+        "npc": "NS:ID_stone",
+        "material": "minecraft:stone",
+        "blinks": 7,
+        "seconds": 90,
+        "caught": [
+         {
+          "type": "message",
+          "text": "@caught"
+         }
+        ]
+       },
+       {
+        "type": "unseen",
+        "name": "door",
+        "does": "shut"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

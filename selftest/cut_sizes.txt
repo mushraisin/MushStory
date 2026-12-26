@@ -1,0 +1,22 @@
+# A thing whose size is one number in the file is picked in the editor of a scene (D194)
+size 1280 720
+cmd gamemode creative
+cmd tp @s 0 121 0 0 0
+wait 40
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type sword
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 40
+click 225 125
+wait 10
+shot 1_sword
+quit

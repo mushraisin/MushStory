@@ -1,0 +1,69 @@
+{
+ "lantern": "minecraft:lantern",
+ "color": "#FFC892",
+ "palette": {
+  "p": "minecraft:dark_oak_planks",
+  "q": "minecraft:spruce_planks",
+  "l": "minecraft:stripped_dark_oak_log[axis=y]",
+  "x": "minecraft:dark_oak_log[axis=x]",
+  "b": "minecraft:barrel[facing=south]",
+  "B": "minecraft:barrel[facing=up]",
+  "C": "minecraft:spruce_log[axis=x]",
+  "c": "minecraft:chest[facing=south]",
+  "n": "minecraft:chain[axis=y]",
+  "w": "minecraft:cobweb",
+  "t": "minecraft:dark_oak_trapdoor[facing=south,half=top,open=false]",
+  "h": "minecraft:hay_block[axis=x]",
+  "L": "minecraft:ladder[facing=south]",
+  "W": "minecraft:white_wool",
+  "S": "minecraft:dark_oak_stairs[facing=south,half=top]",
+  "z": "minecraft:light_gray_carpet"
+ },
+ "layers": [
+  [
+   "  ppppppp  ",
+   " ppppppppp ",
+   "ppppppppppp",
+   "qqqqqqqqqqq",
+   "ppppppppppp",
+   " qqqqqqqqq ",
+   "  pp qp p  "
+  ],
+  [
+   "           ",
+   " lpplpplpl ",
+   " Wbb  cbB  ",
+   "           ",
+   " BbbbbbbbbB",
+   "B          ",
+   "           "
+  ],
+  [
+   "           ",
+   " lpplpplpl ",
+   "  b    b   ",
+   "           ",
+   " B  zzzzz  ",
+   "           ",
+   "           "
+  ],
+  [
+   "           ",
+   " lp lp lpl ",
+   " w        w",
+   "           ",
+   "n         n",
+   "           ",
+   "           "
+  ],
+  [
+   "           ",
+   " xxxxxxxxx ",
+   " l  l  l  l",
+   " l  l  l  l",
+   " l  l  l  l",
+   "           ",
+   "           "
+  ]
+ ]
+}

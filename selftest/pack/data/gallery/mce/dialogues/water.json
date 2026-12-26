@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "air",
+     "seconds": 6
+    },
+    {
+     "type": "current",
+     "path": [
+      [
+       0,
+       -3,
+       0
+      ],
+      [
+       14,
+       -3,
+       0
+      ]
+     ],
+     "width": 3,
+     "power": 4
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

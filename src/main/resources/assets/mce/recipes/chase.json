@@ -1,0 +1,110 @@
+{
+ "icon": "ALERT",
+ "group": "play",
+ "place": "ID",
+ "docs": [
+  {
+   "kind": "scene",
+   "id": "NS:ID",
+   "doc": {
+    "duration": 60,
+    "anchor": "ID",
+    "tracks": [
+     {
+      "type": "camera",
+      "keys": [
+       {
+        "t": 0,
+        "pos": [
+         4,
+         1.8,
+         -2
+        ],
+        "target": "player"
+       },
+       {
+        "t": 60,
+        "pos": [
+         3,
+         1.5,
+         1.5
+        ],
+        "target": "player"
+       }
+      ]
+     },
+     {
+      "type": "anim",
+      "target": "player",
+      "keys": [
+       {
+        "t": 0,
+        "anim": "mce:look_around"
+       },
+       {
+        "t": 34,
+        "anim": "mce:surprised"
+       }
+      ]
+     },
+     {
+      "type": "subtitle",
+      "keys": [
+       {
+        "t": 20,
+        "text": "@rumble",
+        "ticks": 40
+       }
+      ]
+     },
+     {
+      "type": "event",
+      "keys": [
+       {
+        "t": 16,
+        "action": "shake",
+        "power": 0.6,
+        "ticks": 44
+       },
+       {
+        "t": 58,
+        "action": "do",
+        "do": [
+         {
+          "type": "chase",
+          "path": [
+           [
+            0,
+            0,
+            0
+           ],
+           [
+            40,
+            0,
+            0
+           ]
+          ],
+          "speed": 4.4,
+          "grace": 30,
+          "then": [
+           {
+            "type": "message",
+            "text": "@safe"
+           }
+          ],
+          "caught": [
+           {
+            "type": "message",
+            "text": "@caught"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

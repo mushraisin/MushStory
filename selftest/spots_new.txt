@@ -1,0 +1,37 @@
+# A new event from nothing, with the mouse alone: when, its name, the block in the world, what happens (D142)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd tp @s 0 121 0 0 0
+settle
+cmd fill -8 119 -8 8 119 8 minecraft:stone_bricks
+cmd fill -8 120 6 8 123 6 minecraft:oak_planks
+cmd setblock 1 120 4 minecraft:barrel[facing=up]
+cmd setblock -2 120 5 minecraft:spruce_door[facing=south,half=lower]
+cmd setblock -2 121 5 minecraft:spruce_door[facing=south,half=upper]
+cmd tp @s 0.5 120 0.5 0 0
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+shot q0_when
+click 240 110
+wait 8
+shot q1_name
+button mce.editor.home.make
+wait 10
+shot q2_world
+cmd tp @s 0.5 120 0.5 -18 21
+wait 5
+shot q3_aimed
+press key.use
+wait 30
+shot q4_form
+note a place instead of a block: somebody comes in
+click 300 48
+wait 4
+shot q5_kinds
+quit

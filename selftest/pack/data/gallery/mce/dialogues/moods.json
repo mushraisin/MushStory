@@ -1,0 +1,82 @@
+{
+ "schemaVersion": 1,
+ "entry": "start",
+ "settings": {
+  "presentation": "hud"
+ },
+ "nodes": [
+  {
+   "id": "start",
+   "type": "start",
+   "next": "neutral"
+  },
+  {
+   "id": "neutral",
+   "type": "line",
+   "speaker": "gallery:steve",
+   "text": "mce.story.gallery.say.neutral",
+   "mood": "neutral",
+   "next": "happy"
+  },
+  {
+   "id": "happy",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.say.happy",
+   "mood": "happy",
+   "next": "sad"
+  },
+  {
+   "id": "sad",
+   "type": "line",
+   "speaker": "gallery:kai",
+   "text": "mce.story.gallery.say.sad",
+   "mood": "sad",
+   "next": "angry"
+  },
+  {
+   "id": "angry",
+   "type": "line",
+   "speaker": "gallery:noor",
+   "text": "mce.story.gallery.say.angry",
+   "mood": "angry",
+   "next": "afraid"
+  },
+  {
+   "id": "afraid",
+   "type": "line",
+   "speaker": "gallery:zuri",
+   "text": "mce.story.gallery.say.afraid",
+   "mood": "afraid",
+   "next": "surprised"
+  },
+  {
+   "id": "surprised",
+   "type": "line",
+   "speaker": "gallery:steve",
+   "text": "mce.story.gallery.say.surprised",
+   "mood": "surprised",
+   "next": "sly"
+  },
+  {
+   "id": "sly",
+   "type": "line",
+   "speaker": "gallery:alex",
+   "text": "mce.story.gallery.say.sly",
+   "mood": "sly",
+   "next": "tired"
+  },
+  {
+   "id": "tired",
+   "type": "line",
+   "speaker": "gallery:kai",
+   "text": "mce.story.gallery.say.tired",
+   "mood": "tired",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

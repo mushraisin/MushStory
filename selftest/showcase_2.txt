@@ -1,0 +1,79 @@
+# made by tools/make_showcase.py
+settle
+cmd function show:go/duel
+wait 115
+shot 01_duel
+key escape
+cmd function show:go/chase
+wait 115
+shot 04_chase
+key escape
+cmd function show:go/ride
+wait 115
+shot 07_ride
+key escape
+cmd function show:go/lock
+wait 115
+shot 10_lock
+key escape
+cmd function show:go/photo
+wait 115
+shot 13_photo
+key escape
+cmd function show:go/loop
+wait 115
+shot 16_loop
+key escape
+cmd function show:go/build
+wait 115
+shot 19_build
+key escape
+cmd function show:go/handlight
+wait 115
+shot 22_handlight
+key escape
+cmd function show:go/unseen
+wait 115
+shot 25_unseen
+key escape
+cmd function show:go/lens
+wait 115
+shot 28_lens
+key escape
+cmd function show:go/wounds
+wait 115
+shot 31_wounds
+key escape
+cmd function show:go/grow
+wait 115
+shot 34_grow
+key escape
+cmd function show:go/errand
+wait 115
+shot 37_errand
+key escape
+cmd function show:go/head
+wait 115
+shot 40_head
+key escape
+cmd function show:go/radio
+wait 115
+shot 43_radio
+key escape
+cmd function show:go/credits
+wait 115
+shot 46_credits
+key escape
+cmd function show:go/dream
+wait 115
+shot 49_dream
+key escape
+cmd function show:go/recipes
+wait 115
+shot 52_recipes
+key escape
+cmd function show:go/copy
+wait 115
+shot 55_copy
+key escape
+quit

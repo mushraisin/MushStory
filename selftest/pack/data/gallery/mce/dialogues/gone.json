@@ -1,0 +1,40 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "branch",
+   "cases": [
+    {
+     "if": {
+      "fn": "heard",
+      "dialogue": "gallery:nowhere"
+     },
+     "next": "b"
+    }
+   ],
+   "else": "end"
+  },
+  {
+   "id": "b",
+   "type": "do",
+   "do": [
+    {
+     "type": "walk",
+     "npc": "gallery:nell",
+     "pos": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

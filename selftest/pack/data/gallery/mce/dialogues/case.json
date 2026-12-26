@@ -1,0 +1,55 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "clue",
+     "id": "knife",
+     "text": "mce.story.gallery.case.knife",
+     "item": "minecraft:iron_sword"
+    },
+    {
+     "type": "clue",
+     "id": "coat",
+     "text": "mce.story.gallery.case.coat",
+     "item": "minecraft:leather_chestplate"
+    },
+    {
+     "type": "board",
+     "title": "mce.story.gallery.case.title",
+     "clues": [
+      "knife",
+      "coat",
+      "letter",
+      "face"
+     ],
+     "links": [
+      {
+       "a": "knife",
+       "b": "coat"
+      },
+      {
+       "a": "coat",
+       "b": "face"
+      }
+     ],
+     "solved": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.case.solved"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

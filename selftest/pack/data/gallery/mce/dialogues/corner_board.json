@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "board",
+     "on": false
+    },
+    {
+     "type": "clue",
+     "id": "knife",
+     "text": "mce.story.gallery.case.knife",
+     "item": "minecraft:iron_sword"
+    },
+    {
+     "type": "clue",
+     "id": "coat",
+     "text": "mce.story.gallery.case.coat",
+     "item": "minecraft:leather_chestplate"
+    },
+    {
+     "type": "clue",
+     "id": "said",
+     "text": "mce.story.gallery.case.said"
+    },
+    {
+     "type": "clue",
+     "id": "boat",
+     "text": "mce.story.gallery.case.boat",
+     "item": "minecraft:oak_boat"
+    },
+    {
+     "type": "clue",
+     "id": "key",
+     "text": "mce.story.gallery.case.key",
+     "item": "minecraft:tripwire_hook"
+    },
+    {
+     "type": "board",
+     "title": "mce.story.gallery.case.who",
+     "clues": [
+      "face",
+      "said",
+      "knife",
+      "boat",
+      "key",
+      "letter",
+      "coat"
+     ],
+     "links": [
+      {
+       "a": "face",
+       "b": "said"
+      },
+      {
+       "a": "said",
+       "b": "knife"
+      },
+      {
+       "a": "said",
+       "b": "key"
+      }
+     ],
+     "solved": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.case.solved"
+      }
+     ],
+     "look": "cabin",
+     "anchor": "st_wall"
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

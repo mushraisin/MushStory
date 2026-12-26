@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "title": "mce.story.bell.quest.tongue",
+  "description": "mce.story.bell.quest.tongue.desc",
+  "giver": "bell:orest",
+  "objectives": [
+    {
+      "id": "camp",
+      "kind": "reach",
+      "text": "mce.story.bell.quest.tongue.camp",
+      "pos": [0, 0, 0],
+      "radius": 8.0,
+      "anchor": "bell_camp"
+    },
+    {
+      "id": "boy",
+      "kind": "flag",
+      "text": "mce.story.bell.quest.tongue.boy",
+      "when": {"fn": "flag", "id": "bell:heard_danko"},
+      "marker": {"target": "anchor:bell_camp"}
+    },
+    {
+      "id": "back",
+      "kind": "flag",
+      "text": "mce.story.bell.quest.tongue.back",
+      "when": {"not": {"var": "bell:ending", "op": "==", "value": "none"}},
+      "marker": {"target": "anchor:bell_wait"}
+    }
+  ],
+  "rewards": [{"item": "minecraft:emerald", "count": 3}, {"xp": 30}]
+}

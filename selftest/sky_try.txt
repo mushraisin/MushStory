@@ -1,0 +1,25 @@
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+hud off
+settle
+cmd tp @s ~ 140 ~ -90 0
+wait 40
+cmd mce scene play gallery:sky_try @s
+wait 40
+shot a0
+wait 90
+shot a1
+wait 60
+shot a2
+wait 50
+shot a3
+wait 60
+shot a4
+wait 60
+shot a5
+frames begin
+wait 20
+frames end
+quit

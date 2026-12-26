@@ -1,0 +1,63 @@
+# All movements from a step and from a key of a scene (D145)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd mce reset gallery
+cmd kill @e[type=mce:npc]
+cmd kill @e[type=item_display]
+cmd fill 190 99 105 260 99 135 minecraft:oak_planks
+cmd fill 190 100 105 260 112 135 minecraft:air
+cmd setblock 206 100 117 minecraft:barrel
+cmd setblock 203 100 120 minecraft:oak_stairs[facing=west]
+cmd setblock 199 101 120 minecraft:barrier
+cmd tp @s 199.5 102 120.5 -90 34
+settle
+wait 50
+cmd fill 200 104 114 209 104 126 minecraft:light[level=15]
+wait 30
+cmd execute positioned 200.0 100 120.0 rotated -90 0 run mce anchor set steps
+cmd tp @s 200.5 101 120.5 -90 14
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type steps
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+button mce.editor.time.step
+wait 10
+click 130 332
+wait 12
+shot 01_step
+click 450 276
+wait 15
+shot 02_window
+type обій
+wait 6
+click 160 60
+wait 1
+click 160 60
+wait 30
+shot 03_taken
+key enter
+wait 5
+key escape
+wait 10
+click 322 342
+wait 10
+shot 04_key
+click 590 48
+wait 15
+shot 05_window
+quit

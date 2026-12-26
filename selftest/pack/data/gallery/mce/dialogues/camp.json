@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "bond",
+     "npc": "gallery:zuri",
+     "set": 45,
+     "quiet": true
+    },
+    {
+     "type": "bond",
+     "npc": "gallery:kai",
+     "set": 80,
+     "quiet": true
+    },
+    {
+     "type": "bond",
+     "npc": "gallery:alex",
+     "set": 15,
+     "quiet": true
+    },
+    {
+     "type": "camp",
+     "people": [
+      {
+       "npc": "gallery:kai",
+       "talk": "gallery:camp_kai"
+      },
+      {
+       "npc": "gallery:zuri",
+       "talk": "gallery:camp_zuri"
+      },
+      {
+       "npc": "gallery:alex",
+       "require": {
+        "op": ">",
+        "args": [
+         {
+          "fn": "bond",
+          "npc": "gallery:alex"
+         },
+         10
+        ]
+       }
+      },
+      {
+       "npc": "gallery:noor",
+       "require": {
+        "op": ">",
+        "args": [
+         {
+          "fn": "bond",
+          "npc": "gallery:noor"
+         },
+         10
+        ]
+       }
+      }
+     ],
+     "slept": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.camp.slept"
+      }
+     ],
+     "then": [
+      {
+       "type": "title",
+       "text": "mce.story.gallery.camp.then"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

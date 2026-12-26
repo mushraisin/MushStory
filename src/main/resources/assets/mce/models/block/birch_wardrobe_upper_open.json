@@ -1,0 +1,10 @@
+{
+  "parent": "mce:block/wardrobe_upper_open",
+  "textures": {
+    "planks": "minecraft:block/birch_planks",
+    "frame": "minecraft:block/stripped_birch_log",
+    "back": "minecraft:block/birch_planks",
+    "slat": "minecraft:block/stripped_birch_log",
+    "handle": "minecraft:block/anvil"
+  }
+}

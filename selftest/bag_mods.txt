@@ -1,0 +1,73 @@
+# The bag at the window of another mod, moves between the two (D103)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+cmd clear @s
+cmd effect clear @s
+cmd item replace entity @s weapon.mainhand with mce:backpack
+settle
+wait 40
+press key.use
+wait 20
+cmd gamerule announceAdvancements false
+cmd give @s minecraft:iron_sword
+cmd give @s minecraft:iron_pickaxe
+cmd give @s minecraft:bow
+cmd give @s minecraft:bread 12
+cmd give @s mce:bandage 3
+cmd give @s minecraft:arrow 24
+cmd give @s minecraft:cooked_beef 8
+cmd give @s minecraft:ender_pearl 2
+cmd give @s minecraft:torch 32
+cmd give @s minecraft:iron_chestplate
+cmd give @s minecraft:diamond 5
+cmd give @s minecraft:coal 17
+cmd give @s minecraft:iron_shovel
+press key.hotbar.5
+cmd tp @s 1700 100 400 -90 45
+settle
+cmd setblock 1702 100 400 gizmos:orb
+wait 6
+press key.use
+wait 16
+mouse 30 30
+wait 5
+shot a1_press
+note the bow into the slot
+click 297 199
+wait 3
+mouse 279 102
+wait 5
+shot b1_over
+click 279 102
+wait 8
+shot b2_in
+note the filter only looks at the armour
+click 330 199
+click 279 138
+wait 8
+shot b3_filter
+key escape
+wait 3
+note back out of the slot into the backpack
+click 279 102
+click 480 215
+wait 8
+shot b4_backpack
+note the button of the mod
+click 320 138
+wait 5
+shot b5_button
+key escape
+wait 5
+state
+quit

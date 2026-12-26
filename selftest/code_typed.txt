@@ -1,0 +1,51 @@
+# A typewriter: keys, wrong answers stay on the sheet, a long answer, a small window (D158)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 100 0 0 15
+wait 30
+cmd mce dialogue start gallery:code_typed
+wait 25
+shot t01_begin
+type мет
+wait 1
+shot t02_key
+type алік
+wait 6
+key enter
+wait 3
+shot t03_wrong
+wait 12
+type лампада
+wait 4
+key enter
+wait 15
+mouse 262 251
+frames begin
+wait 30
+frames end
+click 262 251
+wait 1
+shot t04_mouse
+key backspace
+type метелик
+wait 8
+shot t05_full
+key enter
+wait 6
+shot t06_right
+wait 50
+cmd mce dialogue start gallery:code_typed_long
+wait 25
+type під старим ду
+wait 8
+shot t07_long
+key escape
+wait 5
+size 1920 1080
+cmd mce dialogue start gallery:code_typed
+wait 25
+type сон
+wait 8
+shot t08_small
+key escape
+quit

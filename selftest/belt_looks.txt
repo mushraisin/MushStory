@@ -1,0 +1,46 @@
+# The case and the rail, parts that are off, many slots (D155)
+size 1280 720
+cmd difficulty normal
+quiet
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd forceload add 1685 385 1735 425
+cmd tp @s 1700 101 400 -90 0
+settle
+cmd fill 1690 99 390 1725 99 410 minecraft:grass_block
+cmd fill 1680 100 390 1725 118 410 minecraft:air
+wait 40
+cmd fill 1690 103 390 1725 103 410 minecraft:light[level=15]
+cmd clear @s
+cmd item replace entity @s hotbar.0 with minecraft:iron_axe
+cmd item replace entity @s hotbar.2 with minecraft:bread 12
+cmd tp @s 1700 100 400 -90 5
+wait 30
+cmd mce dialogue start gallery:belt_rail
+wait 20
+shot a1_rail
+press key.inventory
+wait 20
+shot a2_rail_bag
+key escape
+wait 6
+cmd mce dialogue start gallery:belt_plain
+wait 20
+shot b1_no_level
+cmd mce dialogue start gallery:belt_bare
+wait 20
+shot b2_no_items
+cmd mce dialogue start gallery:belt_things
+wait 20
+shot b3_only_things
+cmd mce dialogue start gallery:belt_glass
+cmd gamemode creative
+wait 20
+shot c1_creative
+cmd gamemode survival
+cmd effect give @s minecraft:hunger 20 200
+cmd effect give @s minecraft:wither 6 1
+wait 90
+shot c2_weak
+quit

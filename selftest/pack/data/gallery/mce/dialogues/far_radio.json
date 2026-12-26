@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "entry": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+        {
+          "type": "device",
+          "by": "radio",
+          "contacts": [
+            {
+              "npc": "gallery:kai",
+              "talk": "gallery:far_kai",
+              "at": 96.5
+            },
+            {
+              "name": "mce.story.gallery.far.station",
+              "talk": "gallery:far_noise",
+              "at": 104.2,
+              "pos": [
+                0,
+                0,
+                60
+              ],
+              "far": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

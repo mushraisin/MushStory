@@ -1,0 +1,55 @@
+# A rest by the fire: constellations, a talk, a new star, sleep (D104)
+size 1280 720
+quiet
+cmd gamemode survival
+cmd difficulty peaceful
+cmd time set 17000
+cmd weather clear
+cmd forceload add 1785 385 1835 425
+cmd tp @s 1800 101 400 -90 0
+settle
+cmd fill 1785 99 385 1820 99 415 minecraft:grass_block
+cmd fill 1785 100 385 1820 118 415 minecraft:air
+cmd clear @s
+settle
+cmd mce dialogue start gallery:camp
+wait 45
+shot a1_sits
+wait 60
+shot a2_all
+mouse 320 150
+wait 25
+shot a3_near
+mouse 180 190
+wait 25
+shot a4_left
+mouse 320 190
+wait 10
+click 320 190
+wait 40
+shot b1_talk
+key space
+wait 20
+key 1
+wait 40
+key space
+wait 30
+shot b2_after
+wait 14
+shot b3_flies
+wait 26
+shot b4_star
+key space
+wait 60
+shot c1_sleeps
+wait 50
+shot c2_dawn
+note the morning stays, also in the first moment after standing up
+wait 30
+shot c3_up
+wait 6
+shot c4_up
+wait 6
+shot c5_up
+state
+quit

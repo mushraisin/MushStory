@@ -1,0 +1,27 @@
+# The switch of the small movements of a character and of all of them (D164)
+cmd gamemode creative
+cmd time set 6000
+cmd tp @s 0 120 0 0 5
+wait 20
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 15
+button mce.editor.kind.npc
+wait 5
+key ctrl+f
+type alex
+wait 3
+click 60 38
+wait 4
+click 60 38
+wait 25
+shot l1_npc
+click 60 188
+wait 5
+type дрібн
+wait 5
+shot l2_found
+key enter
+wait 6
+shot l3_there

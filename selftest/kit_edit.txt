@@ -1,0 +1,49 @@
+# The tab of notes in the editor, a note, a trigger with actions and places from where the author looks (D42)
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd tp @s 0 121 0 0 0
+wait 20
+cmd fill -3 119 -3 3 119 6 minecraft:stone
+cmd setblock 0 121 3 minecraft:lectern
+cmd tp @s 0.5 120 0.5 0 0
+cmd mce var set demo:met_lyra true
+cmd mce anchor set crash_site
+wait 10
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.note
+wait 5
+shot e1_notes
+click 60 40
+click 60 40
+wait 20
+screen
+shot e2_note
+key escape
+wait 10
+button mce.editor.kind.trigger
+wait 5
+click 60 52
+click 60 52
+wait 20
+shot e3_trigger
+key escape
+wait 10
+button mce.editor.kind.quest
+wait 5
+click 60 40
+click 60 40
+wait 20
+shot e4_quest
+key escape
+wait 10
+button mce.editor.kind.npc
+wait 5
+click 60 40
+click 60 40
+wait 20
+shot e5_npc
+quit

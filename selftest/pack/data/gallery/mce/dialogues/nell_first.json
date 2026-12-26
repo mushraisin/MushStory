@@ -1,0 +1,36 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "speaker": "gallery:nell",
+   "text": "mce.story.gallery.nell.first",
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "type": "do",
+   "do": [
+    {
+     "type": "word",
+     "text": "mce.story.gallery.nell.ask",
+     "into": "gallery:own_name",
+     "longest": 12,
+     "then": [
+      {
+       "type": "dialogue",
+       "dialogue": "gallery:nell_met"
+      }
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

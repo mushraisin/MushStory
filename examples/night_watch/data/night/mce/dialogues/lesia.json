@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "entry": "start",
+  "participants": [
+    "night:lesia"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "next": "where"
+    },
+    {
+      "id": "where",
+      "type": "branch",
+      "cases": [
+        {
+          "if": {
+            "fn": "flag",
+            "id": "night:home"
+          },
+          "next": "after"
+        },
+        {
+          "if": {
+            "fn": "flag",
+            "id": "night:asked"
+          },
+          "next": "remind"
+        }
+      ],
+      "else": "hello"
+    },
+    {
+      "id": "hello",
+      "type": "line",
+      "speaker": "night:lesia",
+      "text": "mce.story.night.lesia.hello",
+      "mood": "afraid",
+      "anim": "mce:look_around",
+      "next": "left"
+    },
+    {
+      "id": "left",
+      "type": "line",
+      "speaker": "night:lesia",
+      "text": "mce.story.night.lesia.left",
+      "mood": "sad",
+      "anim": "mce:cry",
+      "next": "ask"
+    },
+    {
+      "id": "ask",
+      "type": "choice",
+      "options": [
+        {
+          "text": "mce.story.night.ask.go",
+          "next": "tip"
+        },
+        {
+          "text": "mce.story.night.ask.many",
+          "next": "many",
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "many",
+      "type": "line",
+      "speaker": "night:lesia",
+      "text": "mce.story.night.lesia.many",
+      "mood": "asking",
+      "anim": "mce:think",
+      "next": "ask"
+    },
+    {
+      "id": "tip",
+      "type": "line",
+      "speaker": "night:lesia",
+      "text": "mce.story.night.lesia.tip",
+      "mood": "lively",
+      "anim": "mce:point",
+      "next": "set"
+    },
+    {
+      "id": "set",
+      "type": "set",
+      "var": "night:asked",
+      "value": true,
+      "next": "end"
+    },
+    {
+      "id": "remind",
+      "type": "line",
+      "speaker": "night:lesia",
+      "text": "mce.story.night.lesia.remind",
+      "mood": "afraid",
+      "anim": "mce:point",
+      "next": "end"
+    },
+    {
+      "id": "after",
+      "type": "line",
+      "speaker": "night:lesia",
+      "text": "mce.story.night.lesia.after",
+      "mood": "tired",
+      "anim": "mce:nod",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

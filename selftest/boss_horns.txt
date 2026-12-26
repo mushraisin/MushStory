@@ -1,0 +1,46 @@
+# The skull of a boss, at night (D160)
+size 1280 720
+quiet
+cmd gamemode creative
+cmd time set 18000
+cmd difficulty easy
+cmd forceload add 380 380 425 425
+cmd tp @s 400 101 400 -90 8
+settle
+wait 40
+cmd fill 385 99 385 420 99 420 minecraft:grass_block
+cmd fill 385 100 385 420 106 420 minecraft:air
+cmd tp @s 400 100 400 -90 8
+cmd clear @s
+cmd kill @e[type=mce:npc]
+wait 10
+cmd execute positioned 412 100 400 rotated 90 0 run mce npc spawn gallery:brute
+wait 20
+cmd mce dialogue start gallery:boss_horns
+wait 22
+shot h1_grows
+wait 40
+shot h2_whole
+cmd damage @e[type=mce:npc,limit=1,sort=nearest] 5 minecraft:player_attack by @s
+wait 4
+shot h3_hit
+wait 5
+shot h4_after
+wait 45
+cmd damage @e[type=mce:npc,limit=1,sort=nearest] 8 minecraft:player_attack by @s
+wait 5
+shot h5_phase
+wait 70
+shot h6
+frames begin
+wait 30
+frames end
+cmd damage @e[type=mce:npc,limit=1,sort=nearest] 5 minecraft:player_attack by @s
+wait 30
+cmd damage @e[type=mce:npc,limit=1,sort=nearest] 50 minecraft:player_attack by @s
+wait 6
+shot h7_falls
+wait 8
+shot h8_falls
+wait 60
+quit
