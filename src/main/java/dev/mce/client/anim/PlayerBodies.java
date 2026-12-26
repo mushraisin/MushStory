@@ -1,7 +1,9 @@
 package dev.mce.client.anim;
 
 import dev.mce.client.GuiseEvent;
+import dev.mce.data.model.Figure;
 import dev.mce.runtime.anim.BodyPose;
+import dev.mce.runtime.anim.Build;
 import dev.mce.runtime.anim.Miens;
 import java.util.function.Supplier;
 import net.minecraft.client.model.PlayerModel;
@@ -42,10 +44,10 @@ public final class PlayerBodies {
             }
         });
         game.addListener(RenderPlayerEvent.Pre.class, e -> {
-            if (e.getEntity() instanceof AbstractClientPlayer p) bend(e, anims.pose(p, e.getPartialTick()));
+            if (e.getEntity() instanceof AbstractClientPlayer p) bend(e, anims.pose(p, e.getPartialTick()), Bodies.figure(p), Bodies.build(p));
         });
         // the next player is drawn with the same model
-        game.addListener(RenderPlayerEvent.Post.class, e -> bend(e, STRAIGHT));
+        game.addListener(RenderPlayerEvent.Post.class, e -> bend(e, STRAIGHT, Figure.USUAL, Build.USUAL));
     }
 
     /** Who plays a character of the story has their face. */
@@ -57,10 +59,13 @@ public final class PlayerBodies {
         return guise == null ? own : faces.get().and(guise.face());
     }
 
-    private static void bend(RenderPlayerEvent e, BodyPose pose) {
+    private static void bend(RenderPlayerEvent e, BodyPose pose, Figure figure, Build build) {
+        Folds.form(e.getRenderer().getModel(), figure, build);
         Folds.apply(e.getRenderer().getModel(), pose);
         for (var layer : e.getRenderer().layers) {
             if (!(layer instanceof HumanoidArmorLayer<?, ?, ?> armor)) continue;
+            Folds.form(armor.innerModel, figure, build);
+            Folds.form(armor.outerModel, figure, build);
             Folds.apply(armor.innerModel, pose);
             Folds.apply(armor.outerModel, pose);
         }

@@ -1,6 +1,8 @@
 package dev.mce.client;
 
 import dev.mce.data.model.FaceDef;
+import dev.mce.data.model.Figure;
+import dev.mce.data.model.Routine;
 import dev.mce.runtime.net.NpcPayloads;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
@@ -9,7 +11,7 @@ import net.neoforged.bus.api.Event;
 /** Asks the client layer how a character of the story looks; the editor posts it to try things on them. */
 public final class NpcLookEvent extends Event {
     /** @param skin null while the picture is on its way */
-    public record Look(String name, ResourceLocation skin, boolean slim, FaceDef face) {}
+    public record Look(String name, ResourceLocation skin, boolean slim, FaceDef face, Figure figure, float grown, Routine.Held held) {}
 
     /** A body of their own instead of that of a player, and how big it is in blocks. */
     public record Body(NpcPayloads.Geo geo, Optional<String> idle, float wide, float tall) {}

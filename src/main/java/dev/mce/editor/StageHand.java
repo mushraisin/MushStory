@@ -115,7 +115,7 @@ final class StageHand {
     String hint() {
         JsonObject c = picked();
         String act = c == null ? "" : CuePieces.act(c);
-        return "mce.editor.stage.hint." + (act.matches(PLACED) ? "place" : act.matches("give|follow") ? "body" : "what");
+        return "mce.editor.stage.hint." + (act.matches(PLACED) ? "place" : act.matches("give|take|follow") ? "body" : "what");
     }
 
     // --- the mouse ---
@@ -174,7 +174,7 @@ final class StageHand {
         String act = c == null ? "" : CuePieces.act(c);
         boolean same = a.npc != null && a.npc.equals(stage.who());
         if (act.matches(PLACED) && !same && (a.npc == null || CuePieces.fits(c, "to"))
-                || act.matches("give|follow") && a.npc != null && !same) {
+                || act.matches("give|take|follow") && a.npc != null && !same) {
             stage.hand.change(() -> write(c, a));
             stage.hand.pick(stage.hand.picked, stage.hand.act);
         } else if (a.npc != null) chosen = a.npc;
@@ -244,6 +244,7 @@ final class StageHand {
         out.add(line(who, Icon.WALK, I18n.get("mce.editor.stage.do.go_to", name), "go", a, c -> {}));
         out.add(line(who, Icon.LEAD, I18n.get("mce.editor.stage.do.follow", name), "follow", a, c -> {}));
         out.add(line(who, Icon.GIVE, I18n.get("mce.editor.stage.do.give", name), "give", a, c -> {}));
+        out.add(line(who, Icon.COLLECT, I18n.get("mce.editor.stage.do.take_from", name), "take", a, c -> {}));
     }
 
     private void place(List<Line> out, String who, Aim a) {

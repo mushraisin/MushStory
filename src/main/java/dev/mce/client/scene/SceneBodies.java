@@ -292,8 +292,7 @@ final class SceneBodies {
         if (self == null || stands.isEmpty())
             return new Pose(new V3(0, SceneTimeline.EYE, 0), 0, 0, 0, 70, Enums.Perspective.FIRST);
         Stance s = stands.get();
-        BodyPose body = body(self, who, time);
-        HeadView v = HeadView.of(body, s.headPitch(), s.headYaw() - s.yaw());
+        HeadView v = HeadView.of(body(self, who, time), s.headPitch(), s.headYaw() - s.yaw());
         V3 at = Stance.along(s.feet(), s.yaw(), v.forward(), v.up(), v.right());
         return new Pose(at, v.pitch(), s.yaw() + v.yaw(), v.roll(), 70, Enums.Perspective.FIRST);
     }

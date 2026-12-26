@@ -1,6 +1,7 @@
 package dev.mce.client.sound;
 
 import dev.mce.client.config.ClientConfig;
+import java.util.function.Consumer;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.components.OptionsList;
@@ -9,29 +10,31 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
-/** The slider for the music of stories among those of the game (D188), where everybody looks for it. */
+/** The sliders for the music of stories (D188) and the letters of lines (D216) among those of the game, where everybody looks for it. */
 public final class MusicSlider {
-    private static final String NAME = "mce.config.storyMusic";
-
     private MusicSlider() {}
 
     public static void onInit(ScreenEvent.Init.Post e, ClientConfig config) {
         if (!(e.getScreen() instanceof SoundOptionsScreen)) return;
-        for (var part : e.getListenersList()) if (part instanceof OptionsList list) list.addBig(option(config));
+        for (var part : e.getListenersList()) 
+            if (part instanceof OptionsList list) {
+                list.addBig(option("mce.config.storyMusic", config.storyMusic(), v -> {
+                    config.storyMusic(v);
+                    ClientMusic.slid();
+                }));
+                list.addBig(option("mce.config.letterSounds", config.letterSounds(), config::letterSounds));
+            }
     }
 
-    private static OptionInstance<Double> option(ClientConfig config) {
+    private static OptionInstance<Double> option(String name, double now, Consumer<Double> does) {
         return new OptionInstance<>(
-                NAME,
-                OptionInstance.cachedConstantTooltip(Component.translatable(NAME + ".tooltip")),
+                name,
+                OptionInstance.cachedConstantTooltip(Component.translatable(name + ".tooltip")),
                 (words, v) -> v <= 0
                         ? Options.genericValueLabel(words, CommonComponents.OPTION_OFF)
                         : Component.translatable("options.percent_value", words, (int) (v * 100)),
                 OptionInstance.UnitDouble.INSTANCE,
-                config.storyMusic(),
-                v -> {
-                    config.storyMusic(v);
-                    ClientMusic.slid();
-                });
+                now,
+                does);
     }
 }

@@ -116,6 +116,18 @@ final class Steps {
             return Mth.lerp(partial, was, phase);
         }
 
+        /** Whether the right foot is the one that stands: it does so in the first half of a pair of steps. */
+        boolean right() {
+            double part = phase - Math.floor(phase);
+            return part < 0.45 || part > 0.95;
+        }
+
+        /** In the air they do not go on, they come to the step the jump ends with; never backwards. */
+        void comes(double part) {
+            double left = part - was;
+            phase = was + (left - Math.floor(left + 0.02)) * 0.3;
+        }
+
         void pose(BodyPose out, Ways ways, float partial) {
             ways.turns(out, phase(partial), pivot.at(partial) * 0.5f);
             ways.pose(out, phase(partial), pace.at(partial), gear.at(partial), 1);

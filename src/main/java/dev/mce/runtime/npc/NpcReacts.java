@@ -22,7 +22,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /** A character notices what players do and answers with its body, its face and words (D119). */
 final class NpcReacts {
@@ -185,7 +184,7 @@ final class NpcReacts {
         o.addProperty("lasts", r.to().lasts);
         o.addProperty("mood", r.mood().orElse(r.to().mood).id);
         o.addProperty("upper", rests || npc.storyAnim() != null || moves(r) != Moves.STAY);
-        PacketDistributor.sendToPlayersTrackingEntity(npc, new PlayPayloads.Told("react", true, o.toString()));
+        MceNetwork.near(npc, new PlayPayloads.Told("react", true, o.toString()));
     }
 
     /** @param def goes back to where it stood; null when somebody else moves it */
@@ -196,10 +195,10 @@ final class NpcReacts {
         now = null;
         JsonObject o = new JsonObject();
         o.addProperty("entity", npc.getId());
-        PacketDistributor.sendToPlayersTrackingEntity(npc, new PlayPayloads.Told("react", false, o.toString()));
+        MceNetwork.near(npc, new PlayPayloads.Told("react", false, o.toString()));
         if (def != null && from != null) {
             npc.getNavigation().stop();
-            boolean own = !def.day().isEmpty() || def.patrol().isPresent(); // they know themselves where to go
+            boolean own = def.busy(); // they know themselves where to go
             if (!own && npc.position().distanceTo(from) > 1) npc.getNavigation().moveTo(from.x, from.y, from.z, 0.6);
         }
         from = null;

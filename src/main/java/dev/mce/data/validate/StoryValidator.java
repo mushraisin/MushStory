@@ -148,6 +148,9 @@ public final class StoryValidator {
             h.anim().ifPresent(a -> AnimChecks.npc(c, f, at + "anim", id, a));
             h.dialogue().ifPresent(d -> c.ref(f, at + "dialogue", "dialogue", reg.dialogues(), d));
         }
+        n.held().hand().ifPresent(x -> c.item(f, "mainhand", x));
+        n.held().offhand().ifPresent(x -> c.item(f, "offhand", x));
+        n.routine().ifPresent(r -> routine(f, id, r));
         reacts(f, id, n);
         n.interaction().ifPresent(i -> {
             c.key(f, ns, "interaction.prompt", i.prompt());
@@ -184,6 +187,17 @@ public final class StoryValidator {
                 f.error(at + "item", "missing_field", "a present needs the thing that is given");
             c.actions(f, at + "do", r.does());
             c.actions(f, at + "last", r.last());
+        }
+    }
+
+    private void routine(IssueSink.FileScope f, ResourceLocation id, dev.mce.data.model.Routine r) {
+        for (int i = 0; i < r.steps().size(); i++) {
+            var s = r.steps().get(i);
+            String at = "routine.steps[" + i + "].";
+            s.item().ifPresent(x -> c.item(f, at + "item", x));
+            s.anim().ifPresent(a -> AnimChecks.npc(c, f, at + "anim", id, a));
+            s.say().ifPresent(t -> c.key(f, id.getNamespace(), at + "say", t));
+            c.actions(f, at + "do", s.does());
         }
     }
 

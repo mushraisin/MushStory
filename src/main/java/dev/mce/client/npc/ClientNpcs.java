@@ -13,6 +13,7 @@ import dev.mce.client.text.StoryLocale;
 import dev.mce.client.ui.Projection;
 import dev.mce.client.ui.Ui;
 import dev.mce.data.model.FaceDef;
+import dev.mce.data.model.Figure;
 import dev.mce.data.model.Handing;
 import dev.mce.data.model.IdOrTag;
 import dev.mce.data.model.Manner;
@@ -195,7 +196,8 @@ public final class ClientNpcs {
     public NpcLookEvent.Look look(String id) {
         NpcPayloads.Entry e = table.get(id);
         if (e == null || e.geo().isPresent()) return null;
-        return new NpcLookEvent.Look(text(e.nameKey()), faces.texture(e.skin().orElse("default")), e.slim(), e.face());
+        var skin = faces.texture(e.skin().orElse("default"));
+        return new NpcLookEvent.Look(text(e.nameKey()), skin, e.slim(), e.face(), e.figure(), e.grown(), e.held());
     }
 
     /** Answers how a character looks and what they are called. */
@@ -259,6 +261,16 @@ public final class ClientNpcs {
         var like = like(npc);
         if (like != null) return like.model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM;
         return entry(npc).map(NpcPayloads.Entry::slim).orElse(false);
+    }
+
+    /** The form of their body; whoever stands for a player has the usual one. */
+    Figure figure(NpcEntity npc) {
+        return like(npc) != null ? Figure.USUAL : entry(npc).map(NpcPayloads.Entry::figure).orElse(Figure.USUAL);
+    }
+
+    /** How much larger than a player they are drawn. */
+    float grown(NpcEntity npc) {
+        return like(npc) != null ? 1 : entry(npc).map(NpcPayloads.Entry::grown).orElse(1f);
     }
 
     /** The own skin of the player this one stands for while they play somebody else (D91), or null. */

@@ -244,7 +244,10 @@ public final class SelfTest {
                             case "front" -> net.minecraft.client.CameraType.THIRD_PERSON_FRONT;
                             default -> net.minecraft.client.CameraType.FIRST_PERSON;
                         });
-            case "title" -> mc.setScreen(new TitleScreen());
+            case "title" -> mc.setScreen(
+                    arg.equals("sounds")
+                            ? new net.minecraft.client.gui.screens.options.SoundOptionsScreen(null, mc.options)
+                            : new TitleScreen());
             case "leave" -> { // to the main menu; the script goes on there and in the next world
                 left = true;
                 mc.level.disconnect();
@@ -276,6 +279,7 @@ public final class SelfTest {
             case "world" -> mc.createWorldOpenFlows().openWorld("mce_selftest", () -> {}); // after "leave"
             case "sounds" -> { // "sounds begin", then "sounds" tells what is heard
                 if (arg.startsWith("music ")) ears.music(mc, Double.parseDouble(arg.substring(6)));
+                else if (arg.startsWith("of ")) report.println("  heard: " + ears.of(arg.substring(3)));
                 else if (arg.equals("begin")) mc.getSoundManager().addListener(ears);
                 else report.println("  heard: " + ears.now(mc));
             }

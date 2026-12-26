@@ -1,5 +1,6 @@
 package dev.mce.client.anim;
 
+import dev.mce.data.model.Figure;
 import dev.mce.runtime.anim.BodyPose;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
@@ -47,6 +48,16 @@ public class Mannequin extends AbstractClientPlayer {
     /** What its face can do, or null for a face like that of the player. */
     protected FaceLook look() {
         return null;
+    }
+
+    /** The form of its body, or null for one like that of the player. */
+    protected Figure figure() {
+        return null;
+    }
+
+    /** How much taller than a player it is, if it has a form of its own. */
+    protected float grown() {
+        return 1;
     }
 
     protected ItemStack wears(EquipmentSlot slot) {

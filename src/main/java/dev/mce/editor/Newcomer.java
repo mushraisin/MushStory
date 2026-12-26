@@ -1,18 +1,14 @@
 package dev.mce.editor;
 
 import com.google.gson.JsonObject;
+import dev.mce.data.model.Figure;
+import dev.mce.data.model.Gender;
 import java.util.List;
-import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 
 /** A character made right where one is needed: a name is enough, all the rest can be changed later (D150). */
 final class Newcomer {
-    /** So that several of them do not look the same. */
-    private static final String[] SKINS = {
-        "slim/noor", "wide/kai", "slim/zuri", "wide/efe", "slim/sunny", "wide/makena", "slim/ari", "wide/steve", "slim/alex"
-    };
-
     private Newcomer() {}
 
     /** While a name is typed, the last line of the list offers to make whoever is not there yet. */
@@ -25,14 +21,25 @@ final class Newcomer {
         return value.startsWith(FormEdit.NEW) ? make(session, ns, value.substring(FormEdit.NEW.length())) : value;
     }
 
-    /** Not that of the author, who stands beside them; the slim ones for names like Olya. It is easy to change. */
-    private static String skin(String name, int n) {
+    /** A skin of the mod for a man or a woman; not that of the author, who stands beside them. */
+    static void dress(JsonObject model, Gender g, String name, EditorSession session) {
         var me = Minecraft.getInstance().player;
         String mine = me == null ? "" : me.getSkin().texture().getPath();
-        List<String> left = Stream.of(SKINS)
-                .filter(s -> !mine.contains(s.substring(5)) && s.startsWith("slim") == name.strip().matches(".*[аяa]"))
-                .toList();
-        return left.get(n % left.size());
+        List<String> left = (g == Gender.FEMALE ? OurSkins.WOMEN : OurSkins.MEN)
+                .stream().filter(s -> !s.endsWith(mine)).toList();
+        String skin = left.get(Math.floorMod(name.hashCode() + session.known.of("npc").size(), left.size()));
+        model.addProperty("skin", skin);
+        if (SkinsScreen.slim(skin)) model.addProperty("slim", true);
+        else model.remove("slim");
+    }
+
+    /** What somebody new looks like at first: a woman for names like Olya. It is asked and easy to change. */
+    static void begin(DocTree npc, String name, EditorSession session) {
+        Gender g = name.strip().matches(".*[аяa]") ? Gender.FEMALE : Gender.MALE;
+        npc.doc.addProperty("gender", g.id);
+        JsonObject model = npc.doc.getAsJsonObject("model");
+        dress(model, g, name, session);
+        if (g == Gender.FEMALE) model.addProperty("bust", Figure.SMALL.id);
     }
 
     static String make(EditorSession session, String ns, String name) {
@@ -41,12 +48,10 @@ final class Newcomer {
         String id = base;
         for (int n = 2; session.known.has("npc", id); n++) id = base + "_" + n;
         DocTree npc = Templates.fresh("npc", id);
-        String skin = skin(name, session.known.of("npc").size());
-        JsonObject model = npc.doc.getAsJsonObject("model");
-        model.addProperty("skin", "minecraft:textures/entity/player/" + skin + ".png");
-        model.addProperty("slim", skin.startsWith("slim"));
+        begin(npc, name, session);
         npc.call(name);
         session.add(npc, name);
+        PersonScreen.ask(session, npc, false, () -> session.again(npc));
         return id;
     }
 }

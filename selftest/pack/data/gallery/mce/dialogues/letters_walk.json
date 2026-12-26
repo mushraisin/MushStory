@@ -1,0 +1,19 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "settings": {
+  "presentation": "hud"
+ },
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "text": "mce.story.gallery.say.happy",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

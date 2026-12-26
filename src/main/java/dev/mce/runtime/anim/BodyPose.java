@@ -38,6 +38,7 @@ public final class BodyPose {
     private boolean moved, faceMoved;
     private float upright, going;
     private Quaternionf chestTurn, bodyTurn, rootTurn;
+    private Build build = Build.USUAL;
     private final Quaternionf[] reach = new Quaternionf[2]; // arms held by a touch: left, right
     private final float[] reached = new float[2];
 
@@ -52,6 +53,16 @@ public final class BodyPose {
             facePos[i] = new Vector3f();
             faceSize[i] = new Vector3f(1);
         }
+    }
+
+    /** The proportions of the body this pose is for; what goes into {@link #place} has to stand as they want. */
+    public BodyPose build(Build build) {
+        this.build = build;
+        return this;
+    }
+
+    Build build() {
+        return build;
     }
 
     public boolean empty() {
@@ -198,6 +209,7 @@ public final class BodyPose {
     BodyPose copy() {
         BodyPose p = new BodyPose();
         p.set(this);
+        p.build = build;
         return p;
     }
 
@@ -295,23 +307,28 @@ public final class BodyPose {
     }
 
     public void position(Bone part, Vector3f at) {
-        int i = part.ordinal();
         if (upright > 0) uncrouch(part, at);
-        if (part != Bone.BODY) at.add(pos[i]);
+        if (part != Bone.BODY) at.add(pos(part, build.body()));
         if (onChest(part)) {
-            Vector3f spine = new Vector3f(0, CHEST, 0);
+            Vector3f spine = new Vector3f(0, build.chest(), 0);
             at.sub(spine);
             chest().transform(at);
             at.add(spine);
         }
         if (part == Bone.BODY || onChest(part)) {
-            at.sub(0, WAIST, 0);
-            body().transform(at);
-            at.add(0, WAIST, 0).add(pos[Bone.BODY.ordinal()]);
+            float waist = build.waist();
+            body().transform(at.sub(0, waist, 0));
+            at.add(0, waist, 0).add(pos(Bone.BODY, build.legs()));
         }
         at.sub(0, FEET, 0);
         root().transform(at);
-        at.add(0, FEET, 0).add(pos[Bone.ROOT.ordinal()]);
+        at.add(0, FEET, 0).add(pos(Bone.ROOT, build.legs()));
+    }
+
+    /** Somebody with short legs goes down less when they sit. */
+    private Vector3f pos(Bone b, float tall) {
+        Vector3f p = pos[b.ordinal()];
+        return tall == 1 ? p : new Vector3f(p.x, p.y * tall, p.z);
     }
 
     /** As {@code HumanoidModel} and the renderer of a player lower somebody who crouches, the other way round. */

@@ -41,15 +41,13 @@ public class DialogueScreen extends Screen {
     protected int ticks;
     /** Ticks since the box opened; it does not move again for the next lines. */
     private int age;
-
     private int autoTicks;
     protected int timeoutLeft;
     protected String fullText = "";
-    private Typing typing = new Typing("", 1, java.util.List.of());
+    private Typing typing = new Typing("", 1, List.of());
     private int acted;
-    private ResourceLocation portrait;
-    /** Skin used for the face when the line has no portrait image. */
-    private ResourceLocation face;
+    /** The face is made of a skin when the line has no portrait image. */
+    private ResourceLocation portrait, face;
 
     protected DialogueScreen(ClientDialogue client) {
         super(Component.translatable("mce.dialogue.title"));
@@ -66,6 +64,7 @@ public class DialogueScreen extends Screen {
         autoTicks = 0;
         fullText = client.locale().text(p.textKey());
         typing = client.typing(p, fullText);
+        client.letters.begin(p, fullText);
         acted = 0;
         portrait = p.portrait()
                 .map(ResourceLocation::tryParse)
@@ -108,6 +107,7 @@ public class DialogueScreen extends Screen {
             return;
         }
         if (line == null || sent) return;
+        if (!complete && typed()) client.letters.tick(typing.letters(ticks));
         int now = complete ? line.marks().size() : typing.passed(ticks);
         if (now > acted) client.acted(line.token(), acted = now);
         if (client.config().holdToSkip() && lineSeen && hasControlDown()) {
@@ -116,6 +116,11 @@ public class DialogueScreen extends Screen {
         } else if (complete && line.autoTicks() >= 0 && !client.speaking() && ++autoTicks >= line.autoTicks()) {
             advance();
         }
+    }
+
+    /** Whether the letters are seen coming; a message arrives as a whole. */
+    protected boolean typed() {
+        return true;
     }
 
     private void advance() {

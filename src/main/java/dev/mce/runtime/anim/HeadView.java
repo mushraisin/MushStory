@@ -18,11 +18,12 @@ public record HeadView(double forward, double up, double right, float pitch, flo
     private static final Vector3f EYE = new Vector3f(0, (float) (-(1.62 - NECK) / PIXEL), -2.5f);
 
     public static HeadView of(BodyPose pose, float lookPitch, float lookYaw) {
-        Vector3f at = new Vector3f();
+        Build build = pose.build();
+        Vector3f at = build.rest(Bone.HEAD, new Vector3f());
         Vector3f turn = new Vector3f((float) Math.toRadians(lookPitch), (float) Math.toRadians(lookYaw), 0);
         pose.place(Bone.HEAD, at, turn);
         Quaternionf q = new Quaternionf().rotationZYX(turn.z, turn.y, turn.x);
-        Vector3f eye = q.transform(new Vector3f(EYE)).add(at);
+        Vector3f eye = q.transform(new Vector3f(EYE).mul(build.head())).add(at);
         Vector3f front = q.transform(new Vector3f(0, 0, -1));
         Vector3f top = q.transform(new Vector3f(0, -1, 0));
         // model axes to body axes: forward = -z, up = -y, right = -x

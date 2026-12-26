@@ -1,0 +1,64 @@
+# Lines without a voice are heard as their letters come (D216)
+cmd gamemode creative
+wait 20
+sounds begin
+cmd mce dialogue start gallery:letters_soft
+wait 45
+note soft
+sounds of letter
+shot soft
+cmd mce dialogue stop
+wait 6
+cmd mce dialogue start gallery:letters_walk
+wait 45
+note walk
+sounds of letter
+shot walk
+cmd mce dialogue stop
+wait 6
+cmd mce dialogue start gallery:letters_none
+wait 45
+note none
+sounds of letter
+shot none
+cmd mce dialogue stop
+wait 6
+cmd mce dialogue start gallery:letters_voice
+wait 45
+note voice
+sounds of letter
+shot voice
+cmd mce dialogue stop
+wait 6
+note a line that is shown at once is silent after it
+cmd mce dialogue start gallery:letters_soft
+wait 6
+key enter
+sounds of letter
+wait 30
+sounds of letter
+cmd mce dialogue stop
+wait 6
+press key.mce.editor
+wait 5
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.dialogue
+wait 4
+key ctrl+f
+type letters_walk
+wait 4
+click 60 45
+click 60 45
+wait 15
+shot editor
+button mce.editor.letters.soft
+wait 25
+note silent when it is turned off
+sounds of letter
+shot editor_none
+button mce.editor.letters.none
+wait 25
+note the author hears it when it is turned on
+sounds of letter
+shot editor_soft

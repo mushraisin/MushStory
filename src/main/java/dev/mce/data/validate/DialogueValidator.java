@@ -181,6 +181,8 @@ final class DialogueValidator {
             if (a.act() == Cue.Act.GO && !aim)
                 f.warn(ap, "nothing", "it is not said to whom or where");
             if (a.act() == Cue.Act.GIVE && a.item().isEmpty()) f.warn(ap, "nothing", "it is not said what is given");
+            if (a.act() == Cue.Act.TAKE && a.item().isEmpty() && a.to().orElse(Cue.PLAYER).equals(Cue.PLAYER))
+                f.warn(ap, "nothing", "it is not said what is taken");
             if (a.act() == Cue.Act.MOVE && a.anim().isEmpty())
                 f.warn(ap, "nothing", "it is not said which movement");
             c.actions(f, ap + ".do", a.does());

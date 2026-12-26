@@ -35,11 +35,11 @@ import net.minecraft.world.phys.Vec3;
 final class DeedWorld {
     private DeedWorld() {}
 
-    private static StoryWorld world() {
+    static StoryWorld world() {
         return MceServices.get().progress().world();
     }
 
-    private static void sound(ServerLevel level, BlockPos at, SoundEvent s, float volume) {
+    static void sound(ServerLevel level, BlockPos at, SoundEvent s, float volume) {
         level.playSound(null, at, s, SoundSource.BLOCKS, volume, 0.95f + level.random.nextFloat() * 0.1f);
     }
 
@@ -134,7 +134,7 @@ final class DeedWorld {
 
     // --- things ---
 
-    private static ItemStack of(Entity e) {
+    static ItemStack of(Entity e) {
         return switch (e) {
             case ItemEntity i -> i.getItem();
             case ItemFrame f -> f.getItem();

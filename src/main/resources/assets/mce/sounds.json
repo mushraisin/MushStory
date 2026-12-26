@@ -94,6 +94,15 @@
       "mce:focus_out"
     ]
   },
+  "letter_soft": {
+    "sounds": [
+      "mce:letter_soft_1",
+      "mce:letter_soft_2",
+      "mce:letter_soft_3",
+      "mce:letter_soft_4",
+      "mce:letter_soft_5"
+    ]
+  },
   "meteor_fall": {
     "sounds": [
       "mce:meteor_fall"

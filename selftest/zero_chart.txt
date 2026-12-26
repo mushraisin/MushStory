@@ -11,6 +11,8 @@ wait 8
 type Степан
 key enter
 wait 40
+button mce.person.make
+wait 12
 button mce.editor.save
 wait 20
 key escape

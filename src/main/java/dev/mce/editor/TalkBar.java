@@ -28,7 +28,8 @@ final class TalkBar {
         for (String part : new String[] {"line", "act", "wait", "until", "choice", "scene"}) {
             JsonObject n = new JsonObject();
             n.addProperty("type", part);
-            all.add(new Row.Does("mce.editor.talk." + part, NodeWords.icon(n), () -> hand.add(part)));
+            Runnable does = part.equals("act") ? on.where::all : () -> hand.add(part);
+            all.add(new Row.Does("mce.editor.talk." + part, NodeWords.icon(n), does));
         }
         all.add(0, new Row.Does("mce.editor.talk.step", Icon.WALK, hand::step));
         all.add(new Row.Does("mce.editor.talk.more_parts", Icon.PLUS, () -> hand.offer(hand.picked)));
@@ -67,14 +68,16 @@ final class TalkBar {
         for (Piece p : CuePieces.ALL.subList(0, 6)) {
             JsonObject cue = new JsonObject();
             cue.addProperty("act", p.name());
-            all.add(new Row.Does("mce.editor.deed." + p.name(), TalkWords.icon(cue), () -> hand.deed(p)));
+            all.add(new Row.Does("mce.editor.deed." + p.name(), TalkWords.icon(cue), () -> on.where.deed(p.name())));
         }
+        all.add(new Row.Does("mce.editor.deed.thing", Icon.GIVE, () -> on.where.deed("give")));
         all.add(new Row.Does("mce.editor.deed.more", Icon.PLUS, () -> {
             box.near(right - 120, height - 46);
-            box.open(CuePieces.ALL.stream().map(EditorText::option).toList(), o -> hand.deed(CuePieces.ALL.stream()
+            box.open(CuePieces.ALL.stream().map(EditorText::option).toList(), o -> on.where.deed(CuePieces.ALL.stream()
                     .filter(p -> EditorText.option(p).equals(o))
                     .findFirst()
-                    .orElseThrow()));
+                    .orElseThrow()
+                    .name()));
         }));
         deeds.addAll(Row.of(font, all, 100, right, height - 42, 16));
     }

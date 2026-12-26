@@ -1,0 +1,69 @@
+# Running and jumping all the way (D219): no arms like wings, no crouch at every landing, one leg after the other
+size 1280 720
+cmd gamemode survival
+quiet
+cmd time set 6000
+cmd weather clear
+cmd effect give @s minecraft:resistance infinite 9 true
+cmd effect give @s minecraft:saturation infinite 9 true
+cmd effect give @s minecraft:night_vision infinite 0 true
+cmd forceload add 180 100 280 140
+cmd tp @s 200 121 120 -90 5
+settle
+cmd fill 195 99 115 275 99 125 minecraft:grass_block
+cmd fill 195 100 115 275 106 125 minecraft:air
+cmd tp @s 200 100 120 -90 5
+settle
+view front
+hold w 90
+hold left.control 90
+hold space 90
+wait 20
+shot b10
+wait 1
+shot b11
+wait 1
+shot b12
+wait 1
+shot b13
+wait 1
+shot b14
+wait 1
+shot b15
+wait 1
+shot b16
+wait 1
+shot b17
+wait 1
+shot b18
+wait 1
+shot b19
+wait 1
+shot b20
+wait 1
+shot b21
+wait 1
+shot b22
+wait 1
+shot b23
+wait 1
+shot b24
+wait 1
+shot b25
+wait 1
+shot b26
+wait 1
+shot b27
+wait 1
+shot b28
+wait 1
+shot b29
+wait 1
+shot b30
+wait 1
+shot b31
+wait 1
+shot b32
+wait 1
+shot b33
+wait 1

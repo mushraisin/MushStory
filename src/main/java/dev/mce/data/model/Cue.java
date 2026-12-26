@@ -62,6 +62,8 @@ public record Cue(
         USE("use"),
         /** Gives a thing into the hands of somebody. */
         GIVE("give"),
+        /** Takes a thing out of the hands of somebody, or out of the pockets of the player. */
+        TAKE("take"),
         /** Is there from now on; before, they were not or were somewhere else. */
         COME("come"),
         /** Goes there and is no more to be seen. */

@@ -43,7 +43,10 @@ public final class GeoDoll extends NpcEntity {
                 Optional.empty(),
                 Optional.empty(),
                 java.util.List.of(),
-                false);
+                false,
+                dev.mce.data.model.Figure.USUAL,
+                1,
+                dev.mce.data.model.Routine.Held.NOTHING);
     }
 
     /** Shows one of its animations again and again, or null for standing. */

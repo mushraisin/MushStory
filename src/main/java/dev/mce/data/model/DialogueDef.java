@@ -29,6 +29,7 @@ public record DialogueDef(
      * @param meanwhile what those who speak do when the player walks about ({@code hud}, D148)
      * @param away what happens when the player goes more than {@code far} blocks from who speaks
      * @param calls what is called after them then, one after another
+     * @param letters what is heard while the letters of a line without a voice come (D216)
      * @param film the camera shows the talk by itself: both, from the shoulder, the face (D63)
      */
     public record Settings(
@@ -41,7 +42,8 @@ public record DialogueDef(
             Enums.Meanwhile meanwhile,
             Enums.Away away,
             double far,
-            List<String> calls) {
+            List<String> calls,
+            LetterSound letters) {
         public static final Settings DEFAULT = new Settings(
                 40,
                 false,
@@ -52,7 +54,8 @@ public record DialogueDef(
                 Enums.Meanwhile.OWN,
                 Enums.Away.WAIT,
                 14,
-                List.of());
+                List.of(),
+                LetterSound.SOFT);
 
         /** The player is free meanwhile. */
         public boolean alive() {
@@ -72,7 +75,8 @@ public record DialogueDef(
                         opt("away", Enums.Away.CODEC, Enums.Away.WAIT).forGetter(Settings::away),
                         opt("far", Primitives.doubleRange(3, 256), 14.0).forGetter(Settings::far),
                         opt("calls", IndexedListCodec.of(Primitives.TEXT_KEY), List.<String>of())
-                                .forGetter(Settings::calls))
+                                .forGetter(Settings::calls),
+                        opt("letters", LetterSound.CODEC, LetterSound.SOFT).forGetter(Settings::letters))
                 .apply(i, Settings::new)));
     }
 

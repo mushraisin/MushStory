@@ -1,0 +1,38 @@
+# The body of a woman in the world: standing, bent, in armour, from all sides (D217)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 0 180 0 0 5
+settle
+cmd fill -8 179 -2 8 179 12 minecraft:smooth_stone
+cmd tp @s 0 180 0 0 8
+settle
+cmd execute positioned -2.4 180 4 run mce npc spawn gallery:mira
+cmd execute positioned -0.8 180 4 run mce npc spawn gallery:daryna
+cmd execute positioned 0.8 180 4 run mce npc spawn gallery:ivy
+cmd execute positioned 2.4 180 4 run mce npc spawn gallery:rosa
+hud off
+cmd effect give @s minecraft:night_vision infinite 0 true
+wait 70
+shot front
+cmd tp @s 4.4 180 4 90 14
+wait 15
+shot side
+cmd tp @s 1.6 180 2.2 0 14
+wait 15
+shot near
+cmd mce anim play @e[type=mce:npc,distance=..9] mce:bow
+wait 12
+shot bent
+cmd tp @s 4.4 180 4 90 14
+wait 6
+shot bent_side
+cmd mce anim play @e[type=mce:npc,distance=..9] mce:sit
+cmd tp @s 0 180 0 0 14
+wait 30
+shot sit
+cmd tp @s 0 180 7 180 14
+wait 10
+shot back

@@ -105,7 +105,7 @@ final class PartPieces {
                     "chapter",
                     with(p("music", "chapter_music", "'minecraft:music_disc.cat'"), ConditionPieces.of("unlock"))),
             Map.entry("ending", List.of(p("text", "'@text'"))),
-            Map.entry("model", List.of(p("skin", "'" + EditorKnown.SKINS + "slim/alex.png'"), p("slim", "true"))),
+            Map.entry("model", List.of(p("skin", "'" + EditorKnown.SKINS + "slim/alex.png'"), p("slim", "true"), p("bust", "'medium'"), p("height", "1.6"))),
             Map.entry(
                     "model:geckolib",
                     List.of(
@@ -145,6 +145,7 @@ final class PartPieces {
                     "settings",
                     List.of(
                             p("typewriterCps", "40"),
+                            p("letters", "talk_letters", "'none'"),
                             p("autoAdvance", "true"),
                             p("skippable", "false"),
                             p("film", "true"),

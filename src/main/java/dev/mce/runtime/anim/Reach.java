@@ -31,8 +31,9 @@ public final class Reach {
 
     /** The shoulder joint of a posed body. */
     public static Vector3f shoulder(BodyPose pose, boolean right) {
-        Vector3f at = new Vector3f(right ? -5 : 5, 2, 0);
-        pose.position(right ? Bone.RIGHT_ARM : Bone.LEFT_ARM, at);
+        Bone arm = right ? Bone.RIGHT_ARM : Bone.LEFT_ARM;
+        Vector3f at = pose.build().rest(arm, new Vector3f(right ? -5 : 5, 2, 0));
+        pose.position(arm, at);
         return at;
     }
 
@@ -41,7 +42,7 @@ public final class Reach {
         Vector3f turn = new Vector3f();
         pose.rotation(right ? Bone.RIGHT_ARM : Bone.LEFT_ARM, turn);
         Vector3f bend = pose.bend(right ? Bone.RIGHT_FOREARM : Bone.LEFT_FOREARM);
-        Vector3f hand = palm(bend == null ? new Vector3f() : bend, right);
+        Vector3f hand = palm(bend == null ? new Vector3f() : bend, right, pose.build());
         return new Quaternionf()
                 .rotationZYX(turn.z, turn.y, turn.x)
                 .transform(hand)
@@ -49,10 +50,10 @@ public final class Reach {
     }
 
     /** The palm from the shoulder of an arm that hangs down, with the elbow bent. */
-    private static Vector3f palm(Vector3f bend, boolean right) {
-        float middle = right ? -1 : 1;
-        Vector3f joint = new Vector3f(middle, ELBOW, 0);
-        Vector3f hand = new Vector3f(middle, PALM, 0).sub(joint);
+    private static Vector3f palm(Vector3f bend, boolean right, Build build) {
+        float middle = (right ? -1 : 1) * build.wide(), arm = build.body();
+        Vector3f joint = new Vector3f(middle, ELBOW * arm, 0);
+        Vector3f hand = new Vector3f(middle, PALM * arm, 0).sub(joint);
         return new Quaternionf()
                 .rotationZYX(bend.z, bend.y, bend.x)
                 .transform(hand)
@@ -82,17 +83,17 @@ public final class Reach {
     }
 
     private static Vector3f onChest(BodyPose pose, float x, float y, float z) {
-        Vector3f at = new Vector3f(x, y, z);
+        Vector3f at = pose.build().rest(Bone.BODY, new Vector3f(x, y, z));
         pose.position(x < 0 ? Bone.RIGHT_ARM : Bone.LEFT_ARM, at); // moves like the shoulders do
         return at;
     }
 
     private static Vector3f onHead(BodyPose pose, Vector3f turn, float x, float y, float z) {
-        Vector3f at = new Vector3f();
+        Vector3f at = pose.build().rest(Bone.HEAD, new Vector3f());
         pose.place(Bone.HEAD, at, turn);
         return new Quaternionf()
                 .rotationZYX(turn.z, turn.y, turn.x)
-                .transform(new Vector3f(x, y, z))
+                .transform(new Vector3f(x, y, z).mul(pose.build().head()))
                 .add(at);
     }
 
@@ -107,13 +108,13 @@ public final class Reach {
         float low = 0, high = BEND; // the further the elbow bends, the nearer the palm
         for (int i = 0; i < 18; i++) {
             float mid = (low + high) / 2;
-            if (palm(new Vector3f(-mid, 0, 0), right).length() > far) low = mid;
+            if (palm(new Vector3f(-mid, 0, 0), right, pose.build()).length() > far) low = mid;
             else high = mid;
         }
         Vector3f bend = new Vector3f(-low, 0, 0);
         // the elbow points down, back and a little out
         Vector3f elbow = new Vector3f(right ? -0.6f : 0.6f, 1, 0.7f);
-        Quaternionf arm = turn(palm(bend, right), new Vector3f(0, 0, 1), way, elbow);
+        Quaternionf arm = turn(palm(bend, right, pose.build()), new Vector3f(0, 0, 1), way, elbow);
         pose.reach(right, arm, bend, Math.min(1, weight));
     }
 

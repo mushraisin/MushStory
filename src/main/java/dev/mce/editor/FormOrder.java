@@ -37,7 +37,11 @@ final class FormOrder {
                             "bond",
                             "reacts",
                             "day",
+                            "routine",
                             "patrol",
+                            "mainhand",
+                            "offhand",
+                            "gender",
                             "model",
                             "looks",
                             "idle",
@@ -46,7 +50,8 @@ final class FormOrder {
                             "nameplate",
                             "nameColor",
                             "lookAt")),
-            Map.entry("model", List.of("kind", "skin", "slim")),
+            Map.entry("model", List.of("kind", "bust", "height", "skin", "slim")),
+            Map.entry("routine", List.of("steps", "begins", "ends", "speed", "anchor")),
             Map.entry("npc_talk", List.of("dialogue", "require", "often", "mark")),
             Map.entry("npc_look", List.of("require", "model", "name")),
             Map.entry(
@@ -61,7 +66,7 @@ final class FormOrder {
                     "settings",
                     List.of(
                             "presentation", "autoAdvance", "hands", "meanwhile", "away", "far", "calls", "typewriterCps",
-                            "skippable", "film")),
+                            "letters", "skippable", "film")),
             Map.entry("node:line", List.of("speaker", "to", "text", "instead", "acts", "mood", "anim")),
             Map.entry("node:until", List.of("when", "npc", "says", "every", "timeout", "timeoutNext")),
             Map.entry(

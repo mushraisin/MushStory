@@ -35,7 +35,7 @@ final class TalkWords {
             case "use" -> Icon.THING;
             case "follow" -> Icon.LEAD;
             case "give" -> Icon.GIVE;
-            case "hold" -> Icon.COLLECT;
+            case "hold", "take" -> Icon.COLLECT;
             case "come" -> Icon.SPAWN;
             case "leave" -> Icon.LEAVE;
             case "free" -> Icon.LOOP;
@@ -67,7 +67,7 @@ final class TalkWords {
             case "pose", "move" -> c.has("anim") ? I18n.get(key, value(c, path, "anim")) : I18n.get(key + ".back");
             case "face" -> c.has("mood") ? I18n.get(key, value(c, path, "mood")) : I18n.get(key + ".back");
             case "hold" -> c.has("item") ? I18n.get(key, value(c, path, "item")) : I18n.get(key + ".back");
-            case "give" -> I18n.get(key, whom.isEmpty() ? person(Cue.PLAYER) : whom, value(c, path, "item"));
+            case "give", "take" -> I18n.get(key, whom.isEmpty() ? person(Cue.PLAYER) : whom, value(c, path, "item"));
             case "use" -> whom.isEmpty() ? value(c, path, "how") : I18n.get(key, value(c, path, "how"), whom);
             case "view" -> I18n.get(key, value(c, path, "view"));
             case "do" -> {

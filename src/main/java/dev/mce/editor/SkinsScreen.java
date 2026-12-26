@@ -73,6 +73,7 @@ final class SkinsScreen extends Screen {
     static String name(String id) {
         String file = id.substring(id.lastIndexOf('/') + 1).replace(".png", "");
         if (!id.contains("/player/")) return DocWords.plain(file);
+        if (id.startsWith(EditorKnown.OURS)) return I18n.get("mce.skins.of." + file);
         return I18n.get("mce.skins." + (id.contains("/slim/") ? "slim" : "wide"), I18n.get("mce.skins.of." + file));
     }
 

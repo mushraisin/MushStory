@@ -3,7 +3,9 @@ package dev.mce.client.mixin;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.mce.client.anim.Fold;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.client.model.geom.ModelPart;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Final;
@@ -27,29 +29,52 @@ abstract class ModelPartMixin implements Fold.Holder {
     @Shadow
     public abstract void translateAndRotate(PoseStack pose);
 
+    /** One for every form it has had; most parts have only their own. */
     @Unique
-    private Fold mce$halves;
+    private Map<Fold.Form, Fold> mce$folds;
 
+    /** The one that is drawn now. */
     @Unique
-    private boolean mce$cut;
+    private Fold mce$now;
 
     @Unique
     private boolean mce$bent;
 
+    @Unique
+    private Fold.Form mce$form = Fold.Form.PLAIN;
+
+    @Unique
+    private Fold mce$halves(boolean upper) {
+        if (mce$now != null) return mce$now;
+        if (mce$folds == null) mce$folds = new HashMap<>();
+        return mce$now = mce$folds.computeIfAbsent(mce$form, f -> Fold.of(cubes, upper, f));
+    }
+
     @Override
     public void mce$fold(Vector3f turn, boolean upper) {
-        mce$bent = turn != null;
-        if (turn == null) return;
-        if (!mce$cut) {
-            mce$cut = true;
-            mce$halves = Fold.of(cubes, upper);
-        }
-        if (mce$halves != null) mce$halves.turn(turn);
+        mce$bent = turn != null && !cubes.isEmpty();
+        if (!mce$bent) return;
+        Fold halves = mce$halves(upper);
+        if (halves == null) mce$bent = false;
+        else halves.turn(turn);
+    }
+
+    @Override
+    public void mce$form(Fold.Form form) {
+        if (form.equals(mce$form)) return;
+        mce$form = form;
+        mce$now = null;
+        mce$bent = false;
+    }
+
+    @Override
+    public Fold.Form mce$form() {
+        return mce$form;
     }
 
     @Override
     public Fold mce$fold() {
-        return mce$bent ? mce$halves : null;
+        return mce$bent ? mce$now : null;
     }
 
     @Inject(
@@ -57,10 +82,13 @@ abstract class ModelPartMixin implements Fold.Holder {
             at = @At("HEAD"),
             cancellable = true)
     private void mce$render(PoseStack pose, VertexConsumer out, int light, int overlay, int color, CallbackInfo ci) {
-        if (!mce$bent || mce$halves == null || !visible) return;
+        if (!mce$bent && mce$form.plain() || !visible || cubes.isEmpty()) return;
+        Fold halves = mce$halves(mce$form.upper());
+        if (halves == null) return;
+        if (!mce$bent) halves.turn(Fold.STRAIGHT);
         pose.pushPose();
         translateAndRotate(pose);
-        mce$halves.render(pose, out, light, overlay, color);
+        halves.render(pose, out, light, overlay, color);
         pose.popPose();
         ci.cancel();
     }

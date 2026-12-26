@@ -163,11 +163,19 @@ final class TalkHand {
         on.menu.open(AddGroups.talk(), p -> add(p, below));
     }
 
-    /** Somebody does this at the word that is worked on, or after a part where nothing can be done. */
     void does(String act, java.util.function.Consumer<JsonObject> how) {
+        does(act, false, how);
+    }
+
+    /**
+     * Somebody does this at the word that is worked on, or after a part where nothing can be done.
+     *
+     * @param apart as a part of its own in any case
+     */
+    void does(String act, boolean apart, java.util.function.Consumer<JsonObject> how) {
         Piece p = CuePieces.ALL.stream().filter(x -> x.name().equals(act)).findFirst().orElseThrow();
         Laid l = laid();
-        if (l != null && l.acts()) {
+        if (!apart && l != null && l.acts()) {
             deed(p, how);
             return;
         }
@@ -181,10 +189,6 @@ final class TalkHand {
             how.accept(DialogueGraph.list(node, "acts").get(0).getAsJsonObject());
         });
         pick(picked, 0);
-    }
-
-    void deed(Piece p) {
-        deed(p, c -> {});
     }
 
     private void deed(Piece p, java.util.function.Consumer<JsonObject> how) {

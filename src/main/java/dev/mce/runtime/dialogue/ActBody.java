@@ -7,6 +7,7 @@ import dev.mce.data.model.Cue;
 import dev.mce.data.model.Enums.Mood;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.V3;
+import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.PlayPayloads;
 import dev.mce.runtime.npc.Directed;
 import dev.mce.runtime.npc.Leaning;
@@ -24,7 +25,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /** One character in a talk (D147): whom it looks at, how it stands, what it holds. */
 final class ActBody implements Directed {
@@ -133,7 +133,7 @@ final class ActBody implements Directed {
         o.addProperty("once", true);
         o.addProperty("mood", mood.id);
         o.addProperty("upper", low || legs.fixed() || !npc.getNavigation().isDone());
-        PacketDistributor.sendToPlayersTrackingEntity(npc, new PlayPayloads.Told("react", true, o.toString()));
+        MceNetwork.near(npc, new PlayPayloads.Told("react", true, o.toString()));
     }
 
     void face(Mood mood) {
@@ -141,7 +141,7 @@ final class ActBody implements Directed {
         JsonObject o = new JsonObject();
         o.addProperty("entity", npc.getId());
         o.addProperty("mood", mood.id);
-        PacketDistributor.sendToPlayersTrackingEntity(npc, new PlayPayloads.Told("act", faced, o.toString()));
+        MceNetwork.near(npc, new PlayPayloads.Told("act", faced, o.toString()));
     }
 
     /** In the hand as long as the talk goes on. */
@@ -166,6 +166,7 @@ final class ActBody implements Directed {
 
     /** Before it goes anywhere it stands up. */
     ActLegs up() {
+        legs.forget();
         pose(Optional.empty());
         return legs;
     }

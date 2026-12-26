@@ -112,6 +112,7 @@ final class FormValues {
                 || r.key().equals("hour")
                         && (r.path().equals("hour") || r.path().contains("night["))
                 || r.key().equals("hour") && type.equals("skip")
+                || r.path().matches("routine\\.(begins|ends)")
                 || r.key().matches("hour|until") && type.equals("camp");
     }
 

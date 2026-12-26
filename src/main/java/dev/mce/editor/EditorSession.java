@@ -162,6 +162,12 @@ final class EditorSession {
         request("list", "", "");
     }
 
+    /** One that was made so has been changed since. */
+    void again(DocTree made) {
+        unasked++;
+        put(made.kind, made.id, made.doc, made.textPayload(Minecraft.getInstance().getLanguageManager().getSelected()));
+    }
+
     private void put(String kind, String id, JsonObject doc, JsonObject text) {
         JsonObject body = new JsonObject();
         body.addProperty("kind", kind);

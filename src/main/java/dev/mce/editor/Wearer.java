@@ -42,7 +42,9 @@ final class Wearer {
     /** Before the figure is drawn: a picture may have come, the character may have been changed. */
     void frame() {
         NpcLookEvent.Look look = doll == null ? null : look(session.figure);
-        if (look != null) doll.wear(look.skin(), look.slim(), look.face());
+        if (look == null) return;
+        doll.wear(look.skin(), look.slim(), look.face());
+        doll.form(look.figure(), look.grown());
     }
 
     void choose(SuggestBox box) {

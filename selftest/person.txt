@@ -1,0 +1,51 @@
+# A character is made: man or woman, which body, which skin (D217)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+settle
+press key.mce.editor
+wait 12
+button mce.editor.home.new.npc
+wait 6
+key ctrl+a
+type Оля
+key enter
+wait 20
+shot a_new
+sounds begin
+button mce.person.male
+wait 25
+sounds of letter
+shot b_male
+button mce.person.female
+wait 25
+note a woman is higher
+sounds of letter
+click 150 150
+wait 10
+shot c_medium
+click 250 150
+wait 10
+shot d_large
+note taller with the wheel, smaller by a click
+click 330 47
+wait 6
+shot d_small
+scroll 330 47 6
+wait 6
+shot d_tall
+button mce.person.skins
+wait 15
+shot e_skins
+button gui.back
+wait 10
+button mce.person.make
+wait 25
+shot f_doc
+button mce.editor.save
+wait 20
+button mce.person.open
+wait 10
+shot g_again

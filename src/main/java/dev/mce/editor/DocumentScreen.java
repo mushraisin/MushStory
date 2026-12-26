@@ -49,11 +49,11 @@ final class DocumentScreen extends Screen {
         form.spots.saves = this::save;
         form.values.forget(); // back from a document that may have got a name
         form.shows.file = () -> look.ask(told -> message = told);
-        skin = button("mce.editor.skin.own", width - 8 - NpcLook.WIDTH, height - 71, NpcLook.WIDTH, 16, () -> {
+        skin = button("mce.person.open", width - 8 - NpcLook.WIDTH, height - 71, NpcLook.WIDTH, 16, () -> {
             form.enter();
-            form.shows.file.run();
+            PersonScreen.ask(session, tree, false, () -> {});
         });
-        skin.icon(Icon.FIELD);
+        skin.icon(Icon.NPC);
         face = button("mce.editor.face.open", width - 8 - NpcLook.WIDTH, height - 53, NpcLook.WIDTH, 16, () -> {
             form.enter();
             minecraft.setScreen(new FaceScreen(this, session, tree, locale));

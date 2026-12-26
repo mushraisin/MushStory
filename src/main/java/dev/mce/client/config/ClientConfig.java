@@ -19,6 +19,7 @@ public final class ClientConfig {
     private final ModConfigSpec.BooleanValue faces;
     private final ModConfigSpec.BooleanValue mouths;
     private final ModConfigSpec.DoubleValue storyMusic;
+    private final ModConfigSpec.DoubleValue letterSounds;
     private final ModConfigSpec.BooleanValue ownEyes;
     private final ModConfigSpec.BooleanValue ownMouth;
     private final ModConfigSpec.BooleanValue sceneEffects;
@@ -60,6 +61,9 @@ public final class ClientConfig {
         storyMusic = b.comment("How loud the music of stories is, 0 to 1. It does not hang on the music of the game.")
                 .translation("mce.config.storyMusic")
                 .defineInRange("storyMusic", 1.0, 0, 1);
+        letterSounds = b.comment("How loud the letters of lines without a voice are, 0 to 1.")
+                .translation("mce.config.letterSounds")
+                .defineInRange("letterSounds", 1.0, 0, 1);
         ownEyes = b.comment("Eyes and brows move in the face of your own player. Everybody sees it so.")
                 .translation("mce.config.ownEyes")
                 .define("ownEyes", true);
@@ -148,6 +152,15 @@ public final class ClientConfig {
     public void storyMusic(double to) {
         storyMusic.set(to);
         storyMusic.save();
+    }
+
+    public double letterSounds() {
+        return letterSounds.get();
+    }
+
+    public void letterSounds(double to) {
+        letterSounds.set(to);
+        letterSounds.save();
     }
 
     /** What a face may do with these settings. */

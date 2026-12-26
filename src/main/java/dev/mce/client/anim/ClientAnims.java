@@ -272,7 +272,7 @@ public final class ClientAnims {
      * animation tracks one over another. The same on every client.
      */
     public BodyPose scene(LivingEntity who, SceneTimeline scene, String id, double time, double alive) {
-        BodyPose out = new BodyPose();
+        BodyPose out = new BodyPose().build(Bodies.build(who));
         AnimDef rest = def((who instanceof NpcEntity npc ? manner.apply(npc) : Manner.USUAL).idle().orElse(BREATHE));
         out.add(rest, Play.inside(rest, 0).time(alive), 1);
         steps.scene(out, scene, id, time);
@@ -345,8 +345,8 @@ public final class ClientAnims {
     /** The bones of this body now; empty when it only does what the game makes it do. */
     public BodyPose pose(LivingEntity who, float partial) {
         DoubleFunction<BodyPose> own = bound.get(who);
-        if (own != null) return own.apply(partial);
-        if (who instanceof Mannequin m) return m.pose();
+        if (own != null) return own.apply(partial).build(Bodies.build(who));
+        if (who instanceof Mannequin m) return m.pose().build(Bodies.build(who));
         // the model, the face and what is in the hands ask one after another
         double now = ticks + partial;
         if (who == lastWho && now == lastTime) return lastPose;
@@ -363,7 +363,7 @@ public final class ClientAnims {
 
     /** What a body does when nobody holds it. */
     private BodyPose alone(LivingEntity who, float partial) {
-        BodyPose out = new BodyPose();
+        BodyPose out = new BodyPose().build(Bodies.build(who));
         double now = ticks + partial;
         if (who instanceof NpcEntity npc) {
             // the place in the world shifts the start, so two guards do not breathe as one

@@ -22,6 +22,7 @@ final class CuePieces {
             p("use", "cue_use", "{'act':'use','pos':[2,0,0]}"),
             p("follow", "cue_follow", "{'act':'follow','to':'player'}"),
             p("give", "cue_give", "{'act':'give','to':'player','item':'minecraft:bread'}"),
+            p("take", "cue_take", "{'act':'take','to':'player','item':'minecraft:bread'}"),
             p("hold", "cue_hold", "{'act':'hold','item':'minecraft:lantern'}"),
             p("come", "cue_come", "{'act':'come','pos':[3,0,3]}"),
             p("leave", "cue_leave", "{'act':'leave','pos':[8,0,0]}"),
@@ -57,6 +58,7 @@ final class CuePieces {
             Map.entry("go", Set.of("who", "to", "pos", "anchor", "speed", "anim", "meanwhile")),
             Map.entry("use", Set.of("who", "pos", "anchor", "how", "anim", "item", "seconds", "speed", "meanwhile")),
             Map.entry("give", Set.of("who", "to", "item", "speed", "meanwhile")),
+            Map.entry("take", Set.of("who", "to", "item", "meanwhile")),
             Map.entry("come", Set.of("who", "to", "pos", "anchor")),
             Map.entry("leave", Set.of("who", "to", "pos", "anchor", "speed", "anim", "meanwhile")),
             Map.entry("follow", Set.of("who", "to", "speed", "anim")),
@@ -78,6 +80,13 @@ final class CuePieces {
     static boolean fits(JsonObject o, String field) {
         Set<String> all = o.has("act") ? OF.get(act(o)) : null;
         return all == null || field.equals("at") || all.contains(field);
+    }
+
+    /** Whether the field is offered: a place, or somebody, and not both. */
+    static boolean open(JsonObject o, String field) {
+        if (!o.has("act")) return true;
+        boolean aimed = o.has("pos") || o.has("anchor");
+        return fits(o, field) && !(field.equals("to") && aimed) && !(field.equals("pos") && o.has("to"));
     }
 
     /** What it was before may have left fields that say nothing now. */

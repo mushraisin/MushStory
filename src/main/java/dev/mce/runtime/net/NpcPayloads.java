@@ -1,8 +1,12 @@
 package dev.mce.runtime.net;
 
 import dev.mce.data.model.FaceDef;
+import dev.mce.data.model.Figure;
 import dev.mce.data.model.Lamp;
 import dev.mce.data.model.Manner;
+import dev.mce.data.model.Routine;
+import dev.mce.data.model.NpcDef;
+import dev.mce.runtime.story.GeoFiles;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -41,7 +45,10 @@ public final class NpcPayloads {
             Optional<Lamp> light,
             Optional<String> aura,
             List<String> gifts,
-            boolean mark) {
+            boolean mark,
+            Figure figure,
+            float grown,
+            Routine.Held held) {
         private static Optional<ResourceLocation> maybe(FriendlyByteBuf buf) {
             return buf.readBoolean() ? Optional.of(buf.readResourceLocation()) : Optional.empty();
         }
@@ -76,7 +83,10 @@ public final class NpcPayloads {
                     buf.readBoolean() ? Optional.of(Lamp.read(buf)) : Optional.empty(),
                     buf.readBoolean() ? Optional.of(buf.readUtf()) : Optional.empty(),
                     buf.readList(FriendlyByteBuf::readUtf),
-                    buf.readBoolean());
+                    buf.readBoolean(),
+                    buf.readEnum(Figure.class),
+                    buf.readFloat(),
+                    new Routine.Held(maybe(buf), maybe(buf)));
         }
 
         void write(FriendlyByteBuf buf) {
@@ -120,6 +130,10 @@ public final class NpcPayloads {
             aura.ifPresent(buf::writeUtf);
             buf.writeCollection(gifts, FriendlyByteBuf::writeUtf);
             buf.writeBoolean(mark);
+            buf.writeEnum(figure);
+            buf.writeFloat(grown);
+            maybe(buf, held.hand());
+            maybe(buf, held.offhand());
         }
 
         private static void color(FriendlyByteBuf buf, Optional<Integer> rgb) {
@@ -153,7 +167,17 @@ public final class NpcPayloads {
     }
 
     /** GeckoLib asset ids of a {@code geckolib} model NPC. */
-    public record Geo(String model, String texture, String animations, float scale, boolean glass) {}
+    public record Geo(String model, String texture, String animations, float scale, boolean glass) {
+        /** What is not named lies beside the model. */
+        public static Geo of(NpcDef.GeoModel g) {
+            return new Geo(
+                    g.model().toString(),
+                    g.texture().orElse(GeoFiles.beside(g.model(), ".png")).toString(),
+                    g.animations().orElse(GeoFiles.beside(g.model(), GeoFiles.MOVES)).toString(),
+                    (float) g.scale(),
+                    g.glass());
+        }
+    }
 
     public record Table(List<Entry> entries) implements CustomPacketPayload {
         public static final Type<Table> TYPE = typeOf("npc_table");

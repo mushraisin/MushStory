@@ -160,10 +160,22 @@ final class TalkFilm {
         }
         subtitle(said, n, t, ticks, words);
         for (int i = 0; i < acts.size(); i++) {
-            int at = t + (int) Math.round(typing.when(i));
+            int at = after(acts, i, t + (int) Math.round(typing.when(i)));
             marks.add(new Mark(node, item, i, at, Math.max(at, cue(acts.get(i), at))));
         }
         return t + ticks;
+    }
+
+    /** Several ways at one word are one way: the next part begins where the one before it ends. */
+    private int after(List<JsonObject> acts, int i, int at) {
+        JsonObject a = acts.get(i);
+        if (!CuePieces.act(a).matches("go|use|follow|leave")) return at;
+        for (int k = i - 1; k >= 0 && word(acts.get(k)) == word(a); k--) {
+            JsonObject b = acts.get(k);
+            if (!CuePieces.act(b).matches("go|use") || !DialogueGraph.text(a, "who").equals(DialogueGraph.text(b, "who"))) continue;
+            for (Mark m : marks) if (m.node() == node && m.item() == item && m.act() == k) return Math.max(at, m.till());
+        }
+        return at;
     }
 
     private void subtitle(JsonObject said, JsonObject n, int t, int ticks, String words) {
@@ -220,7 +232,7 @@ final class TalkFilm {
         FilmBody b = c.has("who") ? bodies.get(DialogueGraph.text(c, "who")) : speaker;
         if (b == null || !TalkWords.body(c)) return t;
         String act = CuePieces.act(c), anim = DialogueGraph.text(c, "anim");
-        if (b.id.equals(Cue.PLAYER) && !act.matches("pose|move|give")) return t; // they go where they want
+        if (b.id.equals(Cue.PLAYER) && !act.matches("pose|move|give|take")) return t; // they go where they want
         FilmBody other = bodies.get(DialogueGraph.text(c, "to"));
         V3 aim = aim(c);
         double speed = c.has("speed") ? Math.max(0.05, c.get("speed").getAsDouble()) : 0.8;
@@ -236,7 +248,7 @@ final class TalkFilm {
             case "face" -> {
                 String mood = DialogueGraph.text(c, "mood");
                 moods.put(names.getOrDefault(b.id, Cue.PLAYER), mood);
-                b.face(t, face(mood));
+                b.face(t, FilmBody.face(mood));
                 yield t + 6;
             }
             case "hold" -> {
@@ -248,7 +260,7 @@ final class TalkFilm {
                     : other == null || other.gone ? t : b.near(t, other.at(t).pos(), NEAR, speed, gait);
             case "follow" -> other == null || other.gone ? t : b.near(t, other.at(t).pos(), NEAR, speed, gait);
             case "use" -> aim == null ? t : use(b, c, t, aim, speed);
-            case "give" -> give(b, c, t, other == null ? bodies.get(Cue.PLAYER) : other);
+            case "give", "take" -> passes(b, c, t, other == null ? bodies.get(Cue.PLAYER) : other, act);
             case "come" -> {
                 if (aim == null && !b.gone) yield t;
                 V3 pos = aim != null ? aim : behind();
@@ -305,19 +317,6 @@ final class TalkFilm {
         return t + length;
     }
 
-    /** The face that shows a mood while nothing is said. */
-    static String face(String mood) {
-        return "mce:face_" + switch (mood) {
-            case "happy" -> "smile";
-            case "surprised" -> "surprise";
-            case "tired" -> "sleepy";
-            case "asking" -> "doubt";
-            case "lively" -> "grin";
-            case "sad", "angry", "afraid", "sly" -> mood;
-            default -> "calm";
-        };
-    }
-
     private int use(FilmBody b, JsonObject c, int t, V3 aim, double speed) {
         Deed d = world.deed(aim, DialogueGraph.text(c, "how"), b.at(t).pos());
         t = b.go(t, d.stands(), speed, null);
@@ -344,12 +343,14 @@ final class TalkFilm {
         events.add(k);
     }
 
-    private int give(FilmBody b, JsonObject c, int t, FilmBody other) {
+    /** From one to the other; {@code act} is what the one who does it does. */
+    private int passes(FilmBody b, JsonObject c, int t, FilmBody other, String act) {
         String item = DialogueGraph.text(c, "item");
-        if (!item.isEmpty()) holds(b, t, item);
-        int done = move(b, t, "mce:give");
-        holds(b, t + 9, "");
-        if (!item.isEmpty()) holds(other, t + 9, item);
+        boolean gives = act.equals("give");
+        if (gives && !item.isEmpty()) holds(b, t, item);
+        int done = move(b, t, "mce:" + act);
+        holds(gives ? b : other, t + 9, "");
+        if (!item.isEmpty()) holds(gives ? other : b, t + 9, item);
         return done;
     }
 

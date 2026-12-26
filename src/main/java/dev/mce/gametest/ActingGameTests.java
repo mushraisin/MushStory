@@ -223,4 +223,37 @@ public final class ActingGameTests {
         helper.assertTrue(!one.isRemoved(), "goes at once");
         s.done((h, x) -> h.assertTrue(one.isRemoved() && x.runner() == null, "still there: " + one.position()));
     }
+
+    /** Two places at one word are one way; a thing is taken out of the pockets and stays in the hand. */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void goesAWayAndTakes(GameTestHelper helper) {
+        Stage s = new Stage(helper, "gtway", """
+                {"schemaVersion": 1, "entry": "a", "participants": ["@one"], "nodes": [
+                  {"id": "a", "type": "line", "speaker": "@one", "text": "mce.story.gt.hi", "next": "b", "acts": [
+                    {"act": "go", "pos": [3, 0, 0]}, {"act": "go", "pos": [3, 0, 3]}]},
+                  {"id": "b", "type": "act", "next": "c", "acts": [
+                    {"who": "@one", "act": "take", "item": "minecraft:bread"},
+                    {"who": "@one", "act": "take", "item": "minecraft:clock"}]},
+                  {"id": "c", "type": "line", "speaker": "@one", "text": "mce.story.gt.hi", "next": "end"},
+                  {"id": "end", "type": "end"}]}
+                """);
+        NpcEntity one = s.npc("one", 1, 4);
+        s.player.getInventory().add(new net.minecraft.world.item.ItemStack(Items.BREAD, 2));
+        var from = s.player.position();
+        s.start(0);
+        boolean[] first = {false, false};
+        helper.onEachTick(() -> {
+            if (one.position().distanceTo(from.add(3, 0, 0)) < 1.3) first[0] = true;
+            if (!first[0] || first[1] || one.position().distanceTo(from.add(3, 0, 3)) > 1.3) return;
+            first[1] = true;
+            s.next();
+        });
+        s.done((h, x) -> {
+            h.assertTrue(first[0], "not at the first place: " + one.position());
+            h.assertTrue(first[1], "not at the second place: " + one.position());
+            h.assertTrue(x.node().equals("c"), "still takes: " + x.node());
+            h.assertTrue(x.player.getInventory().countItem(Items.BREAD) == 1, "did not take one");
+            h.assertTrue(one.getMainHandItem().is(Items.BREAD), "holds " + one.getMainHandItem());
+        });
+    }
 }

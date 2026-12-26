@@ -5,10 +5,13 @@ import dev.mce.client.SkinEvent;
 import dev.mce.client.anim.FaceLook;
 import dev.mce.client.anim.Mannequin;
 import dev.mce.data.model.FaceDef;
+import dev.mce.data.model.Figure;
+import dev.mce.data.model.NpcDef;
 import net.minecraft.Util;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +21,9 @@ import net.neoforged.neoforge.common.NeoForge;
 final class SkinDoll extends Mannequin {
     private PlayerSkin skin;
     private FaceLook face;
+    private Figure figure = Figure.USUAL;
+    private float grown = 1;
+    private ItemStack hand, offhand; // null while it is being made
 
     SkinDoll(LocalPlayer real) {
         super(real);
@@ -26,8 +32,22 @@ final class SkinDoll extends Mannequin {
     /** Closes its eyes now and then; not while it is posed. */
     boolean alive = true;
 
+    /** What the character always holds, by its document. */
+    void holds(JsonObject npc) {
+        hand = thing(Suggest.text(npc, "mainhand"));
+        offhand = thing(Suggest.text(npc, "offhand"));
+    }
+
+    private static ItemStack thing(String id) {
+        ResourceLocation i = id.isEmpty() ? null : ResourceLocation.tryParse(id);
+        return i == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(i));
+    }
+
     void wear(JsonObject model) {
         wear(texture(model), model.has("slim") && model.get("slim").getAsBoolean(), FaceEdit.read(model));
+        form(
+                Figure.named(Suggest.text(model, "bust")),
+                model.has("height") ? (float) (model.get("height").getAsDouble() / NpcDef.TALL) : 1);
     }
 
     /** @param known null while the picture is on its way */
@@ -47,6 +67,27 @@ final class SkinDoll extends Mannequin {
         return found != null ? found : DefaultPlayerSkin.getDefaultTexture();
     }
 
+    /** @param grown how much larger than a player */
+    void form(Figure figure, float grown) {
+        this.figure = figure;
+        this.grown = grown;
+    }
+
+    @Override
+    protected float grown() {
+        return grown;
+    }
+
+    /** How tall it is, for the picture. */
+    float tall() {
+        return 1.9f * grown;
+    }
+
+    @Override
+    protected Figure figure() {
+        return figure;
+    }
+
     @Override
     protected FaceLook look() {
         return face;
@@ -59,7 +100,8 @@ final class SkinDoll extends Mannequin {
 
     @Override
     protected ItemStack wears(EquipmentSlot slot) {
-        return ItemStack.EMPTY;
+        ItemStack s = slot == EquipmentSlot.MAINHAND ? hand : slot == EquipmentSlot.OFFHAND ? offhand : null;
+        return s == null ? ItemStack.EMPTY : s;
     }
 
     @Override

@@ -3,9 +3,12 @@ package dev.mce.runtime.dialogue;
 import dev.mce.data.model.Cue;
 import dev.mce.data.model.Errand.How;
 import dev.mce.runtime.net.KitPayloads;
+import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.npc.Deed;
 import dev.mce.runtime.npc.Leaning;
 import dev.mce.runtime.npc.NpcEntity;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.Optional;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
@@ -14,12 +17,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Where a character of a talk goes and what it does there (D147). */
 final class ActLegs {
     /** One who cannot come there steps over: a story goes on. */
-    private static final int STUCK = 100;
+    private static final int STUCK = 100, SITS = 60;
+    private int sat;
 
     private static final double NEAR = 2.3, BESIDE = 1.4, LOST = 24;
 
@@ -33,6 +36,8 @@ final class ActLegs {
     private String with;
     private Deed deed;
     private boolean loose, strides, leans;
+    /** The other parts of its way. */
+    private final Deque<Cue> after = new ArrayDeque<>();
 
     ActLegs(NpcEntity npc, Acting talk) {
         this.npc = npc;
@@ -48,6 +53,33 @@ final class ActLegs {
     }
 
     // --- remarks ---
+
+    void begin(Cue c) {
+        switch (c.act()) {
+            case USE -> use(c);
+            case FOLLOW -> follow(c);
+            case LEAVE -> {
+                if (aimed(c)) go(c);
+                else vanish();
+            }
+            default -> go(c);
+        }
+    }
+
+    /** Where it goes after that. */
+    void then(Cue c) {
+        after.add(c);
+    }
+
+    /** It is told something else: the rest of its way is no more. */
+    void forget() {
+        after.clear();
+    }
+
+    /** The next part of its way. */
+    private void next() {
+        if (!after.isEmpty() && !npc.isRemoved()) begin(after.poll());
+    }
 
     void go(Cue c) {
         stand();
@@ -123,7 +155,7 @@ final class ActLegs {
     private void gait(Optional<ResourceLocation> how) {
         if (how.isEmpty() && !strides) return;
         strides = how.isPresent();
-        PacketDistributor.sendToPlayersTrackingEntity(
+        MceNetwork.near(
                 npc,
                 new KitPayloads.Move(
                         npc.getId(),
@@ -142,7 +174,7 @@ final class ActLegs {
 
     /** It moves as the talk says and not by itself. */
     boolean told() {
-        return go != null || with != null || deed != null;
+        return go != null || with != null || deed != null || !after.isEmpty();
     }
 
     boolean loose() {
@@ -156,7 +188,7 @@ final class ActLegs {
 
     /** What it was sent for is not done yet. */
     boolean busy() {
-        return go != null || deed != null && !deed.did();
+        return go != null || deed != null && !deed.did() || !after.isEmpty();
     }
 
     /** At once at the end of what it was sent for. */
@@ -169,9 +201,17 @@ final class ActLegs {
 
     void tick() {
         if (deed != null) {
-            if (deed.tick()) {
+            boolean over = deed.tick();
+            // whoever sits down on the way gets up again when there is more of it
+            if (!over && deed.did() && deed.how().lasts() && !after.isEmpty() && ++sat > SITS) {
+                deed.stop();
+                over = true;
+            }
+            if (over) {
+                sat = 0;
                 deed = null;
                 npc.setHome(npc.position());
+                next();
             }
         } else if (go != null) goes();
         else if (with != null) follows();
@@ -201,6 +241,7 @@ final class ActLegs {
         stand();
         npc.setHome(npc.position());
         if (was.act() == Cue.Act.LEAVE) vanish();
+        else next();
     }
 
     /** Not to be seen any more; without a puff when nobody looks. */
@@ -251,6 +292,7 @@ final class ActLegs {
     }
 
     void leave() {
+        forget();
         boolean moved = told();
         stand();
         if (moved && !npc.isRemoved()) npc.setHome(npc.position());

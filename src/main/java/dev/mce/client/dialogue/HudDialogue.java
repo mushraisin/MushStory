@@ -63,6 +63,7 @@ final class HudDialogue {
         choice = null;
         fullText = client.locale().text(p.textKey());
         typing = client.typing(p, fullText);
+        client.letters.begin(p, fullText);
         acted = 0;
         ticks = 0;
         waited = 0;
@@ -104,6 +105,7 @@ final class HudDialogue {
         }
         if (line == null) return; // a line said in passing goes away with the key
         if (ticks >= typing.end()) complete = true;
+        if (!complete) client.letters.tick(typing.letters(ticks));
         int now = complete ? line.marks().size() : typing.passed(ticks);
         if (now > acted) client.acted(line.token(), acted = now);
         if (complete && !client.speaking() && ++waited >= readTicks()) advance();

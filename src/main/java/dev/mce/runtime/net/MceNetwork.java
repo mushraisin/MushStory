@@ -7,7 +7,9 @@ import dev.mce.runtime.story.CodeLocks;
 import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -20,7 +22,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  */
 public final class MceNetwork {
     /** Bump when any payload layout changes; {@link Handshake} refuses mismatched clients with a clear message. */
-    public static final String PROTOCOL = "32";
+    public static final String PROTOCOL = "33";
     /** Channel version NeoForge negotiates; stays fixed so the handshake can explain mismatches (D15). */
     static final String WIRE = "1";
 
@@ -341,6 +343,13 @@ public final class MceNetwork {
     public static void send(ServerPlayer player, CustomPacketPayload payload) {
         if (player.connection != null && player.connection.hasChannel(payload)) {
             Parts.of(payload, player.registryAccess()).forEach(p -> PacketDistributor.sendToPlayer(player, p));
+        }
+    }
+
+    /** The same for everybody who sees the entity. */
+    public static void near(Entity of, CustomPacketPayload payload) {
+        if (of.level() instanceof ServerLevel level) {
+            level.getChunkSource().chunkMap.getPlayersWatching(of).forEach(p -> send(p, payload));
         }
     }
 

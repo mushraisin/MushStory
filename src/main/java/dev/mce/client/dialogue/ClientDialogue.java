@@ -46,6 +46,7 @@ public final class ClientDialogue {
     private final HeadSigns signs = new HeadSigns(head, this);
     private final Faces faces = new Faces();
     private SoundInstance voice;
+    final LetterSounds letters;
     private final Speakers speakers;
     private final TalkCamera camera;
     /** Who has said something in the talk that goes on. */
@@ -63,6 +64,7 @@ public final class ClientDialogue {
         this.speakers = speakers;
         this.locale = locale;
         this.config = config;
+        this.letters = new LetterSounds(config);
         this.continueKey = continueKey;
         this.hud = new HudDialogue(this, continueKey);
     }

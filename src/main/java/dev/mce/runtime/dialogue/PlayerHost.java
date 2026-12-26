@@ -121,7 +121,8 @@ final class PlayerHost extends PlayerContext implements DialogueHost {
                 line.mood().or(() -> line.portrait().flatMap(Enums.Mood::named)).orElse(Enums.Mood.NEUTRAL).id,
                 line.acts().stream()
                         .map(c -> new dev.mce.runtime.anim.Typing.Mark(c.at(), c.pause()))
-                        .toList());
+                        .toList(),
+                def.settings().letters().of(npc.filter(NpcDef::high).isPresent()));
         String before = shots.talker();
         Optional<Enums.TalkView> view =
                 hero ? Optional.of(Enums.TalkView.ME) : shots.line(line.speaker().map(ResourceLocation::toString));
@@ -180,22 +181,15 @@ final class PlayerHost extends PlayerContext implements DialogueHost {
         Optional<NpcDef> npc = who.map(registry.npcs()::get);
         online().ifPresent(p -> MceNetwork.send(
                 p,
-                new DialoguePayloads.Line(
-                        DialoguePayloads.PASSING,
+                DialoguePayloads.Line.passing(
                         dialogue + "#",
                         who.flatMap(id -> npc.map(n -> displayName(id, n))),
                         npc.map(NpcDef::nameColor).orElse(0xFFFFFF),
                         text,
-                        Optional.empty(),
                         npc.flatMap(NpcService::skin),
-                        Optional.empty(),
-                        -1,
-                        def.settings().typewriterCps(),
-                        false,
-                        true,
                         who.map(ResourceLocation::toString),
-                        Enums.Mood.NEUTRAL.id,
-                        List.of())));
+                        def.settings(),
+                        npc.filter(NpcDef::high).isPresent())));
     }
 
     @Override

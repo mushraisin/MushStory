@@ -265,4 +265,17 @@ final class FilmBody {
         fixed = false;
         pose(t, "", false);
     }
+
+    /** The face that shows a mood while nothing is said. */
+    static String face(String mood) {
+        return "mce:face_" + switch (mood) {
+            case "happy" -> "smile";
+            case "surprised" -> "surprise";
+            case "tired" -> "sleepy";
+            case "asking" -> "doubt";
+            case "lively" -> "grin";
+            case "sad", "angry", "afraid", "sly" -> mood;
+            default -> "calm";
+        };
+    }
 }

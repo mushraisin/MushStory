@@ -301,10 +301,10 @@ public final class NpcService {
                 : n.name();
     }
 
-    /** How tall somebody with a 3D model is; nothing for one with the body of a player. */
+    /** How tall somebody is; nothing for one like a player. */
     public Optional<Float> tall(ResourceLocation id) {
         return Optional.ofNullable(registry.get().npcs().get(id))
-                .filter(n -> n.model() instanceof NpcDef.GeoModel)
+                .filter(n -> n.model() instanceof NpcDef.GeoModel || n.grown() != 1)
                 .map(n -> size(n).height());
     }
 
@@ -322,7 +322,9 @@ public final class NpcService {
 
     /** How much room the body of a character takes (D59); a model only the players have counts as a person. */
     GeoFiles.Size size(NpcDef n) {
-        if (!(n.model() instanceof NpcDef.GeoModel g) || server == null) return GeoFiles.Size.USUAL;
+        GeoFiles.Size usual = GeoFiles.Size.USUAL;
+        if (!(n.model() instanceof NpcDef.GeoModel g) || server == null)
+            return new GeoFiles.Size(usual.width() * n.grown(), usual.height() * n.grown());
         GeoFiles.Size one = sizes.computeIfAbsent(
                 g.model(),
                 id -> StoryAssets.read(server, id)
@@ -349,16 +351,7 @@ public final class NpcService {
                             : Optional.empty(),
                     n.interaction().map(NpcDef.Interaction::range).orElse(3.0).floatValue(),
                     n.model() instanceof NpcDef.GeoModel g
-                            ? Optional.of(new NpcPayloads.Geo(
-                                    g.model().toString(),
-                                    g.texture()
-                                            .orElse(GeoFiles.beside(g.model(), ".png"))
-                                            .toString(),
-                                    g.animations()
-                                            .orElse(GeoFiles.beside(g.model(), GeoFiles.MOVES))
-                                            .toString(),
-                                    (float) g.scale(),
-                                    g.glass()))
+                            ? Optional.of(NpcPayloads.Geo.of(g))
                             : Optional.empty(),
                     n.bubbles(),
                     n.manner(),
@@ -366,7 +359,10 @@ public final class NpcService {
                     n.light(),
                     n.aura().map(ResourceLocation::toString),
                     Gifts.wanted(player, e.getKey(), n),
-                    NpcTurns.next(player, n).filter(NpcDef.Talk::mark).isPresent()));
+                    NpcTurns.next(player, n).filter(NpcDef.Talk::mark).isPresent(),
+                    n.figure(),
+                    n.grown(),
+                    n.held()));
         }
         return new NpcPayloads.Table(entries);
     }

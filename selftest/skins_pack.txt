@@ -1,0 +1,29 @@
+# The pack of ready skins (D222)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 0 121 0 0 15
+settle
+cmd fill -12 119 -12 12 119 12 minecraft:grass_block
+cmd fill -8 120 9 8 123 9 minecraft:oak_planks
+cmd tp @s 0.5 120 0.5 0 15
+cmd clear @s
+wait 20
+cmd effect give @s minecraft:night_vision infinite 0 true
+press key.mce.editor
+wait 12
+button mce.editor.home.new.npc
+wait 8
+type Оля
+key enter
+wait 40
+shot 01_new
+button mce.person.skins
+wait 30
+shot 02_skins
+scroll -12
+wait 20
+shot 03_more

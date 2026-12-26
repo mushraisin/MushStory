@@ -1,5 +1,7 @@
 package dev.mce.runtime.net;
 
+import dev.mce.data.model.DialogueDef;
+import dev.mce.data.model.Enums;
 import dev.mce.runtime.anim.Typing;
 import java.util.ArrayList;
 import java.util.List;
@@ -74,11 +76,30 @@ public final class DialoguePayloads {
             boolean hud,
             Optional<String> speaker,
             String mood,
-            List<Typing.Mark> marks)
+            List<Typing.Mark> marks,
+            String letters)
             implements CustomPacketPayload {
         public static final Type<Line> TYPE = typeOf("dialogue_line");
         public static final StreamCodec<RegistryFriendlyByteBuf, Line> CODEC =
                 CustomPacketPayload.codec(Line::write, Line::read);
+
+        /** Said by the way. */
+        public static Line passing(
+                String nodeKey,
+                Optional<String> name,
+                int color,
+                String text,
+                Optional<String> skin,
+                Optional<String> speaker,
+                DialogueDef.Settings how,
+                boolean high) {
+            Optional<String> no = Optional.empty();
+            String mood = Enums.Mood.NEUTRAL.id, letters = how.letters().of(high);
+            int cps = how.typewriterCps();
+            return new Line(
+                    PASSING, nodeKey, name, color, text, no, skin, no, -1, cps, false, true, speaker, mood, List.of(),
+                    letters);
+        }
 
         private static Line read(RegistryFriendlyByteBuf buf) {
             return new Line(
@@ -96,7 +117,8 @@ public final class DialoguePayloads {
                     buf.readBoolean(),
                     readOpt(buf),
                     buf.readUtf(32),
-                    buf.readList(b -> new Typing.Mark(b.readVarInt(), b.readVarInt())));
+                    buf.readList(b -> new Typing.Mark(b.readVarInt(), b.readVarInt())),
+                    buf.readUtf(16));
         }
 
         private void write(RegistryFriendlyByteBuf buf) {
@@ -118,6 +140,7 @@ public final class DialoguePayloads {
                 b.writeVarInt(m.word());
                 b.writeVarInt(m.pause());
             });
+            buf.writeUtf(letters);
         }
 
         @Override

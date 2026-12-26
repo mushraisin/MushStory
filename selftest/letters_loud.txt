@@ -1,0 +1,7 @@
+# How loud the letters are, among the sounds of the game (D216)
+wait 5
+title sounds
+wait 10
+scroll 320 200 -20
+wait 5
+shot options

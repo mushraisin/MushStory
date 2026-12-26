@@ -43,6 +43,20 @@ final class Ears implements SoundEventListener {
         return out.toString();
     }
 
+    /** How often sounds of such a name were heard since the last question, and how high. */
+    String of(String name) {
+        var all = heard.stream()
+                .filter(s -> s.getLocation().getPath().startsWith(name))
+                .toList();
+        heard.removeAll(all);
+        var high = all.stream().mapToDouble(SoundInstance::getPitch).summaryStatistics();
+        return all.isEmpty()
+                ? "none"
+                : String.format(
+                        "%dx %s, height %.2f-%.2f",
+                        all.size(), all.get(0).getLocation(), high.getMin(), high.getMax());
+    }
+
     void music(Minecraft mc, double loud) {
         mc.options
                 .getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MUSIC)

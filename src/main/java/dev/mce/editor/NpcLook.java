@@ -198,12 +198,13 @@ final class NpcLook {
         }
         beast = null;
         Minecraft mc = Minecraft.getInstance();
-        figure.fit(0.6f, 1.9f);
         if (doll == null || !doll.of(mc.player)) {
             doll = new SkinDoll(mc.player);
             figure.init(doll);
         }
         doll.wear(model());
+        doll.holds(tree.doc);
+        figure.fit(0.6f, Math.max(1.9f, doll.tall()));
         JsonElement idle = tree.doc.get("idle");
         String does = hot != null && Suggest.source(tree, hot).equals("animation")
                 ? hot.value().getAsString()

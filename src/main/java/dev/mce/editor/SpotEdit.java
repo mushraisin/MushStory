@@ -44,8 +44,16 @@ final class SpotEdit {
         spots = new Spots(session, tree);
     }
 
-    /** A new event asks for its block or place at once; {@code then} goes on, also when nothing was clicked. */
+    /** A new character asks who it is, a new event asks for its block or place at once; {@code then} goes on, also when nothing was clicked. */
     static void first(EditorSession session, DocTree tree, Runnable then) {
+        if (tree.kind.equals("npc")) {
+            Newcomer.begin(tree, tree.name(), session);
+            PersonScreen.ask(session, tree, true, () -> {
+                session.add(tree, tree.name()); // talks and quests made from here on know them
+                then.run();
+            });
+            return;
+        }
         if (tree.kind.equals("trigger") && asks(tree.doc.get("require"))) {
             new SpotEdit(session, tree).where(tree.doc.getAsJsonObject("require"), then);
             return;

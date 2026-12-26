@@ -71,10 +71,13 @@ final class Closed {
                         : r.path().contains("deeds[") ? GrowPieces.DOES : "nothing shut open move turn swap";
             case "weak" -> "nothing contact wind";
             case "lamp" -> "dark always";
+            case "gender" -> "male female";
+            case "bust" -> "none small medium large";
             case "side" -> r.path().startsWith("rest.") ? "back right left front table" : "front back left right top bottom";
             case "view" -> "face shoulder both wide me eyes";
             case "presentation" -> "screen hud";
             case "hands" -> "quiet calm lively";
+            case "letters" -> r.path().equals("settings.letters") ? "soft none" : "";
             case "meanwhile" -> r.path().equals("settings.meanwhile") ? "own stay follow" : "";
             case "away" -> r.path().equals("settings.away") ? "wait go_on end" : "";
             case "act" ->

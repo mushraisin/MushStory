@@ -25,10 +25,17 @@ final class Usual {
     private static final ResourceLocation BREATHE = id("breathe"), WALK = id("walk"), BRISK = id("walk_brisk");
     private static final ResourceLocation RUN = id("run"), SNEAK = id("sneak"), CROUCH = id("sneak_stand");
     private static final ResourceLocation AIR = id("air"), LAND = id("land"), CLIMB = id("climb"), WATER = id("tread_water");
+    private static final ResourceLocation RIGHT = id("leap_right"), LEFT = id("leap_left");
+    /** Blocks per tick: from the first of them on a jump becomes a leap, at the second it is one. */
+    private static final double SLOW = 0.1, FAST = 0.25;
+
     private static final class State {
         final Legs legs = new Legs(), creep = new Legs();
         final Eased on = new Eased(), arms = new Eased(), sneak = new Eased(), air = new Eased();
         final Eased climb = new Eased(), water = new Eased(), rise = new Eased(), hit = new Eased();
+        /** How much the jump is a leap, and with which leg ahead: 0 the right one, 1 the left one. */
+        final Eased leap = new Eased(), side = new Eased();
+        boolean left;
         final Living living = new Living();
         double climbed, climbedWas;
         int flies, landed = 100;
@@ -70,14 +77,22 @@ final class Usual {
         boolean flies = up && !climbs && (s.flies > 3 || rises > 0.15);
         if (s.air.now > 0.5f && p.onGround() && s.landed > 20) {
             s.landed = 0;
-            s.hit.now = s.hit.was = (float) Math.clamp((-s.rise.now - 0.25) / 0.6, 0, 1);
+            // whoever runs on does not sink to the knees
+            s.hit.now = s.hit.was = (float) Math.clamp((-s.rise.now - 0.25) / 0.6, 0, 1) * (1 - leaps(p, m));
         } else s.landed++;
         s.flies = up && !climbs ? s.flies + 1 : 0;
+        if (flies && s.air.now < 0.5f) s.left = s.legs.right(); // off the leg that stands
         s.air.to(flies ? 1 : 0, flies ? 0.45f : 0.6f);
         if (up) s.rise.to((float) rises, s.flies < 2 ? 1 : 0.5f);
         s.climbedWas = s.climbed;
         if (climbs) s.climbed += rises / defs.apply(m.climb().orElse(CLIMB)).stride();
         s.legs.tick(p, ways(m), p.isSprinting());
+        float leaps = leaps(p, m);
+        // while in the air it stays what it was, or a jump against a wall would change in the middle
+        if (!flies || leaps > s.leap.now || s.flies < 3) s.leap.to(leaps, 0.5f);
+        else s.leap.to(s.leap.now, 1);
+        s.side.to(s.left ? 1 : 0, 0.4f);
+        if (flies && s.leap.now > 0.3f) s.legs.comes(s.left ? 0.5 : 0);
         AnimDef creep = defs.apply(m.sneak().orElse(SNEAK));
         s.creep.tick(p, new Ways(creep, creep, creep), false);
         boolean stands = m.idle().isEmpty() && m.lively() && s.arms.now > 0.9f && s.legs.pace.now == 0;
@@ -86,6 +101,14 @@ final class Usual {
 
     private Ways ways(Manner m) {
         return ways(m, defs);
+    }
+
+    /** Not for whoever has a way of their own in the air or on the ground. */
+    private static float leaps(Player p, Manner m) {
+        if (m.air().isPresent() || m.walk().isPresent() || m.run().isPresent()) return 0;
+        double x = p.getX() - p.xo, z = p.getZ() - p.zo, face = Math.toRadians(p.yBodyRot);
+        double ahead = z * Math.cos(face) - x * Math.sin(face);
+        return (float) Math.clamp((ahead - SLOW) / (FAST - SLOW), 0, 1);
     }
 
     /** Not where the game turns or folds the whole body itself. */
@@ -139,6 +162,13 @@ final class Usual {
                 AnimDef air = cut.apply(m.air().orElse(AIR), half);
                 double part = Math.clamp(0.5 - s.rise.at(partial) * 1.1, 0, 1);
                 out.add(air, part * air.length(), w * up);
+                float leap = s.leap.at(partial), side = s.side.at(partial);
+                if (leap > 0.01f) {
+                    float all = w * up * leap, second = all * side;
+                    // one after the other: together they weigh as much as one, in the shares of the two legs
+                    out.add(cut.apply(RIGHT, half), part * 20, (all - second) / (1 - second + 1e-4f));
+                    out.add(cut.apply(LEFT, half), part * 20, second);
+                }
             }
             float climb = s.climb.at(partial);
             if (climb > 0.01f) {

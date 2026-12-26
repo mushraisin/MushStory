@@ -14,6 +14,8 @@ final class FormShow {
     private final DocTree tree;
     /** Asks for a skin from the author's computer; null where nobody waits for one. */
     Runnable file;
+    /** In a talk: asks where to, or to whom. */
+    TalkWhere asks;
 
     FormShow(DocTree tree) {
         this.tree = tree;
@@ -35,6 +37,7 @@ final class FormShow {
 
     /** Opens the window of all movements for a field of that kind (D145). */
     boolean ask(DocTree.Row r, List<Suggest.Option> all, FormEdit edits, EditorSession session, Consumer<Suggest.Link> follow) {
+        if (asks != null && asks.field(r)) return true;
         if (Suggest.source(tree, r).equals("skin")) return skin(r, all, edits);
         if (!Suggest.source(tree, r).equals("animation")) return false;
         String who = who(r.path());

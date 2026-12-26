@@ -179,7 +179,7 @@ final class Pieces {
         JsonObject o = r.value().getAsJsonObject();
         return all(context(tree, r.path(), o)).stream()
                 .filter(x -> !o.has(x.name()))
-                .filter(x -> ControlPieces.fits(o, x.name()) && CuePieces.fits(o, x.name()))
+                .filter(x -> ControlPieces.fits(o, x.name()) && CuePieces.open(o, x.name()))
                 .filter(x -> !x.name().equals("values") || o.has("values"))
                 .filter(x -> !x.name().equals("min") && !x.name().equals("max") || isNumber(o))
                 .toList();
@@ -219,7 +219,7 @@ final class Pieces {
         if (tree.kind.equals("project") && path.matches(Form.STORY_REF)) return "start";
         if (path.matches("senses\\.(suspect|spot|lose|caught)")) return "reaction";
         if (path.matches("tracks\\[\\d+]\\.keys\\[\\d+]\\.keys\\[\\d+]")) return "input";
-        if (path.matches("patrol|interaction|lookAt|settings|flies|titles|senses|moves")) return path;
+        if (path.matches("patrol|interaction|lookAt|settings|flies|titles|senses|routine|moves")) return path;
         if (path.equals("bond") && tree.kind.equals("npc")) return "ties";
         if (path.matches("(props\\[\\d+]\\.)?light")) return "light";
         if (path.equals("rest") && tree.kind.equals("animation")) return "anim_rest";

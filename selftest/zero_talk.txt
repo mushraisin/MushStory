@@ -19,10 +19,12 @@ wait 8
 type Степан
 key enter
 wait 40
+button mce.person.make
+wait 12
 click 250 62
 wait 8
 key escape
-click 250 133
+click 250 158
 wait 30
 click 160 80
 wait 4

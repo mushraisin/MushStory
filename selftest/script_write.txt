@@ -42,7 +42,10 @@ key ctrl+left
 key ctrl+left
 button mce.editor.deed.wait
 wait 4
+mouse 200 200
 button mce.editor.deed.look
+wait 3
+click 230 223
 wait 6
 shot 03_look
 button mce.editor.deed.pose
@@ -63,6 +66,8 @@ shot 05_choice
 click 14 122
 wait 2
 button mce.editor.talk.act
+wait 3
+click 236 204
 wait 6
 shot 06_act
 button mce.editor.deed.face

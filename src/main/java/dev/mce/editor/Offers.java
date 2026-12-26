@@ -16,7 +16,7 @@ final class Offers {
     static final String STANDS = "@stands";
 
     private static final Map<String, List<String>> MAIN = Map.of(
-            "doc:npc", List.of(STANDS, "dialogue", "talks", "day", "looks", "idle"),
+            "doc:npc", List.of(STANDS, "dialogue", "talks", "day", "routine", "mainhand", "looks", "idle"),
             "model", List.of("skin"),
             "doc:quest", List.of("giver", "rewards", "next"),
             "doc:trigger", List.of("require"),

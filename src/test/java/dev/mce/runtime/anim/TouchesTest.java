@@ -42,6 +42,26 @@ class TouchesTest {
     }
 
     @Test
+    void longArmsReachToo() {
+        for (float grown : new float[] {0.65f, 1.35f}) {
+            BodyPose pose = new BodyPose().build(Build.of(grown));
+            Vector3f target = Reach.shoulder(pose, true).add(1, 3, -5);
+            Reach.to(pose, true, target, 1);
+            assertTrue(Reach.palm(pose, true).distance(target) < 0.15f, grown + " " + Reach.palm(pose, true));
+        }
+    }
+
+    @Test
+    void aBuildIsAsTallAsItShouldBe() {
+        for (float grown : new float[] {0.6f, 0.8f, 1, 1.2f, 1.4f}) {
+            Build b = Build.of(grown);
+            float top = b.rest(dev.mce.data.model.AnimDef.Bone.HEAD, new Vector3f()).y - 8 * b.head();
+            assertEquals(32 * grown, 24 - top, 1e-3);
+            assertTrue(b.legs() > 0.4f && b.body() > 0.4f && (grown <= 1 || b.legs() > b.head()));
+        }
+    }
+
+    @Test
     void anUntouchedArmStaysAsItWas() {
         BodyPose pose = new BodyPose();
         Vector3f before = Reach.palm(pose, true);

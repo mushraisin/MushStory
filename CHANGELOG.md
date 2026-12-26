@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+## [1.1.2]
+
+New:
+- lines without a voice are heard as their letters come. The button "Text" in the editor of talks turns it off for a talk. How loud:
+  "Sound of Text" among the sounds of the game. Women sound higher
+- a window before a character is made: gender, model (for women three bust sizes or the usual one, or an own model), height and skin. Later it opens
+  from the character by "Gender and model..."
+- 85 ready skins for characters, 44 women and 41 men: farmers, knights, mages, pirates, doctors, city people and others, with their own
+  hair, faces and clothes. Found by name or by picture in "Ready skins"; a new character gets one of them
+- talks: "goes", "look" and "thing" ask where, to whom and what. A place is shown in the world with the mouse, several places are a way;
+- things in talks: into the hand, out of the hand, give to somebody, take from somebody, pick up from a block, put down on a block;
+- "thing in the hand" of a character: always there, for both hands;
+- "endless routine" of a character: steps shown in the world are done over and over, all day or between two hours. Where nobody is, only
+  time goes by: when the land is loaded again, the character is where it would have come to
+
+Changed:
+- running with jumps: leaps from one leg to the other, without crouching after each jump
+
+Fixed:
+- characters that talk with each other could stop a server when somebody without the mod stood near them.
+
 ## [1.1.1]
 
 New:

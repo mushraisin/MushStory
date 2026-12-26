@@ -111,8 +111,11 @@ final class WhoDoll {
             beast.wear(look.body().geo(), look.body().idle());
             in.fit(look.body().wide(), look.body().tall());
         } else in.fit(0.6f, 1.9f);
-        if (body instanceof SkinDoll doll && look.look() != null)
+        if (body instanceof SkinDoll doll && look.look() != null) {
             doll.wear(look.look().skin(), look.look().slim(), look.look().face());
+            doll.form(look.look().figure(), look.look().grown());
+            in.fit(0.6f, Math.max(1.9f, doll.tall()));
+        }
     }
 
     private void make(NpcLookEvent look) {

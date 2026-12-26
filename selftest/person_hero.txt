@@ -1,0 +1,41 @@
+# A player who plays somebody tall: long legs, armour and a lantern in the longer arm (D218)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 0 180 0 0 5
+settle
+cmd fill -8 179 -2 8 179 12 minecraft:smooth_stone
+cmd tp @s 0 180 0 0 8
+settle
+cmd execute positioned -2.4 180 4 run mce npc spawn gallery:mira
+cmd execute positioned -0.8 180 4 run mce npc spawn gallery:daryna
+cmd execute positioned 0.8 180 4 run mce npc spawn gallery:ivy
+cmd execute positioned 2.4 180 4 run mce npc spawn gallery:rosa
+hud off
+cmd effect give @s minecraft:night_vision infinite 0 true
+wait 70
+shot front
+note armour on a player who plays her
+hud on
+cmd mce dialogue start gallery:heroes_ivy
+wait 10
+press key.mce.heroes
+wait 25
+key right
+wait 25
+shot choice
+key enter
+wait 160
+cmd item replace entity @s armor.chest with minecraft:iron_chestplate
+cmd item replace entity @s weapon.mainhand with minecraft:lantern
+hud off
+key f5
+key f5
+cmd tp @s 1.6 180 1 180 5
+wait 20
+shot armour
+cmd item replace entity @s armor.chest with minecraft:air
+wait 6
+shot player

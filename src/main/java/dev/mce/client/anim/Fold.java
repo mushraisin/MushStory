@@ -2,6 +2,7 @@ package dev.mce.client.anim;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import dev.mce.data.model.Figure;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.model.geom.ModelPart;
@@ -21,8 +22,22 @@ public final class Fold {
         /** Bends the part; null straightens it. {@code upper} moves the top half instead of the bottom one. */
         void mce$fold(Vector3f turn, boolean upper);
 
+        /** Gives the part another form, also while it is straight (D217, D218). */
+        void mce$form(Form form);
+
+        Form mce$form();
+
         /** The bend now, or null when the part is straight. */
         Fold mce$fold();
+    }
+
+    /** @param upper as in {@link Holder#mce$fold} */
+    public record Form(Figure figure, float wide, float tall, boolean upper) {
+        public static final Form PLAIN = new Form(Figure.USUAL, 1, 1, false);
+
+        public boolean plain() {
+            return figure == Figure.USUAL && wide == 1 && tall == 1;
+        }
     }
 
     /** How much a sharp corner may stick out, so a fully bent elbow does not turn into a spike. */
@@ -30,10 +45,13 @@ public final class Fold {
 
     private static final float PIXEL = 1 / 16f;
 
-    /** A corner of a side: {@code seam} ones lie on the cut, the others move with their half. */
-    private record Point(float x, float y, float z, float u, float v, boolean seam) {}
+    /** No bend at all. */
+    public static final Vector3f STRAIGHT = new Vector3f();
 
-    private record Side(Point[] points, Vector3f normal, boolean moves) {}
+    /** A corner of a side: {@code seam} ones lie on the cut, the others move with their half. */
+    record Point(float x, float y, float z, float u, float v, boolean seam) {}
+
+    record Side(Point[] points, Vector3f normal, boolean moves) {}
 
     private final List<Side> sides = new ArrayList<>();
     private final boolean upper;
@@ -50,7 +68,7 @@ public final class Fold {
     }
 
     /** Null when the part has nothing that can be cut. */
-    public static Fold of(List<ModelPart.Cube> cubes, boolean upper) {
+    public static Fold of(List<ModelPart.Cube> cubes, boolean upper, Form form) {
         Fold fold = null;
         for (ModelPart.Cube c : cubes) {
             if (fold == null && c.maxY - c.minY > 1) {
@@ -59,8 +77,22 @@ public final class Fold {
             }
         }
         if (fold == null) return null;
-        for (ModelPart.Cube c : cubes) for (ModelPart.Polygon p : c.polygons) fold.cut(p);
+        for (ModelPart.Cube c : cubes) {
+            if (form.figure != Figure.USUAL) Contour.add(fold.sides, c, form.figure, fold.joint.y);
+            else for (ModelPart.Polygon p : c.polygons) fold.cut(p);
+        }
+        if (form.wide != 1 || form.tall != 1) fold.grow(form);
         return fold;
+    }
+
+    /** Longer or shorter from where the part hangs; the picture on it goes along. */
+    private void grow(Form f) {
+        joint.mul(f.wide, f.tall, f.wide);
+        for (Side s : sides)
+            for (int i = 0; i < s.points.length; i++) {
+                Point p = s.points[i];
+                s.points[i] = new Point(p.x * f.wide, p.y * f.tall, p.z * f.wide, p.u, p.v, p.seam);
+            }
     }
 
     private void cut(ModelPart.Polygon p) {

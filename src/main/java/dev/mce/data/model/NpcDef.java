@@ -44,7 +44,10 @@ public record NpcDef(
         List<React> reacts,
         Ties ties,
         List<Talk> talks,
-        List<Outfit> looks) {
+        List<Outfit> looks,
+        Optional<Gender> gender,
+        Routine.Held held,
+        Optional<Routine> routine) {
 
     /**
      * One of several talks of a character (D179); the first one that can begin now is taken.
@@ -68,6 +71,11 @@ public record NpcDef(
      */
     public record Outfit(Expr require, Model model, Optional<String> name) {}
 
+    private static final MapCodec<Routine.Held> HELD = RecordCodecBuilder.mapCodec(i -> i.group(
+                    opt("mainhand", Primitives.ID).forGetter(Routine.Held::hand),
+                    opt("offhand", Primitives.ID).forGetter(Routine.Held::offhand))
+            .apply(i, Routine.Held::new));
+
     /** Some fields read as one: a codec group holds 16 at most. */
     private record Stay(
             boolean persistent,
@@ -80,7 +88,10 @@ public record NpcDef(
             List<React> reacts,
             Ties ties,
             List<Talk> talks,
-            List<Outfit> looks) {
+            List<Outfit> looks,
+            Optional<Gender> gender,
+            Routine.Held held,
+            Optional<Routine> routine) {
         static final MapCodec<Stay> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                         opt("persistent", Codec.BOOL, true).forGetter(Stay::persistent),
                         opt("seenIf", ExprCodec.CODEC).forGetter(Stay::seenIf),
@@ -96,7 +107,10 @@ public record NpcDef(
                         opt("talks", IndexedListCodec.of(Talk.CODEC), List.<Talk>of())
                                 .forGetter(Stay::talks),
                         opt("looks", IndexedListCodec.of(OUTFIT), List.<Outfit>of())
-                                .forGetter(Stay::looks))
+                                .forGetter(Stay::looks),
+                        opt("gender", Gender.CODEC).forGetter(Stay::gender),
+                        HELD.forGetter(Stay::held),
+                        opt("routine", Routine.CODEC).forGetter(Stay::routine))
                 .apply(i, Stay::new));
     }
 
@@ -112,7 +126,7 @@ public record NpcDef(
         String kind();
     }
 
-    public record PlayerModel(Optional<ResourceLocation> skin, boolean slim, FaceDef face) implements Model {
+    public record PlayerModel(Optional<ResourceLocation> skin, boolean slim, FaceDef face, Figure figure, double height) implements Model {
         public String kind() {
             return "player";
         }
@@ -137,7 +151,9 @@ public record NpcDef(
                     RecordCodecBuilder.<PlayerModel>mapCodec(i -> i.group(
                                     opt("skin", Primitives.ID).forGetter(PlayerModel::skin),
                                     opt("slim", Codec.BOOL, false).forGetter(PlayerModel::slim),
-                                    opt("face", FaceDef.CODEC, FaceDef.USUAL).forGetter(PlayerModel::face))
+                                    opt("face", FaceDef.CODEC, FaceDef.USUAL).forGetter(PlayerModel::face),
+                                    opt("bust", Figure.CODEC, Figure.USUAL).forGetter(PlayerModel::figure),
+                                    opt("height", Codec.doubleRange(NpcDef.LOWEST, NpcDef.HIGHEST), NpcDef.TALL).forGetter(PlayerModel::height))
                             .apply(i, PlayerModel::new)))
             .add(
                     "geckolib",
@@ -213,7 +229,7 @@ public record NpcDef(
                     opt("patrol", Patrol.CODEC).forGetter(NpcDef::patrol),
                     opt("invulnerable", Codec.BOOL, true).forGetter(NpcDef::invulnerable),
                     Stay.CODEC.forGetter(n -> new Stay(
-                            n.persistent(), n.seenIf(), n.flies(), n.light(), n.aura(), n.sign(), n.day(), n.reacts(), n.ties(), n.talks(), n.looks())),
+                            n.persistent(), n.seenIf(), n.flies(), n.light(), n.aura(), n.sign(), n.day(), n.reacts(), n.ties(), n.talks(), n.looks(), n.gender(), n.held(), n.routine())),
                     opt("unknownName", Primitives.TEXT_KEY).forGetter(NpcDef::unknownName),
                     opt("bubbles", Codec.BOOL, true).forGetter(NpcDef::bubbles),
                     Manner.NPC.forGetter(NpcDef::manner),
@@ -261,13 +277,39 @@ public record NpcDef(
                             stay.reacts(),
                             stay.ties(),
                             stay.talks(),
-                            stay.looks()))));
+                            stay.looks(),
+                            stay.gender(),
+                            stay.held(),
+                            stay.routine()))));
 
     /** The same one, looking like this. */
     public NpcDef in(Outfit o) {
         return new NpcDef(
                 o.name().orElse(name), nameColor, o.model(), portraits, nameplate, lookAt, dialogue, interaction, barks,
                 patrol, invulnerable, persistent, o.name().isPresent() ? Optional.empty() : unknownName, bubbles, manner,
-                senses, seenIf, flies, light, aura, sign, day, reacts, ties, talks, looks);
+                senses, seenIf, flies, light, aura, sign, day, reacts, ties, talks, looks, gender, held, routine);
+    }
+
+    /** Knows by itself where to go. */
+    public boolean busy() {
+        return !day.isEmpty() || patrol.isPresent() || routine.isPresent();
+    }
+
+    /** The form of the body they have now. */
+    public Figure figure() {
+        return model instanceof PlayerModel m ? m.figure() : Figure.USUAL;
+    }
+
+    /** How tall a player is, and how small and tall a character with such a body can be, in blocks. */
+    public static final double TALL = 1.8, LOWEST = 1.1, HIGHEST = 2.5;
+
+    /** How much larger than a player they are; a model of its own has its own size. */
+    public float grown() {
+        return model instanceof PlayerModel m ? (float) (m.height() / TALL) : 1;
+    }
+
+    /** How their lines without a voice are heard, see {@link LetterSound}. */
+    public boolean high() {
+        return gender.filter(Gender.FEMALE::equals).isPresent();
     }
 }

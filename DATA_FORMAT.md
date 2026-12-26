@@ -219,7 +219,7 @@ usage).
 | `schemaVersion` | int | R | |
 | `entry` | node id | R | |
 | `participants` | list of id | O | NPC ids; used for portraits and look-at |
-| `settings` | object | O | `{ "typewriterCps": 40, "autoAdvance": false, "skippable": true, "presentation": "screen" }`; `presentation`: `screen` = dialogue box (player stops), `hud` = lines over the hotbar while the player keeps moving (lines advance by themselves, hotbar keys 1-9 pick options); `film [false]`: with `screen` the camera shows the talk by itself - both, over the shoulder, the face (D63); a living talk (`hud`, D148): `hands [calm]`: `quiet calm lively` how much who speaks moves without a remark, `meanwhile [own]`: `own stay follow` what they do while the player walks about, `away [wait]`: `wait go_on end` when the player is more than `far [14]` blocks away, `calls: key[]` what is called after them then; nothing is called while the player is so far that nobody could hear it (D183) |
+| `settings` | object | O | `{ "typewriterCps": 40, "autoAdvance": false, "skippable": true, "presentation": "screen" }`; `presentation`: `screen` = dialogue box (player stops), `hud` = lines over the hotbar while the player keeps moving (lines advance by themselves, hotbar keys 1-9 pick options); `letters [soft]`: `soft none`, whether a sound is heard while the letters of a line without `voice` come (D216); `film [false]`: with `screen` the camera shows the talk by itself - both, over the shoulder, the face (D63); a living talk (`hud`, D148): `hands [calm]`: `quiet calm lively` how much who speaks moves without a remark, `meanwhile [own]`: `own stay follow` what they do while the player walks about, `away [wait]`: `wait go_on end` when the player is more than `far [14]` blocks away, `calls: key[]` what is called after them then; nothing is called while the player is so far that nobody could hear it (D183) |
 | `nodes` | list of Node | R | unique `id` per graph |
 | `editor` | object | O | `nodes`: where each node stands on the canvas, `{ "hello": [200, 0] }`; ignored by runtime |
 
@@ -262,6 +262,7 @@ Cue (D147), what happens before word `at [0]` of a line, or in turn in an `act`:
 | `use` | `pos` + `anchor?`, `how` as in `errand` (sit, open, work, out ...), `item?`, `anim?`, `seconds?` |
 | `follow` | goes along with `to` |
 | `give` | `item` to `to` |
+| `take` | `item` from `to` (the player without it) into the own hand; from a character without `item`: what they hold (D220) |
 | `come` / `leave` | is there from now on / goes to `pos` and is gone |
 | `free` | does its own things again |
 | `wait` | `seconds [0.7]` of silence |
@@ -611,6 +612,8 @@ it goes on does nothing, so any player may set it off. `next` begins another one
 | `barks` | list `{ "text": key, "voice": id?, "cooldown": int, "require": Expr?, "range": 8.0 }` | O | |
 | `patrol` | `{ "points": [vec], "loop": true, "speed": 0.6, "wait": 40 }` | O | points are offsets from the NPC home |
 | `day` | `[{ "at": 7.5, "pos": vec, "anchor"?, "turn"?, "anim"?, "dialogue"?, "speed"?, "how"? }]` | O | where the NPC is and what it does from this hour on; goes before `patrol` (D88). `how`: what is done with the block at `pos`, as in `errand` (D118) |
+| `routine` | `{ "steps": Step[], "anchor"?, "speed": 0.6, "begins"?, "ends"? }` | O | done over and over (D221), steps as in `errand`; between the hours `begins` and `ends`, else always; goes before `day` and `patrol` |
+| `mainhand`, `offhand` | id | O | what it holds from the beginning (D220) |
 | `reacts` | `[{ "to", "item"?, "near"?, "seconds"?, "says": key[], "mood"?, "anim"?, "moves"?, "again": 6, "require"?, "do": Action[], "last": Action[] }]` | O | what the NPC does about the player (D119). `to`: `weapon aim holds wears wound stare light sneak near` (while it lasts), `bump hit steals breaks kills` (once). `item` (or `#tag`): what counts as a weapon, is held or worn. `seconds`: how long it has to last first. `says`: each time the next words, `again` seconds apart. `moves`: `stay back flee come`. `last`: once, with the last words. What is left out is the usual for `to` |
 | `invulnerable` | bool | O [`true`] | |
 | `persistent` | bool | O [`true`] | not despawned by vanilla |
@@ -626,6 +629,8 @@ it goes on does nothing, so any player may set it off. `next` begins another one
 
 Model (dispatch on `kind`):
 - `{ "kind": "player", "skin": "<asset path>", "slim": false }` - built-in humanoid, always works.
+  `bust`: `none` (usual body), `small`, `medium`, `large` - the body of a woman, any skin fits it (D217). `height`: blocks, 1.1 to 2.5, usually 1.8; legs, body and arms get longer or shorter, the head hardly (D218).
+- `gender` of the NPC itself, beside `model`: `male` or `female`; a woman's lines without a voice sound higher.
   The skin may be a client resource (`assets/<ns>/...`) or a PNG of 64x64 up to 512x512 in the story pack at
   `data/<ns>/mce/...` (for `demo:mce/skins/lyra.png`: `data/demo/mce/skins/lyra.png`); the
   server sends pack skins to players (D17). The editor puts files there by itself (D56).

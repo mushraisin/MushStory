@@ -185,7 +185,7 @@ final class Suggest {
                                 || r.path().matches(".*(sizes|wants|reacts)\\[.*")
                         ? "item_or_tag"
                         : "item";
-            case "icon", "pay", "fuel" -> "item";
+            case "icon", "pay", "fuel", "mainhand", "offhand" -> "item";
             case "anim", "idle", "gait", "doing", "near", "taken", "move" -> "animation";
             case "walk", "run" -> root || r.path().startsWith("moves.") ? "animation" : "";
             case "sneak", "air", "climb", "water" -> r.path().startsWith("moves.") ? "animation" : "";

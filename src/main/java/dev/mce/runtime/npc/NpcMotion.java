@@ -41,11 +41,13 @@ public final class NpcMotion {
     private boolean leadWaiting;
 
     private final NpcDay day;
+    final NpcRound round;
     private final NpcDoors doors;
 
     NpcMotion(NpcEntity npc) {
         this.npc = npc;
         day = new NpcDay(npc, this);
+        round = new NpcRound(npc, this);
         doors = new NpcDoors(npc);
     }
 
@@ -56,7 +58,12 @@ public final class NpcMotion {
 
     /** Sits, lies or works at its place of the hour. */
     boolean rests() {
-        return lead == null && day.rests();
+        return lead == null && (day.rests() || round.rests());
+    }
+
+    private void broken() {
+        day.broken();
+        round.broken();
     }
 
     public boolean leading() {
@@ -74,7 +81,7 @@ public final class NpcMotion {
 
     public void startLead(Lead lead) {
         cancelLead();
-        day.broken();
+        broken();
         this.lead = lead;
         leadIndex = 0;
         resetProgress();
@@ -97,7 +104,7 @@ public final class NpcMotion {
         }
         if (told != null && told.holds() && !leading()) {
             doors.tick();
-            day.broken();
+            broken();
         } else own(def);
         if (told != null) told.look();
     }
@@ -115,7 +122,7 @@ public final class NpcMotion {
             if (p != null && npc.distanceToSqr(p) < 12 * 12 && !leading()) {
                 npc.getNavigation().stop();
                 npc.getLookControl().setLookAt(p);
-                day.broken();
+                broken();
                 return;
             }
             if (p == null || !leading()) npc.talkingTo = null;
@@ -125,6 +132,12 @@ public final class NpcMotion {
             tickLead();
             return;
         }
+        if (def != null && NpcRound.now(npc, def)) {
+            day.broken();
+            if (!round.tick(def)) lookAround(def);
+            return;
+        }
+        round.broken();
         if (def != null && !def.day().isEmpty()) {
             if (!day.tick(def)) lookAround(def);
         } else if (def != null && def.patrol().isPresent()) {
@@ -189,7 +202,7 @@ public final class NpcMotion {
         lead = null;
         npc.getNavigation().stop();
         // who has a day goes back to it, and its places are counted from where they were put
-        if (npc.def().map(NpcDef::day).orElse(List.of()).isEmpty()) npc.setHome(npc.flight.place());
+        if (npc.def().filter(d -> !d.day().isEmpty() || d.routine().isPresent()).isEmpty()) npc.setHome(npc.flight.place());
         patrolIndex = 0;
         done.done().run();
     }
@@ -199,6 +212,16 @@ public final class NpcMotion {
         double a = Math.toRadians(npc.getYRot() + Math.sin(waiting / 12.0) * 70);
         npc.getLookControl()
                 .setLookAt(npc.getX() - Math.sin(a) * 4, npc.getEyeY(), npc.getZ() + Math.cos(a) * 4, 8, 30);
+    }
+
+    /** Goes on with what it does over and over by one tick; false when there is nothing. */
+    public boolean tickRound(NpcDef def) {
+        return round.tick(def);
+    }
+
+    /** At which step of it they are. */
+    public int roundStep() {
+        return round.step();
     }
 
     /** Goes on along a patrol by one tick. */

@@ -14,20 +14,16 @@ import dev.mce.runtime.npc.NpcEntity;
 import dev.mce.runtime.npc.NpcPlaces;
 import dev.mce.runtime.play.SkipRun;
 import dev.mce.runtime.story.Actions;
-import dev.mce.runtime.story.Inventories;
 import dev.mce.runtime.story.Travel;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 /** Those who take part in a talk do what the author wrote between and inside the lines (D147). */
@@ -35,14 +31,12 @@ final class Acting {
     /** Who hears the one who speaks, and for how many ticks a player may be gone before all go their ways. */
     private static final double HEARS = 9, SEES = 24;
 
-    private static final int GONE = 1200, HANDS = 9, LONGEST = 1200;
+    private static final int GONE = 1200, LONGEST = 1200;
 
     /** For the camera of the talk. */
     interface Shots {
         void show(Enums.TalkView view, String about);
     }
-
-    private record Later(int[] left, Runnable what) {}
 
     private final Supplier<Optional<ServerPlayer>> online;
     private final DialogueDef def;
@@ -51,7 +45,7 @@ final class Acting {
     private final Map<ResourceLocation, ActBody> bodies = new LinkedHashMap<>();
     private final Map<ResourceLocation, NpcEntity> found = new HashMap<>();
     private final Map<ResourceLocation, Integer> sought = new HashMap<>();
-    private final List<Later> later = new ArrayList<>();
+    private final ActGifts given = new ActGifts(this);
     private final Hands hands;
 
     private ResourceLocation speaker;
@@ -155,7 +149,7 @@ final class Acting {
                             .isPresent()
                     ? 1
                     : 0;
-            case GIVE -> first ? HANDS * 2 : 0;
+            case GIVE, TAKE -> first ? ActGifts.HANDS * 2 : 0;
             case DO -> player().filter(p -> SkipRun.on(p.getUUID())).isPresent() ? 1 : 0;
             case MOVE -> {
                 AnimDef a = c.anim().map(ActBody::def).orElse(null);
@@ -198,9 +192,7 @@ final class Acting {
         if (c.act() == Cue.Act.MOVE) c.anim().ifPresent(a -> anims.play(p, a, false, 1));
         if (c.act() == Cue.Act.POSE)
             anims.play(p, c.anim().orElse(dev.mce.runtime.anim.AnimationService.NONE), c.anim().isPresent(), 1);
-        if (c.act() != Cue.Act.GIVE) return;
-        c.item().ifPresent(i -> Inventories.give(p, i, 1, true));
-        hands(c, c.item());
+        given.mine(p, c);
     }
 
     private void acts(ActBody b, Cue c) {
@@ -210,35 +202,25 @@ final class Acting {
             case MOVE -> c.anim().ifPresent(a -> b.move(a, Mood.NEUTRAL));
             case FACE -> b.face(c.mood());
             case HOLD -> b.hold(c.item());
-            case GO -> b.up().go(c);
-            case USE -> b.up().use(c);
-            case FOLLOW -> b.up().follow(c);
+            case GO, USE, FOLLOW, LEAVE -> {
+                if (b.legs.busy() && follows(c)) b.legs.then(c);
+                else b.up().begin(c);
+            }
             case FREE -> b.up().free();
-            case LEAVE -> {
-                if (c.pos().isPresent() || c.anchor().isPresent()) b.up().go(c);
-                else b.legs.vanish();
-            }
-            case GIVE -> {
-                if (c.item().isPresent()) b.hold(c.item());
-                var what = c.item().or(() -> Optional.of(BuiltInRegistries.ITEM.getKey(b.npc.getMainHandItem().getItem())));
-                b.move(ResourceLocation.fromNamespaceAndPath("mce", "give"), Mood.NEUTRAL);
-                later.add(new Later(new int[] {HANDS}, () -> {
-                    b.keep(ItemStack.EMPTY);
-                    hands(c, what);
-                }));
-            }
+            case TAKE -> given.take(b, c);
+            case GIVE -> given.give(b, c);
             default -> {}
         }
     }
 
-    /** It is in the hands of the other one now. */
-    private void hands(Cue c, Optional<ResourceLocation> item) {
-        String name = c.to().orElse(Cue.PLAYER);
-        if (name.equals(Cue.PLAYER)) player().ifPresent(p -> item.ifPresent(i -> Inventories.give(p, i, 1, false)));
-        else {
-            ActBody b = Optional.ofNullable(ResourceLocation.tryParse(name)).map(this::body).orElse(null);
-            if (b != null) b.keep(ActBody.stack(item));
+    /** Whether it is the next part of a way: at the same word, or without words after one nobody waits for. */
+    private boolean follows(Cue c) {
+        Cue was = null;
+        for (Cue x : cues) {
+            if (x == c) break;
+            if ((x.act() == Cue.Act.GO || x.act() == Cue.Act.USE) && who(x).equals(who(c))) was = x;
         }
+        return was != null && (at instanceof DialogueNode.Line ? was.at() == c.at() : was.meanwhile());
     }
 
     private void comes(ResourceLocation id, Cue c) {
@@ -273,9 +255,7 @@ final class Acting {
     boolean busy(NpcEntity npc) {
         if (!def.settings().alive() || def.settings().meanwhile() == Enums.Meanwhile.STAY) return false;
         return npc.companion()
-                || npc.def()
-                        .filter(d -> !d.day().isEmpty() || d.patrol().isPresent())
-                        .isPresent();
+                || npc.def().filter(NpcDef::busy).isPresent();
     }
 
     boolean speaks(NpcEntity npc) {
@@ -365,8 +345,7 @@ final class Acting {
         if (from == null || SkipRun.on(p.getUUID())) from = p.position();
         age = p.server.getTickCount();
         seen = age;
-        for (int i = 0; i < later.size(); i++)
-            if (--later.get(i).left[0] <= 0) later.remove(i--).what.run();
+        given.tick();
         // those who are named take part from the beginning, or as soon as they are near
         if (age % 20 == 0) def.participants().forEach(this::body);
     }
@@ -380,9 +359,7 @@ final class Acting {
 
     void end() {
         over = true;
-        List<Later> rest = List.copyOf(later);
-        later.clear();
-        rest.forEach(l -> l.what.run());
+        given.end();
         bodies.values().forEach(ActBody::release);
         bodies.clear();
     }

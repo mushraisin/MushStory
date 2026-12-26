@@ -18,6 +18,7 @@
     "IrisWeatherMixin",
     "LevelRendererMixin",
     "LightTextureMixin",
+    "LivingEntityRendererMixin",
     "ModelPartMixin",
     "OptionsMixin",
     "PlayerModelMixin",

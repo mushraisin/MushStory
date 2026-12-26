@@ -6,6 +6,7 @@ import dev.mce.data.model.Action;
 import dev.mce.data.model.Chat;
 import dev.mce.data.model.Enums.Mood;
 import dev.mce.runtime.anim.Speech;
+import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.PlayPayloads;
 import dev.mce.runtime.npc.Company;
 import dev.mce.runtime.npc.Guests;
@@ -19,7 +20,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Characters talk to each other; each player understands what they are near enough for (D122). */
 final class ChatRun extends OwnRun<Chat> {
@@ -206,7 +206,7 @@ final class ChatRun extends OwnRun<Chat> {
         o.addProperty("trace", what.trace().id);
         o.addProperty("mood", l.mood().id);
         o.addProperty("anim", l.anim().map(ResourceLocation::toString).orElse(usual(l)));
-        PacketDistributor.sendToPlayersTrackingEntity(n, new PlayPayloads.Told("chat", true, o.toString()));
+        MceNetwork.near(n, new PlayPayloads.Told("chat", true, o.toString()));
     }
 
     /** As long as it is read in the longest language of the story. */
@@ -245,7 +245,7 @@ final class ChatRun extends OwnRun<Chat> {
         talk.ticks = 10;
         JsonObject o = new JsonObject();
         for (NpcEntity n : talk.cast) o.addProperty("entity", n.getId());
-        PacketDistributor.sendToPlayersTrackingEntity(
+        MceNetwork.near(
                 talk.cast.get(0), new PlayPayloads.Told("chat", false, o.toString()));
     }
 

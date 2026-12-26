@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "name": "mce.story.gallery.alex",
+  "nameplate": "always",
+  "gender": "female",
+  "model": {
+    "kind": "player",
+    "skin": "mce:textures/entity/player/slim/mira.png",
+    "slim": true,
+    "bust": "large"
+  }
+}

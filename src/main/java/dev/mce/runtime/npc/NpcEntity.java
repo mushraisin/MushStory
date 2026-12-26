@@ -122,6 +122,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     final NpcSenses senses = new NpcSenses(this);
     final NpcBarks barks = new NpcBarks(this);
     final NpcReacts reacts = new NpcReacts(this);
+    private final NpcHeld held = new NpcHeld(this);
 
     public NpcEntity(EntityType<? extends NpcEntity> type, Level level) {
         super(type, level);
@@ -224,6 +225,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     public void tick() {
         super.tick();
         if (!level().isClientSide() && tickCount % 20 == 1) {
+            if (!sceneActor()) def().ifPresent(d -> held.wears(d.held()));
             def().map(MceServices.get().npcs()::size).ifPresent(s -> measure(s.width(), s.height()));
         }
         if (level().isClientSide() || sceneActor()) return;
@@ -338,12 +340,16 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         Vec3 h = home();
         for (var a : net.minecraft.core.Direction.Axis.values()) tag.putDouble("mce_home_" + a.getName(), h.get(a));
         if (directed != null) directed.saved(tag);
+        held.save(tag);
+        motion.round.save(tag);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(NPC_ID, tag.getString("mce_npc"));
+        held.load(tag);
+        motion.round.load(tag);
         if (tag.contains("mce_home_x"))
             home = new Vec3(tag.getDouble("mce_home_x"), tag.getDouble("mce_home_y"), tag.getDouble("mce_home_z"));
     }

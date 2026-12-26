@@ -171,6 +171,7 @@ public final class MceMod {
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, e -> {
             npcs.pairs().tick(e.getServer());
             npcs.reach().tick();
+            if (e.getServer().getTickCount() % 400 == 0) dev.mce.runtime.npc.NpcPlaces.rounds(e.getServer());
             npcs.turns().tick(e.getServer());
             quests.tick(e.getServer());
             triggers.tick(e.getServer());

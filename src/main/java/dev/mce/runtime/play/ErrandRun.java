@@ -138,18 +138,8 @@ final class ErrandRun extends BodyRun<Errand> {
         boolean end = step == what.steps().size() - 1 && !what.again();
         How real = Deed.meant(npc.level(), at, how);
         double seconds = s.seconds()
-                .orElse(end && real.lasts() ? -1.0 : usual(real, s.anim().isPresent()));
+                .orElse(end && real.lasts() ? -1.0 : real.usual(s.anim().isPresent()));
         return new Deed(npc, at, how, s.item(), s.anim(), turn, seconds, what.speed(), where);
-    }
-
-    private static double usual(How how, boolean anim) {
-        return switch (how) {
-            case SIT, WORK -> 8;
-            case LIE -> 20;
-            case OPEN -> 2.5;
-            case LOOK -> 3;
-            default -> anim ? 3 : 0.3;
-        };
     }
 
     private void did(ServerPlayer p, int which) {

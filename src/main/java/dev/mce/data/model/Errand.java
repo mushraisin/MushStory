@@ -59,6 +59,17 @@ public record Errand(
         public boolean lasts() {
             return this == SIT || this == LIE || this == WORK || this == LEAN;
         }
+
+        /** So many seconds, unless something else is said. */
+        public double usual(boolean anim) {
+            return switch (this) {
+                case SIT, WORK -> 8;
+                case LIE -> 20;
+                case OPEN -> 2.5;
+                case LOOK -> 3;
+                default -> anim ? 3 : 0.3;
+            };
+        }
     }
 
     /**

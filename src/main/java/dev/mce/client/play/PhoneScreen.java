@@ -56,6 +56,11 @@ final class PhoneScreen extends FarScreen {
                     .ifPresent(this::open);
     }
 
+    @Override
+    protected boolean typed() {
+        return false;
+    }
+
     /** The message is there. */
     private void arrive() {
         if (complete || line == null) return;

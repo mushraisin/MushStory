@@ -140,6 +140,29 @@ public final class NpcPlaces extends SavedData {
         }
     }
 
+    /**
+     * Those who do something over and over and would come by here now, but were last seen where nobody is (D221): they
+     * are loaded for a moment and find out themselves where they would be.
+     */
+    public static void rounds(MinecraftServer server) {
+        var npcs = MceServices.get().stories().current().npcs();
+        for (var e : get(server).all.entrySet()) {
+            Place p = e.getValue();
+            var def = npcs.get(p.npc);
+            ServerLevel level = def == null || def.routine().isEmpty() ? null : server.getLevel(p.in);
+            if (level == null || level.players().isEmpty()) continue;
+            var who = level.getEntity(e.getKey());
+            Vec3 at = who == null ? p.at : who.position();
+            if (who != null && level.isPositionEntityTicking(who.blockPosition())) continue;
+            var r = def.routine().get();
+            boolean near = r.steps().stream()
+                    .flatMap(s -> s.pos().stream())
+                    .map(v -> NpcRound.place(level, r, v, at))
+                    .anyMatch(v -> v != null && level.players().stream().anyMatch(x -> x.position().distanceTo(v) < 64));
+            if (near) Reach.hold(level, at);
+        }
+    }
+
     /** One who stands where nobody is, as soon as it is there; false when it is nowhere. */
     public static boolean fetch(MinecraftServer server, UUID who, java.util.function.Consumer<NpcEntity> then) {
         Place at = get(server).all.get(who);

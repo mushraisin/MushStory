@@ -24,7 +24,7 @@ final class TalkScreen extends Screen {
     final String locale;
     final Saver saver;
     private final boolean direct;
-    private final DialogueGraph graph;
+    final DialogueGraph graph;
     private final SuggestBox box = new SuggestBox();
     final AddMenu menu = new AddMenu();
     private final TalkFigure figure = new TalkFigure();
@@ -35,11 +35,10 @@ final class TalkScreen extends Screen {
     private TalkFlow flow;
     private TalkPaint paint;
     private TalkBar bar;
+    TalkWhere where;
     TalkStage stage;
-
     private TalkHand hand;
     private int scroll;
-
     private TalkGrip grip;
     private String stranger;
     private String message = "";
@@ -101,10 +100,13 @@ final class TalkScreen extends Screen {
             grip = new TalkGrip(tree, hand, flow, write, paint, figure);
             bar = new TalkBar(this, hand, box);
             stage = new TalkStage(this, graph, hand, say, write);
+            form.shows.asks = where = new TalkWhere(this, hand, box);
         }
         place();
         stage.again();
         addRenderableWidget(TalkWay.button(tree, width - 4 - TalkWay.WIDTH, 21, hand::change, this::rebuildWidgets));
+        int sound = width - 8 - TalkWay.WIDTH - LetterWay.WIDTH;
+        addRenderableWidget(LetterWay.button(tree, sound, 21, hand::change, this::rebuildWidgets));
         bar.put(font, right(), width, height, this::addRenderableWidget);
         layout();
         if (hand.picked == null && !flow.rows.isEmpty()) hand.pick(flow.rows.get(0).row(), -1);
@@ -120,7 +122,7 @@ final class TalkScreen extends Screen {
     void layout() {
         flow.layout(right() - 10);
         stranger = write.stranger();
-        cast.layout(tree, stranger, 8, 22, width - TalkWay.WIDTH - 10);
+        cast.layout(tree, stranger, 8, 22, width - TalkWay.WIDTH - LetterWay.WIDTH - 14);
         if (hand.picked != null && hand.laid() == null) hand.pick(flow.rows.isEmpty() ? null : flow.rows.get(0).row(), -1);
         scroll = Math.clamp(scroll, 0, Math.max(0, flow.height - (bottom() - top() - 4)));
     }

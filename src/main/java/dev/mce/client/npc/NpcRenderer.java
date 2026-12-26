@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.mce.client.anim.ClientAnims;
 import dev.mce.client.anim.FaceLayer;
 import dev.mce.data.model.AnimDef;
+import dev.mce.runtime.anim.Build;
 import dev.mce.runtime.net.NpcPayloads;
 import dev.mce.runtime.npc.NpcEntity;
 import java.util.Optional;
@@ -111,7 +112,7 @@ public final class NpcRenderer extends EntityRenderer<NpcEntity> {
             double sqr) {
         float s = Math.clamp((float) Math.sqrt(sqr) / FULL, 0.3f, 1);
         pose.pushPose();
-        double low = geo(npc) ? 0 : Math.min(0, anims.pose(npc, partial).moved(AnimDef.Bone.ROOT).y() / 16);
+        double low = geo(npc) ? 0 : Math.min(0, anims.pose(npc, partial).moved(AnimDef.Bone.ROOT).y() / 16 * npcs.grown(npc));
         pose.translate(0, (npc.getBbHeight() + 0.35f) * (1 - s) + low, 0); // over those who sit
         pose.scale(s, s, s);
         // in the dark black letters would lie on a black plate
@@ -136,7 +137,9 @@ public final class NpcRenderer extends EntityRenderer<NpcEntity> {
                             ctx.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER),
                             slim,
                             anims,
-                            npcs.statues),
+                            npcs.statues,
+                            npcs::figure,
+                            npc -> Build.of(npcs.grown(npc))),
                     0.5f);
             this.npcs = npcs;
             addLayer(new FaceLayer<>(this, anims, npcs::face));

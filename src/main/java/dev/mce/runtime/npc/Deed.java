@@ -50,7 +50,7 @@ public final class Deed {
     private Stage stage = Stage.GOES;
     private int age, stuck, sits = SITS;
     private double best = Double.MAX_VALUE;
-    private boolean did, lid;
+    private boolean did, lid, tidy;
     private Works works;
     private String plays = "";
     private ItemStack carried = ItemStack.EMPTY;
@@ -119,6 +119,12 @@ public final class Deed {
             if (top > 0) return new Vec3(v.x, b.getY() - 1 + top, v.z);
         }
         return v;
+    }
+
+    /** It is done over and over: things do not pile up, and blocks are not carried away one by one. */
+    Deed tidy() {
+        tidy = true;
+        return this;
     }
 
     public How how() {
@@ -317,10 +323,11 @@ public final class Deed {
             case LIGHT -> DeedWorld.light(level, at, true, where);
             case OUT -> DeedWorld.light(level, at, false, where);
             case USE -> DeedWorld.use(level, at, npc, where);
-            case TAKE -> hand(DeedWorld.take(level, at, item, where));
+            case TAKE -> hand(tidy ? Harvest.take(level, at, item, where) : DeedWorld.take(level, at, item, where));
             case PUT -> {
                 ItemStack s = npc.getMainHandItem();
-                if (!s.isEmpty()) DeedWorld.put(level, at, s.copyWithCount(1), npc.getYRot(), where);
+                if (tidy && Harvest.into(level, at)) lid(true);
+                else if (!s.isEmpty() && !(tidy && Harvest.lies(level, at, s))) DeedWorld.put(level, at, s.copyWithCount(1), npc.getYRot(), where);
                 hand(ItemStack.EMPTY);
             }
             default -> {}

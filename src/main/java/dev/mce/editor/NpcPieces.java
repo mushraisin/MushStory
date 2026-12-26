@@ -38,6 +38,7 @@ final class NpcPieces {
                                     p("dialogue", "'@dialogue'"),
                                     p("talks", "[]"),
                                     p("looks", "[]"),
+                                    p("gender", "'female'"),
                                     p("unknownName", "'@text'"),
                                     p("nameColor", "'#7ec8ff'"),
                                     p("nameplate", "'near'"),
@@ -57,6 +58,9 @@ final class NpcPieces {
                                     p(
                                             "day",
                                             "[{'at':7,'pos':[0,0,0],'anchor':'@anchor'},{'at':21,'pos':[3,0,0],'anchor':'@anchor','anim':'mce:sit'}]"),
+                                    p("routine", "{'steps':[]}"),
+                                    p("mainhand", "'minecraft:lantern'"),
+                                    p("offhand", "'minecraft:shield'"),
                                     p("flies", "{'height':1.2}"),
                                     p("light", "{'color':'#7ec8ff'}"),
                                     p("aura", "'mce:stardust'"),
@@ -64,6 +68,13 @@ final class NpcPieces {
                                     p("senses", "{'sight':14,'angle':110,'hearing':7,'spot':{'text':'@text'}}"),
                                     p("invulnerable", "false")),
                             ConditionPieces.of("seenIf"))),
+            Map.entry(
+                    "routine",
+                    List.of(
+                            p("anchor", "'@anchor'"),
+                            p("speed", "0.6"),
+                            p("begins", "7"),
+                            p("ends", "20"))),
             Map.entry(
                     "senses",
                     Piece.join(
