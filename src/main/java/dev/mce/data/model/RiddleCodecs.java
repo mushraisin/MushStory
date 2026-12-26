@@ -30,7 +30,7 @@ final class RiddleCodecs {
                         RecordCodecBuilder.<Riddle.Beams>mapCodec(i -> i.group(
                                         opt("on", Codec.BOOL, true).forGetter(Riddle.Beams::on),
                                         opt("name", Codec.STRING, "").forGetter(Riddle.Beams::name),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Riddle.Beams::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Riddle.Beams::anchor),
                                         opt("from", SPOT, new Riddle.Beams.Spot(V3.ZERO, 0))
                                                 .forGetter(Riddle.Beams::from),
                                         opt("mirrors", IndexedListCodec.of(SPOT, 0, 24), List.<Riddle.Beams.Spot>of())

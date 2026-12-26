@@ -207,7 +207,7 @@ public final class ClientQuests {
         return switch (o.kind()) {
             case "talk" -> Sign.TALK;
             case "kill" -> Sign.KILL;
-            case "collect" -> Sign.COLLECT;
+            case "collect", "give" -> Sign.COLLECT;
             case "reach" -> Sign.REACH;
             case "custom" -> Sign.STAR;
             default -> Sign.GOAL;
@@ -231,7 +231,7 @@ public final class ClientQuests {
             String count = o.need() > 1 ? " " + o.have() + "/" + o.need() : "";
             var split = font.split(
                     Component.literal(text(o.textKey()) + count),
-                    TRACKER_WIDTH - 14 - (q.marker().isPresent() ? WAY : 0));
+                    TRACKER_WIDTH - 17 - (q.marker().isPresent() ? WAY : 0));
             List<net.minecraft.util.FormattedCharSequence> row = split.subList(0, Math.min(2, split.size()));
             rows.add(row);
             lines += row.size();

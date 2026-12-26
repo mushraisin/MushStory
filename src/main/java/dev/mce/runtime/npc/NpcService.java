@@ -203,13 +203,19 @@ public final class NpcService {
         if (def.isEmpty()
                 || busy(player.getUUID())
                 || !npc.seenBy(player)
-                || dialogues.speaksWith(player.getUUID(), npc)
                 || dev.mce.runtime.play.Lenses.hides(player, npc)) return false;
+        Gifts.Taken taken = Gifts.quest(npc, player); // also in the middle of a living talk with it
+        if (taken == Gifts.Taken.SOME) return true;
+        if (dialogues.speaksWith(player.getUUID(), npc)) return taken != Gifts.Taken.NO;
+        if (taken != Gifts.Taken.NO) return talk(npc, def.get(), player) || true;
         if (Gifts.given(npc, def.get(), player)) return true;
-        Optional<ResourceLocation> talk =
-                NpcTurns.talk(player, def.get(), Optional.of(npc));
+        return talk(npc, def.get(), player);
+    }
+
+    private boolean talk(NpcEntity npc, NpcDef def, ServerPlayer player) {
+        Optional<ResourceLocation> talk = NpcTurns.talk(player, def, Optional.of(npc));
         if (talk.isEmpty()) return false;
-        Optional<NpcDef.Interaction> in = def.get().interaction();
+        Optional<NpcDef.Interaction> in = def.interaction();
         if (in.isPresent()) {
             double r = in.get().range() + 1.0; // a little slack over the prompt range
             if (npc.distanceToSqr(player) > r * r) return false;

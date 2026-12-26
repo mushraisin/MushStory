@@ -33,7 +33,7 @@ final class StoryScreen extends Screen {
 
     private String message = "";
     private boolean placed, panning;
-    private UiButton story, open, play, rename;
+    private UiButton story, open, play, rename, bin;
     private NameCard naming;
     /** Something is being saved, or null. */
     private ChainMaker maker;
@@ -77,6 +77,7 @@ final class StoryScreen extends Screen {
                 .add("open", Icon.FOLDER, this::open)
                 .add("play", Icon.PLAY, this::play)
                 .add("rename", Icon.PENCIL, this::rename)
+                .add("erase", Icon.TRASH, this::erase)
                 .add("whole", Icon.EYE, this::home)
                 .add("back", Icon.BACK, this::onClose)
                 .put(10, height - 24, Math.min(620, width - 20), this::addRenderableWidget);
@@ -84,6 +85,7 @@ final class StoryScreen extends Screen {
         open = row.get(1);
         play = row.get(2);
         rename = row.get(3);
+        bin = row.get(4);
         if (answer != null) build();
         if (naming == null) return;
         row.forEach(b -> b.active = false);
@@ -147,7 +149,22 @@ final class StoryScreen extends Screen {
         picked = graph != null && graph.box(node) != null ? node : null;
         StoryGraph.Box b = picked == null ? null : graph.box(picked);
         open.active = play.active = rename.active = b != null && naming == null;
+        bin.setMessage(Component.translatable(b == null ? "mce.editor.map.erase" : "mce.editor.delete"));
+        bin.active = naming == null && session.story != null;
         tying = false;
+    }
+
+    /** The picked part, or all of the story when nothing is picked (D210). */
+    private void erase() {
+        StoryGraph.Box b = graph == null ? null : graph.box(picked);
+        if (b != null) session.erase.ask(this, b.kind(), b.id());
+        else if (session.story != null) session.erase.story(this, session.story);
+    }
+
+    /** Something was deleted or has come back. */
+    void again() {
+        session.request("list", "", "");
+        session.request("map", "", "");
     }
 
     boolean naming() {
@@ -300,6 +317,10 @@ final class StoryScreen extends Screen {
     public boolean keyPressed(int key, int scan, int mods) {
         if (naming != null && naming.key(key)) return true;
         if (key == GLFW.GLFW_KEY_F2 && picked != null) rename();
+        if (key == GLFW.GLFW_KEY_DELETE && picked != null) {
+            erase();
+            return true;
+        }
         if (key == GLFW.GLFW_KEY_ESCAPE && tying) {
             tying = false;
             return true;

@@ -44,21 +44,52 @@ public sealed interface Show extends Own {
      * @param shadows how dark the shadows of the sun are
      * @param glare how much the sun shines into the eye
      * @param lamps how strong the coloured light of torches, lanterns, lava is
+     * @param water waves, the sky and the shores in the water, and sparks of the sun (D213)
+     * @param hue the colours of the whole picture
      */
-    record Outdoors(boolean on, boolean sky, double clouds, double shadows, double glare, double lamps) implements Show {
-        public static final Outdoors USUAL = new Outdoors(true, true, 0.42, 0.55, 0.6, 0.5);
+    record Outdoors(boolean on, boolean sky, double clouds, double shadows, double glare, double lamps, double water, Hue hue)
+            implements Show {
+        public static final Outdoors USUAL = new Outdoors(true, true, 0.42, 0.65, 0.6, 0.5, 0.7, Hue.USUAL);
+
+        Outdoors(boolean sky, double clouds, double shadows, double glare, double lamps, double water, Tone tone) {
+            this(sky, sky, clouds, shadows, glare, lamps, water, new Hue(tone, 0, 0, 0, 0));
+        }
 
         public String type() {
             return "outdoors";
         }
     }
 
+    /**
+     * The colours of the picture (D213): a ready tone, and how far from it, each from -1 to 1.
+     *
+     * @param bright how light the dark parts are, as the brightness of the game does it
+     */
+    record Hue(Tone tone, double bright, double contrast, double colour, double warm) {
+        public static final Hue USUAL = new Hue(Tone.FILM, 0, 0, 0, 0);
+    }
+
+    enum Tone {
+        /** As the game has it. */
+        GAME,
+        FILM,
+        WARM,
+        COLD,
+        RICH,
+        SOFT,
+        DARK,
+        OLD;
+
+        public final String id = name().toLowerCase(Locale.ROOT);
+        static final Codec<Tone> CODEC = Primitives.enumOf(values(), o -> o.id);
+    }
+
     /** The same in a word, for the rules of a story. */
     enum Weather {
-        OFF("off", new Outdoors(false, false, 0, 0, 0, 0)),
-        SKY("sky", new Outdoors(true, true, 0.42, 0, 0.6, 0)),
+        OFF("off", new Outdoors(false, 0, 0, 0, 0, 0, Tone.GAME)),
+        SKY("sky", new Outdoors(true, 0.42, 0, 0.6, 0, 0, Tone.GAME)),
         USUAL("usual", Outdoors.USUAL),
-        STRONG("strong", new Outdoors(true, true, 0.5, 0.8, 0.9, 0.8));
+        STRONG("strong", new Outdoors(true, 0.5, 0.85, 0.9, 0.8, 1, Tone.RICH));
 
         public final String id;
         private final Outdoors rules;

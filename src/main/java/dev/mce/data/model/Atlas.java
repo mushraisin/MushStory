@@ -85,7 +85,7 @@ public sealed interface Atlas extends Own {
                         req("name", Primitives.TEXT_KEY).forGetter(Place::name),
                         opt("about", Primitives.TEXT_KEY).forGetter(Place::about),
                         opt("pos", V3.CODEC).forGetter(Place::pos),
-                        opt("anchor", Primitives.LOCAL).forGetter(Place::anchor),
+                        opt("anchor", Primitives.ANCHOR).forGetter(Place::anchor),
                         opt("icon", Primitives.ID).forGetter(Place::icon),
                         opt("known", Codec.BOOL, false).forGetter(Place::known),
                         opt("travel", Codec.BOOL, true).forGetter(Place::travel),

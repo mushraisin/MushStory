@@ -2,6 +2,29 @@
 
 ## [Unreleased]
 
+## [1.1.0]
+
+New:
+- light of the sun through the real form of blocks: soft shadows, light between leaves and through coloured glass, shadows of players
+  and mobs, rays in the morning and the evening;
+- water with waves, reflections of the sky and the shores, sparks of the sun;
+- tones of the picture: film, warm, cold, rich, soft, dark, faded or as in the usual game, with sliders for brightness, contrast,
+  colour and warmth. In the editor: "sky, clouds and light of the world";
+- locations: separate worlds to build sets for cutscenes in - a copy of a place, a void, flat grass or natural land. A cutscene can play
+  there: players are taken to it and brought back afterwards;
+- cutscenes without players in the picture: only characters, or only the place;
+- scenes, talks, characters, quests and whole stories can be deleted for good, and brought back;
+- a goal "give things to a character by hand".
+
+Better:
+- a quest from the recipes ends when the things are given, not when they are in the bag;
+- the talk that gives a quest no longer finishes its goal "talk to";
+- a goal "come to a place" does not count during a cutscene;
+- what a cutscene does at a place is counted from the cutscene, not from the player;
+- goals of several players no longer change each other's count.
+
+In stories made before: change the goal "collect" to "give" where the things have to be brought to somebody.
+
 ## [1.0.0] - first release
 
 In short, what can be made with the mouse inside the game:

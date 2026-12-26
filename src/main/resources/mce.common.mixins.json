@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "dev.mce.runtime.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["BlockLightEngineMixin", "FoodDataMixin", "HandReady", "InventoryMixin", "PlayerMixin", "SlotMixin",
+  "mixins": ["BlockLightEngineMixin", "FoodDataMixin", "HandReady", "InventoryMixin", "ServerParts", "PlayerMixin", "SlotMixin",
     "VillagerMixin", "WanderingTraderMixin"],
   "injectors": { "defaultRequire": 1 }
 }

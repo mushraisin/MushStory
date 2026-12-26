@@ -72,14 +72,14 @@ final class KitCodecs {
                         "door",
                         RecordCodecBuilder.<Action.Door>mapCodec(i -> i.group(
                                         req("pos", V3.CODEC).forGetter(Action.Door::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Action.Door::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Action.Door::anchor),
                                         opt("open", Codec.BOOL, true).forGetter(Action.Door::open))
                                 .apply(i, Action.Door::new)))
                 .add(
                         "block",
                         RecordCodecBuilder.<Action.Block>mapCodec(i -> i.group(
                                         req("pos", V3.CODEC).forGetter(Action.Block::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Action.Block::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Action.Block::anchor),
                                         req("block", Codec.STRING).forGetter(Action.Block::block))
                                 .apply(i, Action.Block::new)))
                 .add(
@@ -123,7 +123,7 @@ final class KitCodecs {
                                         opt("run", Codec.BOOL, false).forGetter(Action.Move::run),
                                         opt("jump", Codec.BOOL, false).forGetter(Action.Move::jump),
                                         opt("pos", V3.CODEC).forGetter(Action.Move::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Action.Move::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Action.Move::anchor),
                                         opt("radius", Codec.doubleRange(0.5, 64), 2.0)
                                                 .forGetter(Action.Move::radius),
                                         opt("text", Primitives.TEXT_KEY).forGetter(Action.Move::text),
@@ -189,7 +189,7 @@ final class KitCodecs {
                                         req("text", Primitives.TEXT_KEY).forGetter(Action.Shop::text),
                                         opt("look", Places.ShopLook.CODEC, Places.ShopLook.WAGON)
                                                 .forGetter(Action.Shop::look),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Action.Shop::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Action.Shop::anchor),
                                         opt("npc", Primitives.ID).forGetter(Action.Shop::npc),
                                         opt("friends", Primitives.intRange(0, 90), 0)
                                                 .forGetter(Action.Shop::friends),
@@ -222,7 +222,7 @@ final class KitCodecs {
                         RecordCodecBuilder.<Action.Walk>mapCodec(i -> i.group(
                                         req("npc", Primitives.ID).forGetter(Action.Walk::npc),
                                         req("pos", V3.CODEC).forGetter(Action.Walk::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Action.Walk::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Action.Walk::anchor),
                                         opt("speed", Codec.doubleRange(0.1, 3), 1.0)
                                                 .forGetter(Action.Walk::speed),
                                         opt("then", NESTED, List.<Action>of()).forGetter(Action.Walk::then))
@@ -264,7 +264,7 @@ final class KitCodecs {
                                         opt("npc", Primitives.ID).forGetter(Action.Effect::npc),
                                         opt("at", Contact.CODEC).forGetter(Action.Effect::at),
                                         opt("pos", V3.CODEC).forGetter(Action.Effect::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Action.Effect::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Action.Effect::anchor),
                                         opt("ticks", Primitives.intRange(1, 72000))
                                                 .forGetter(Action.Effect::ticks),
                                         opt("scale", Primitives.doubleRange(0.05, 20), 1.0)

@@ -30,6 +30,10 @@ public final class Primitives {
     /** Node, key, actor and option ids local to one file. */
     public static final Codec<String> LOCAL = pattern(LOCAL_ID, "local id ([a-z0-9_])");
 
+    /** The name of an anchor, or a place the mod has written out itself: {@code #x,y,z,yaw,dimension}. */
+    public static final Codec<String> ANCHOR =
+            pattern(Pattern.compile("[a-z0-9_]+|#(-?[0-9.E-]+,){4}[a-z0-9_.:/-]+"), "name of a place ([a-z0-9_])");
+
     /** Translation key; text is never inline (DATA_FORMAT §1). */
     public static final Codec<String> TEXT_KEY = pattern(KEY, "translation key");
 

@@ -31,14 +31,14 @@ final class SleuthCodecs {
                     req("text", Primitives.TEXT_KEY).forGetter(Sleuth.Photo.Subject::text),
                     opt("npc", Primitives.ID).forGetter(Sleuth.Photo.Subject::npc),
                     opt("pos", V3.CODEC).forGetter(Sleuth.Photo.Subject::pos),
-                    opt("anchor", Primitives.LOCAL).forGetter(Sleuth.Photo.Subject::anchor),
+                    opt("anchor", Primitives.ANCHOR).forGetter(Sleuth.Photo.Subject::anchor),
                     opt("far", Primitives.doubleRange(1, 64), 14.0).forGetter(Sleuth.Photo.Subject::far),
                     opt("do", NESTED, List.<Action>of()).forGetter(Sleuth.Photo.Subject::actions))
             .apply(i, Sleuth.Photo.Subject::new)));
 
     private static final Codec<Sleuth.Vision.Trace> TRACE = StrictCodec.of(RecordCodecBuilder.mapCodec(i -> i.group(
                     req("path", IndexedListCodec.of(V3.CODEC, 1, 256)).forGetter(Sleuth.Vision.Trace::path),
-                    opt("anchor", Primitives.LOCAL).forGetter(Sleuth.Vision.Trace::anchor),
+                    opt("anchor", Primitives.ANCHOR).forGetter(Sleuth.Vision.Trace::anchor),
                     opt("text", Primitives.TEXT_KEY).forGetter(Sleuth.Vision.Trace::text),
                     opt("color", Primitives.COLOR_RGB).forGetter(Sleuth.Vision.Trace::color),
                     opt("do", NESTED, List.<Action>of()).forGetter(Sleuth.Vision.Trace::actions))
@@ -66,7 +66,7 @@ final class SleuthCodecs {
                                                 .forGetter(Sleuth.Board::links),
                                         opt("look", Places.BoardLook.CODEC, Places.BoardLook.RAIN)
                                                 .forGetter(Sleuth.Board::look),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Sleuth.Board::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Sleuth.Board::anchor),
                                         opt("solved", NESTED, List.<Action>of()).forGetter(Sleuth.Board::solved))
                                 .apply(i, Sleuth.Board::new)))
                 .add(

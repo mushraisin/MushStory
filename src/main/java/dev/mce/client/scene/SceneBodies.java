@@ -200,15 +200,20 @@ final class SceneBodies {
         posed.put(id, new Touches.Body(s.feet(), s.yaw(), s.headPitch(), s.headYaw() - s.yaw(), pose));
     }
 
+    /** Only whoever has a part in it is seen; in a location nobody else has any business (D214). */
+    private boolean nobody() {
+        var others = scene.timeline.definition().others();
+        boolean set = Minecraft.getInstance().level.dimension().location().toString().startsWith("mce:stage");
+        return others == Enums.Others.NOBODY || set && others == Enums.Others.GHOST;
+    }
+
     private static boolean hidden() {
         var p = Minecraft.getInstance().player;
         return p.hasEffect(MobEffects.INVISIBILITY) || p.isSpectator();
     }
 
     /** The real body is not in the picture while its stand-in is. */
-    boolean replacesPlayer() {
-        return shown;
-    }
+    boolean replacesPlayer() { return shown; }
 
     // --- per tick ---
 
@@ -315,7 +320,7 @@ final class SceneBodies {
                 || scene.timeline.actor(SceneTimeline.PLAYER, 0).isPresent()
                 || scene.timeline.viewerActs();
         // the game still draws the shadow of the real body, but not under an invisible one
-        Minecraft.getInstance().player.setInvisible(shown || hidden());
+        Minecraft.getInstance().player.setInvisible(shown || hidden() || nobody());
         if (!shown) return camera;
         if (!first || throughEyes.isPresent()) {
             put(player, stance(SceneTimeline.PLAYER, time).orElseThrow());
@@ -386,7 +391,7 @@ final class SceneBodies {
     }
 
     void onRenderPlayer(RenderPlayerEvent.Pre e) {
-        if (scene != null && player != null) ghosts.player(e, scene.timeline.definition().others());
+        if (scene != null && player != null) ghosts.player(e, nobody() ? Enums.Others.NOBODY : scene.timeline.definition().others());
         if (e.getEntity() != player || !player.firstPerson) return;
         e.getRenderer().getModel().head.visible = false;
         e.getRenderer().getModel().hat.visible = false;

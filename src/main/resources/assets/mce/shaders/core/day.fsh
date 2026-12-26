@@ -1,17 +1,16 @@
 #version 150
 
-// The sky of the whole game (D198). Part 0 the dome with sun, moon and stars; 1 the light of the sun on the land, laid on
-// twice as strong as it is written, so a half leaves everything as it is; 2 haze and the clouds of blocks; 3 the glare.
+// The sky of the whole game (D198). Part 0 the dome with sun, moon and stars; 2 haze and the clouds of blocks; 3 the glare.
 #moj_import <mce:air.glsl>
 
 in vec3 way;
 
-uniform sampler2D Depth, Heaps, Ground, SunPic, MoonPic;
+uniform sampler2D Depth, Heaps, SunPic, MoonPic;
 uniform mat4 Back;
-// where the eye is over the ground; its height over the clouds; where it is over them
-uniform vec3 Eye, Drift, SunAt, Shade, Bright, Dim, Beam;
+// where the eye is over the clouds
+uniform vec3 Drift, SunAt, Bright, Dim, Beam;
 uniform vec2 Phase, Spot;
-uniform float Part, Much, Stars, Time, Far, Mist, Roof, Aspect;
+uniform float Part, Much, Stars, Time, Far, Mist, Aspect;
 
 out vec4 fragColor;
 
@@ -40,7 +39,7 @@ float star(vec3 d) {
 vec3 hung(sampler2D pic, vec3 d, vec3 at, float half_, vec2 from, vec2 part) {
     float z = dot(d, at);
     if (z <= 0.0) return vec3(0.0);
-    vec3 r = vec3(0.0, 0.0, 1.0), u = cross(at, r);
+    vec3 r = normalize(vec3(0.0, 0.0, 1.0) - at * at.z), u = cross(at, r);
     vec2 q = vec2(dot(d, r), dot(d, u)) / z / half_;
     if (max(abs(q.x), abs(q.y)) >= 1.0) return vec3(0.0);
     vec2 size = vec2(textureSize(pic, 0));
@@ -54,11 +53,6 @@ vec2 heap(vec2 c) {
     if (much <= 0.0) return vec2(0.0);
     float deep = max(ceil(min(much * 24.0 + 1.6 * (t.b - 0.5), 4.0)), 1.0);
     return vec2(4.0 - deep, deep + ceil(min(much * 14.0, 3.0))) * TALL;
-}
-
-float ground(vec2 c) {
-    vec4 t = texelFetch(Ground, ivec2(c) & 255, 0);
-    return t.r * 65280.0 + t.g * 255.0 - 64.0;
 }
 
 // from the eye to what is seen there
@@ -89,7 +83,7 @@ void main() {
         }
         vec2 q = to * vec2(Aspect, 1.0);
         float r = length(q), open = sum / 20.0;
-        vec3 c = Beam * open * open * (0.20 * exp(-r * 2.6) + 0.16 * exp(-r * 11.0));
+        vec3 c = Beam * open * open * (0.12 * exp(-r * 2.6) + 0.09 * exp(-r * 11.0));
         // squares of light on the way through the middle of the picture, as a lens leaves them
         vec2 axis = (vec2(0.5) - Spot) * vec2(Aspect, 1.0), at = (uv - Spot) * vec2(Aspect, 1.0);
         float glass = smoothstep(0.75, 0.2, length(axis));
@@ -103,36 +97,6 @@ void main() {
         return;
     }
     float depth = texelFetch(Depth, ivec2(gl_FragCoord.xy), 0).r;
-    if (Part < 1.5) {
-        if (depth >= 1.0) discard;
-        vec3 to = seen(depth), n = cross(dFdx(to), dFdy(to));
-        float far = length(to), near = smoothstep(118.0, 84.0, max(abs(to.x), abs(to.z)));
-        n = length(n) < 1e-9 ? vec3(0.0, 1.0, 0.0) : normalize(n);
-        if (dot(n, to) > 0.0) n = -n;
-        vec3 l = SunAt.y > 0.0 ? SunAt : -SunAt, p = Eye + to + n * (0.04 + far * 0.0015);
-        vec2 c = floor(p.xz), w = l.xz, s = sign(w), step_ = 1.0 / max(abs(w), vec2(1e-5));
-        vec2 side = (s * (c - p.xz) + s * 0.5 + 0.5) * step_;
-        float own = ground(c), y = p.y, dark = own > y + 0.02 ? 1.0 : 0.0;
-        for (int i = 0; i < 64 && dark < 0.5 && y < Roof; i++) {
-            float t = min(side.x, side.y);
-            if (side.x < side.y) { side.x += step_.x; c.x += s.x; } else { side.y += step_.y; c.y += s.y; }
-            y = p.y + l.y * t;
-            if (max(abs(c.x - Eye.x), abs(c.y - Eye.z)) > 126.0) break;
-            if (ground(c) > y + 0.02) dark = 1.0;
-        }
-        // deep under the ground there is no sun and nothing of this
-        float open = 1.0 - smoothstep(9.0, 18.0, own - p.y);
-        // the clouds go over the land with soft edges
-        vec2 q = (Drift.xz + to.xz + l.xz / max(l.y, 0.15) * (15.0 - Drift.y - to.y)) / WIDE;
-        vec2 f = fract(q - 0.5), b = floor(q - 0.5);
-        f = f * f * (3.0 - 2.0 * f);
-        vec4 e = min(vec4(heap(b).y, heap(b + vec2(1.0, 0.0)).y, heap(b + vec2(0.0, 1.0)).y, heap(b + 1.0).y) / 15.0, 1.0);
-        float cloud = mix(mix(e.x, e.y, f.x), mix(e.z, e.w, f.x), f.y);
-        float shade = max(dark * near, cloud * 0.55);
-        vec3 k = mix(vec3(1.0), mix(Bright, Shade, shade), open * Much * smoothstep(1.0, 0.55, far / Far));
-        fragColor = vec4(k * 0.5 + (h2(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);
-        return;
-    }
     float stands = depth >= 1.0 ? 1e6 : length(seen(depth));
     vec4 over = vec4(0.0);
     if (Clouds > 0.0 && abs(d.y) > 0.012) {

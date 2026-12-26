@@ -306,12 +306,13 @@ missing keys/assets, duplicate ids.
 | `schemaVersion` | int | R | |
 | `duration` | int ticks | R | |
 | `mode` | `global\|per_player\|live` | O [`global`] | `live`: it happens in the open world, everybody within `reach` sees the same moment and goes on as before (D200, §7.11); `global`: everyone free within 48 blocks of the anchor watches together, players who log in nearby join at the current tick; `per_player`: only the player who started it |
-| `anchor` | name `[a-z0-9_]+` | O | anchor name; binding sceneId → anchor pos + dimension lives in world SavedData |
+| `anchor` | name `[a-z0-9_]+` | O | anchor name; binding sceneId → anchor pos + dimension lives in world SavedData. In another world (a location, D214) or farther than 128 blocks: the players are taken there and brought back afterwards |
+| `stays` | bool | O [`false`] | they are not brought back (D214) |
 | `skippable` | bool | O [`true`] | skip requires confirm |
 | `restoreWorld` | bool | O [`true`] | WorldStateService restores on finish |
 | `letterbox` | float 0..0.25 | O [`0`] | fraction of screen height per bar |
 | `perspective` | `first\|third` | O [`third`] | default for camera keys |
-| `others` | `ghost\|show\|hide` | O [`ghost`] | players who take no part in the scene: blue glass, as they are, not seen (D151) |
+| `others` | `ghost\|show\|hide\|nobody` | O [`ghost`] | players who take no part in the scene: blue glass, as they are, not seen (D151); `nobody`: not even the one who watches, when they have no part. In a location `ghost` means `nobody` (D214) |
 | `actors` | list of ActorBinding | O | `{ "id": "lyra", "npc": "demo:lyra", "spawn": vec?, "despawnAtEnd": true }` |
 | `props` | list of Prop | O | things the scene moves, see §7.8 |
 | `next` | id | O | queued scene (no nesting) |
@@ -731,7 +732,8 @@ Objective (common: `id`, `text: key`, `optional [false]`, `hidden [false]`, `mar
 |---|---|
 | `talk` | `npc: id`, `dialogue: id?` (completes when that dialogue reaches `end`) |
 | `kill` | `entity: id` (type or `#tag`), `count` |
-| `collect` | `item: id` (or `#tag`), `count`, `consume: bool [false]` |
+| `collect` | `item: id` (or `#tag`), `count`, `consume: bool [false]`: done as soon as so many are in the bag, wherever the player is |
+| `give` | `npc: id`, `item: id` (or `#tag`), `count`: the player gives them to the character by hand (D211) |
 | `reach` | `pos: vec`, `radius: float [3]`, `anchor?` (without it: offset from where the quest started) |
 | `flag` | `when: Expr` |
 | `custom` | `event: id` - completed by an `event` key / API call with that id |
@@ -828,7 +830,7 @@ Used by quests, triggers, dialogue options, senses and scene controls.
 | `potion` | an effect as a potion gives it, also of another mod: `potion: id`, `seconds: 30` (0: until taken away), `power: 1..100` (1), `quiet: false` without bubbles and icon; `on: false` takes it away, without `potion` all of them (D201) |
 | `summon` | beings of the game or a mod: `entity: id`, `count: 1..32` (1), `anchor?` (else the player), `radius: 0..48` (6), `angry: true` they attack at once, `then: Action[]` when all are beaten, `name?`; `on: false` takes them away. A being of a mod that is gone counts as beaten (D201) |
 | `command` | `run: string` any command of the game or a mod where the player stands, with the rights of a function (D201) |
-| `outdoors` | sky, clouds and light of the world for this player, instead of `sky` in `project.json` (D198): `on` (true), `sky: bool` (true) its colours by the hour and the weather, and from 0 to 1 `clouds` (0.42), `shadows` of the sun (0.55), `glare` (0.6), `lamps` (0.5) the coloured light of torches, lanterns, lava. A scene with a sky of its own and a shader pack go before it |
+| `outdoors` | sky, clouds and light of the world for this player, instead of `sky` in `project.json` (D198): `on` (true), `sky: bool` (true) its colours by the hour and the weather, and from 0 to 1 `clouds` (0.42), `shadows` of the sun (0.65), `glare` (0.6), `lamps` (0.5) the coloured light of torches, lanterns, lava. `water` (0.7): waves and reflections. `tone` (`film`; or `warm cold rich soft dark old game`): the colours of the picture, and from -1 to 1 how far from it: `bright`, `contrast`, `colour`, `warm` (D213). A scene with a sky of its own and a shader pack go before it |
 | `device` | a radio, a phone or a mirror the player has: `on: bool` (true), `by: radio\|phone\|mirror` (radio), `look?` radio `field handset cabinet`, phone `slate glass flip`, mirror `moth hand shard` or a file `assets/mce/far/<look>.json` of a resource pack, `contacts: Contact[]` (up to 12: `npc?` or `name?`, `talk?` a dialogue, `at?` frequency 88-108 of a radio, `anchor?` / `pos?` where the signal comes from, `far: 60` blocks it is heard, `require?` a condition). `gives: bool` (true) the player gets the item. One of each kind; a new one takes the place of the old one. Used with `mce:radio`, `mce:phone` or `mce:mirror` in the hand and the right button (D105, D126) |
 | `call` | somebody calls: `by` (phone), `look?`, `npc?` or `name?`, `talk` a dialogue, `at?` frequency, `seconds: 20` it rings (0: until it is answered), `missed: Action[]`, `then: Action[]` after the talk. The player needs no `device` for it: the item is given, and answered with it in the hand (D105, D126) |
 | `dream` | the player falls asleep and is elsewhere: `on: bool` (true; false wakes them), `kind: dream\|memory\|nightmare` (dream), `anchor?` / `pos?` the place, neither: where they are, `far: 30` blocks one sees, `gravity?`, `speed?` parts of the usual ones, `look?` a filter, `floating?: bool` blocks drift around, `seconds: 0` until they wake, 0: by an action, `back: true` they wake where they fell asleep, `then: Action[]` (D97) |

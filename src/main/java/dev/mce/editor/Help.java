@@ -1,5 +1,6 @@
 package dev.mce.editor;
 
+import dev.mce.client.ui.Icon;
 import dev.mce.client.ui.Ui;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,26 @@ final class Help {
     private static final String MARK = "F1";
     private static final int LINE = 15, PAD = 12, GAP = 10;
 
+    /** The bin left of the mark, in the windows of a document. */
+    private static final int BIN = 16;
+
+    private final EditorSession session;
     private Screen open;
+
+    Help(EditorSession session) {
+        this.session = session;
+    }
+
+    /** The document a window is for, or null. */
+    private static DocTree tree(Screen s) {
+        return switch (s) {
+            case DocumentScreen d -> d.tree;
+            case GraphScreen g -> g.tree;
+            case TalkScreen t -> t.tree;
+            case StageScreen t -> t.tree;
+            case null, default -> null;
+        };
+    }
 
     /** The name of the help of a window, or null if the window is not ours. */
     private static String topic(Screen s) {
@@ -42,12 +62,16 @@ final class Help {
 
     /** The room the mark takes in the upper right corner. */
     static int room(Font font) {
+        return BIN + words(font);
+    }
+
+    private static int words(Font font) {
         return Ui.capWidth(font, MARK) + 4 + font.width(Component.translatable("mce.editor.help"));
     }
 
     /** Where there is little room only the key is shown. */
     static int room(Font font, Screen s) {
-        return brief(s) ? Ui.capWidth(font, MARK) : room(font);
+        return (tree(s) == null ? 0 : BIN) + (brief(s) ? Ui.capWidth(font, MARK) : words(font));
     }
 
     private static boolean brief(Screen s) {
@@ -85,7 +109,9 @@ final class Help {
                 && e.getMouseX() < s.width - 8
                 && e.getMouseY() >= y - 3
                 && e.getMouseY() < y + 12;
+        boolean bin = mark && tree(s) != null && e.getMouseX() < s.width - 12 - room(font, s) + BIN;
         if (open == s) open = null;
+        else if (bin) session.erase.ask(s, tree(s));
         else if (mark) open = s;
         else return;
         e.setCanceled(true);
@@ -103,6 +129,12 @@ final class Help {
         g.pose().translate(0, 0, 900); // over any panel
         int x = s.width - 10 - room(font, s), y = markY(s);
         if (s instanceof TimelineScreen t && t.posing()) g.fill(x - 4, y - 5, s.width - 6, y + 13, Ui.deep(0xB0)); // over the picture
+        if (tree(s) != null) {
+            boolean lit = e.getMouseX() >= x - 2 && e.getMouseX() < x + BIN - 2 && e.getMouseY() >= y - 3 && e.getMouseY() < y + 12;
+            Icon.TRASH.draw(g, x, y - 1, lit ? Ui.red() : Ui.soft());
+            if (lit) g.renderTooltip(font, Component.translatable("mce.editor.delete"), e.getMouseX(), e.getMouseY());
+            x += BIN;
+        }
         x += Ui.chip(g, font, MARK, x, y, Ui.gold(), 1) + 4;
         if (!brief(s)) g.drawString(font, Component.translatable("mce.editor.help"), x, y, Ui.soft());
         g.pose().translate(0, 0, 10); // words lie a little higher than they are drawn

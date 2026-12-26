@@ -129,7 +129,7 @@ public sealed interface Unwatched extends Own {
                                         opt("name", Codec.STRING, "").forGetter(Unseen::name),
                                         opt("does", Does.CODEC, Does.NOTHING).forGetter(Unseen::does),
                                         opt("pos", V3.CODEC).forGetter(Unseen::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Unseen::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Unseen::anchor),
                                         opt("to", V3.CODEC).forGetter(Unseen::to),
                                         opt("block", Primitives.ID).forGetter(Unseen::block),
                                         opt("near", Primitives.doubleRange(1, 64), 16.0)
@@ -147,7 +147,7 @@ public sealed interface Unwatched extends Own {
                                         opt("on", Codec.BOOL, true).forGetter(Statue::on),
                                         req("npc", Primitives.ID).forGetter(Statue::npc),
                                         opt("pos", V3.CODEC).forGetter(Statue::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Statue::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Statue::anchor),
                                         opt("material", Primitives.ID).forGetter(Statue::material),
                                         opt(
                                                         "poses",

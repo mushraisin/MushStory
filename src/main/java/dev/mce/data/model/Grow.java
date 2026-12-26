@@ -289,7 +289,7 @@ public sealed interface Grow extends Own {
                         RecordCodecBuilder.<Find>mapCodec(i -> i.group(
                                         req("text", Primitives.TEXT_KEY).forGetter(Find::text),
                                         opt("kind", Primitives.LOCAL, "wonder").forGetter(Find::kind),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Find::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Find::anchor),
                                         opt("hops", Primitives.intRange(0, 8), 0)
                                                 .forGetter(Find::hops),
                                         opt("lasts", Primitives.intRange(0, 10000))

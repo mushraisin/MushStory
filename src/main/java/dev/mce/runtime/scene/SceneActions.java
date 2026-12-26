@@ -61,11 +61,13 @@ final class SceneActions {
         JsonElement all = LIST.encodeStart(JsonOps.INSTANCE, actions).result().orElse(null);
         if (all == null || !all.toString().matches("(?s).*\"(pos|path)\".*")) return actions;
         AnchorFrame f = s.frame;
-        tie(
-                all,
-                MARK + f.x() + "," + f.y() + "," + f.z() + "," + f.yaw() + ","
-                        + s.level.dimension().location());
+        tie(all, place(f.x(), f.y(), f.z(), f.yaw(), s.level));
         return LIST.parse(JsonOps.INSTANCE, all).result().orElse(actions);
+    }
+
+    /** A place written out, wherever the name of an anchor may stand. */
+    static String place(double x, double y, double z, float yaw, ServerLevel in) {
+        return MARK + x + "," + y + "," + z + "," + yaw + "," + in.dimension().location();
     }
 
     static void tie(JsonElement e, String here) {

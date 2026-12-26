@@ -1,0 +1,83 @@
+# Deleting (D210) and handing things over in person (D211)
+size 1280 720
+cmd gamemode survival
+cmd clear @s
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 240 140
+cmd tp @s 200 121 120 0 5
+settle
+cmd fill 185 99 100 235 99 145 minecraft:grass_block
+cmd fill 185 100 100 235 112 145 minecraft:air
+cmd tp @s 200 100 120 0 5
+settle
+cmd tick rate 60
+wait 60
+cmd fill 185 107 100 235 107 145 minecraft:light[level=15]
+wait 20
+cmd tick rate 20
+press key.mce.editor
+wait 12
+button mce.recipe.story.title
+wait 5
+button mce.editor.home.make
+until window none
+wait 30
+press key.use
+wait 60
+key space
+wait 15
+key space
+wait 40
+shot 01_talk
+key 1
+wait 150
+shot 02_quest
+key space
+wait 20
+cmd give @s minecraft:oak_log 6
+wait 30
+shot 03_have
+key 5
+wait 10
+shot 04_to_hand
+key 1
+wait 10
+shot 05_prompt
+press key.use
+wait 12
+shot 06_hand
+wait 14
+shot 07_hand
+wait 30
+shot 08_thanks
+key space
+wait 60
+press key.mce.editor
+wait 10
+press key.mce.editor
+wait 20
+shot 10_home
+click 556 13
+wait 12
+shot 11_ask
+key escape
+wait 8
+key escape
+wait 15
+shot 12_after
+press key.mce.editor
+wait 20
+shot 13_home
+button mce.editor.home.map
+wait 30
+shot 14_map
+click 100 60
+wait 6
+key delete
+wait 15
+shot 15_map_ask
+quit

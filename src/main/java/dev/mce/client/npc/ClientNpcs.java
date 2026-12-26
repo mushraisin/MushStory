@@ -11,6 +11,7 @@ import dev.mce.client.light.StoryLights;
 import dev.mce.client.story.StoryKit;
 import dev.mce.client.text.StoryLocale;
 import dev.mce.client.ui.Projection;
+import dev.mce.client.ui.Ui;
 import dev.mce.data.model.FaceDef;
 import dev.mce.data.model.Handing;
 import dev.mce.data.model.IdOrTag;
@@ -29,6 +30,7 @@ import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
@@ -284,11 +286,27 @@ public final class ClientNpcs {
         var held = mc.player.getMainHandItem();
         if (!held.isEmpty()
                 && !mc.player.isSecondaryUseActive()
-                && e.get().gifts().stream().anyMatch(i -> Handing.is(IdOrTag.of(i), held))) {
+                && e.get().gifts().stream().anyMatch(i -> Handing.is(IdOrTag.of(i.replace("!", "")), held))) {
             StoryKit.prompt(g, mc, text("mce.npc.gift|" + held.getDescriptionId()));
             return;
         }
+        carried(mc, e.get()).ifPresent(s -> Ui.centered(
+                g,
+                mc.font,
+                Component.translatable("mce.npc.to_hand", s.getHoverName()).getVisualOrderText(),
+                g.guiWidth() / 2,
+                g.guiHeight() / 2 + 38,
+                Ui.soft()));
         if (e.get().promptKey().isEmpty()) return;
         StoryKit.prompt(g, mc, text(e.get().promptKey().get()));
+    }
+
+    /** What a quest waits for lies in the bag: it has to come into the hand first (D211). */
+    private static Optional<ItemStack> carried(Minecraft mc, NpcPayloads.Entry npc) {
+        return npc.gifts().stream()
+                .filter(i -> i.startsWith("!"))
+                .map(i -> IdOrTag.of(i.substring(1)))
+                .flatMap(what -> mc.player.getInventory().items.stream().filter(s -> !s.isEmpty() && Handing.is(what, s)))
+                .findFirst();
     }
 }

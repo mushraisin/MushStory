@@ -12,7 +12,6 @@ import dev.mce.runtime.npc.Acquaintances;
 import dev.mce.runtime.npc.NpcService;
 import dev.mce.runtime.story.Actions;
 import dev.mce.runtime.story.PlayerContext;
-import dev.mce.runtime.timeline.AnchorFrame;
 import dev.mce.runtime.timeline.SceneClock;
 import dev.mce.runtime.timeline.ScenePlaces;
 import dev.mce.runtime.timeline.SceneTimeline;
@@ -20,7 +19,6 @@ import dev.mce.runtime.variables.VariableStore;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -31,7 +29,6 @@ import java.util.stream.Stream;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -68,6 +65,7 @@ public final class SceneDirector {
     private int nextInstance = 1;
     private final SceneKeys keys;
     private final LiveScenes around = new LiveScenes(this, this::send);
+    final Trips trips = new Trips();
     /** Authors go back in time with it. */
     public final Rewind rewind = new Rewind(this);
 
@@ -78,13 +76,9 @@ public final class SceneDirector {
         keys = new SceneKeys(this, variables);
     }
 
-    public void connect(DialoguePort dialogues) {
-        this.dialogues = dialogues;
-    }
+    public void connect(DialoguePort dialogues) { this.dialogues = dialogues; }
 
-    public void connectNpcs(NpcService npcs) {
-        this.npcs = npcs;
-    }
+    public void connectNpcs(NpcService npcs) { this.npcs = npcs; }
 
     /** Starts a scene for {@code viewers}; anchored at the scene's anchor or, if unset, at {@code origin}. */
     public StartResult start(ResourceLocation id, ServerPlayer origin, Collection<ServerPlayer> viewers) {
@@ -102,48 +96,33 @@ public final class SceneDirector {
         for (ServerPlayer v : viewers) if (!live && watching(v.getUUID()).isPresent()) return StartResult.BUSY;
 
         if (!live) rewind.point(origin, "scene", id);
-        Optional<AnchorStore.Anchor> anchor =
-                def.anchor().flatMap(a -> AnchorStore.get(server).find(a));
-        if (def.anchor().isPresent() && anchor.isEmpty()) {
-            once.warn(
-                    "anchor_missing",
-                    "scene " + id + " uses anchor '" + def.anchor().get()
-                            + "' which is not set in this world; playing at the player (/mce anchor set)");
-        }
-        ServerLevel level = anchor.map(a -> server.getLevel(a.dimension())).orElse(origin.serverLevel());
-        AnchorFrame frame = anchor.map(AnchorStore.Anchor::frame)
-                .orElseGet(() ->
-                        new AnchorFrame(origin.getX(), origin.getY(), origin.getZ(), Math.round(origin.getYRot())));
-        if (def.mode() == Enums.SceneMode.GLOBAL) viewers = Audience.around(viewers, level, frame, this::free);
-        Map<String, List<Double>> curves = SceneSender.curves(r, id);
-        SceneTimeline timeline = new SceneTimeline(def, curves, SceneActions.places(def, frame, level, once::warn));
-        Set<UUID> ids = new LinkedHashSet<>();
-        viewers.forEach(v -> ids.add(v.getUUID()));
-        SceneInstance inst = new SceneInstance(
-                nextInstance++,
-                id,
-                timeline,
-                frame,
-                level,
-                ids,
-                server.overworld().getGameTime() ^ id.hashCode(),
-                new WorldState(level, frame, once::warn));
+        SceneInstance inst = SceneStart.make(this, nextInstance++, id, def, origin, viewers, this::free);
         inst.from = Math.max(0, from);
         active.put(inst.id, inst);
-        if (live) {
+        inst.brought = inst.coming = !live && trips.leave(inst, online(inst).toList());
+        if (!inst.coming) begin(inst, origin);
+        return StartResult.STARTED;
+    }
+
+    /** Everybody is there. */
+    private void begin(SceneInstance inst, ServerPlayer origin) {
+        StoryRegistry r = registry.get();
+        int from = inst.from;
+        List<ServerPlayer> viewers = online(inst).toList();
+        if (inst.live()) {
+            Set<UUID> ids = inst.viewers;
             ids.clear();
             for (ServerPlayer p : server.getPlayerList().getPlayers()) if (around.sees(inst, p, 0)) ids.add(p.getUUID());
             viewers = online(inst).filter(p -> watching(p.getUUID()).isEmpty()).toList();
         } else rewind.begins(inst, origin);
-        if (npcs != null) inst.actors.spawn(npcs, level);
+        if (npcs != null) inst.actors.spawn(npcs, inst.level);
         List<SceneTimeline.Fired> begins = SceneActions.begin(inst, from);
-        byte[] json = SceneSender.definition(timeline, curves);
+        byte[] json = SceneSender.definition(inst.timeline, SceneSender.curves(r, inst.sceneId), inst.brought);
         for (ServerPlayer v : viewers) SceneSender.start(inst, v, json, r, acquaintances);
         // the first keys fire on start; tick() then fires (prev, cur]
         fire(inst, begins, from - 1);
         if (inst.clock.active().isPresent()) sync(inst, false, ScenePayloads.Clock.GOING);
-        LOGGER.debug("Scene {} #{} started for {} viewer(s)", id, inst.id, ids.size());
-        return StartResult.STARTED;
+        LOGGER.debug("Scene {} #{} started for {} viewer(s)", inst.sceneId, inst.id, inst.viewers.size());
     }
 
     private boolean free(ServerPlayer p) {
@@ -155,13 +134,13 @@ public final class SceneDirector {
      * current tick. World changes are already in place; the client fast-forwards the rest.
      */
     public void onLogin(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) join(p);
+        if (event.getEntity() instanceof ServerPlayer p && !join(p)) Trips.now(p);
     }
 
     public boolean join(ServerPlayer p) {
         if (!free(p)) return false;
         for (SceneInstance s : active.values()) {
-            if (s.timeline.definition().mode() != Enums.SceneMode.GLOBAL) continue;
+            if (s.coming || s.timeline.definition().mode() != Enums.SceneMode.GLOBAL) continue;
             if (!Audience.near(p, s.level, s.frame)) continue;
             s.viewers.add(p.getUUID());
             send(s, p);
@@ -172,6 +151,13 @@ public final class SceneDirector {
 
     public Optional<SceneInstance> watching(UUID player) {
         return running().filter(s -> !s.live() && s.viewers.contains(player)).findFirst();
+    }
+
+    StoryRegistry stories() { return registry.get(); }
+
+    /** They see it now; {@link #watching} is true on the way there too. */
+    public boolean plays(UUID player) {
+        return watching(player).filter(s -> !s.coming).isPresent();
     }
 
     Stream<SceneInstance> running() {
@@ -186,12 +172,18 @@ public final class SceneDirector {
     public void tick(MinecraftServer server) {
         this.server = server;
         rewind.tick(server);
+        trips.tick(server);
         if (active.isEmpty()) return;
         for (SceneInstance s : new ArrayList<>(active.values())) {
             s.viewers.removeIf(u -> server.getPlayerList().getPlayer(u) == null);
             if (s.live()) around.tick(s, server);
             else if (s.viewers.isEmpty()) {
                 finish(s);
+                continue;
+            }
+            if (s.coming) {
+                s.coming = !trips.arrived(s, online(s).toList());
+                if (!s.coming) begin(s, online(s).toList().getFirst());
                 continue;
             }
             if (s.paused) {
@@ -235,8 +227,9 @@ public final class SceneDirector {
         for (Control.Outcome o : ended.outcomes()) {
             if (o.scene().isPresent()) {
                 List<ServerPlayer> viewers = online(s).toList();
-                finish(s, false);
-                if (!viewers.isEmpty()) start(o.scene().get(), viewers.get(0), viewers);
+                finish(s, End.GOES_ON);
+                if (!viewers.isEmpty() && start(o.scene().get(), viewers.get(0), viewers) != StartResult.STARTED)
+                    viewers.forEach(p -> trips.home(p, () -> {}));
                 return true;
             }
             if (o.go().isPresent() && jump(s, o.go().get())) return false;
@@ -281,7 +274,7 @@ public final class SceneDirector {
 
     private void send(SceneInstance s, ServerPlayer p) {
         StoryRegistry r = registry.get();
-        byte[] json = SceneSender.definition(s.timeline, SceneSender.curves(r, s.sceneId));
+        byte[] json = SceneSender.definition(s.timeline, SceneSender.curves(r, s.sceneId), s.brought);
         SceneSender.start(s, p, json, r, acquaintances);
     }
 
@@ -337,7 +330,7 @@ public final class SceneDirector {
             // in a shared scene one player leaves; the others keep watching
             s.viewers.remove(player.getUUID());
             MceNetwork.send(player, new ScenePayloads.Stop(s.id));
-            dialogues.sceneFinished(player.getUUID());
+            trips.home(player, () -> dialogues.sceneFinished(player.getUUID()));
         }
         return true;
     }
@@ -345,37 +338,42 @@ public final class SceneDirector {
     public boolean stop(ServerPlayer player) {
         Optional<SceneInstance> s = watching(player.getUUID());
         if (s.isEmpty()) s = running().filter(i -> i.viewers.contains(player.getUUID())).findFirst();
-        s.ifPresent(i -> finish(i, false));
+        s.ifPresent(i -> finish(i, End.CUT));
         return s.isPresent();
     }
 
-    public void stopAll() {
-        new ArrayList<>(active.values()).forEach(s -> finish(s, false));
+    public void stopAll(java.util.function.Predicate<ResourceLocation> which) {
+        List.copyOf(active.values()).stream().filter(s -> which.test(s.sceneId)).forEach(s -> finish(s, End.CUT));
     }
 
-    private void finish(SceneInstance s) {
-        finish(s, true);
-    }
+    /** Another scene comes at once, or somebody has stopped it. */
+    private enum End { OVER, GOES_ON, CUT }
 
-    private void finish(SceneInstance s, boolean chain) {
+    private void finish(SceneInstance s) { finish(s, End.OVER); }
+
+    private void finish(SceneInstance s, End how) {
         if (active.remove(s.id) == null) return;
+        Optional<ResourceLocation> next = s.timeline.definition().next().filter(n -> how == End.OVER);
+        if (next.filter(n -> !registry.get().scenes().containsKey(n)).isPresent()) {
+            once.warn("unknown_scene", "next scene " + next.get() + " of " + s.sceneId);
+            next = Optional.empty();
+        }
         if (!s.viewers.isEmpty()) rewind.over(s);
         s.actors.finish();
-        if (!s.live()) s.actors.placePlayers(Audience.acting(online(s)).stream());
+        boolean stays = s.timeline.definition().site().stays();
+        if (!s.live() && !s.coming)
+            s.actors.placePlayers(Audience.acting(online(s)).stream().filter(p -> stays || !Trips.away(p)));
         if (s.timeline.definition().restoreWorld()) s.world.restore();
         broadcast(s, new ScenePayloads.Stop(s.id));
         if (!s.live()) {
-            for (UUID u : s.viewers) dialogues.sceneFinished(u);
+            boolean on = next.isPresent() || how == End.GOES_ON;
+            trips.over(online(s).toList(), stays && !s.coming, how == End.CUT, on, dialogues::sceneFinished);
             online(s).forEach(around::again);
         }
-        if (!chain) return;
-        s.timeline.definition().next().ifPresent(next -> {
-            List<ServerPlayer> viewers = online(s).toList();
-            if (viewers.isEmpty()) return;
-            if (start(next, viewers.get(0), viewers) == StartResult.UNKNOWN_SCENE)
-                once.warn("unknown_scene", "next scene " + next + " of " + s.sceneId);
-            else watching(viewers.get(0).getUUID()).ifPresent(n -> n.earlier = s.over);
-        });
+        List<ServerPlayer> viewers = online(s).toList();
+        if (next.isEmpty() || viewers.isEmpty()) return;
+        start(next.get(), viewers.get(0), viewers);
+        watching(viewers.get(0).getUUID()).ifPresent(n -> n.earlier = s.over);
     }
 
     private void broadcast(SceneInstance s, CustomPacketPayload p) {
@@ -395,5 +393,5 @@ public final class SceneDirector {
                 once::warn);
     }
 
-    public void onServerStopping() { stopAll(); rewind.clear(); once.clear(); }
+    public void onServerStopping() { stopAll(id -> true); rewind.clear(); trips.clear(); once.clear(); }
 }

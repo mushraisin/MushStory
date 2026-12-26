@@ -33,11 +33,12 @@ public final class QuestLogic {
                 .allMatch(o -> p.done(o.info().id()));
     }
 
-    /** The count an objective needs (kill/collect), 1 otherwise. */
+    /** The count an objective needs (kill, collect, give), 1 otherwise. */
     public static int needed(QuestDef.Objective o) {
         return switch (o) {
             case QuestDef.Kill k -> k.count();
             case QuestDef.Collect c -> c.count();
+            case QuestDef.Give g -> g.count();
             default -> 1;
         };
     }

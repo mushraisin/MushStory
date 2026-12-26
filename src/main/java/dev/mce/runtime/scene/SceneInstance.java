@@ -24,6 +24,10 @@ public final class SceneInstance {
     final SceneClock clock;
     /** A talk in the scene is on, or an author has stopped it. */
     boolean paused, held;
+    /** The players are still on their way to it. */
+    boolean coming;
+    /** They were brought to it from far away. */
+    boolean brought;
     /** For going back, see {@link Rewind}; empty when nobody may. */
     final List<Rewind.Moment> past = new ArrayList<>();
 

@@ -93,8 +93,8 @@ final class TimelineScreen extends StageScreen {
         session.request("list", "", "");
         if (posing()) poses.init();
         else bar.init(width);
-        words = new CutWords(tree);
-        addRenderableWidget(words.box);
+        if (!posing()) place.offer(this);
+        addRenderableWidget((words = new CutWords(tree)).box);
         addWidget(steps.words);
         picked();
         changed();

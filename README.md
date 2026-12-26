@@ -17,7 +17,8 @@ editor inside the game. No code is needed.
 - **Quests, triggers and conditions**, notes, maps, a journal, saved places of a story.
 - **Mechanics**, each with a switch and settings: wounds, hunger, bag, skills, map, locks, inquiry, boss, duel, chase, trade, horror.
 - **Own look**: pictures, colours, words and sounds of every window, own main menu.
-- **Sky and light** for the whole world. They step aside when an Iris shader pack is on.
+- **Locations**: separate worlds to build sets for cutscenes in.
+- **Sky, shadows, water and colours** for the whole world. They step aside when an Iris shader pack is on.
 - Works with several players and with items, blocks and mobs of other mods.
 
 | | |

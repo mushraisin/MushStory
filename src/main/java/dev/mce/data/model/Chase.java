@@ -53,7 +53,7 @@ public record Chase(
     static final MapCodec<Chase> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                     opt("kind", Kind.CODEC, Kind.COLLAPSE).forGetter(Chase::kind),
                     req("path", IndexedListCodec.of(V3.CODEC, 2, 256)).forGetter(Chase::path),
-                    opt("anchor", Primitives.LOCAL).forGetter(Chase::anchor),
+                    opt("anchor", Primitives.ANCHOR).forGetter(Chase::anchor),
                     opt("speed", Primitives.doubleRange(0.5, 30), 4.4).forGetter(Chase::speed),
                     opt("grace", Primitives.TICKS, 40).forGetter(Chase::grace),
                     opt("width", Primitives.doubleRange(0.5, 12), 3.0).forGetter(Chase::width),

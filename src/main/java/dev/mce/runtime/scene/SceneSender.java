@@ -100,13 +100,16 @@ final class SceneSender {
                 .orElse(Map.of());
     }
 
-    static byte[] definition(SceneTimeline timeline, Map<String, List<Double>> curves) {
+    static byte[] definition(SceneTimeline timeline, Map<String, List<Double>> curves, boolean brought) {
         JsonObject o = new JsonObject();
         o.add(
                 "scene",
                 SceneDef.CODEC
                         .encodeStart(JsonOps.INSTANCE, timeline.definition())
                         .getOrThrow());
+        // whoever was only brought there to watch is not in the picture
+        if (brought && timeline.definition().others() == dev.mce.data.model.Enums.Others.GHOST)
+            o.getAsJsonObject("scene").addProperty("others", "nobody");
         o.add("places", ScenePlaces.write(timeline.places()));
         o.add(
                 "curves",

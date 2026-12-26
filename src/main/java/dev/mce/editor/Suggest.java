@@ -180,7 +180,7 @@ final class Suggest {
             case "as" -> look(r) ? "" : "hero";
             case "var", "set", "into" -> "variable";
             case "item" ->
-                text(owner, "kind").equals("collect")
+                text(owner, "kind").matches("collect|give")
                                 || text(owner, "fn").matches("holds|wears|lies|chest_has")
                                 || r.path().matches(".*(sizes|wants|reacts)\\[.*")
                         ? "item_or_tag"

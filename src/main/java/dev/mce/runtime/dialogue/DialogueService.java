@@ -172,6 +172,7 @@ public final class DialogueService implements SceneDirector.DialoguePort {
         DialogueRunner runner = new DialogueRunner(id, def, host, tokens += 1000);
         sessions.put(uuid, runner);
         host.acting.begin(player);
+        begins.accept(player, id);
         runner.start(from);
         afterChange(uuid, runner);
         return StartResult.STARTED;
@@ -348,6 +349,9 @@ public final class DialogueService implements SceneDirector.DialoguePort {
 
     private BiConsumer<ServerPlayer, ResourceLocation> endListener = (p, d) -> {};
 
+    /** Hears of every talk before its first word. */
+    public BiConsumer<ServerPlayer, ResourceLocation> begins = (p, d) -> {};
+
     /** Called when a dialogue reaches an end node (talk objectives). */
     public void onCompleted(BiConsumer<ServerPlayer, ResourceLocation> listener) {
         this.endListener = listener;
@@ -374,9 +378,7 @@ public final class DialogueService implements SceneDirector.DialoguePort {
         queued.computeIfAbsent(player, k -> new ArrayDeque<>()).add(dialogue);
     }
 
-    void checkpoint(UUID player, String name) {
-        checkpoints.put(player, name);
-    }
+    void checkpoint(UUID player, String name) { checkpoints.put(player, name); }
 
     public Optional<String> lastCheckpoint(UUID player) {
         return Optional.ofNullable(checkpoints.get(player));

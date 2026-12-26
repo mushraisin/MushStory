@@ -32,7 +32,8 @@
     "objectives": [
      {
       "id": "wood",
-      "kind": "collect",
+      "kind": "give",
+      "npc": "NS:ID_friend",
       "text": "@goal",
       "item": "#minecraft:logs",
       "count": 4

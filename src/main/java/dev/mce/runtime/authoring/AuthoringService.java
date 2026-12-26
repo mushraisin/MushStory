@@ -277,15 +277,15 @@ public final class AuthoringService {
         };
     }
 
-    private void backup(MinecraftServer server, String ns) throws IOException {
+    /** Moves the story out of the workspace; the name of the folder it lies in now. */
+    String backup(MinecraftServer server, String ns) throws IOException {
         Path dir = project(server, ns);
-        Path bak = StoryManager.workspaceRoot(server)
-                .getParent()
-                .resolve("workspace_backup")
-                .resolve(ns + "-" + STAMP.format(Instant.now()));
+        Path all = Removal.backups(server), bak = all.resolve(ns + "-" + STAMP.format(Instant.now()));
+        for (int n = 2; Files.exists(bak); n++) bak = all.resolve(ns + "-" + STAMP.format(Instant.now()) + "-" + n);
         Files.createDirectories(bak.getParent());
         Files.move(dir, bak);
         LOGGER.info("Backed up workspace {} to {}", ns, bak);
+        return bak.getFileName().toString();
     }
 
     private static void writeAll(Path dir, Map<String, byte[]> files) throws IOException {

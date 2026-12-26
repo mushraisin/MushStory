@@ -48,7 +48,7 @@ final class PacksScreen extends Screen {
         session.onPacks = this::told;
         if (!asked) session.request("packs", "", "");
         asked = true;
-        int at = Math.min(290, width - 166); // a small window has less room for the name of the story
+        int at = Math.min(290, width - 188); // a small window has less room for the name of the story
         addRenderableWidget(new UiButton(
                         Component.translatable("mce.editor.state.story", session.names.words(story)), 16, 34, at - 90, 18, this::stories)
                 .icon(Icon.FOLDER));
@@ -62,6 +62,10 @@ final class PacksScreen extends Screen {
                     if (!version.isBlank()) session.request("packs", "save", story + " " + version);
                 })
                 .icon(Icon.CHECK));
+        Component away = Component.translatable("mce.editor.map.erase");
+        UiButton bin = new UiButton(away, at + 154, 34, 18, 18, () -> session.erase.story(this, story)).icon(Icon.TRASH);
+        bin.setTooltip(Tooltip.create(away));
+        addRenderableWidget(bin);
         for (int i = first; i < files.size() && y(i) + ROW <= height - 36; i++) row(files.get(i), y(i));
         if (minecraft.hasSingleplayerServer()) { // else the files lie on another computer
             int w = Math.min(150, (width - 100) / 3 - 6);
@@ -110,6 +114,13 @@ final class PacksScreen extends Screen {
 
     private void again() {
         if (minecraft.screen == this) rebuildWidgets();
+    }
+
+    /** This story is not there any more. */
+    void gone(String ns) {
+        story = session.known.stories().stream().filter(s -> !s.equals(ns)).findFirst().orElse(story);
+        session.request("packs", "", "");
+        again();
     }
 
     private void stories() {

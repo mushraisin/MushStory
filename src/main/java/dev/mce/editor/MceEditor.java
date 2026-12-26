@@ -81,10 +81,13 @@ public final class MceEditor {
         NeoForge.EVENT_BUS.addListener(
                 net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent.class, session.spot::onWheel);
         Guard.listen();
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, session.erase::onKey);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, session.erase::onClick);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Render.Post.class, session.erase::render);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, session.leave::onKey);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, session.leave::onClick);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Render.Post.class, session.leave::render);
-        Help help = new Help();
+        Help help = new Help(session);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, help::onKey);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, help::onClick);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Render.Post.class, help::render);
@@ -100,6 +103,7 @@ public final class MceEditor {
         NeoForge.EVENT_BUS.addListener(EditorReplyEvent.class, e -> session.onReply(e.reply()));
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> {
             Minecraft mc = Minecraft.getInstance();
+            session.tick();
             session.recorder.tick();
             session.way.tick();
             session.box.tick();

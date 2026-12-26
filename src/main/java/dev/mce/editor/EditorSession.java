@@ -46,6 +46,7 @@ final class EditorSession {
     final StoryNames names = new StoryNames();
     final Lessons lessons = new Lessons();
     final Leave leave = new Leave();
+    final Erase erase = new Erase(this);
     final WayWalk way = new WayWalk();
     final PointOut point = new PointOut();
     final PlaceBox box = new PlaceBox(this);
@@ -66,6 +67,27 @@ final class EditorSession {
 
     /** Where places of the world are on the screen, to pull things in the picture. */
     final dev.mce.client.ui.Projection screen = new dev.mce.client.ui.Projection();
+
+    /** A window that opens again in the other world, and the one it was in. */
+    private net.minecraft.client.gui.screens.Screen again;
+    private net.minecraft.world.level.Level left;
+
+    /** To the place with this name, wherever it is (D214). @param back opens again there, or null */
+    void travel(String place, net.minecraft.client.gui.screens.Screen back) {
+        again = back;
+        left = Minecraft.getInstance().level;
+        request("stage", place.isEmpty() ? "back" : "go", place);
+        if (back == null) Minecraft.getInstance().setScreen(null);
+    }
+
+    void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        if (again == null || mc.level == left || mc.level == null || mc.screen != null) return;
+        var to = again;
+        again = null;
+        left = null;
+        mc.setScreen(to);
+    }
 
     /** To the world; the editor key comes back to the window, with all that is not saved in it and behind it. */
     void toWorld(net.minecraft.client.gui.screens.Screen back) {
@@ -232,11 +254,13 @@ final class EditorSession {
             case "land" -> onLand.accept(body);
             case "state" -> onState.accept(body);
             case "packs" -> onPacks.accept(body);
+            case "uses" -> erase.uses(body);
             case "result" -> {
                 if (unasked > 0) {
                     unasked--;
                     return;
                 }
+                if (erase.result(body)) return;
                 if (trial != null && trial.answer(body)) return;
                 if (body.has("sound")) {
                     request("list", "", "");

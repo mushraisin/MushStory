@@ -7,7 +7,7 @@ import dev.mce.data.validate.Issue;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** A hand-written pack with 5 seeded errors reports exactly those. */
+/** ROADMAP M2 acceptance: a hand-written pack with 5 seeded errors reports exactly those. */
 class SeededPackTest {
     @Test
     void reportsTheFiveSeededErrors() {

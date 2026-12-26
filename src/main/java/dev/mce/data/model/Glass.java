@@ -129,7 +129,7 @@ public record Glass(
                                 opt("on", Codec.BOOL, true).forGetter(Glass::on),
                                 opt("name", Codec.STRING, "").forGetter(Glass::name),
                                 opt("kind", Kind.CODEC, Kind.MIRROR).forGetter(Glass::kind),
-                                opt("anchor", Primitives.LOCAL).forGetter(Glass::anchor),
+                                opt("anchor", Primitives.ANCHOR).forGetter(Glass::anchor),
                                 opt("pos", V3.CODEC).forGetter(Glass::pos),
                                 opt("turn", Primitives.doubleRange(-360, 360), 0.0)
                                         .forGetter(Glass::turn),

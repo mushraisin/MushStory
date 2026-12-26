@@ -73,6 +73,13 @@ public record QuestDef(
         }
     }
 
+    /** Give: the things are handed to the character by the player, a few at a time if they like (D211). */
+    public record Give(Info info, ResourceLocation npc, IdOrTag item, int count) implements Objective {
+        public String kind() {
+            return "give";
+        }
+    }
+
     /** Reach: anchor space with {@code anchor}, otherwise relative to where the quest started. */
     public record Reach(Info info, V3 pos, double radius, Optional<String> anchor) implements Objective {
         public String kind() {
@@ -118,13 +125,22 @@ public record QuestDef(
                                     opt("consume", Codec.BOOL, false).forGetter(Collect::consume))
                             .apply(i, Collect::new)))
             .add(
+                    "give",
+                    RecordCodecBuilder.<Give>mapCodec(i -> i.group(
+                                    Info.MAP.forGetter(Give::info),
+                                    req("npc", Primitives.ID).forGetter(Give::npc),
+                                    req("item", IdOrTag.CODEC).forGetter(Give::item),
+                                    opt("count", Primitives.intRange(1, 10000), 1)
+                                            .forGetter(Give::count))
+                            .apply(i, Give::new)))
+            .add(
                     "reach",
                     RecordCodecBuilder.<Reach>mapCodec(i -> i.group(
                                     Info.MAP.forGetter(Reach::info),
                                     req("pos", V3.CODEC).forGetter(Reach::pos),
                                     opt("radius", Primitives.doubleRange(0.5, 256), 3.0)
                                             .forGetter(Reach::radius),
-                                    opt("anchor", Primitives.LOCAL).forGetter(Reach::anchor))
+                                    opt("anchor", Primitives.ANCHOR).forGetter(Reach::anchor))
                             .apply(i, Reach::new)))
             .add(
                     "flag",

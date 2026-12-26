@@ -24,6 +24,7 @@ import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.ScenePayloads;
 import dev.mce.runtime.npc.NpcPlaces;
 import dev.mce.runtime.play.LandLook;
+import dev.mce.runtime.stage.Stages;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -40,7 +41,7 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Server half of the in-game story editor (M7b, D16): lists documents, sends one with its text
  * in the author's language, saves edits (validated, text written to the lang files), deletes
- * workspace files and starts things for a quick test. Ops only.
+ * parts of it (see {@link Removal}) and starts things for a quick test. Ops only.
  */
 public final class EditorService {
     /** Kinds the editor works with, in tab order. */
@@ -58,13 +59,10 @@ public final class EditorService {
 
     private final AuthoringService authoring;
     private final Map<UUID, Parts> uploads = new HashMap<>();
-
     private final Map<UUID, LandLook> lands = new HashMap<>();
     private record Parts(int token, byte[][] data) {}
 
-    public EditorService(AuthoringService authoring) {
-        this.authoring = authoring;
-    }
+    public EditorService(AuthoringService authoring) { this.authoring = authoring; }
 
     private static StoryRegistry registry() {
         return MceServices.get().stories().current();
@@ -78,9 +76,14 @@ public final class EditorService {
                 case "open" ->
                     kind(r.kind()).ifPresent(k -> reply(p, "doc", open(p, k, ResourceLocation.parse(r.id()))));
                 case "map" -> reply(p, "map", map(p));
-                case "delete" -> {
-                    var k = kind(r.kind());
-                    if (k.isPresent()) result(p, delete(p, k.get(), ResourceLocation.parse(r.id())), List.of());
+                case "uses" -> {
+                    String locale = p.clientInformation().language();
+                    reply(p, "uses", Removal.uses(p, r.kind(), r.id(), key -> textOf(registry(), locale, key)));
+                }
+                case "delete", "undelete" -> {
+                    var other = lease(p, r.id().split(":")[0]);
+                    result(p, other.isPresent() ? other.get() : Removal.answer(p, r), List.of());
+                    reply(p, "list", list(p));
                 }
                 case "play" -> kind(r.kind()).ifPresent(k -> result(p, play(p, k, r.id()), List.of()));
                 case "declare" -> { // the kind is the type of the variable
@@ -99,6 +102,10 @@ public final class EditorService {
                 case "land" -> reply(p, "land", LandLook.answer(lands, p, r.id()));
                 case "anchor" -> result(p, PlaceFiles.anchor(p, r.id()), List.of());
                 case "go" -> PlaceFiles.go(p, r.id());
+                case "stage" -> {
+                    result(p, Stages.answer(p, r.kind(), r.id()), List.of());
+                    reply(p, "list", list(p));
+                }
                 case "stand" -> { // the kind says how and where
                     String[] how = (r.kind() + " ").split(" ", 2);
                     result(p, NpcPlaces.put(p, ResourceLocation.parse(r.id()), how[0], how[1].strip()), List.of());
@@ -174,6 +181,7 @@ public final class EditorService {
         SingleFiles.parts(out, r, (id, title) -> named(id, words.apply(title)));
         out.add("anchors", SingleFiles.anchors(p.server));
         out.add("stands", NpcPlaces.list(p.server));
+        out.add("stages", Stages.list(p.server));
         out.add("sounds", SoundFiles.list(p.server));
         out.add("skins", DocNames.worn(SkinFiles.list(p.server, SkinFiles.DIR), r, words));
         out.add("pictures", SkinFiles.list(p.server, SkinFiles.PARTICLES));
@@ -295,14 +303,6 @@ public final class EditorService {
         result(p, issues.isEmpty() ? "mce.editor.saved:" + id : "mce.editor.invalid:" + issues.size(), issues);
     }
 
-    private String delete(ServerPlayer p, FileKind k, ResourceLocation id) throws IOException {
-        Path f = file(p, k, id);
-        if (!Files.exists(f)) return "mce.editor.not_workspace:" + id;
-        Files.delete(f);
-        MceServices.get().stories().rebuild(p.server);
-        return "mce.editor.deleted:" + id;
-    }
-
     private String play(ServerPlayer p, FileKind k, String what) {
         String[] at = (what + "#").split("#", -1); // a talk may name the node to begin with, a scene the moment
         ResourceLocation id = ResourceLocation.parse(at[0]);
@@ -350,7 +350,7 @@ public final class EditorService {
         MceNetwork.send(p, new EditorPayloads.Reply(what, ScenePayloads.gzip(body.toString())));
     }
 
-    private static Path file(ServerPlayer p, FileKind k, ResourceLocation id) {
+    static Path file(ServerPlayer p, FileKind k, ResourceLocation id) {
         return AuthoringService.project(p.server, id.getNamespace()).resolve(AuthoringService.relative(id, k));
     }
 

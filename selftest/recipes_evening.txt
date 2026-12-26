@@ -50,7 +50,15 @@ wait 60
 shot 08_quest
 wait 60
 cmd give @s minecraft:oak_log 2
+wait 60
+shot 08b_not_yet
+cmd execute at @e[type=mce:npc,x=200.6,y=98,z=112,dx=14,dy=5,dz=22,limit=1] run tp @s ~-1 100 ~-2
+wait 10
+cmd execute anchored eyes run tp @s ~ ~ ~ facing entity @e[type=mce:npc,x=200.6,y=98,z=112,dx=14,dy=5,dz=22,limit=1] eyes
 wait 30
+shot 08c_hint
+press key.use
+wait 40
 shot 09_lit
 wait 70
 shot 10_warm

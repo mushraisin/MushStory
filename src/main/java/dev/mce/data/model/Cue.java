@@ -94,7 +94,7 @@ public record Cue(
                     opt("who", Codec.STRING).forGetter(Cue::who),
                     opt("to", Codec.STRING).forGetter(Cue::to),
                     opt("pos", V3.CODEC).forGetter(Cue::pos),
-                    opt("anchor", Primitives.LOCAL).forGetter(Cue::anchor),
+                    opt("anchor", Primitives.ANCHOR).forGetter(Cue::anchor),
                     opt("head", Codec.BOOL, false).forGetter(Cue::head),
                     opt("anim", Primitives.ID).forGetter(Cue::anim),
                     opt("mood", Enums.Mood.CODEC, Enums.Mood.NEUTRAL).forGetter(Cue::mood),

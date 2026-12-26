@@ -32,6 +32,7 @@ final class PartPieces {
                     p("custom", "{'id':'@id','kind':'custom','text':'@text','event':'@newid'}"),
                     p("talk", "{'id':'@id','kind':'talk','text':'@text','npc':'@npc'}"),
                     p("collect", "{'id':'@id','kind':'collect','text':'@text','item':'#minecraft:logs','count':4}"),
+                    p("give", "{'id':'@id','kind':'give','text':'@text','npc':'@npc','item':'#minecraft:logs','count':4}"),
                     p("kill", "{'id':'@id','kind':'kill','text':'@text','entity':'minecraft:zombie','count':3}"),
                     p("reach", "{'id':'@id','kind':'reach','text':'@text','pos':[0,0,0],'anchor':'@anchor'}"),
                     p("flag", "{'id':'@id','kind':'flag','text':'@text','when':{'fn':'flag','id':'@variable'}}")),
@@ -54,7 +55,7 @@ final class PartPieces {
                     p("growth", "{'type':'growth'}"),
                     p("purse", "{'type':'purse','every':12,'least':3,'most':7,'loses':25}"),
                     p("belt", "{'type':'belt'}"),
-                    p("outdoors", "{'type':'outdoors','clouds':0.42,'shadows':0.55,'glare':0.6,'lamps':0.5}")));
+                    p("outdoors", "{'type':'outdoors','clouds':0.42,'shadows':0.65,'glare':0.6,'lamps':0.5,'water':0.7,'tone':'film','contrast':0,'colour':0,'warm':0,'bright':0}")));
 
     /** What the rules of a story for the player can be. */
     static String rule(String kind, String key) {
@@ -157,6 +158,7 @@ final class PartPieces {
             Map.entry("lookAt", List.of(p("range", "6.0"), p("headOnly", "false"))),
             Map.entry("objective:talk", goal(p("dialogue", "'@dialogue'"))),
             Map.entry("objective:collect", goal(p("count", "4"), p("consume", "true"))),
+            Map.entry("objective:give", goal(p("count", "4"))),
             Map.entry("objective:kill", goal(p("count", "3"))),
             Map.entry("objective:reach", goal(p("radius", "3.0"), p("anchor", "'@anchor'"))),
             Map.entry("objective:flag", goal()),

@@ -96,7 +96,7 @@ final class Pieces {
                                     p("anchor", "'@anchor'"),
                                     p("actors", "[{'id':'actor_1','npc':'@npc','spawn':[2,0,0]}]"),
                                     p("props", "[{'id':'thing_1','item':'minecraft:iron_sword'}]"),
-                                    p("letterbox", "0.1"),
+                                    p("stays", "true"), p("letterbox", "0.1"),
                                     p("skippable", "false"),
                                     p("mode", "'per_player'"),
                                     p("reach", "scene_reach", "160"),

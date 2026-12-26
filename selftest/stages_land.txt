@@ -1,0 +1,63 @@
+# Locations with natural land and the void (D214): where one stands there, copy of a real place
+size 1280 720
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 200 121 120 0 5
+settle
+press key.mce.editor
+wait 25
+button mce.editor.home.stages
+wait 15
+button mce.editor.stage.ground.mountain
+wait 8
+key enter
+wait 40
+until window none
+settle
+wait 60
+shot mountain
+press key.mce.editor
+wait 25
+button mce.editor.home.stages
+wait 15
+button mce.editor.stage.ground.forest
+wait 8
+key enter
+wait 40
+until window none
+settle
+wait 60
+shot forest
+press key.mce.editor
+wait 25
+button mce.editor.home.stages
+wait 15
+button mce.editor.stage.ground.snow
+wait 8
+key enter
+wait 40
+until window none
+settle
+wait 60
+shot snow
+press key.mce.editor
+wait 25
+button mce.editor.home.stages
+wait 15
+button mce.editor.stage.ground.empty
+wait 8
+key enter
+wait 40
+until window none
+settle
+wait 60
+shot empty
+press key.mce.editor
+wait 25
+button mce.editor.home.stages
+wait 15
+shot list
+quit

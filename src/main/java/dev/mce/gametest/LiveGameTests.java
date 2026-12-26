@@ -60,7 +60,7 @@ public final class LiveGameTests {
             for (int i = 0; i < 40; i++) director.tick(a.server);
             helper.assertTrue(director.activeCount() == 0, "it is over");
         } finally {
-            director.stopAll();
+            director.stopAll(id -> true);
             a.server.getPlayerList().remove(a);
             if (b != null) b.server.getPlayerList().remove(b);
         }

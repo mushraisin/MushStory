@@ -1,0 +1,4 @@
+{ "schemaVersion": 1, "entry": "a", "nodes": [
+  { "id": "a", "type": "scene", "scene": "gallery:set_far", "wait": true, "next": "b" },
+  { "id": "b", "type": "do", "do": [ { "type": "give", "item": "minecraft:diamond", "count": 1 } ], "next": "end" },
+  { "id": "end", "type": "end" } ] }

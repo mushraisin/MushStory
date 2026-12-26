@@ -60,7 +60,7 @@ public record TriggerDef(
 
     public static final Codec<TriggerDef> CODEC = StrictCodec.of(RecordCodecBuilder.<TriggerDef>mapCodec(i -> i.group(
                     opt("shape", SHAPE_CODEC).forGetter(TriggerDef::shape),
-                    opt("anchor", Primitives.LOCAL).forGetter(TriggerDef::anchor),
+                    opt("anchor", Primitives.ANCHOR).forGetter(TriggerDef::anchor),
                     opt("when", Enums.TriggerWhen.CODEC, Enums.TriggerWhen.ENTER)
                             .forGetter(TriggerDef::when),
                     opt("require", ExprCodec.CODEC).forGetter(TriggerDef::require),

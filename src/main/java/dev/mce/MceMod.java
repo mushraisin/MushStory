@@ -90,6 +90,7 @@ public final class MceMod {
         StorySave save = new StorySave(variables, quests, triggers, acquaintances, dialogues.picked(), notes, progress);
         AuthoringService authoring = new AuthoringService(stories, info.modVersion());
         dialogues.onCompleted(quests::onDialogueCompleted);
+        dialogues.begins = quests::onDialogueStarted;
         dialogues.onSaid(dev.mce.runtime.play.DeviceRun::said);
         npcs.connect(dialogues, scenes);
         dialogues.connectNpcs(npcs);
@@ -121,6 +122,7 @@ public final class MceMod {
         stories.addRebuildListener(lang::onRebuild);
         dev.mce.runtime.story.StoryValues.listen(NeoForge.EVENT_BUS, stories, variables);
         stories.addRebuildListener(npcs::onRebuild);
+        stories.addRebuildListener(quests::onRebuild);
         stories.addRebuildListener(notes::onRebuild);
         stories.addRebuildListener(progress::onRebuild);
         stories.addRebuildListener(animations::onRebuild);
@@ -134,6 +136,7 @@ public final class MceMod {
         NeoForge.EVENT_BUS.addListener(MceCommands::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(stories::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(stories::onServerStarting);
+        dev.mce.runtime.stage.StageLevels.listen(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(stories::onServerStopped);
         // lang before dialogue: a resumed line needs its text table first
         NeoForge.EVENT_BUS.addListener(lang::onLogin);
@@ -179,6 +182,7 @@ public final class MceMod {
             progress.tick(e.getServer());
             blockUse.tick(e.getServer());
             authoring.builder().tick(e.getServer());
+            dev.mce.runtime.stage.StageCopy.tick();
         });
         NeoForge.EVENT_BUS.addListener(progress.moves()::onStartTracking);
         NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, progress.defence()::onDamage);
@@ -208,6 +212,7 @@ public final class MceMod {
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, e -> {
             save.onServerStopped();
             npcs.reach().clear();
+            dev.mce.runtime.stage.StageCopy.clear();
         });
         NeoForge.EVENT_BUS.addListener(dialogues::onLogin);
         NeoForge.EVENT_BUS.addListener(dialogues::onServerTick);

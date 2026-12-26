@@ -79,7 +79,7 @@ public final class StoryMap {
             if (o.has("next")) link(me, node("quest", text(o, "next")), false, "");
             if (o.has("objectives"))
                 for (JsonElement e : o.getAsJsonArray("objectives")) // it sends the player to them
-                if (text(e.getAsJsonObject(), "kind").equals("talk"))
+                if (text(e.getAsJsonObject(), "kind").matches("talk|give"))
                         link(me, node("npc", text(e.getAsJsonObject(), "npc")), false, "");
             if (o.has("giver")) link(node("npc", text(o, "giver")), me, false, "");
         }

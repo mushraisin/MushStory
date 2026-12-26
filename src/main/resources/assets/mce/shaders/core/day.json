@@ -9,9 +9,6 @@
    "name": "Heaps"
   },
   {
-   "name": "Ground"
-  },
-  {
    "name": "SunPic"
   },
   {
@@ -103,16 +100,6 @@
    ]
   },
   {
-   "name": "Eye",
-   "type": "float",
-   "count": 3,
-   "values": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
    "name": "Drift",
    "type": "float",
    "count": 3,
@@ -124,16 +111,6 @@
   },
   {
    "name": "SunAt",
-   "type": "float",
-   "count": 3,
-   "values": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "name": "Shade",
    "type": "float",
    "count": 3,
    "values": [
@@ -240,14 +217,6 @@
   },
   {
    "name": "Mist",
-   "type": "float",
-   "count": 1,
-   "values": [
-    0.0
-   ]
-  },
-  {
-   "name": "Roof",
    "type": "float",
    "count": 1,
    "values": [

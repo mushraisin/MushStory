@@ -99,7 +99,7 @@ public sealed interface Hunted extends Own {
                                         req("npc", Primitives.ID).forGetter(Hunt::npc),
                                         opt("path", IndexedListCodec.of(V3.CODEC, 0, 64), List.<V3>of())
                                                 .forGetter(Hunt::path),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Hunt::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Hunt::anchor),
                                         opt("sees", Primitives.doubleRange(0, 64), 14.0)
                                                 .forGetter(Hunt::sees),
                                         opt("hears", Primitives.doubleRange(0, 64), 8.0)
@@ -127,7 +127,7 @@ public sealed interface Hunted extends Own {
                         "noise",
                         RecordCodecBuilder.<Noise>mapCodec(i -> i.group(
                                         opt("pos", V3.CODEC).forGetter(Noise::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Noise::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Noise::anchor),
                                         opt("loud", Primitives.doubleRange(1, 64), 12.0)
                                                 .forGetter(Noise::loud),
                                         opt("sound", Primitives.ID).forGetter(Noise::sound))

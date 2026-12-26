@@ -141,7 +141,7 @@ public record Chat(
                                 opt("moves", Moves.CODEC, Moves.COME).forGetter(Chat::moves),
                                 opt("path", IndexedListCodec.of(V3.CODEC), List.<V3>of())
                                         .forGetter(Chat::path),
-                                opt("anchor", Primitives.LOCAL).forGetter(Chat::anchor),
+                                opt("anchor", Primitives.ANCHOR).forGetter(Chat::anchor),
                                 opt("speed", Primitives.doubleRange(0.05, 4), 0.6)
                                         .forGetter(Chat::speed),
                                 opt("hear", Primitives.doubleRange(2, 64), 14.0).forGetter(Chat::hear),

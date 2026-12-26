@@ -44,8 +44,12 @@ public final class Reach {
 
     /** Loads the land around it for some seconds. */
     public static void hold(ServerLevel level, Vec3 at) {
+        hold(level, at, AROUND);
+    }
+
+    public static void hold(ServerLevel level, Vec3 at, int chunks) {
         ChunkPos c = new ChunkPos(BlockPos.containing(at));
-        level.getChunkSource().addRegionTicket(TICKET, c, AROUND, c);
+        level.getChunkSource().addRegionTicket(TICKET, c, chunks, c);
     }
 
     /** The blocks and everybody who stands there are loaded. */

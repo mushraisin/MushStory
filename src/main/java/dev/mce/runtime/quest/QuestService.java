@@ -42,6 +42,9 @@ public final class QuestService {
     /** Start order, so the newest quest is tracked first. */
     final Map<UUID, Map<ResourceLocation, Long>> order = new HashMap<>();
 
+    /** What the characters were seen to wait for, by player. */
+    private final Map<UUID, Set<String>> wanted = new HashMap<>();
+
     private final Set<UUID> journalDirty = new HashSet<>();
     private final Set<String> warned = new HashSet<>();
     final QuestChecks checks = new QuestChecks(this);
@@ -193,12 +196,47 @@ public final class QuestService {
         });
     }
 
+    /** Nobody has ever heard of these quests; for those that are deleted. */
+    public void forget(java.util.function.Predicate<ResourceLocation> which) {
+        progress.values().forEach(m -> m.keySet().removeIf(which));
+        order.values().forEach(m -> m.keySet().removeIf(which));
+        dirty = true;
+        if (server != null) onRebuild(server, registry());
+    }
+
+    /** Names and goals may be other ones now, or the quest is gone. */
+    public void onRebuild(MinecraftServer server, StoryRegistry r) {
+        this.server = server;
+        server.getPlayerList().getPlayers().forEach(p -> journalDirty.add(p.getUUID()));
+    }
+
+    public void onDialogueStarted(ServerPlayer player, ResourceLocation dialogue) {
+        checks.onDialogueStarted(player, dialogue);
+    }
+
     public void onDialogueCompleted(ServerPlayer player, ResourceLocation dialogue) {
         checks.onDialogueCompleted(player, dialogue);
     }
 
     public void onKill(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
         checks.onKill(event);
+    }
+
+    /** What this character waits for from the player, ids and #tags (D211). */
+    public java.util.List<String> wants(ServerPlayer player, ResourceLocation npc) {
+        return checks.wants(player, npc);
+    }
+
+    /** The player holds something out to a character. {@code then}: what it is, and whether that was all of it. */
+    public boolean give(
+            ServerPlayer player,
+            ResourceLocation npc,
+            net.minecraft.world.item.ItemStack held,
+            java.util.function.BiConsumer<ResourceLocation, Boolean> then) {
+        server = player.server;
+        var handed = checks.give(player, npc, held);
+        handed.ifPresent(h -> then.accept(h.item(), h.all()));
+        return handed.isPresent();
     }
 
     /** Completes open {@code custom} objectives listening for {@code event}. */
@@ -251,7 +289,10 @@ public final class QuestService {
         if (journalDirty.isEmpty()) return;
         for (UUID u : journalDirty) {
             ServerPlayer p = server.getPlayerList().getPlayer(u);
-            if (p != null) MceNetwork.send(p, QuestJournal.build(this, p));
+            if (p == null) continue;
+            MceNetwork.send(p, QuestJournal.build(this, p));
+            Set<String> now = checks.wants(p);
+            if (!now.equals(wanted.put(u, now))) dev.mce.MceServices.get().npcs().sendTable(p);
         }
         journalDirty.clear();
     }

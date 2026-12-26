@@ -211,6 +211,13 @@ final class EditorKnown implements Suggest.Known {
         PacketDistributor.sendToServer(new EditorPayloads.Request("anchor", "", name));
     }
 
+    /** Locations of the author, each with its ground, hour and weather (D214). */
+    List<JsonObject> stages() {
+        List<JsonObject> out = new ArrayList<>();
+        if (list.has("stages")) for (JsonElement e : list.getAsJsonArray("stages")) out.add(e.getAsJsonObject());
+        return out;
+    }
+
     /** A place set in this world, if it is in {@code level}'s dimension. */
     Optional<AnchorFrame> place(String anchor, Level level) {
         JsonArray all = list.getAsJsonArray("anchors");

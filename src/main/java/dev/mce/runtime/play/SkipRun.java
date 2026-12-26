@@ -54,7 +54,7 @@ public final class SkipRun extends OwnRun<Journey.Skip> {
     }
 
     private static boolean watches(ServerPlayer p) {
-        return MceServices.get().scenes().watching(p.getUUID()).isPresent();
+        return MceServices.get().scenes().plays(p.getUUID());
     }
 
     @Override

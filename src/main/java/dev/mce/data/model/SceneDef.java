@@ -5,6 +5,7 @@ import static dev.mce.data.codec.Fields.req;
 
 import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.mce.data.codec.IndexedListCodec;
 import dev.mce.data.codec.Primitives;
@@ -20,13 +21,14 @@ import net.minecraft.util.ExtraCodecs;
  * A cutscene timeline (DATA_FORMAT §7). All positions are anchor-local (D1).
  *
  * @param editor what steps it was made of (D121), only for the editor
+ * @param site where it plays, and whether the players stay there (D214)
  * @param reach how far around a live scene is seen (D200)
  * @param always it goes on by itself at its anchor, over and over, while {@code when} holds (D76)
  */
 public record SceneDef(
         int duration,
         Enums.SceneMode mode,
-        Optional<String> anchor,
+        Site site,
         boolean skippable,
         boolean restoreWorld,
         float letterbox,
@@ -41,6 +43,18 @@ public record SceneDef(
         int reach,
         Optional<JsonElement> editor) {
 
+    /** @param stays the players are not brought back from there */
+    public record Site(Optional<String> anchor, boolean stays) {
+        static final MapCodec<Site> MAP = RecordCodecBuilder.mapCodec(i -> i.group(
+                        opt("anchor", Primitives.LOCAL).forGetter(Site::anchor),
+                        opt("stays", Codec.BOOL, false).forGetter(Site::stays))
+                .apply(i, Site::new));
+    }
+
+    public Optional<String> anchor() {
+        return site.anchor();
+    }
+
     public record ActorBinding(String id, ResourceLocation npc, Optional<V3> spawn, boolean despawnAtEnd) {
         public static final Codec<ActorBinding> CODEC =
                 StrictCodec.of(RecordCodecBuilder.<ActorBinding>mapCodec(i -> i.group(
@@ -54,7 +68,7 @@ public record SceneDef(
     public static final Codec<SceneDef> CODEC = StrictCodec.of(RecordCodecBuilder.<SceneDef>mapCodec(i -> i.group(
                     req("duration", Primitives.intRange(1, 72000)).forGetter(SceneDef::duration),
                     opt("mode", Enums.SceneMode.CODEC, Enums.SceneMode.GLOBAL).forGetter(SceneDef::mode),
-                    opt("anchor", Primitives.LOCAL).forGetter(SceneDef::anchor),
+                    Site.MAP.forGetter(SceneDef::site),
                     opt("skippable", Codec.BOOL, true).forGetter(SceneDef::skippable),
                     opt("restoreWorld", Codec.BOOL, true).forGetter(SceneDef::restoreWorld),
                     opt("letterbox", Primitives.floatRange(0f, 0.25f), 0f).forGetter(SceneDef::letterbox),

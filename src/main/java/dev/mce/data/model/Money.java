@@ -104,7 +104,7 @@ public sealed interface Money extends Own {
                         "scatter",
                         RecordCodecBuilder.<Scatter>mapCodec(i -> i.group(
                                         opt("id", Primitives.LOCAL, "fragments").forGetter(Scatter::id),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Scatter::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Scatter::anchor),
                                         opt("count", Primitives.intRange(1, 6400), 5)
                                                 .forGetter(Scatter::count),
                                         opt("radius", Primitives.doubleRange(0, 32), 2.5)

@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Who only watches a scene and who takes part. Spectators and the dead see a shared
+ * Who only watches a scene and who takes part (PROMPT §9, D42). Spectators and the dead see a shared
  * scene as everybody does, but do not answer in it and are not moved. When there is nobody else, they
  * take part: a scene must not wait for an answer that cannot come.
  */
@@ -20,6 +20,10 @@ final class Audience {
     static final double SHARE_RADIUS = 48;
 
     private Audience() {}
+
+    static AnchorFrame of(ServerPlayer p) {
+        return new AnchorFrame(p.getX(), p.getY(), p.getZ(), 0);
+    }
 
     static boolean near(ServerPlayer p, ServerLevel level, AnchorFrame frame) {
         return p.serverLevel() == level

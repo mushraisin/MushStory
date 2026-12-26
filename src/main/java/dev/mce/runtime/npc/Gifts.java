@@ -11,6 +11,7 @@ import dev.mce.data.model.Often;
 import dev.mce.data.model.React;
 import dev.mce.data.model.React.On;
 import dev.mce.data.model.Together;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,13 +35,44 @@ final class Gifts {
                                 r.require().get(), MceServices.get().npcs().context(p)));
     }
 
-    /** What this character would take from the player now. */
+    /** What this character would take from the player now; what a quest needs begins with "!". */
     static List<String> wanted(ServerPlayer p, ResourceLocation id, NpcDef d) {
+        List<String> out = new ArrayList<>();
+        MceServices.get().quests().wants(p, id).forEach(i -> out.add("!" + i));
+        out.addAll(presents(p, id, d));
+        return out;
+    }
+
+    private static List<String> presents(ServerPlayer p, ResourceLocation id, NpcDef d) {
         return d.reacts().stream()
                 .filter(r -> r.to() == On.GIFT && r.item().isPresent() && open(p, id, r))
                 .map(r -> r.item().get())
                 .map(i -> (i.tag() ? "#" : "") + i.id())
                 .toList();
+    }
+
+    /** What it does after a thing was held out to it. */
+    enum Taken {
+        NO,
+        SOME,
+        ALL
+    }
+
+    /** A quest waits for this from the player: it goes from hand to hand, not out of the bag from afar (D211). */
+    static Taken quest(NpcEntity npc, ServerPlayer p) {
+        ItemStack held = p.getMainHandItem();
+        ResourceLocation id = npc.npcId().orElse(null);
+        if (id == null || held.isEmpty() || p.isSecondaryUseActive()) return Taken.NO;
+        Taken[] out = {Taken.NO};
+        MceServices.get().quests().give(p, id, held, (what, all) -> {
+            out[0] = all ? Taken.ALL : Taken.SOME;
+            // the things are gone from the bag already, the hands only show it
+            MceServices.get()
+                    .npcs()
+                    .pairs()
+                    .start(p, new Action.Pair(Optional.of(id), Together.TAKE, Optional.of(what), 0, true));
+        });
+        return out[0];
     }
 
     /** The player gives what they hold; false when it is no present for this character. */

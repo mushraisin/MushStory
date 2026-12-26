@@ -31,7 +31,7 @@ public record Hour(
     public static final Codec<Hour> CODEC = StrictCodec.of(RecordCodecBuilder.<Hour>mapCodec(i -> i.group(
                     req("at", Primitives.doubleRange(0, 24)).forGetter(Hour::at),
                     opt("pos", V3.CODEC, new V3(0, 0, 0)).forGetter(Hour::pos),
-                    opt("anchor", Primitives.LOCAL).forGetter(Hour::anchor),
+                    opt("anchor", Primitives.ANCHOR).forGetter(Hour::anchor),
                     opt("turn", Primitives.doubleRange(-360, 360)).forGetter(Hour::turn),
                     opt("anim", Primitives.ID).forGetter(Hour::anim),
                     opt("dialogue", Primitives.ID).forGetter(Hour::dialogue),

@@ -158,7 +158,7 @@ public final class DialogueCodecs {
                                     req("npc", Primitives.ID).forGetter(Lead::npc),
                                     req("path", IndexedListCodec.of(V3.CODEC, 1, 64))
                                             .forGetter(Lead::path),
-                                    opt("anchor", Primitives.LOCAL).forGetter(Lead::anchor),
+                                    opt("anchor", Primitives.ANCHOR).forGetter(Lead::anchor),
                                     opt("speed", Primitives.doubleRange(0.1, 3), 1.0)
                                             .forGetter(Lead::speed),
                                     opt("distance", Primitives.doubleRange(2, 32), 6.0)
@@ -172,7 +172,7 @@ public final class DialogueCodecs {
                                     req("id", NODE).forGetter(Teleport::id),
                                     req("pos", V3.CODEC).forGetter(Teleport::pos),
                                     opt("rot", V3.CODEC).forGetter(Teleport::rot),
-                                    opt("anchor", Primitives.LOCAL).forGetter(Teleport::anchor),
+                                    opt("anchor", Primitives.ANCHOR).forGetter(Teleport::anchor),
                                     req("next", NODE).forGetter(Teleport::next))
                             .apply(i, Teleport::new)))
             .add(

@@ -48,7 +48,7 @@ final class OwnCodecs {
                                         opt("name", Codec.STRING, "").forGetter(Own.Current::name),
                                         opt("path", IndexedListCodec.of(V3.CODEC, 0, 256), List.<V3>of())
                                                 .forGetter(Own.Current::path),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Own.Current::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Own.Current::anchor),
                                         opt("width", Primitives.doubleRange(0.5, 32), 3.0)
                                                 .forGetter(Own.Current::width),
                                         opt("power", Primitives.doubleRange(0.1, 20), 3.0)
@@ -60,7 +60,7 @@ final class OwnCodecs {
                         RecordCodecBuilder.<Own.Ride>mapCodec(i -> i.group(
                                         req("path", IndexedListCodec.of(V3.CODEC, 2, 256))
                                                 .forGetter(Own.Ride::path),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Own.Ride::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Own.Ride::anchor),
                                         opt("carrier", Codec.STRING, "minecraft:minecart")
                                                 .forGetter(Own.Ride::carrier),
                                         opt("speed", Primitives.doubleRange(0.5, 40), 7.0)

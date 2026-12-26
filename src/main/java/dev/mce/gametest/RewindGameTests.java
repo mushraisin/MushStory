@@ -87,7 +87,7 @@ public final class RewindGameTests {
 
         @Override
         public void close() {
-            director.stopAll();
+            director.stopAll(id -> true);
             level.setBlockAndUpdate(pos, before);
             p.server.getPlayerList().deop(p.getGameProfile());
             p.server.getPlayerList().remove(p);

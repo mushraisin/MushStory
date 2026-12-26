@@ -71,7 +71,7 @@ final class Recorder {
         SceneDef rest = new SceneDef(
                 Math.max(d.duration(), job.shot.tick() + LONGEST),
                 d.mode(),
-                d.anchor(),
+                d.site(),
                 false,
                 d.restoreWorld(),
                 0f,

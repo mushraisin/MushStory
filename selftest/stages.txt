@@ -1,0 +1,64 @@
+# Locations (D214): made in the editor, a scene takes the players there and brings them back
+size 1280 720
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd tp @s 200 121 120 0 5
+settle
+press key.mce.editor
+wait 25
+button mce.editor.home.stages
+wait 15
+shot 01_none
+button mce.editor.stage.ground.flat
+wait 8
+shot 02_name
+key ctrl+a
+type set_test
+key enter
+wait 40
+until window none
+settle
+wait 20
+shot 03_flat
+press key.mce.editor
+wait 25
+button mce.editor.home.stages
+wait 15
+shot 04_mine
+button mce.editor.stage.back
+wait 40
+until window none
+settle
+shot 05_home
+cmd mce dialogue start gallery:set_far @s
+wait 6
+shot 06_dark
+wait 30
+until window none
+wait 30
+shot 07_scene
+wait 40
+shot 08_scene
+wait 100
+until window none
+wait 20
+shot 09_back
+press key.mce.editor
+wait 20
+button mce.editor.home.stages
+wait 10
+button mce.editor.stage.ground.copy
+wait 8
+key enter
+wait 40
+shot 10_copying
+wait 300
+until window none
+settle
+shot 11_copy
+quit

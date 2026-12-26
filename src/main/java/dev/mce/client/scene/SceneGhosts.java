@@ -57,7 +57,10 @@ public final class SceneGhosts {
     void player(RenderPlayerEvent.Pre e, Enums.Others how) {
         if (drawing || how == Enums.Others.SHOW) return;
         if (!(e.getEntity() instanceof AbstractClientPlayer p) || p instanceof Mannequin) return;
-        if (p == Minecraft.getInstance().player) return;
+        if (p == Minecraft.getInstance().player) {
+            if (how == Enums.Others.NOBODY) e.setCanceled(true); // armour is seen on the invisible too
+            return;
+        }
         e.setCanceled(true);
         if (p.isInvisible()) return;
         p.setInvisible(true); // the game draws no shadow then

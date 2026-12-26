@@ -110,7 +110,10 @@ final class Spots {
     private Spot missing(String name) {
         if (session.known.place(name, Minecraft.getInstance().level).isPresent()) return null;
         boolean known = session.known.has("anchor", name);
-        return new Spot(null, null, 0, I18n.get(known ? "mce.editor.spot.elsewhere" : "mce.editor.spot.none"), false);
+        String label = session.known.stages().stream().anyMatch(o -> o.get("id").getAsString().equals(name))
+                ? session.known.called("anchor", name) // a location: it is meant to be somewhere else
+                : I18n.get(known ? "mce.editor.spot.elsewhere" : "mce.editor.spot.none");
+        return new Spot(null, null, 0, label, false);
     }
 
     private Spot point(V3 at) {

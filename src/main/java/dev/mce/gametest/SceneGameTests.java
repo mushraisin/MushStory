@@ -86,7 +86,7 @@ public final class SceneGameTests {
             helper.assertTrue(level.getDayTime() == time, "time not restored");
             helper.assertTrue(level.getLevelData().isThundering() == thunder, "weather not restored");
         } finally {
-            director.stopAll();
+            director.stopAll(id -> true);
             player.getServer().getPlayerList().remove(player);
         }
         helper.succeed();
@@ -115,7 +115,7 @@ public final class SceneGameTests {
             director.tick(level.getServer());
             helper.assertTrue(shared.tick() == 3, "scene clock moved: " + shared.tick());
         } finally {
-            director.stopAll();
+            director.stopAll(id -> true);
             for (ServerPlayer p : new ServerPlayer[] {first, late}) {
                 if (p != null) p.getServer().getPlayerList().remove(p);
             }
@@ -174,7 +174,7 @@ public final class SceneGameTests {
             helper.assertTrue(director.activeCount() == 16, "still run: " + director.activeCount());
             helper.assertTrue(ms < 5, "16 scenes take " + ms + " ms a tick");
         } finally {
-            director.stopAll();
+            director.stopAll(id -> true);
             players.forEach(p -> p.getServer().getPlayerList().remove(p));
         }
         helper.succeed();

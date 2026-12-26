@@ -21,7 +21,7 @@ final class HorrorCodecs {
                                         opt("name", Codec.STRING, "").forGetter(Horror.Lights::name),
                                         opt("how", Horror.Way.CODEC, Horror.Way.FLICKER)
                                                 .forGetter(Horror.Lights::how),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Horror.Lights::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Horror.Lights::anchor),
                                         opt("pos", V3.CODEC).forGetter(Horror.Lights::pos),
                                         opt("radius", Primitives.doubleRange(1, 64), 16.0)
                                                 .forGetter(Horror.Lights::radius),
@@ -47,7 +47,7 @@ final class HorrorCodecs {
                                         opt("on", Codec.BOOL, true).forGetter(Dream::on),
                                         opt("kind", Dream.Kind.CODEC, Dream.Kind.DREAM)
                                                 .forGetter(Dream::kind),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Dream::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Dream::anchor),
                                         opt("pos", V3.CODEC).forGetter(Dream::pos),
                                         opt("far", Primitives.doubleRange(4, 256), 30.0)
                                                 .forGetter(Dream::far),

@@ -141,7 +141,7 @@ public final class Journey {
                         req("npc", Primitives.ID).forGetter(Stand::npc),
                         opt("how", How.CODEC, How.HERE).forGetter(Stand::how),
                         opt("pos", V3.CODEC).forGetter(Stand::pos),
-                        opt("anchor", Primitives.LOCAL).forGetter(Stand::anchor),
+                        opt("anchor", Primitives.ANCHOR).forGetter(Stand::anchor),
                         opt("turn", Primitives.doubleRange(-360, 360)).forGetter(Stand::turn),
                         opt("anim", Primitives.ID).forGetter(Stand::anim))
                 .apply(i, Stand::new));
@@ -212,7 +212,7 @@ public final class Journey {
                         RecordCodecBuilder.<Skip>mapCodec(i -> i.group(
                                         opt("text", Primitives.TEXT_KEY).forGetter(Skip::text),
                                         opt("sub", Primitives.TEXT_KEY).forGetter(Skip::sub),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Skip::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Skip::anchor),
                                         opt("pos", V3.CODEC).forGetter(Skip::pos),
                                         opt("turn", Primitives.doubleRange(-360, 360))
                                                 .forGetter(Skip::turn),

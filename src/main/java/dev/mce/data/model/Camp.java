@@ -130,7 +130,7 @@ public sealed interface Camp extends Own {
                         RecordCodecBuilder.<Rest>mapCodec(i -> i.group(
                                         opt("on", Codec.BOOL, true).forGetter(Rest::on),
                                         opt("pos", V3.CODEC).forGetter(Rest::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Rest::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Rest::anchor),
                                         opt("people", IndexedListCodec.of(Guest.CODEC, 0, 6), List.<Guest>of())
                                                 .forGetter(Rest::people),
                                         opt("hour", Primitives.doubleRange(0, 24), 22.0)

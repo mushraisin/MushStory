@@ -14,6 +14,7 @@ import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -29,7 +30,7 @@ final class HomeScreen extends Screen {
     /** What to begin with; they stand first. */
     private static final List<String> FIRST = List.of("beginning", "story", "wounded");
 
-    private static final int LEFT = 132, TOP = 30, LAST = 6;
+    private static final int LEFT = 146, TOP = 30, LAST = 6;
 
     private final EditorSession session;
     private JsonObject all;
@@ -106,19 +107,30 @@ final class HomeScreen extends Screen {
         int y = TOP + 12;
         for (String[] doc : last()) {
             String id = doc[1], name = session.known.called(doc[0], id);
+            boolean own = own(doc[0], id);
+            int wide = LEFT - 6 - (own ? 20 : 0);
             UiButton b = new UiButton(
-                            Component.literal(Ui.fit(font, name, LEFT - 26)),
+                            Component.literal(Ui.fit(font, name, wide - 20)),
                             10,
                             y,
-                            LEFT - 6,
+                            wide,
                             18,
                             () -> session.request("open", doc[0], id))
                     .icon(Kinds.icon(doc[0]));
             b.active = naming == null;
             addRenderableWidget(b);
+            if (own) {
+                Component away = Component.translatable("mce.editor.delete");
+                UiButton bin = new UiButton(away, LEFT - 14, y, 18, 18, () -> session.erase.ask(this, doc[0], id));
+                bin.setTooltip(Tooltip.create(away));
+                bin.active = naming == null;
+                addRenderableWidget(bin.icon(Icon.TRASH));
+            }
             y += 20;
         }
-        y = height - 152;
+        y = height - 172;
+        side("stages", Icon.PLANET, y, () -> minecraft.setScreen(new StagesScreen(this, session)));
+        y += 20;
         side("rules", Icon.STAR, y, this::rules);
         side("all", Icon.FOLDER, y + 20, () -> minecraft.setScreen(new BrowserScreen(session, null)));
         side("map", Icon.CHOICE, y + 40, () -> minecraft.setScreen(new StoryScreen(this, session, locale)));
@@ -146,6 +158,10 @@ final class HomeScreen extends Screen {
         addRenderableWidget(b.icon(icon));
     }
 
+    private boolean own(String kind, String id) {
+        return docs(kind).stream().anyMatch(d -> d.get("id").getAsString().equals(id) && EditorKnown.own(d));
+    }
+
     /** What the author worked on last, or what their stories have. */
     private List<String[]> last() {
         List<String[]> out = new ArrayList<>(session.recent);
@@ -156,7 +172,7 @@ final class HomeScreen extends Screen {
                 if (!there && EditorKnown.own(d)) out.add(new String[] {kind, id});
             }
         out.removeIf(o -> all != null && !session.known.has(o[0], o[1]));
-        return out.subList(0, Math.clamp((height - TOP - 150) / 20, 0, Math.min(LAST, out.size())));
+        return out.subList(0, Math.clamp((height - TOP - 170) / 20, 0, Math.min(LAST, out.size())));
     }
 
     private List<JsonObject> docs(String kind) {

@@ -1,0 +1,33 @@
+# How long the ways between worlds take: the usual ones of the game beside those of locations (D214)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd tp @s 200 121 120 0 5
+settle
+cmd execute in minecraft:the_end run tp @s 100 80 0
+wait 45
+until window none
+wait 60
+cmd execute in minecraft:overworld run tp @s 200 121 120
+wait 45
+until window none
+wait 60
+press key.mce.editor
+wait 25
+button mce.editor.home.stages
+wait 15
+button mce.editor.stage.ground.flat
+wait 8
+key enter
+wait 45
+until window none
+wait 60
+press key.mce.editor
+wait 25
+button mce.editor.home.stages
+wait 15
+button mce.editor.stage.back
+wait 45
+until window none
+wait 45
+quit

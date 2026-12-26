@@ -43,7 +43,7 @@ public final class Rewind {
     record Point(int id, String kind, ResourceLocation what, long at, Kept all, int worlds, Walked from) {}
 
     /** A scene that is over. */
-    record Over(ResourceLocation scene, Kept all, int worlds, List<UUID> viewers, int from, Point before, Over earlier) {}
+    record Over(ResourceLocation scene, Kept all, int worlds, List<UUID> viewers, boolean away, int from, Point before, Over earlier) {}
 
     /** A piece of a scene in which the story stays the same, from {@code since} to {@code until}. */
     static final class Moment {
@@ -139,7 +139,7 @@ public final class Rewind {
         if (s.world.touched()) worlds.add(s.world);
         if (s.past.isEmpty()) return;
         int was = worlds.size() - (s.world.touched() ? 1 : 0);
-        s.over = new Over(s.sceneId, s.past.getFirst().all, was, List.copyOf(s.viewers), s.from, s.before, s.earlier);
+        s.over = new Over(s.sceneId, s.past.getFirst().all, was, List.copyOf(s.viewers), director.online(s).anyMatch(Trips::away), s.from, s.before, s.earlier);
         director.online(s).filter(Rewind::may).forEach(p -> mine(p).over = s.over);
     }
 
@@ -161,7 +161,9 @@ public final class Rewind {
                 if (o.before != null) go(p, o.before);
                 else {
                     undo(o.worlds);
+                    if (o.away) Trips.remember(p);
                     o.all.back(p.server);
+                    Trips.now(p);
                 }
                 mine(p).over = o; // so that it can be looked at again after a change
             }
@@ -218,6 +220,7 @@ public final class Rewind {
             MceServices.get().dialogues().stop(v);
         });
         undo(o.worlds);
+        if (o.away) viewers.forEach(Trips::remember); // it brings them back from there again
         o.all.back(server);
         going = true;
         try {

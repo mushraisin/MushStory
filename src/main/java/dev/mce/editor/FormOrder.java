@@ -72,7 +72,7 @@ final class FormOrder {
             Map.entry("node:branch", List.of("cases", "else")),
             Map.entry("case", List.of("if", "next")),
             Map.entry("night", List.of("hour", "wakes", "chance", "require", "do")),
-            Map.entry("doc:scene", List.of("mode", "reach", "always", "when", "anchor", "duration")),
+            Map.entry("doc:scene", List.of("mode", "reach", "always", "when", "anchor", "stays", "duration")),
             Map.entry("track", List.of("type", "target")),
             Map.entry("harm", List.of("by", "kind", "part", "power", "chance")),
             Map.entry(
@@ -135,7 +135,7 @@ final class FormOrder {
             Map.entry("action:push", List.of("up", "forward", "anchor")),
             Map.entry("action:potion", List.of("potion", "seconds", "power", "quiet", "on")),
             Map.entry("action:summon", List.of("entity", "count", "anchor", "radius", "angry", "then", "name", "on")),
-            Map.entry("action:outdoors", List.of("sky", "clouds", "shadows", "glare", "lamps", "on")),
+            Map.entry("action:outdoors", List.of("tone", "bright", "contrast", "colour", "warm", "shadows", "water", "lamps", "sky", "clouds", "glare", "on")),
             Map.entry("action:belt", List.of("look", "health", "food", "items", "level", "quiet")),
             Map.entry("action:fear", List.of("visions", "rise", "calm", "npc", "monsters", "meter", "full")),
             Map.entry(

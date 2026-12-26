@@ -121,7 +121,7 @@ public record Errand(
                 RecordCodecBuilder.<Errand>mapCodec(i -> i.group(
                                 opt("on", Codec.BOOL, true).forGetter(Errand::on),
                                 req("npc", Primitives.ID).forGetter(Errand::npc),
-                                opt("anchor", Primitives.LOCAL).forGetter(Errand::anchor),
+                                opt("anchor", Primitives.ANCHOR).forGetter(Errand::anchor),
                                 opt("steps", IndexedListCodec.of(Step.CODEC), List.<Step>of())
                                         .forGetter(Errand::steps),
                                 opt("speed", Primitives.doubleRange(0.05, 4), 0.8)

@@ -103,6 +103,12 @@ final class InnerPieces {
             Map.entry(
                     "action:outdoors",
                     List.of(
+                            p("tone", "outdoors_tone", "'warm'"),
+                            p("bright", "outdoors_bright", "0.2"),
+                            p("contrast", "outdoors_contrast", "0.2"),
+                            p("colour", "outdoors_colour", "0.2"),
+                            p("warm", "outdoors_warm", "0.2"),
+                            p("water", "outdoors_water", "0.7"),
                             p("sky", "outdoors_sky", "false"),
                             p("clouds", "outdoors_clouds", "0.7"),
                             p("shadows", "outdoors_shadows", "0.7"),

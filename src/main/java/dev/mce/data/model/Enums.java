@@ -69,7 +69,9 @@ public final class Enums {
     public enum Others {
         GHOST("ghost"),
         SHOW("show"),
-        HIDE("hide");
+        HIDE("hide"),
+        /** Not even the one who watches: the scene is about characters or a place only. */
+        NOBODY("nobody");
 
         public final String id;
 

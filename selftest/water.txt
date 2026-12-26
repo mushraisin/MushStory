@@ -1,43 +1,23 @@
-# A stream, the last of the air, a wind (D84)
+# Water and the tones of the picture (D213)
 size 1280 720
-cmd difficulty easy
-cmd gamemode creative
-cmd time set 6000
-cmd forceload add 385 385 445 425
-cmd tp @s 400 101 400 -90 8
+hud off
+cmd gamemode spectator
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd time set 3500
+cmd tp @s 10 76 38 0 28
 settle
-cmd kill @e[type=mce:npc]
-cmd fill 385 99 385 445 99 425 minecraft:grass_block
-cmd fill 385 100 385 445 107 412 minecraft:air
-cmd fill 385 108 385 445 114 412 minecraft:air
-cmd fill 396 92 396 424 99 404 minecraft:glass
-cmd fill 397 93 397 423 99 403 minecraft:water
-cmd tp @s 400 100 400 -90 8
-cmd clear @s
-cmd gamemode survival
-cmd mce dialogue start gallery:water
-wait 2
-cmd tp @s 400 95 400 -90 8
+wait 80
+shot w1_day
+cmd tp @s 10 65.5 52 -30 8
 settle
-hud on
-wait 8
-shot w01_stream
-cmd data get entity @s Pos
 wait 40
-cmd data get entity @s Pos
-wait 25
-shot w02_air
-wait 15
-shot w03_last
-cmd tp @s 400 100 408 -90 8
-cmd effect give @s minecraft:instant_health 1 5
+shot w2_low
+cmd time set 12300
+cmd tp @s 10 66 56 70 8
 wait 30
-cmd mce dialogue start gallery:wind
-key f5
-wait 20
-shot w04_wind
-wait 25
-shot w05_wind
-cmd data get entity @s Pos
-state
+shot w3_evening
+cmd time set 18000
+wait 30
+shot w4_night
 quit

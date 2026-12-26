@@ -224,6 +224,10 @@ public final class StoryValidator {
                 case QuestDef.Collect col -> {
                     if (!col.item().tag()) c.item(f, p + ".item", col.item().id());
                 }
+                case QuestDef.Give g -> {
+                    c.ref(f, p + ".npc", "npc", reg.npcs(), g.npc());
+                    if (!g.item().tag()) c.item(f, p + ".item", g.item().id());
+                }
                 case QuestDef.FlagObjective fo -> c.condition(f, p + ".when", fo.when());
                 default -> {}
             }

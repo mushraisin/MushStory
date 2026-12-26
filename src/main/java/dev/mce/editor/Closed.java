@@ -96,6 +96,7 @@ final class Closed {
             case "often" -> "once day always";
             case "mood" -> "neutral happy sad angry afraid surprised sly tired asking lively";
             case "key" -> tree.kind.equals("scene") ? CONTROL_KEYS : "";
+            case "tone" -> text(owner, "type").equals("outdoors") ? "film warm cold rich soft dark old game" : "";
             case "look" -> looks(tree, r, text(owner, "type"));
             case "shape" ->
                 text(owner, "type").equals("handlight")
@@ -119,7 +120,7 @@ final class Closed {
             case "at" ->
                 "right_hand left_hand right_shoulder left_shoulder right_cheek left_cheek head chest back waist";
             case "perspective" -> "first third";
-            case "others" -> "ghost hide show";
+            case "others" -> "ghost hide nobody show";
             case "category" -> "music ambient voice sfx";
             case "ease" -> "linear step easeIn easeOut easeInOut smooth";
             case "is" -> Expr.Now.WORDS.getOrDefault(text(owner, "fn"), "");

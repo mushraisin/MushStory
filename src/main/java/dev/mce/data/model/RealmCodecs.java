@@ -36,7 +36,7 @@ final class RealmCodecs {
                                         opt("to", Primitives.doubleRange(0, 24), 0.0)
                                                 .forGetter(Realm.Loop::to),
                                         opt("pos", V3.CODEC).forGetter(Realm.Loop::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Realm.Loop::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Realm.Loop::anchor),
                                         opt("death", Codec.BOOL, true).forGetter(Realm.Loop::death),
                                         opt("items", Codec.BOOL, true).forGetter(Realm.Loop::items),
                                         opt("world", Codec.BOOL, true).forGetter(Realm.Loop::world),
@@ -49,8 +49,8 @@ final class RealmCodecs {
                         RecordCodecBuilder.<Realm.Twin>mapCodec(i -> i.group(
                                         opt("on", Codec.BOOL, true).forGetter(Realm.Twin::on),
                                         opt("name", Codec.STRING, "").forGetter(Realm.Twin::name),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Realm.Twin::anchor),
-                                        opt("other", Primitives.LOCAL).forGetter(Realm.Twin::other),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Realm.Twin::anchor),
+                                        opt("other", Primitives.ANCHOR).forGetter(Realm.Twin::other),
                                         opt("radius", Primitives.doubleRange(2, 512), 32.0)
                                                 .forGetter(Realm.Twin::radius),
                                         opt("key", Codec.BOOL, true).forGetter(Realm.Twin::key),
@@ -62,7 +62,7 @@ final class RealmCodecs {
                         RecordCodecBuilder.<Realm.Build>mapCodec(i -> i.group(
                                         req("build", Primitives.ID).forGetter(Realm.Build::build),
                                         opt("pos", V3.CODEC, V3.ZERO).forGetter(Realm.Build::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Realm.Build::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Realm.Build::anchor),
                                         opt("seconds", Primitives.doubleRange(0, 60), 3.0)
                                                 .forGetter(Realm.Build::seconds),
                                         opt("how", Realm.How.CODEC, Realm.How.RISE)

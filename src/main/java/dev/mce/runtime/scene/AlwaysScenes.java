@@ -84,7 +84,7 @@ public final class AlwaysScenes {
     private Given give(ServerPlayer p, ResourceLocation id, SceneDef def, AnchorStore anchors, StoryRegistry r) {
         AnchorFrame f = anchors.find(def.anchor().orElseThrow()).orElseThrow().frame();
         Map<String, List<Double>> curves = SceneSender.curves(r, id);
-        byte[] json = SceneSender.definition(new SceneTimeline(def, curves, Map.of()), curves);
+        byte[] json = SceneSender.definition(new SceneTimeline(def, curves, Map.of()), curves, false);
         int number = next++;
         MceNetwork.send(
                 p,

@@ -15,7 +15,7 @@ import org.lwjgl.glfw.GLFW;
 final class DocumentScreen extends Screen {
     private final Screen back;
     private final EditorSession session;
-    private final DocTree tree;
+    final DocTree tree;
     private final String locale;
     private final Saver saver;
     private final NpcLook look;

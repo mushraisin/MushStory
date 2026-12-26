@@ -208,6 +208,34 @@ public final class NpcPlaces extends SavedData {
                 .map(Map.Entry::getKey);
     }
 
+    /** All of these characters leave the world; the answer brings them back with {@link #again}. */
+    public static JsonArray clear(MinecraftServer server, java.util.function.Predicate<ResourceLocation> which) {
+        JsonArray out = new JsonArray();
+        NpcPlaces places = get(server);
+        for (var e : list(server)) {
+            JsonObject o = e.getAsJsonObject();
+            if (!which.test(ResourceLocation.parse(o.get("id").getAsString()))) continue;
+            places.take(server, UUID.fromString(o.get("who").getAsString()));
+            out.add(o);
+        }
+        if (places.dead.keySet().removeIf(which)) places.setDirty();
+        return out;
+    }
+
+    /** They stand again where they stood. */
+    public static void again(MinecraftServer server, JsonArray all) {
+        for (var e : all) {
+            JsonObject o = e.getAsJsonObject();
+            ResourceLocation in = ResourceLocation.parse(o.get("in").getAsString());
+            ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, in));
+            if (level == null) continue;
+            ResourceLocation npc = ResourceLocation.parse(o.get("id").getAsString());
+            Vec3 at = new Vec3(o.get("x").getAsDouble(), o.get("y").getAsDouble(), o.get("z").getAsDouble());
+            var npcs = MceServices.get().npcs();
+            npcs.reach().then(java.util.List.of(new Reach.Spot(level, at)), () -> npcs.spawn(level, npc, at, 0));
+        }
+    }
+
     /** It leaves the world, also when nobody is near it. */
     public static void leave(MinecraftServer server, UUID who) {
         get(server).take(server, who);

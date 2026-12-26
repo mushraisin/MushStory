@@ -85,7 +85,7 @@ final class SingleFiles {
         dev.mce.runtime.scene.AnchorStore.get(server).all().forEach((name, a) -> {
             JsonObject o = new JsonObject();
             o.addProperty("id", name);
-            o.addProperty("label", "");
+            o.addProperty("label", dev.mce.runtime.stage.Stages.label(server, name));
             o.addProperty("in", a.dimension().location().toString());
             o.addProperty("x", a.x());
             o.addProperty("y", a.y());

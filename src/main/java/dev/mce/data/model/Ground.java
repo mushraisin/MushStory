@@ -91,7 +91,7 @@ public sealed interface Ground extends Own {
                                         opt("on", Codec.BOOL, true).forGetter(Zone::on),
                                         opt("name", Primitives.LOCAL).forGetter(Zone::called),
                                         opt("shape", SHAPE).forGetter(Zone::shape),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Zone::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Zone::anchor),
                                         opt("break", Codec.BOOL, true).forGetter(Zone::breaks),
                                         opt("build", Codec.BOOL, true).forGetter(Zone::builds),
                                         opt("use", Codec.BOOL, true).forGetter(Zone::uses),
@@ -108,7 +108,7 @@ public sealed interface Ground extends Own {
                         RecordCodecBuilder.<Revive>mapCodec(i -> i.group(
                                         opt("on", Codec.BOOL, true).forGetter(Revive::on),
                                         opt("pos", V3.CODEC).forGetter(Revive::pos),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Revive::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Revive::anchor),
                                         opt("then", Reel.NESTED, List.<Action>of())
                                                 .forGetter(Revive::then))
                                 .apply(i, Revive::new)));

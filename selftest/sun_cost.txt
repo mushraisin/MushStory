@@ -1,0 +1,45 @@
+# What the light, water and colours cost in full HD (D212, D213)
+size 1920 1080
+cmd gamemode spectator
+cmd gamerule doDaylightCycle false
+cmd time set 3500
+cmd weather clear
+config far 12
+cmd tp @s 10 76 38 0 28
+settle
+wait 80
+frames begin
+wait 60
+frames warm
+wait 60
+config sky true
+config lamps false
+frames begin
+wait 60
+frames river_own
+config lamps true
+wait 10
+frames begin
+wait 60
+frames river_lamps
+config sky false
+config lamps false
+wait 10
+frames begin
+wait 60
+frames river_plain
+config sky true
+cmd tp @s 10 76 38 180 28
+settle
+wait 40
+frames begin
+wait 60
+frames bush_own
+config sky false
+wait 10
+frames begin
+wait 60
+frames bush_plain
+config sky true
+config lamps true
+quit

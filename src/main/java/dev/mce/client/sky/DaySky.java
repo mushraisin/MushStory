@@ -40,10 +40,10 @@ public final class DaySky {
      *
      * @param sky the colours; without them only the clouds and the light are there
      */
-    public record Wish(boolean sky, double clouds, double shadows, double glare) {}
+    public record Wish(boolean sky, double clouds, double shadows, double glare, double water) {}
 
     /** The lowest clouds are as high as those of the game. */
-    private static final int UNDER = 192;
+    static final int UNDER = 192;
 
     private static final ResourceLocation SUN = ResourceLocation.withDefaultNamespace("textures/environment/sun.png");
     private static final ResourceLocation MOON =
@@ -53,6 +53,8 @@ public final class DaySky {
     private final DayMaps maps = new DayMaps();
     private Wish wish;
     private DayAir air;
+    private SunLight light;
+    private final Water water = new Water();
     private RenderTarget deep;
     private ClientLevel level;
     /** How much of the sun is seen from here, now and before. */
@@ -61,6 +63,9 @@ public final class DaySky {
     private float much;
 
     public static void register(RegisterShadersEvent e) {
+        SunLight.register(e);
+        Water.register(e);
+        Hues.register(e);
         try {
             var id = ResourceLocation.fromNamespaceAndPath("mce", "day");
             e.registerShader(new ShaderInstance(e.getResourceProvider(), id, DefaultVertexFormat.POSITION), s -> shader = s);
@@ -94,7 +99,11 @@ public final class DaySky {
             return;
         }
         Vec3 eye = mc.gameRenderer.getMainCamera().getPosition();
-        if (wish.shadows > 0) maps.look(mc.level, Mth.floor(eye.x), Mth.floor(eye.z), level != mc.level);
+        if (wish.shadows > 0 || wish.water > 0) {
+            maps.look(mc.level, Mth.floor(eye.x), Mth.floor(eye.z), level != mc.level);
+            if (light == null) light = new SunLight(maps);
+            light.tick(mc.level, eye);
+        }
         level = mc.level;
         sunWas = sun;
         if (air == null || mc.player == null) return;
@@ -142,16 +151,20 @@ public final class DaySky {
             asks = true; // the others say whether there may be clouds, this one does not
             on = begin(e);
             asks = false;
+            SunBodies.strong(on && wish.shadows > 0 && light != null ? 1 - air.shade().x : 0);
             if (on && wish.sky) dome(e);
         } else if (!on) return;
         else if (e.getStage() == Stage.AFTER_BLOCK_ENTITIES) land(e);
-        else if (e.getStage() == Stage.AFTER_LEVEL) {
+        else if (e.getStage() == Stage.AFTER_TRANSLUCENT_BLOCKS && wish.water > 0 && light != null && light.wet(level, e.getCamera().getPosition())) {
+            float partial = e.getPartialTick().getGameTimeDeltaPartialTick(false);
+            water.draw(e, light, air, deep, drift(partial), level.getGameTime() % 24000 + partial, much * (float) wish.water);
+        } else if (e.getStage() == Stage.AFTER_LEVEL) {
             glare(e);
             on = false;
         }
     }
 
-    private static Matrix4f seen(RenderLevelStageEvent e) {
+    static Matrix4f seen(RenderLevelStageEvent e) {
         return new Matrix4f(e.getProjectionMatrix()).mul(e.getModelViewMatrix());
     }
 
@@ -169,23 +182,19 @@ public final class DaySky {
         s.safeGetUniform("GlowAt").set(air.sun());
         s.safeGetUniform("SunAt").set(air.sun());
         s.safeGetUniform("Bright").set(part == 0 ? new Vector3f(1) : air.bright());
-        s.safeGetUniform("Shade").set(air.shade());
         s.safeGetUniform("Beam").set(new Vector3f(air.beam()).mul(Mth.lerp(partial, sunWas, sun)));
         s.safeGetUniform("Clouds").set(air.clouds());
         s.safeGetUniform("Stars").set(air.stars());
         s.safeGetUniform("Mist").set(air.mist());
-        s.safeGetUniform("Eye").set((float) Mth.positiveModulo(eye.x, 256), (float) eye.y, (float) Mth.positiveModulo(eye.z, 256));
         double drift = drift(partial);
         s.safeGetUniform("Drift").set((float) Mth.positiveModulo(eye.x + drift, 4608), (float) (eye.y - UNDER), (float) Mth.positiveModulo(eye.z, 4608));
         s.safeGetUniform("Time").set((float) (level.getGameTime() % 24000) + partial);
         s.safeGetUniform("Far").set(Minecraft.getInstance().gameRenderer.getRenderDistance());
-        s.safeGetUniform("Roof").set((float) maps.roof());
         int phase = level.getMoonPhase();
         s.safeGetUniform("Phase").set(phase % 4 / 4f, phase / 4 % 2 / 2f);
         s.safeGetUniform("Part").set(part);
         s.safeGetUniform("Much").set(much);
         s.setSampler("Heaps", maps.heaps());
-        s.setSampler("Ground", maps.land());
         s.setSampler("Depth", deep == null ? 0 : deep.getDepthTextureId());
         s.setSampler("SunPic", Minecraft.getInstance().getTextureManager().getTexture(SUN));
         s.setSampler("MoonPic", Minecraft.getInstance().getTextureManager().getTexture(MOON));
@@ -195,7 +204,7 @@ public final class DaySky {
         RenderSystem.enableBlend();
     }
 
-    private static void done() {
+    static void done() {
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
         RenderSystem.enableCull();
@@ -217,10 +226,8 @@ public final class DaySky {
         if (deep.width != main.width || deep.height != main.height) deep.resize(main.width, main.height, Minecraft.ON_OSX);
         deep.copyDepthFrom(main);
         main.bindWrite(false);
-        if (wish.shadows > 0) {
-            common(e, 1);
-            RenderSystem.blendFunc(SourceFactor.DST_COLOR, DestFactor.SRC_COLOR);
-            SkyPainter.over(shader);
+        if (wish.shadows > 0 && light != null) {
+            light.land(e, air, deep, level, drift(e.getPartialTick().getGameTimeDeltaPartialTick(false)), much);
         }
         if (wish.sky || air.clouds() > 0) {
             common(e, 2);

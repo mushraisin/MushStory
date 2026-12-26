@@ -1,0 +1,35 @@
+# All the tones of the picture (D213)
+size 1280 720
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd time set 3500
+cmd tp @s 10 72 44 0 12
+hud off
+settle
+wait 60
+cmd mce dialogue start gallery:tone_game
+wait 45
+shot t_game
+cmd mce dialogue start gallery:tone_film
+wait 45
+shot t_film
+cmd mce dialogue start gallery:tone_warm
+wait 45
+shot t_warm
+cmd mce dialogue start gallery:tone_cold
+wait 45
+shot t_cold
+cmd mce dialogue start gallery:tone_rich
+wait 45
+shot t_rich
+cmd mce dialogue start gallery:tone_soft
+wait 45
+shot t_soft
+cmd mce dialogue start gallery:tone_dark
+wait 45
+shot t_dark
+cmd mce dialogue start gallery:tone_old
+wait 45
+shot t_old
+quit

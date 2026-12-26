@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.BeaconBeamBlock;
@@ -30,7 +31,7 @@ import org.lwjgl.system.MemoryUtil;
  * through it and how many boxes it has, then the corners of the boxes.
  */
 final class LightShapes {
-    static final int ALL = 255, LEAVES = 254, GLASS = 200;
+    static final int ALL = 255, LEAVES = 254, WATER = 253, GLASS = 200;
     private static final int BOXES = 8, WIDE = 1 + 2 * BOXES, ROWS = 256;
 
     private final Map<BlockState, Integer> known = new HashMap<>();
@@ -42,6 +43,7 @@ final class LightShapes {
     LightShapes() {
         LightGrid.plain(texture);
         for (DyeColor c : DyeColor.values()) head(GLASS + c.ordinal(), clear(c), 0);
+        head(WATER, 0xFFFFFF, 0);
     }
 
     /** What lets light through keeps its colour, but a bright one. */
@@ -61,6 +63,7 @@ final class LightShapes {
 
     private int find(BlockGetter level, BlockPos at, BlockState s) {
         if (s.getBlock() instanceof LeavesBlock) return LEAVES;
+        if (s.getFluidState().is(FluidTags.WATER) && s.getCollisionShape(level, at).isEmpty()) return WATER; // weed in it too
         if (s.is(Blocks.TINTED_GLASS) || s.isSolidRender(level, at)) return ALL;
         boolean pane = s.getBlock() instanceof IronBarsBlock;
         if (s.getBlock() instanceof BeaconBeamBlock dyed && !pane) return GLASS + dyed.getColor().ordinal();

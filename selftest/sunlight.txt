@@ -1,0 +1,66 @@
+# Shadows of the sun from the forms of blocks, of bodies and through leaves (D212)
+size 1280 720
+quiet
+hud off
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd time set 2500
+cmd forceload add 2180 380 2220 420
+cmd tp @s 2200 121 400 0 0
+settle
+wait 60
+cmd kill @e[type=!player]
+cmd fill 2182 99 386 2218 99 418 minecraft:grass_block
+cmd fill 2182 100 386 2218 112 418 minecraft:air
+cmd fill 2203 100 401 2203 100 405 minecraft:oak_fence[north=true,south=true]
+cmd fill 2196 100 404 2196 100 406 minecraft:stone_brick_stairs[facing=west]
+cmd setblock 2197 100 402 minecraft:barrel
+cmd fill 2201 99 409 2210 104 414 minecraft:stone_bricks hollow
+cmd fill 2202 99 410 2209 99 413 minecraft:birch_planks
+cmd fill 2203 101 409 2208 102 409 minecraft:air
+cmd fill 2210 101 411 2210 102 412 minecraft:glass
+cmd fill 2205 104 411 2207 104 412 minecraft:red_stained_glass
+cmd fill 2188 102 405 2194 103 410 minecraft:oak_leaves[persistent=true]
+cmd fill 2189 104 406 2193 105 409 minecraft:oak_leaves[persistent=true]
+cmd fill 2191 100 407 2191 104 407 minecraft:oak_log
+cmd fill 2212 103 398 2216 103 402 minecraft:oak_planks
+cmd fill 2212 100 398 2212 102 398 minecraft:oak_fence
+cmd fill 2216 100 402 2216 102 402 minecraft:oak_fence
+cmd summon minecraft:cow 2199 100 404 {NoAI:1b,Rotation:[60f,0f]}
+cmd summon minecraft:zombie 2201 100 405 {NoAI:1b,Rotation:[200f,0f],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",count:1}]}
+cmd summon minecraft:iron_golem 2206 100 405 {NoAI:1b,Rotation:[180f,0f]}
+cmd tp @s 2200 101 396 0 12
+settle
+wait 80
+shot s1_yard
+cmd tp @s 2196 101 401 60 8
+wait 20
+shot s2_tree
+cmd tp @s 2206 100 407 -10 20
+wait 20
+shot s3_window
+cmd tp @s 2200 100 401 25 55
+wait 20
+shot s4_near
+cmd time set 11300
+cmd tp @s 2206 101 398 60 6
+wait 30
+shot s5_evening
+cmd time set 23400
+cmd tp @s 2185 101 408 -90 0
+wait 30
+shot s6_dawn
+cmd time set 18000
+cmd setblock 2202 100 407 minecraft:lantern
+cmd setblock 2198 100 407 minecraft:campfire
+cmd tp @s 2200 101 398 0 14
+wait 40
+shot s7_night
+cmd time set 2500
+cmd tp @s 8 100 8 -40 15
+settle
+wait 80
+shot s8_land
+quit

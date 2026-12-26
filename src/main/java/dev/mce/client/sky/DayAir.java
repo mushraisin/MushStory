@@ -31,9 +31,12 @@ record DayAir(
         float day,
         float dawn) {
 
+    private static final float TILT = 0.42f;
+
     static DayAir of(ClientLevel level, Vec3 eye, float partial, double clouds, double shadows, double glare) {
         float a = level.getTimeOfDay(partial) * Mth.TWO_PI, up = Mth.cos(a);
-        Vector3f sun = new Vector3f(-Mth.sin(a), up, 0);
+        // a little to the south, so that also walls to the north and the south have a side in the light
+        Vector3f sun = new Vector3f(-Mth.sin(a), up * Mth.cos(TILT), up * Mth.sin(TILT));
         float day = smooth(0.06f, 0.46f, up), night = smooth(0.02f, -0.24f, up), dawn = 1 - day - night;
         float rain = level.getRainLevel(partial), storm = level.getThunderLevel(partial);
         // what the land here makes of the sky, beside that of a plain
@@ -59,7 +62,7 @@ record DayAir(
         float other = (float) (0.10 * Math.sin(t * 5.1) + 0.08 * Math.sin(t * 2.3 + 1.7));
         float much = clouds <= 0 ? 0 : (float) Mth.lerp(rain, Mth.clamp(clouds + other * clouds * 2, 0.02, 1), Math.max(clouds, 0.95));
         float k = (float) shadows * (1 - 0.92f * rain) * Math.max(smooth(0.03f, 0.22f, up), 0.45f * smooth(0.10f, 0.35f, -up));
-        Vector3f warm = new Vector3f(1.05f, 1.02f, 0.97f).lerp(new Vector3f(1.18f, 1.00f, 0.80f), dawn);
+        Vector3f warm = new Vector3f(1.24f, 1.19f, 1.08f).lerp(new Vector3f(1.42f, 1.12f, 0.80f), dawn);
         if (up < 0) warm.set(1.02f, 1.04f, 1.10f);
         return new DayAir(
                 low,
@@ -70,7 +73,7 @@ record DayAir(
                 dim,
                 sun,
                 new Vector3f(1).lerp(warm, k),
-                new Vector3f(1).lerp(new Vector3f(0.40f, 0.47f, 0.64f), k),
+                new Vector3f(1).lerp(new Vector3f(0.36f, 0.45f, 0.64f), k),
                 rgb(mix(Tint.SKY_SUN.now(), Tint.SKY_DAWN_GLOW.now(), dawn * 0.8f))
                         .mul((float) glare * (1 - rain) * smooth(-0.06f, 0.05f, up)),
                 night * (1 - rain),

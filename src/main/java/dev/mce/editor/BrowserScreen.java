@@ -40,8 +40,6 @@ final class BrowserScreen extends Screen {
     private String message = "";
     private EditBox find;
     private NameCard naming;
-    /** What goes away with one more click. */
-    private String leaving;
 
     private UiButton[] tabs;
     private UiButton home;
@@ -271,17 +269,9 @@ final class BrowserScreen extends Screen {
         rebuildWidgets();
     }
 
-    /** The file is gone for good, so it takes two clicks. */
     private void delete() {
         String id = selectedId();
-        if (id == null) return;
-        if (id.equals(leaving)) {
-            leaving = null;
-            act("delete");
-            return;
-        }
-        leaving = id;
-        message = I18n.get("mce.editor.delete_sure", session.known.called(KINDS[tab], id));
+        if (id != null) session.erase.ask(this, KINDS[tab], id);
     }
 
     @Override
@@ -302,6 +292,10 @@ final class BrowserScreen extends Screen {
             scroll = Math.max(Math.min(scroll, selected), selected - rows + 1);
             return true;
         }
+        if (key == GLFW.GLFW_KEY_DELETE && !find.isFocused()) {
+            delete();
+            return true;
+        }
         if ((key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) && selectedId() != null) {
             open();
             return true;
@@ -312,7 +306,6 @@ final class BrowserScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (super.mouseClicked(mx, my, button) || naming != null) return true;
-        leaving = null;
         setFocused(null);
         int top = 34;
         if (mx >= 10 && mx < width - 10 && my >= top && my < height - 52) {

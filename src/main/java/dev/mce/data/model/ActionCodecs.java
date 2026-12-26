@@ -88,7 +88,7 @@ final class ActionCodecs {
                                                                                 .forGetter(Action.Teleport::pos),
                                                                         opt("rot", V3.CODEC)
                                                                                 .forGetter(Action.Teleport::rot),
-                                                                        opt("anchor", Primitives.LOCAL)
+                                                                        opt("anchor", Primitives.ANCHOR)
                                                                                 .forGetter(Action.Teleport::anchor))
                                                                 .apply(i, Action.Teleport::new)))
                                                 .add(

@@ -252,6 +252,7 @@ public final class MceClient {
             if (selfTest[0] != null) selfTest[0].tick();
         });
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Pre.class, e -> {
+            dev.mce.client.sky.StillClock.tick();
             scenes.tick();
             scenes.wind.tick(scenes);
             scenes.sounds.tick();

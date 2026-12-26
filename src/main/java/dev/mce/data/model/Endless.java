@@ -101,7 +101,7 @@ public record Endless(
                 RecordCodecBuilder.<Endless>mapCodec(i -> i.group(
                                 opt("on", Codec.BOOL, true).forGetter(Endless::on),
                                 opt("name", Codec.STRING, "").forGetter(Endless::name),
-                                opt("anchor", Primitives.LOCAL).forGetter(Endless::anchor),
+                                opt("anchor", Primitives.ANCHOR).forGetter(Endless::anchor),
                                 opt("pos", V3.CODEC, V3.ZERO).forGetter(Endless::pos),
                                 opt("turn", Primitives.doubleRange(-360, 360), 0.0)
                                         .forGetter(Endless::turn),

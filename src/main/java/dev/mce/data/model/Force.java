@@ -100,7 +100,7 @@ public sealed interface Force extends Own {
                         RecordCodecBuilder.<Push>mapCodec(i -> i.group(
                                         opt("up", speed, 8.0).forGetter(Push::up),
                                         opt("forward", speed, 0.0).forGetter(Push::forward),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Push::anchor))
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Push::anchor))
                                 .apply(i, Push::new)))
                 .add(
                         "potion",
@@ -118,7 +118,7 @@ public sealed interface Force extends Own {
                                         opt("name", Codec.STRING, "").forGetter(Summon::called),
                                         opt("entity", Primitives.ID).forGetter(Summon::entity),
                                         opt("count", Primitives.intRange(1, 32), 1).forGetter(Summon::count),
-                                        opt("anchor", Primitives.LOCAL).forGetter(Summon::anchor),
+                                        opt("anchor", Primitives.ANCHOR).forGetter(Summon::anchor),
                                         opt("radius", Primitives.doubleRange(0, 48), 6.0).forGetter(Summon::radius),
                                         opt("angry", Codec.BOOL, true).forGetter(Summon::angry),
                                         opt("then", Reel.NESTED, List.<Action>of()).forGetter(Summon::then))

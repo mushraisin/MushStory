@@ -28,7 +28,7 @@ final class HeroCodecs {
                     opt("near", Primitives.ID).forGetter(Hero.One::near),
                     opt("taken", Primitives.ID).forGetter(Hero.One::taken),
                     opt("pos", V3.CODEC).forGetter(Hero.One::pos),
-                    opt("anchor", Primitives.LOCAL).forGetter(Hero.One::anchor),
+                    opt("anchor", Primitives.ANCHOR).forGetter(Hero.One::anchor),
                     opt("items", IndexedListCodec.of(THING), List.<Hero.Thing>of())
                             .forGetter(Hero.One::items),
                     opt("health", Primitives.intRange(1, 200), 20).forGetter(Hero.One::health),

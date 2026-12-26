@@ -2,6 +2,8 @@ package dev.mce.editor;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mce.client.ui.Icon;
+import dev.mce.client.ui.UiButton;
 import dev.mce.runtime.timeline.AnchorFrame;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -26,6 +28,14 @@ final class ScenePlace {
         return tree.doc.has("anchor") ? tree.doc.get("anchor").getAsString() : "";
     }
 
+    /** The scene plays in another world: from here nothing of it is seen, so the way there is offered. */
+    void offer(TimelineScreen s) {
+        if (anchor().isEmpty() || now().isPresent() || !session.known.has("anchor", anchor())) return;
+        var words = Component.translatable("mce.editor.stage.there", session.known.called("anchor", anchor()));
+        int w = Math.min(s.width - 40, Minecraft.getInstance().font.width(words) + 34);
+        s.button(new UiButton(words, (s.width - w) / 2, 52, w, 20, () -> session.travel(anchor(), s)).icon(Icon.TELEPORT).primary());
+    }
+
     Optional<AnchorFrame> now() {
         return session.known.place(anchor(), Minecraft.getInstance().level);
     }
@@ -41,7 +51,7 @@ final class ScenePlace {
         }
         String anchor = anchor();
         if (session.known.has("anchor", anchor)) {
-            return Component.translatable("mce.editor.time.other_world", anchor).getString();
+            return Component.translatable("mce.editor.time.other_world", session.known.called("anchor", anchor)).getString();
         }
         if (anchor.isEmpty()) {
             anchor = tree.id.substring(tree.id.indexOf(':') + 1).replaceAll("[^a-z0-9_]", "_");

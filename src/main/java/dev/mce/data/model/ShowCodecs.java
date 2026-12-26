@@ -14,6 +14,19 @@ final class ShowCodecs {
         return opt(name, dev.mce.data.codec.Primitives.doubleRange(0, 1), usual);
     }
 
+    private static com.mojang.serialization.MapCodec<Double> off(String name) {
+        return opt(name, dev.mce.data.codec.Primitives.doubleRange(-1, 1), 0.0);
+    }
+
+    /** Written among the others, not in a part of its own. */
+    private static final com.mojang.serialization.MapCodec<Show.Hue> HUE = RecordCodecBuilder.mapCodec(i -> i.group(
+                    opt("tone", Show.Tone.CODEC, Show.Tone.FILM).forGetter(Show.Hue::tone),
+                    off("bright").forGetter(Show.Hue::bright),
+                    off("contrast").forGetter(Show.Hue::contrast),
+                    off("colour").forGetter(Show.Hue::colour),
+                    off("warm").forGetter(Show.Hue::warm))
+            .apply(i, Show.Hue::new));
+
     static DispatchCodec.Builder<Action> add(DispatchCodec.Builder<Action> b) {
         return b.add(
                         "style",
@@ -38,9 +51,11 @@ final class ShowCodecs {
                                         opt("on", Codec.BOOL, true).forGetter(Show.Outdoors::on),
                                         opt("sky", Codec.BOOL, true).forGetter(Show.Outdoors::sky),
                                         part("clouds", 0.42).forGetter(Show.Outdoors::clouds),
-                                        part("shadows", 0.55).forGetter(Show.Outdoors::shadows),
+                                        part("shadows", 0.65).forGetter(Show.Outdoors::shadows),
                                         part("glare", 0.6).forGetter(Show.Outdoors::glare),
-                                        part("lamps", 0.5).forGetter(Show.Outdoors::lamps))
+                                        part("lamps", 0.5).forGetter(Show.Outdoors::lamps),
+                                        part("water", 0.7).forGetter(Show.Outdoors::water),
+                                        HUE.forGetter(Show.Outdoors::hue))
                                 .apply(i, Show.Outdoors::new)));
     }
 }

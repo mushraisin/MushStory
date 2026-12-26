@@ -84,7 +84,7 @@ public record Lens(
         static final Codec<Hidden> CODEC = RecordCodecBuilder.create(i -> i.group(
                         opt("npc", Primitives.ID).forGetter(Hidden::npc),
                         opt("text", Codec.STRING).forGetter(Hidden::text),
-                        opt("anchor", Primitives.LOCAL).forGetter(Hidden::anchor),
+                        opt("anchor", Primitives.ANCHOR).forGetter(Hidden::anchor),
                         opt("pos", V3.CODEC, V3.ZERO).forGetter(Hidden::pos),
                         opt("size", Primitives.doubleRange(0.1, 4), 0.5).forGetter(Hidden::size),
                         opt("color", Primitives.COLOR_RGB).forGetter(Hidden::color),

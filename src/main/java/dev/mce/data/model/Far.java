@@ -67,7 +67,7 @@ public sealed interface Far extends Own {
                         opt("talk", Primitives.ID).forGetter(Contact::talk),
                         opt("at", Primitives.doubleRange(LOW, HIGH)).forGetter(Contact::at),
                         opt("pos", V3.CODEC).forGetter(Contact::pos),
-                        opt("anchor", Primitives.LOCAL).forGetter(Contact::anchor),
+                        opt("anchor", Primitives.ANCHOR).forGetter(Contact::anchor),
                         opt("far", Primitives.doubleRange(1, 10000), 60.0).forGetter(Contact::far),
                         opt("require", ExprCodec.CODEC).forGetter(Contact::require))
                 .apply(i, Contact::new)));
