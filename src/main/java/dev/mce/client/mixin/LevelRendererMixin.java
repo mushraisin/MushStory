@@ -1,5 +1,7 @@
 package dev.mce.client.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.mce.MceServices;
 import dev.mce.client.SkyEvent;
 import net.minecraft.client.Minecraft;
@@ -14,7 +16,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** A lamp that is out does not look lit either (D95). */
@@ -25,7 +26,7 @@ abstract class LevelRendererMixin {
         if (NeoForge.EVENT_BUS.post(new SkyEvent.Clouds()).hidden) info.cancel();
     }
 
-    @Redirect(
+    @WrapOperation(
             method =
                     "getLightColor(Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)I",
             at =
@@ -33,8 +34,8 @@ abstract class LevelRendererMixin {
                             value = "INVOKE",
                             target =
                                     "Lnet/minecraft/world/level/block/state/BlockState;getLightEmission(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)I"))
-    private static int mce$dark(BlockState s, BlockGetter in, BlockPos at) {
-        int light = s.getLightEmission(in, at);
+    private static int mce$dark(BlockState s, BlockGetter in, BlockPos at, Operation<Integer> usual) {
+        int light = usual.call(s, in, at);
         var level = Minecraft.getInstance().level;
         return light > 0 && level != null && mce$out(level, in, s, at) ? 0 : light;
     }

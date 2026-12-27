@@ -7,9 +7,9 @@
 
 ## Встановлення
 
-1. NeoForge 21.1.268 або новіша 21.1.x.
+1. NeoForge 21.1.368 або новіша 21.1.x.
 2. Поклади в теку `mods`:
-   - `mushstory-1.1.2.jar`
+   - `mushstory-1.1.3.jar`
    - [GeckoLib](https://modrinth.com/mod/geckolib) 4.7.7 для NeoForge 1.21.1
    - [playerAnimator](https://modrinth.com/mod/playeranimator) 2.0.4 для NeoForge 1.21.1
 

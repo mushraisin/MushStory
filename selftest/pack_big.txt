@@ -1,0 +1,17 @@
+# Beside many other mods (D223): a world, a lamp, a window with slots, the main menu
+wait 1200
+cmd time set day
+cmd give @s minecraft:torch 5
+wait 100
+shot 01_world
+cmd effect give @s minecraft:night_vision 30 0 true
+wait 20
+key e
+wait 20
+shot 02_bag
+key escape
+wait 10
+leave
+wait 100
+shot 03_menu
+quit

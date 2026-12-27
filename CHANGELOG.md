@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.1.3]
+
+Fixed:
+- the game did not start together with Blueprint, which Atmospheric, Autumnity and Clayworks need.
+
 ## [1.1.2]
 
 New:

@@ -1,5 +1,7 @@
 package dev.mce.client.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.mce.client.ui.CutWindow;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -10,7 +12,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -44,12 +45,6 @@ abstract class AbstractContainerScreenMixin implements CutWindow {
     @Shadow
     protected int topPos;
 
-    @Shadow
-    protected abstract void renderBg(GuiGraphics g, float partial, int mx, int my);
-
-    @Shadow
-    protected abstract void renderLabels(GuiGraphics g, int mx, int my);
-
     @Override
     public void mce$cut(int y) {
         if (mce$cut < 0) mce$label = inventoryLabelY;
@@ -63,40 +58,42 @@ abstract class AbstractContainerScreenMixin implements CutWindow {
         return mce$cut >= 0 && s.container instanceof Inventory && s.getContainerSlot() < Inventory.INVENTORY_SIZE;
     }
 
-    @Redirect(
+    @WrapOperation(
             method = "renderBackground",
             at =
                     @At(
                             value = "INVOKE",
                             target =
                                     "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderBg(Lnet/minecraft/client/gui/GuiGraphics;FII)V"))
-    private void mce$background(AbstractContainerScreen<?> self, GuiGraphics g, float partial, int mx, int my) {
+    private void mce$background(
+            AbstractContainerScreen<?> self, GuiGraphics g, float partial, int mx, int my, Operation<Void> usual) {
         if (mce$cut < 0) {
-            renderBg(g, partial, mx, my);
+            usual.call(self, g, partial, mx, my);
             return;
         }
         int line = topPos + mce$cut;
         g.enableScissor(0, 0, g.guiWidth(), line);
-        renderBg(g, partial, mx, my);
+        usual.call(self, g, partial, mx, my);
         g.disableScissor();
         g.enableScissor(0, line, g.guiWidth(), line + mce$EDGE);
         g.pose().pushPose();
         g.pose().translate(0, mce$cut + mce$EDGE - imageHeight, 0);
-        renderBg(g, partial, mx, my);
+        usual.call(self, g, partial, mx, my);
         g.pose().popPose();
         g.disableScissor();
     }
 
-    @Redirect(
+    @WrapOperation(
             method = "render",
             at =
                     @At(
                             value = "INVOKE",
                             target =
                                     "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderLabels(Lnet/minecraft/client/gui/GuiGraphics;II)V"))
-    private void mce$labels(AbstractContainerScreen<?> self, GuiGraphics g, int mx, int my) {
+    private void mce$labels(
+            AbstractContainerScreen<?> self, GuiGraphics g, int mx, int my, Operation<Void> usual) {
         if (mce$cut >= 0) g.enableScissor(0, 0, g.guiWidth(), topPos + mce$cut);
-        renderLabels(g, mx, my);
+        usual.call(self, g, mx, my);
         if (mce$cut >= 0) g.disableScissor();
     }
 
