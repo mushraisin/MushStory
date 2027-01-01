@@ -14,12 +14,18 @@ public final class QuestLogic {
      */
     public static List<QuestDef.Objective> open(QuestDef def, QuestProgress p) {
         List<QuestDef.Objective> out = new ArrayList<>();
+        boolean shut = false;
         for (QuestDef.Objective o : def.objectives()) {
-            if (p.done(o.info().id())) continue;
+            if (p.done(o.info().id()) || shut && !(o instanceof QuestDef.Think)) continue;
             out.add(o);
-            if (def.sequential() && !o.info().optional()) break;
+            if (def.sequential() && !(o instanceof QuestDef.Think) && !o.info().optional()) shut = true;
         }
         return out;
+    }
+
+    /** A thought beside goals holds nothing up. */
+    static boolean needs(QuestDef def, QuestDef.Objective o) {
+        return !o.info().optional() && (!(o instanceof QuestDef.Think) || def.thoughts());
     }
 
     public static boolean isOpen(QuestDef def, QuestProgress p, String objective) {
@@ -29,7 +35,7 @@ public final class QuestLogic {
     /** Every required objective is done. */
     public static boolean complete(QuestDef def, QuestProgress p) {
         return def.objectives().stream()
-                .filter(o -> !o.info().optional())
+                .filter(o -> needs(def, o))
                 .allMatch(o -> p.done(o.info().id()));
     }
 

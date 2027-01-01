@@ -29,6 +29,7 @@ import java.util.Optional;
  * @param belt what is at the bottom of the screen (D101)
  * @param trade how villagers trade (D205)
  * @param stall the place where they do, or one that suits them
+ * @param worlds what holds in all worlds that say nothing else (D254)
  */
 public record Rules(
         Optional<Wounds.Level> wounds,
@@ -45,7 +46,8 @@ public record Rules(
         List<Action> fine,
         List<Swap> swaps,
         Optional<Trade> trade,
-        Optional<Places.ShopLook> stall) {
+        Optional<Places.ShopLook> stall,
+        WorldRules worlds) {
 
     /** How villagers trade. */
     public enum Trade {
@@ -151,7 +153,7 @@ public record Rules(
 
         Growth(String id, boolean on, boolean earn, int fades) {
             this.id = id;
-            rules = new Grow.Skills(on, "wing", "facing", Grow.Where.PLACE, false, earn, fades, List.of(), List.of(), List.of());
+            rules = new Grow.Skills(on, "wing", "facing", Grow.Where.PLACE, false, earn, fades, false, List.of(), List.of(), List.of());
         }
 
         public Grow.Skills rules() {
@@ -176,6 +178,7 @@ public record Rules(
                     opt("fine", Codec.lazyInitialized(() -> Reel.NESTED.validate(Rules::kept)), List.<Action>of()).forGetter(Rules::fine),
                     opt("swaps", IndexedListCodec.of(Swap.CODEC), List.<Swap>of()).forGetter(Rules::swaps),
                     opt("trade", Trade.CODEC).forGetter(Rules::trade),
-                    opt("stall", Places.ShopLook.CODEC).forGetter(Rules::stall))
+                    opt("stall", Places.ShopLook.CODEC).forGetter(Rules::stall),
+                    WorldRules.MAP.forGetter(Rules::worlds))
             .apply(i, Rules::new));
 }

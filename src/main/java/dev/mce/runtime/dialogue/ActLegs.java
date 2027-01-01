@@ -26,6 +26,8 @@ final class ActLegs {
     private static final int STUCK = 100, CLOSED = 160, NOBODY = 600;
     /** How long a pose with more to do lasts. */
     private static final int SITS = 60;
+    /** So far around it the land is kept loaded while it has something to do. */
+    private static final double HELD = 30;
 
     private int sat;
 
@@ -37,6 +39,8 @@ final class ActLegs {
     private Cue go;
     private Vec3 goal, way = Vec3.ZERO;
     private int stuck;
+    /** Its own time at the last look. */
+    private int lived = -1;
     private String with;
     private Deed deed;
     private boolean loose, strides, leans;
@@ -213,6 +217,9 @@ final class ActLegs {
     void tick() {
         // who is sent far away is not forgotten there: the talk waits for them
         if (busy() && npc.tickCount % 10 == 0 && npc.level() instanceof ServerLevel l) Reach.hold(l, npc.position(), 3);
+        boolean asleep = npc.isAlive() && npc.tickCount == lived;
+        lived = npc.tickCount;
+        if (asleep) return; // its land is not awake yet: this is no closed way, and it does not give up
         if (deed != null) {
             boolean was = deed.did(), over = deed.tick();
             if (deed.did() && !was) talk.after(npc, deed);
@@ -238,8 +245,15 @@ final class ActLegs {
 
     /** No way leads there. */
     private boolean lost() {
-        stuck = npc.motion().blocked() ? stuck + 1 : 0;
+        stuck = closed(deed.stand()) ? stuck + 1 : 0;
         return stuck > CLOSED;
+    }
+
+    /** There is no way, and that is not because the land it leads over is still loading. */
+    private boolean closed(Vec3 to) {
+        if (!npc.motion().blocked()) return false;
+        return !(npc.level() instanceof ServerLevel l)
+                || Reach.there(l, npc.position()) && (to == null || npc.position().distanceTo(to) > HELD || Reach.there(l, to));
     }
 
     private void goes() {
@@ -267,7 +281,7 @@ final class ActLegs {
             return;
         }
         npc.motion().walkTo(at, go.speed());
-        if (!npc.motion().blocked()) {
+        if (!closed(at)) {
             stuck = 0;
         } else if (++stuck > CLOSED) { // it is never put there: it stays as near as it could come, and the author hears of it
             NoWay.tell(npc, at);

@@ -1,0 +1,69 @@
+{
+ "left": -4,
+ "back": -2,
+ "floor": -1,
+ "palette": {
+  "a": "minecraft:barrel[facing=south]",
+  "b": "minecraft:candle[candles=4,lit=true]",
+  "c": "minecraft:cauldron",
+  "d": "minecraft:chain[axis=y]",
+  "e": "minecraft:cobbled_deepslate",
+  "f": "minecraft:cobweb",
+  "g": "minecraft:cracked_deepslate_bricks",
+  "h": "minecraft:dark_oak_planks",
+  "i": "minecraft:dark_oak_slab[type=top]",
+  "j": "minecraft:dark_oak_trapdoor[facing=south,half=top]",
+  "k": "minecraft:decorated_pot[facing=east]",
+  "l": "minecraft:deepslate_bricks",
+  "m": "minecraft:deepslate_tiles",
+  "n": "minecraft:iron_bars[north=true,south=true]",
+  "o": "minecraft:lantern[hanging=true]",
+  "p": "minecraft:polished_deepslate",
+  "q": "minecraft:skeleton_skull[rotation=1]",
+  "r": "minecraft:soul_lantern"
+ },
+ "layers": [
+  [
+   "eeeeeeeee",
+   "eeeeeeeee",
+   "eeeeeeeee",
+   "eeeeeeeee",
+   "mmmmmmmmm"
+  ],
+  [
+   "pgggggggp",
+   "gcii aaag",
+   "gn     rg",
+   "gk     fg",
+   "p       p"
+  ],
+  [
+   "phhhllllp",
+   "l qb jjjl",
+   "l       l",
+   "l       l",
+   "p       p"
+  ],
+  [
+   "phhhllllp",
+   "l   djjjl",
+   "l       l",
+   "l       l",
+   "p       p"
+  ],
+  [
+   "plllllllp",
+   "lf  d  fl",
+   "l   o   l",
+   "l       l",
+   "p       p"
+  ],
+  [
+   "mmmmmmmmm",
+   "mmmmmmmmm",
+   "mmmmmmmmm",
+   "mmmmmmmmm",
+   "mmmmmmmmm"
+  ]
+ ]
+}

@@ -13,7 +13,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 /** What skills give through the attributes of the game (D109). */
 final class GrowGifts {
-    private static final String MOD = "grow/";
+    /** So are they called, besides the one of whom they come from. */
+    static final String MOD = "grow/";
     /** Where a gift goes by the game itself: the attribute, and how much of it one is. */
     private record Way(Holder<Attribute> to, AttributeModifier.Operation how, double one) {}
 
@@ -60,28 +61,28 @@ final class GrowGifts {
                         .map(h -> new Way(h, AttributeModifier.Operation.ADD_VALUE, 1));
     }
 
-    private static ResourceLocation mod(String what) {
-        return ResourceLocation.fromNamespaceAndPath("mce", MOD + what.replace(':', '/'));
+    private static ResourceLocation mod(String by, String what) {
+        return ResourceLocation.fromNamespaceAndPath("mce", by + what.replace(':', '/'));
     }
 
-    static void give(ServerPlayer p, Map<String, Double> gives) {
+    static void give(ServerPlayer p, String by, Map<String, Double> gives) {
         gives.forEach((what, much) -> way(what).map(w -> p.getAttribute(w.to)).ifPresent(a -> {
             Way w = way(what).orElseThrow();
-            a.addOrUpdateTransientModifier(new AttributeModifier(mod(what), much * w.one, w.how));
+            a.addOrUpdateTransientModifier(new AttributeModifier(mod(by, what), much * w.one, w.how));
         }));
     }
 
     /** Others instead of these; hearts that stay are not lost on the way. */
-    static void change(ServerPlayer p, Map<String, Double> gives, Map<String, Double> to) {
-        clear(p, gives);
+    static void change(ServerPlayer p, String by, Map<String, Double> gives, Map<String, Double> to) {
+        clear(p, by, gives);
         gives.putAll(to);
-        give(p, gives);
+        give(p, by, gives);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
     }
 
-    private static void clear(ServerPlayer p, Map<String, Double> gives) {
+    private static void clear(ServerPlayer p, String by, Map<String, Double> gives) {
         for (String what : gives.keySet())
-            way(what).map(w -> p.getAttribute(w.to)).ifPresent(a -> a.removeModifier(mod(what)));
+            way(what).map(w -> p.getAttribute(w.to)).ifPresent(a -> a.removeModifier(mod(by, what)));
         gives.clear();
     }
 }

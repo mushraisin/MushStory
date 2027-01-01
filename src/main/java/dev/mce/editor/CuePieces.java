@@ -47,6 +47,7 @@ final class CuePieces {
                     p("speed", "0.8"),
                     p("view", "'face'"),
                     p("how", "'auto'"),
+                    p("stays", "cue_stays", "true"),
                     p("meanwhile", "cue_meanwhile", "true"),
                     p("at", "cue_at", "1"),
                     p("do", "[{'type':'message','text':'@text'}]")));
@@ -55,7 +56,7 @@ final class CuePieces {
             Map.entry("look", Set.of("who", "to", "pos", "anchor", "head")),
             Map.entry("pose", Set.of("who", "anim")),
             Map.entry("move", Set.of("who", "anim")),
-            Map.entry("face", Set.of("who", "mood")),
+            Map.entry("face", Set.of("who", "mood", "anim", "seconds", "stays")),
             Map.entry("hold", Set.of("who", "item")),
             Map.entry("go", Set.of("who", "to", "pos", "anchor", "speed", "anim", "meanwhile")),
             Map.entry("use", Set.of("who", "pos", "anchor", "how", "anim", "item", "seconds", "speed", "meanwhile")),
@@ -97,6 +98,8 @@ final class CuePieces {
     static boolean open(JsonObject o, String field) {
         if (!o.has("act")) return true;
         if (act(o).equals("wait") && !field.equals("at")) return field.equals(o.has("who") ? "who" : "seconds");
+        if (act(o).equals("face") && field.equals("seconds")) return !o.has("stays");
+        if (field.equals("stays")) return fits(o, field) && !o.has("seconds");
         boolean aimed = o.has("pos") || o.has("anchor");
         return fits(o, field) && !(field.equals("to") && aimed) && !(field.equals("pos") && o.has("to"));
     }

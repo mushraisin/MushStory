@@ -49,6 +49,7 @@ final class Acting {
     private final ActSearch search = new ActSearch(this::player);
     private final ActGifts given = new ActGifts(this);
     private final Hands hands;
+    private final ActLate late = new ActLate();
 
     private ResourceLocation speaker;
     private String to = Cue.PLAYER;
@@ -137,6 +138,7 @@ final class Acting {
 
     /** They are still at what this remark tells them. */
     private boolean busy(Cue c) {
+        if (late.waits(c, player().orElse(null))) return true;
         return who(c).map(bodies::get)
                 .filter(b -> !b.npc.isRemoved() && b.led() && (b.legs.busy() || given.busy(b)))
                 .isPresent();
@@ -186,7 +188,7 @@ final class Acting {
     }
 
     private int waits(Cue c, boolean first) {
-        if (c.holds() && who(c).map(bodies::get).isPresent()) return busy(c) ? 1 : 0;
+        if (c.holds() && (late.waits(c, player().orElse(null)) || who(c).map(bodies::get).isPresent())) return busy(c) ? 1 : 0;
         if (c.meanwhile()) return 0;
         return switch (c.act()) {
             case WAIT -> first ? c.pause() : 0;
@@ -226,7 +228,15 @@ final class Acting {
             if (c.act() == Cue.Act.COME) comes(id, c);
             ActBody b = body(id);
             if (b != null) acts(b, c);
+            else if (look(id, false) == null) late.add(id, c, age);
         });
+    }
+
+    /** False when they are still not found. */
+    private boolean comesUp(ResourceLocation id, Cue c) {
+        ActBody b = body(id);
+        if (b != null) acts(b, c);
+        return b != null || look(id, false) != null;
     }
 
     /** What the body of the player shows. */
@@ -247,7 +257,7 @@ final class Acting {
             case LOOK -> b.look(c);
             case POSE -> b.pose(c.anim());
             case MOVE -> c.anim().ifPresent(a -> b.move(a, Mood.NEUTRAL));
-            case FACE -> b.face(c.mood());
+            case FACE -> b.face(c);
             case HOLD -> b.hold(c.item());
             case GO, USE, FOLLOW, LEAVE -> {
                 if (b.legs.busy() && follows(c)) b.legs.then(c);
@@ -402,6 +412,7 @@ final class Acting {
         age = p.server.getTickCount();
         seen = age;
         given.tick();
+        if (age % 5 == 0) late.tick(age, p, this::comesUp);
         if (at instanceof DialogueNode.Line) flow();
         // those who are named take part from the beginning, or as soon as they are near
         if (age % 20 == 0) def.participants().forEach(this::body);

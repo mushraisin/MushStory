@@ -200,6 +200,7 @@ public final class ActionGameTests {
                 e.animations(),
                 e.notes(),
                 e.realms(),
+                e.roles(),
                 e.panels(),
                 e.effects(),
                 e.lang(),

@@ -26,6 +26,7 @@ import net.minecraft.resources.ResourceLocation;
  * @param changes what is different later; the last one that fits counts
  * @param first happens when the player is there for the first time
  * @param enter happens every time
+ * @param rules what holds there: where one comes back to, what is kept, the void (D254)
  */
 public record RealmDef(
         String name,
@@ -38,7 +39,8 @@ public record RealmDef(
         Optional<String> shut,
         List<Change> changes,
         List<Action> first,
-        List<Action> enter) {
+        List<Action> enter,
+        WorldRules rules) {
 
     public enum State {
         OPEN("open"),
@@ -88,6 +90,7 @@ public record RealmDef(
                     opt("shut", Primitives.TEXT_KEY).forGetter(RealmDef::shut),
                     opt("changes", IndexedListCodec.of(CHANGE, 0, 32), List.<Change>of()).forGetter(RealmDef::changes),
                     opt("first", NESTED, List.<Action>of()).forGetter(RealmDef::first),
-                    opt("enter", NESTED, List.<Action>of()).forGetter(RealmDef::enter))
+                    opt("enter", NESTED, List.<Action>of()).forGetter(RealmDef::enter),
+                    WorldRules.MAP.forGetter(RealmDef::rules))
             .apply(i, RealmDef::new)));
 }

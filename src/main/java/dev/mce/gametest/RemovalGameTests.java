@@ -99,6 +99,7 @@ public final class RemovalGameTests {
         p.setGameMode(GameType.SURVIVAL);
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
         p.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+        TestLand.under(p);
         Story s = new Story(helper, ns, p);
         s.save(FileKind.NPC, "kai", "{'name':'mce.story.NS.kai.text','model':{'kind':'player'}}");
         s.save(

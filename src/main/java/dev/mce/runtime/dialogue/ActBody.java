@@ -7,12 +7,14 @@ import dev.mce.data.model.Cue;
 import dev.mce.data.model.Enums.Mood;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.V3;
+import dev.mce.runtime.anim.PlayList;
 import dev.mce.runtime.npc.Deed;
 import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.PlayPayloads;
 import dev.mce.runtime.npc.Directed;
 import dev.mce.runtime.npc.Leaning;
 import dev.mce.runtime.npc.NpcEntity;
+import dev.mce.runtime.npc.NpcFace;
 import dev.mce.runtime.npc.StoryAnim;
 import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -46,7 +48,6 @@ final class ActBody implements Directed {
     private ResourceLocation pose;
     private boolean low;
     private ItemStack own;
-    private boolean faced;
     private int glance, heed;
     private LivingEntity heeded;
 
@@ -79,6 +80,7 @@ final class ActBody implements Directed {
     }
 
     void pose(Optional<ResourceLocation> anim) {
+        if (anim.isPresent() && face(anim.get())) return;
         if (legs.leans()) legs.stand();
         if (anim.isEmpty()) {
             drop();
@@ -123,6 +125,7 @@ final class ActBody implements Directed {
 
     /** One movement over whatever it does. */
     void move(ResourceLocation anim, Mood mood) {
+        if (face(anim)) return;
         if (npc.def().map(NpcDef::model).orElse(null) instanceof NpcDef.GeoModel) {
             npc.playAnimation(anim, false, 1);
             return;
@@ -137,12 +140,20 @@ final class ActBody implements Directed {
         MceNetwork.near(npc, new PlayPayloads.Told("react", true, o.toString()));
     }
 
-    void face(Mood mood) {
-        faced = mood != Mood.NEUTRAL;
-        JsonObject o = new JsonObject();
-        o.addProperty("entity", npc.getId());
-        o.addProperty("mood", mood.id);
-        MceNetwork.near(npc, new PlayPayloads.Told("act", faced, o.toString()));
+    /** For some seconds, as long as the talk lasts, or from now on. */
+    void face(Cue c) {
+        String look = NpcFace.of(c.mood(), c.anim());
+        int ticks = (int) Math.round(c.seconds().orElse(0.0) * 20);
+        if (c.stays()) npc.face.stays(look);
+        else npc.face.brief(look, ticks);
+    }
+
+    /** A face alone is no movement: the body goes on as it was. */
+    private boolean face(ResourceLocation anim) {
+        AnimDef def = def(anim);
+        if (def == null || !PlayList.faceOnly(def)) return false;
+        npc.face.brief(NpcFace.ANIM + anim, 0);
+        return true;
     }
 
     /** In the hand as long as the talk goes on. */
@@ -272,7 +283,7 @@ final class ActBody implements Directed {
         drop();
         if (legs.leans()) legs.stand();
         if (own != null) hand(own);
-        if (faced) face(Mood.NEUTRAL);
+        npc.face.over();
         own = null;
         if (npc.directed == this && legs.stays()) return;
         legs.leave();

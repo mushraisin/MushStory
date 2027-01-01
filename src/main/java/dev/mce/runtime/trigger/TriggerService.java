@@ -50,6 +50,8 @@ public final class TriggerService {
     private final Map<ResourceLocation, Set<UUID>> inside = new HashMap<>(), seen = new HashMap<>();
     /** Who gave the word or the signal a trigger waits for; it happens as soon as they are free. */
     private final Map<ResourceLocation, Set<UUID>> called = new HashMap<>();
+    /** Whose hour has come while they could not take part (D258). */
+    private final Map<ResourceLocation, Set<UUID>> owed = new HashMap<>();
 
     /** Where a player stands, and since when. */
     private record Stood(Vec3 at, long since) {}
@@ -92,9 +94,10 @@ public final class TriggerService {
             }
             Set<UUID> in = inside.computeIfAbsent(id, k -> new HashSet<>());
             for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                if (def.when() == Enums.TriggerWhen.HOUR && comes(def.hour(), day)) owed.computeIfAbsent(id, k -> new HashSet<>()).add(p.getUUID());
                 if (mustWait(p, def)) continue; // not marked as entered: checked again when free
                 if (def.when() == Enums.TriggerWhen.HOUR) {
-                    if (comes(def.hour(), day) && here(p, def, anchor)) tryFire(p, id, def, now);
+                    if (owed.getOrDefault(id, Set.of()).remove(p.getUUID()) && here(p, def, anchor)) tryFire(p, id, def, now);
                     continue;
                 }
                 if (def.when() == Enums.TriggerWhen.SAYS || def.when() == Enums.TriggerWhen.SIGNAL) {
@@ -266,7 +269,7 @@ public final class TriggerService {
 
     /** A trigger must not cut off a scene, and one that starts talk or a scene must not cut off a talk. */
     private boolean mustWait(ServerPlayer p, TriggerDef def) {
-        if (inScene.test(p)) return true;
+        if (inScene.test(p) || dev.mce.runtime.story.StoryPause.on(p.getUUID())) return true;
         return def.actions().stream()
                         .anyMatch(a -> a instanceof Action.OpenDialogue
                                 || a instanceof Action.PlayScene
@@ -391,6 +394,7 @@ public final class TriggerService {
         inside.clear();
         seen.clear();
         called.clear();
+        owed.clear();
         stood.clear();
         lastDay = -1;
     }

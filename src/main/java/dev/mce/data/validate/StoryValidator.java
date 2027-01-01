@@ -56,6 +56,7 @@ public final class StoryValidator {
             n.from().ifPresent(k -> c.key(f, id.getNamespace(), "from", k));
         });
         reg.realms().forEach(this::realm);
+        reg.roles().forEach((id, r) -> RoleChecks.look(c, reg, sink.file("role " + id), id, r));
         reg.panels().forEach((id, d) -> PanelChecks.of(c, sink.file("panel " + id), id.getNamespace(), d, reg));
         reg.animations().forEach((id, a) -> AnimChecks.file(c, sink.file("animation " + id), a, known));
         new LangValidator(reg, sink, c.keys, defaultLocales()).run();
@@ -66,6 +67,7 @@ public final class StoryValidator {
         c.key(f, id.getNamespace(), "title", p.title());
         p.start().ifPresent(s -> storyRef(f, "start", s));
         Set<String> chapters = new HashSet<>();
+        c.actions(f, "revived", p.rules().worlds().revived());
         p.rules().moves().ifPresent(m -> m.all().forEach(a -> AnimChecks.player(c, f, "moves", a)));
         for (int i = 0; i < p.chapters().size(); i++) {
             ProjectDef.Chapter ch = p.chapters().get(i);
@@ -155,6 +157,7 @@ public final class StoryValidator {
         }
         c.actions(f, "first", r.first());
         c.actions(f, "enter", r.enter());
+        c.actions(f, "revived", r.rules().revived());
     }
 
     private void npc(ResourceLocation id, NpcDef n) {
@@ -270,6 +273,11 @@ public final class StoryValidator {
                     if (!g.item().tag()) c.item(f, p + ".item", g.item().id());
                 }
                 case QuestDef.FlagObjective fo -> c.condition(f, p + ".when", fo.when());
+                case QuestDef.Think t -> {
+                    t.when().ifPresent(e -> c.condition(f, p + ".when", e));
+                    t.until().ifPresent(e -> c.condition(f, p + ".until", e));
+                    t.answer().ifPresent(k -> c.key(f, id.getNamespace(), p + ".answer", k));
+                }
                 default -> {}
             }
         }

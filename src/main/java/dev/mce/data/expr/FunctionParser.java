@@ -81,6 +81,10 @@ final class FunctionParser {
             case String level
             when Expr.Level.PLAIN.contains(level) ->
                 ExprCodec.only(o, path, "fn").map(x -> new Expr.Level(level, ""));
+            case "role_step" ->
+                ExprCodec.only(o, path, "fn", "role", "step")
+                        .flatMap(x -> ExprCodec.id(o, "role", path))
+                        .flatMap(id -> stringArg(o, "step", path).map(step -> new Expr.Level("role_step", id + "/" + step)));
             case String level
             when Expr.Level.ABOUT.containsKey(level) -> {
                 String about = Expr.Level.ABOUT.get(level);
@@ -200,6 +204,10 @@ final class FunctionParser {
                     String[] part = l.what().split("/", 2);
                     o.addProperty("id", part[0]);
                     if (part.length > 1) o.addProperty("kind", part[1]);
+                } else if (l.of().equals("role_step")) {
+                    int at = l.what().lastIndexOf('/');
+                    o.addProperty("role", l.what().substring(0, at));
+                    o.addProperty("step", l.what().substring(at + 1));
                 } else if (!l.what().isEmpty())
                     o.addProperty(Expr.Level.ABOUT.getOrDefault(l.of(), "part"), l.what());
             }

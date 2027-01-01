@@ -78,8 +78,7 @@ final class StoryTimers {
     }
 
     private static boolean runs(ServerPlayer p) {
-        return !p.isDeadOrDying()
-                && MceServices.get().scenes().watching(p.getUUID()).isEmpty();
+        return !StoryPause.away(p);
     }
 
     void send(ServerPlayer p) {

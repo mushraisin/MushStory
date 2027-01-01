@@ -49,6 +49,11 @@ public abstract class OwnRun<A extends Own> {
         return false;
     }
 
+    /** Its time does not go on while the player is dead or has a window open (D258). */
+    protected boolean waits() {
+        return false;
+    }
+
     /** That of the world stays beside one of a story. */
     protected boolean goesOn() {
         return false;
@@ -113,6 +118,11 @@ public abstract class OwnRun<A extends Own> {
 
     protected static boolean busy(ServerPlayer p) {
         return MceServices.get().npcs().busy(p.getUUID());
+    }
+
+    /** In a talk or a scene; a window of their own does not count, so that what they do in it is heard. */
+    protected static boolean inTalk(ServerPlayer p) {
+        return MceServices.get().npcs().held(p.getUUID());
     }
 
     /** To the player and to all who see them. */

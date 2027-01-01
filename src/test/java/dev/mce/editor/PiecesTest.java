@@ -35,6 +35,7 @@ class PiecesTest {
     private static final Suggest.Known NOTHING = what -> List.of();
     static final Map<String, Codec<?>> CODECS = Map.ofEntries(
             Map.entry("panel", dev.mce.data.model.PanelDef.CODEC),
+            Map.entry("role", dev.mce.data.model.RoleDef.CODEC),
             Map.entry("realm", dev.mce.data.model.RealmDef.CODEC),
             Map.entry("note", NoteDef.CODEC),
             Map.entry("effect", dev.mce.data.model.EffectDef.CODEC),

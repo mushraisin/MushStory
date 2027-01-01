@@ -28,7 +28,7 @@ public final class StoryTold implements StoryPart {
 
     private boolean dirty;
 
-    static StoryTold of() {
+    public static StoryTold of() {
         return MceServices.get().progress().told();
     }
 
@@ -67,7 +67,7 @@ public final class StoryTold implements StoryPart {
         return all.getOrDefault(who, Map.of()).get(of + " " + what);
     }
 
-    boolean is(UUID who, String of, String what) {
+    public boolean is(UUID who, String of, String what) {
         return find(who, of, what) != null;
     }
 

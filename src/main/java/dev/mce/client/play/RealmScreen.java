@@ -218,8 +218,9 @@ final class RealmScreen extends Screen {
             return;
         }
         p.strip(g, pic("shut"), width / 2 - w / 2, height - 50, w, SHUT_H, SHUT, 2, a);
-        p.sprite(g, pic("pip_lock"), width / 2f - w / 2f + 19, height - 44, 13, 13, 0, a);
-        Game.centered(g, font, said, width / 2f + 8, height - 41, Ui.fade(0xFFE8C08C, a));
+        int from = width / 2 - (HousePaint.LOCK + font.width(said)) / 2;
+        p.sprite(g, pic("pip_lock"), from - 2, height - 45, 13, 13, 0, a);
+        Game.centered(g, font, said, from + HousePaint.LOCK + font.width(said) / 2f, height - 41, Ui.fade(0xFFE8C08C, a));
     }
 
     /** Those beside it: what they are called, brighter under the mouse. */

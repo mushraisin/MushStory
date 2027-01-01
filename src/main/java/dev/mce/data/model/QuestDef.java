@@ -99,6 +99,25 @@ public record QuestDef(
         }
     }
 
+    /**
+     * What the hero thinks or asks themselves (D255). Nothing is to be done about it: the story closes it.
+     *
+     * @param when it comes up as soon as this is so; without it at once
+     * @param until it is closed when this is so; without it by the action {@code quest}
+     * @param answer what is written under it then
+     */
+    public record Think(Info info, Optional<Expr> when, Optional<Expr> until, Optional<String> answer)
+            implements Objective {
+        public String kind() {
+            return "think";
+        }
+    }
+
+    /** Only thoughts: no task, and nobody is told that it is done. */
+    public boolean thoughts() {
+        return objectives.stream().allMatch(o -> o instanceof Think);
+    }
+
     public static final Codec<Objective> OBJECTIVE_CODEC = DispatchCodec.<Objective>builder("kind", Objective::kind)
             .add(
                     "talk",
@@ -154,6 +173,14 @@ public record QuestDef(
                                     Info.MAP.forGetter(Custom::info),
                                     req("event", Primitives.ID).forGetter(Custom::event))
                             .apply(i, Custom::new)))
+            .add(
+                    "think",
+                    RecordCodecBuilder.<Think>mapCodec(i -> i.group(
+                                    Info.MAP.forGetter(Think::info),
+                                    opt("when", ExprCodec.CODEC).forGetter(Think::when),
+                                    opt("until", ExprCodec.CODEC).forGetter(Think::until),
+                                    opt("answer", Primitives.TEXT_KEY).forGetter(Think::answer))
+                            .apply(i, Think::new)))
             .build();
 
     public sealed interface Reward {}

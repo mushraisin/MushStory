@@ -6,6 +6,7 @@ import com.mojang.serialization.JsonOps;
 import dev.mce.MceServices;
 import dev.mce.data.model.Action;
 import dev.mce.data.model.Grow;
+import dev.mce.data.model.Hero;
 import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.PlayPayloads;
 import dev.mce.runtime.story.Actions;
@@ -19,6 +20,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -42,7 +44,7 @@ public final class GrowRun extends OwnRun<Grow.Skills> implements Measured {
     private final Map<String, Double> gives = new HashMap<>();
 
     final GrowDeeds deeds;
-    private boolean open;
+    private boolean open, other;
     private int age, still, rest;
     private Vec3 stood = Vec3.ZERO;
     private float looked;
@@ -61,7 +63,7 @@ public final class GrowRun extends OwnRun<Grow.Skills> implements Measured {
 
     /** How much more of something the player has by their skills and what they have eaten: 0.3 is 30 percent. */
     public static double more(ServerPlayer p, String what) {
-        return (many(p, what) + HungerRun.meal(p, what)) / 100;
+        return (many(p, what) + HungerRun.meal(p, what) + RoleGifts.many(p, what)) / 100;
     }
 
     /** The same as it is written; asked before this run has begun it is right too. */
@@ -139,7 +141,13 @@ public final class GrowRun extends OwnRun<Grow.Skills> implements Measured {
         return FRESH[FRESH.length - 1][1];
     }
 
+    /** Another character is played now: the skills are the player's own and rest meanwhile (D259). */
+    boolean rests(ServerPlayer p) {
+        return !what.others() && !RoleBook.who(p).equals(Hero.ME);
+    }
+
     private Map<String, Double> counted(ServerPlayer p) {
+        if (rests(p)) return Map.of();
         Map<String, String> kinds = memories(p.getUUID());
         Map<String, Double> strong = new HashMap<>(), now = new HashMap<>();
         for (MomentRun m : MomentRun.of(p.getUUID())) strong.put(m.what.text(), fresh(left(m)));
@@ -176,7 +184,7 @@ public final class GrowRun extends OwnRun<Grow.Skills> implements Measured {
     private void count(ServerPlayer p) {
         Map<String, Double> now = counted(p);
         if (now.equals(gives)) return;
-        GrowGifts.change(p, gives, now);
+        GrowGifts.change(p, GrowGifts.MOD, gives, now);
         for (String part : List.of("focus", "climb", "bag", "wounds"))
             MceServices.get().progress().own(part).again(p);
     }
@@ -212,7 +220,7 @@ public final class GrowRun extends OwnRun<Grow.Skills> implements Measured {
     static boolean onPlace(ServerPlayer p) {
         var r = of(p.getUUID());
         if (r.isEmpty() || r.get().what.where() == Grow.Where.STORY) return false;
-        r.get().open(p);
+        r.get().asked(p);
         return true;
     }
 
@@ -223,11 +231,18 @@ public final class GrowRun extends OwnRun<Grow.Skills> implements Measured {
         if (!p.getMainHandItem().isEmpty()
                 || p.isShiftKeyDown()
                 || !fire(p.level().getBlockState(at))) return false;
-        r.get().open(p);
+        r.get().asked(p);
         return true;
     }
 
+    /** The window, or a word why it stays closed. */
+    private void asked(ServerPlayer p) {
+        if (rests(p)) p.displayClientMessage(Component.translatable("mce.play.growth.others"), true);
+        else open(p);
+    }
+
     private boolean may(ServerPlayer p) {
+        if (rests(p)) return false;
         if (open) return true;
         return what.where() == Grow.Where.FIRE
                 && BlockPos.findClosestMatch(
@@ -291,13 +306,14 @@ public final class GrowRun extends OwnRun<Grow.Skills> implements Measured {
     protected void done(ServerPlayer p, JsonObject o) {
         if (o.has("open")) {
             if (may(p)) open(p);
+            else if (rests(p)) asked(p);
             return;
         }
         if (o.has("closed")) {
             open = false;
             return;
         }
-        if (!open) return;
+        if (!open || rests(p)) return;
         String text = o.get("memory").getAsString();
         if (!memories(p.getUUID()).containsKey(text)) return;
         List<Grow.Skill> first = new ArrayList<>();
@@ -328,11 +344,15 @@ public final class GrowRun extends OwnRun<Grow.Skills> implements Measured {
     protected boolean tick(ServerPlayer p) {
         if (rest > 0) rest--;
         life = p.getHealth();
+        if (other != rests(p)) {
+            other = !other;
+            count(p);
+        }
         if (++age % STEP != 0) return true;
         still = p.position().equals(stood) && p.getYRot() == looked ? still + STEP : 0;
         stood = p.position();
         looked = p.getYRot();
-        if (still < RESTS && !p.isDeadOrDying()) {
+        if (still < RESTS && !p.isDeadOrDying() && !other) {
             deeds.tick(p, STEP);
             if (!open) fade(p);
         }
@@ -362,7 +382,7 @@ public final class GrowRun extends OwnRun<Grow.Skills> implements Measured {
 
     @Override
     protected void end(ServerPlayer p) {
-        GrowGifts.change(p, gives, Map.of());
+        GrowGifts.change(p, GrowGifts.MOD, gives, Map.of());
     }
 
     @Override

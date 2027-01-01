@@ -156,6 +156,7 @@ public final class OwnPart<A extends Own> implements StoryPart {
                 r.told = null;
                 continue;
             }
+            if (r.waits() && (p.isDeadOrDying() || dev.mce.runtime.story.StoryPause.on(p.getUUID()))) continue;
             if (r.told != p) tell(p, r); // also after a death and a new login
             if (r.tick(p) || all.get(key) != r) continue;
             end(key, p);

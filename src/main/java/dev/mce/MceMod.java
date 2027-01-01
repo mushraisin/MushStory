@@ -165,7 +165,12 @@ public final class MceMod {
             if (e.getEntity() instanceof ServerPlayer p) progress.world().tell(p);
         });
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> {
-            if (e.getEntity() instanceof ServerPlayer p) dev.mce.runtime.story.Titles.left(p);
+            if (e.getEntity() instanceof ServerPlayer p) {
+                dev.mce.runtime.story.StoryOpen.left(p);
+                dev.mce.runtime.story.Titles.left(p);
+            }
+            dev.mce.runtime.story.StoryPause.left(e.getEntity().getUUID());
+            dev.mce.runtime.play.RoleGifts.left(e.getEntity().getUUID());
         });
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.ServerChatEvent.class, e -> {
             ServerPlayer p = e.getPlayer(); // it may come from another thread
@@ -180,6 +185,10 @@ public final class MceMod {
             triggers.tick(e.getServer());
             dev.mce.runtime.play.Always.tick(e.getServer(), progress);
             dev.mce.runtime.play.Panels.tick(e.getServer(), progress);
+            dev.mce.runtime.play.Worlds.tick(e.getServer());
+            dev.mce.runtime.story.StoryPause.tick(e.getServer());
+            dev.mce.runtime.story.StoryOpen.tick(e.getServer());
+            dev.mce.runtime.play.RoleGifts.tick(e.getServer());
             dev.mce.runtime.anim.Manners.tick(e.getServer(), progress);
             dev.mce.runtime.anim.Miens.tick(e.getServer(), progress);
             e.getServer().getPlayerList().getPlayers().forEach(dev.mce.runtime.play.Handlights::tick);
@@ -194,6 +203,7 @@ public final class MceMod {
         NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, progress.duels()::onDamage);
         PlayEvents.listen(NeoForge.EVENT_BUS, progress);
         dev.mce.runtime.play.Zones.listen(NeoForge.EVENT_BUS);
+        dev.mce.runtime.play.Worlds.listen(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerRespawnEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer p) progress.moves().again(p);
         });
@@ -233,6 +243,11 @@ public final class MceMod {
         });
         NeoForge.EVENT_BUS.addListener(sight::onClone);
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, e -> sight.clear());
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, e -> {
+            dev.mce.runtime.play.Worlds.clear();
+            dev.mce.runtime.story.StoryPause.clear();
+            dev.mce.runtime.play.RoleGifts.clear();
+        });
         NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, e -> scenes.onServerStopping());
         new SceneGuard(scenes, serverConfig).register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(dialogues::onServerStopped);

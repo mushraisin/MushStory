@@ -208,6 +208,10 @@ public final class StoryProgress {
         return world;
     }
 
+    void after(ServerPlayer p, List<Action> what, String where) {
+        putOff.after(p, what, where);
+    }
+
     void later(ServerPlayer p, Action.Later l, String where) {
         putOff.add(p, l, where);
         dirty = true;
@@ -333,6 +337,7 @@ public final class StoryProgress {
                 l -> l.player.equals(p.getUUID()) && l.what.id().getNamespace().equals(namespace));
         dirty |= putOff.forget(p.getUUID(), namespace) | timers.forget(p, namespace);
         moves.forget(p, namespace);
+        StoryOpen.forget(p.getUUID(), namespace);
         parts.values().forEach(x -> x.forget(p, namespace));
         shops.forget(p.getUUID(), namespace);
         world.restore(p.server, namespace);

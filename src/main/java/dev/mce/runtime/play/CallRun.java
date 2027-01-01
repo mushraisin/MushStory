@@ -68,11 +68,12 @@ final class CallRun extends OwnRun<Far.Call> {
         if (stage == Stage.TALKS) return;
         if (o.has("take") && DeviceRun.holds(p, what.by())) stage = Stage.TAKEN;
         else if (o.has("drop")) stage = Stage.RINGS;
-        else if (o.has("talk") && stage == Stage.TAKEN && !busy(p)) {
+        else if (o.has("talk") && stage == Stage.TAKEN && !inTalk(p)) {
             DeviceRun r = DeviceRun.of(p.getUUID(), what.by());
             if (r != null) r.with(key());
             stage = Stage.TALKS;
             MceServices.get().dialogues().start(p, what.talk());
+            MceServices.get().dialogues().turns.voice(p.getUUID());
         }
     }
 

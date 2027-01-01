@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 /** The kinds of documents, in the order of the tabs. */
 final class Kinds {
     static final String[] ALL = {
-        "project", "dialogue", "npc", "quest", "realm", "panel", "note", "scene", "animation", "effect", "trigger", "variables"
+        "project", "dialogue", "npc", "quest", "realm", "role", "panel", "note", "scene", "animation", "effect", "trigger", "variables"
     };
 
     private Kinds() {}
@@ -23,6 +23,7 @@ final class Kinds {
     static Icon icon(String kind) {
         if (kind.equals("project")) return Icon.START;
         if (kind.equals("realm")) return Icon.WORLD;
+        if (kind.equals("role")) return Icon.STAR;
         if (kind.equals("panel")) return Icon.FIELD;
         return kind.equals("dialogue") ? Icon.TALK : Icon.of(kind, Icon.GOAL);
     }
@@ -30,6 +31,7 @@ final class Kinds {
     /** What an open document is called: its kind and its name. */
     static Component title(DocTree tree, EditorKnown known) {
         String own = tree.text.getOrDefault(tree.called(), "");
+        if (tree.kind.equals("role") && own.isBlank()) return Component.translatable("mce.editor.one.role"); // whoever plays gives the name
         return Component.translatable("mce.editor.one." + (plays(tree) ? "play" : tree.kind))
                 .append(": " + (own.isBlank() ? known.called(tree.kind, tree.id) : own));
     }

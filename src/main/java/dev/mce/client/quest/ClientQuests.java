@@ -1,5 +1,6 @@
 package dev.mce.client.quest;
 
+import dev.mce.data.model.ProjectDef;
 import dev.mce.client.story.StoryKit;
 import dev.mce.client.text.StoryLocale;
 import dev.mce.client.ui.Dots;
@@ -82,8 +83,30 @@ public final class ClientQuests {
         this.journalKey = journalKey;
     }
 
+    private static final int NEWS = 160, LOOKED = 80;
+    private static final float QUICK = 0.12f;
+    private ProjectDef.Tasks tasks = ProjectDef.Tasks.SHORT;
+    /** How long the box with the quest stays, and how much of it has come in from the side. */
+    private int stays;
+    private float in, before;
+    private boolean reading;
+
     public void onJournal(QuestPayloads.Journal p) {
+        var old = tracked().map(q -> List.of(q.id(), q.objectives()));
         quests = List.copyOf(p.quests());
+        tasks = p.tasks();
+        if (tracked().isPresent() && !tracked().map(q -> List.of(q.id(), q.objectives())).equals(old)) stays = NEWS;
+    }
+
+    /** The box comes when there is something new in it, and goes again (D261). */
+    private void box(Minecraft mc) {
+        boolean busy = inScene.getAsBoolean() || mc.screen != null;
+        if (reading && !(mc.screen instanceof JournalScreen)) stays = Math.max(stays, LOOKED);
+        reading = mc.screen instanceof JournalScreen;
+        if (stays > 0 && !busy) stays--;
+        boolean shown = tasks == ProjectDef.Tasks.ALWAYS || tasks == ProjectDef.Tasks.SHORT && stays > 0;
+        before = in;
+        in = Mth.clamp(in + (shown && tracked().isPresent() ? QUICK : -QUICK), 0, 1);
     }
 
     public void onNotify(QuestPayloads.Notify p) {
@@ -95,6 +118,8 @@ public final class ClientQuests {
         quests = List.of();
         banners.clear();
         tracked = null;
+        stays = 0;
+        in = before = 0;
     }
 
     List<QuestPayloads.Quest> quests() {
@@ -113,7 +138,7 @@ public final class ClientQuests {
         Optional<QuestPayloads.Quest> chosen = quests.stream()
                 .filter(q -> q.id().equals(tracked) && q.status() == 1)
                 .findFirst();
-        return chosen.or(() -> quests.stream().filter(q -> q.status() == 1).findFirst());
+        return chosen.or(() -> quests.stream().filter(q -> q.status() == 1 && !q.thoughts()).findFirst());
     }
 
     /** Where the player is led now. */
@@ -121,11 +146,19 @@ public final class ClientQuests {
         return lead.get().or(() -> tracked().flatMap(QuestPayloads.Quest::marker));
     }
 
+    /** Something is written in the journal. */
+    public boolean any() {
+        return !quests.isEmpty() || !kit.notes().isEmpty();
+    }
+
+    public void open() {
+        Minecraft.getInstance().setScreen(new JournalScreen(this, kit));
+    }
+
     public void tick() {
         Minecraft mc = Minecraft.getInstance();
-        while (journalKey.consumeClick()) {
-            if (mc.screen == null && mc.player != null) mc.setScreen(new JournalScreen(this, kit));
-        }
+        if (!mc.isPaused()) box(mc);
+        while (journalKey.consumeClick()) if (mc.screen == null && mc.player != null) open();
         if (!banners.isEmpty() && !mc.isPaused() && !inScene.getAsBoolean() && ++bannerAge > BANNER_TICKS) {
             banners.poll();
             bannerAge = 0;
@@ -136,13 +169,19 @@ public final class ClientQuests {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null) return;
         float partial = delta.getGameTimeDeltaPartialTick(false);
-        if (tracked().isEmpty()) box = new int[4];
+        float here = Ui.settle(Mth.lerp(partial, before, in));
+        if (tracked().isEmpty() || here <= 0) box = new int[4];
         if (markers.getAsBoolean()) lead.get().ifPresent(to -> marker.render(g, mc, to, Sign.REACH, box, partial));
         tracked().ifPresent(q -> {
             if (markers.getAsBoolean()) q.marker().ifPresent(m -> marker.render(g, mc, m, work(q), box, partial));
+            if (here <= 0) return;
+            g.pose().pushPose();
+            g.pose().translate((1 - here) * (TRACKER_WIDTH + 24), 0, 0);
             renderTracker(g, mc, q, partial);
+            g.pose().popPose();
         });
-        kit.clocks().render(g, tracked().isPresent() ? box[3] + 5 : trackerTop(g) - 5);
+        int top = trackerTop(g) - 5;
+        kit.clocks().render(g, box[3] == 0 ? top : Math.round(Mth.lerp(here, top, box[3] + 5)));
         renderBanner(g, mc.font, partial);
     }
 
@@ -173,12 +212,14 @@ public final class ClientQuests {
             case 2 -> "mce.quest.completed";
             case StoryKit.FOUND -> "mce.note.found";
             case StoryKit.CLUE -> "mce.clue.new";
+            case 8 -> "mce.quest.thought";
+            case 9 -> "mce.quest.answer";
             default -> "mce.quest.failed";
         };
         int color =
                 n.kind() == 3 ? Game.bad() : n.kind() == 2 ? Game.good() : n.kind() == 4 ? Game.bright() : Game.shine();
         String title = text(n.titleKey());
-        String line = n.textKey().map(this::text).orElse(title);
+        String line = Ui.fit(font, n.textKey().map(this::text).orElse(title), g.guiWidth() - 90);
         int cx = g.guiWidth() / 2, low = kit.fight().low(); // under a boss it comes from below
         int y = 22 + low + Math.round((1f - Ui.settle(t / 8f)) * (low > 0 ? 12 : -12));
         if (n.kind() == 4) { // story message: just the text, one line
@@ -194,7 +235,7 @@ public final class ClientQuests {
                         ? Sign.CHECK
                         : n.kind() == 2
                                 ? Sign.STAR
-                                : n.kind() == StoryKit.FOUND
+                                : n.kind() == StoryKit.FOUND || n.kind() == 8 || n.kind() == 9
                                         ? Sign.NOTE
                                         : n.kind() == StoryKit.CLUE ? Sign.EYE : Sign.CROSS;
         sign.medal(g, cx, y - 1, alpha);
@@ -210,6 +251,7 @@ public final class ClientQuests {
             case "collect", "give" -> Sign.COLLECT;
             case "reach" -> Sign.REACH;
             case "custom" -> Sign.STAR;
+            case "think" -> Sign.NOTE;
             default -> Sign.GOAL;
         };
     }

@@ -6,12 +6,16 @@ import dev.mce.data.model.Action;
 import dev.mce.data.model.Crossing;
 import dev.mce.data.model.Journey;
 import dev.mce.data.model.RealmDef.State;
+import dev.mce.data.model.V3;
+import dev.mce.data.model.WorldRules;
+import dev.mce.runtime.scene.AnchorStore;
 import dev.mce.runtime.stage.GateEntity;
 import dev.mce.runtime.story.Actions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 
 /** What the story has said about one world to a player, and whether they were there (D233). It stays for good. */
 public final class RealmRun extends OwnRun<Crossing.Realm> {
@@ -25,6 +29,8 @@ public final class RealmRun extends OwnRun<Crossing.Realm> {
     private GateEntity.Sign gate;
 
     private String to = "";
+    /** Where the player stood there last, or null. */
+    private Vec3 last;
 
     RealmRun(Crossing.Realm what) {
         super(what);
@@ -82,16 +88,34 @@ public final class RealmRun extends OwnRun<Crossing.Realm> {
     private void begin(ServerPlayer p) {
         to = Realms.of(p, what.realm()).flatMap(s -> s.now().anchor()).orElse("");
         goes = to.isEmpty() ? 0 : 2;
-        if (goes == 2) MceServices.get().progress().own(p, way(to), where);
+        if (goes == 2) MceServices.get().progress().own(p, way(to, back(p)), where);
+    }
+
+    /** They stand there. */
+    void stands(ServerPlayer p) {
+        last = p.position();
+        MceServices.get().progress().own("realm").changed();
+    }
+
+    /** Where they left this world, when it is so that they go on from there. */
+    private Optional<V3> back(ServerPlayer p) {
+        boolean goes = last != null && Realms.of(p, what.realm()).flatMap(s -> s.now().rules().comes()
+                .or(() -> MceServices.get().progress().plays(p.getUUID()).flatMap(x -> x.rules().worlds().comes())))
+                .filter(c -> c == WorldRules.Comes.LAST).isPresent();
+        return goes ? AnchorStore.get(p.server).find(to).map(a -> a.frame().toLocal(new V3(last.x, last.y, last.z))) : Optional.empty();
     }
 
     /** Through the dark to a place. */
     public static Journey.Skip way(String to) {
+        return way(to, Optional.empty());
+    }
+
+    private static Journey.Skip way(String to, Optional<V3> pos) {
         return new Journey.Skip(
                 Optional.empty(),
                 Optional.empty(),
                 Optional.of(to),
-                Optional.empty(),
+                pos,
                 Optional.empty(),
                 List.of(),
                 Optional.empty(),
@@ -123,6 +147,10 @@ public final class RealmRun extends OwnRun<Crossing.Realm> {
     protected void save(JsonObject o) {
         if (state != null) o.addProperty("state", state.id);
         o.addProperty("seen", seen);
+        if (last == null) return;
+        o.addProperty("x", last.x);
+        o.addProperty("y", last.y);
+        o.addProperty("z", last.z);
     }
 
     @Override
@@ -131,6 +159,7 @@ public final class RealmRun extends OwnRun<Crossing.Realm> {
         all = false;
         state = null;
         if (o.has("state")) for (State s : State.values()) if (s.id.equals(o.get("state").getAsString())) state = s;
+        last = o.has("x") ? new Vec3(o.get("x").getAsDouble(), o.get("y").getAsDouble(), o.get("z").getAsDouble()) : null;
         seen = o.has("seen") && o.get("seen").getAsBoolean();
     }
 }

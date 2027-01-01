@@ -36,7 +36,7 @@ final class Suggest {
     }
 
     private static final Set<String> DOCUMENTS =
-            Set.of("npc", "dialogue", "quest", "scene", "variable", "animation", "note", "effect", "trigger", "realm", "panel");
+            Set.of("npc", "dialogue", "quest", "scene", "variable", "animation", "note", "effect", "trigger", "realm", "role", "panel");
     /** Lists whose lines are shown in the picture as they are pointed at. */
     static final Set<String> SEEN = Set.of("look", "anim", "mood", "effect", "color");
 
@@ -183,7 +183,7 @@ final class Suggest {
                     : r.path().matches(".*wears\\[\\d+]")
                             ? "item"
                     : r.path().matches(".*only\\[\\d+]")
-                            ? "realm"
+                            ? roles(tree, r.path()) ? "role" : "realm"
                     : r.path().matches(".*forget\\[\\d+]")
                             ? "variable"
                             : r.path().matches(".*offer\\[\\d+]")
@@ -228,6 +228,10 @@ final class Suggest {
             case "answer" -> owner.has("fn") ? "answer" : "";
             case "sound", "voice", "music" -> "sound";
             case "anchor", "other" -> "anchor";
+            case "role" -> owner.has("npc") || owner.has("name") ? "" : "role";
+            case "at" -> text(owner, "type").equals("roles") ? "role" : "";
+            case "with" -> tree.kind.equals("role") ? "npc" : "";
+            case "spawn" -> tree.kind.matches("realm|project") ? "anchor" : "";
             case "build" -> "build";
             case "entry", "else", "timeoutNext" -> "node";
             case "next" -> root ? tree.kind : "node";
@@ -240,6 +244,13 @@ final class Suggest {
                 };
             default -> "";
         };
+    }
+
+    /** A list of characters, not of worlds. */
+    static boolean roles(DocTree tree, String only) {
+        return Form.row(tree, only.replaceAll("\\.?only(\\[\\d+])?$", "")) instanceof DocTree.Row a
+                && a.value() instanceof JsonObject o
+                && text(o, "type").equals("roles");
     }
 
     /** Whether this "kind" is a value of the author and not what the part is. */

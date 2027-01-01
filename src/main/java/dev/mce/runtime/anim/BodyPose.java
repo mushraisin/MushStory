@@ -37,6 +37,7 @@ public final class BodyPose {
     private Marks places = Marks.NONE;
     private boolean moved, faceMoved;
     private float upright, going;
+    private Bearing bearing = Bearing.NONE;
     private Quaternionf chestTurn, bodyTurn, rootTurn;
     private Build build = Build.USUAL;
     private final Quaternionf[] reach = new Quaternionf[2]; // arms held by a touch: left, right
@@ -170,15 +171,27 @@ public final class BodyPose {
             if (size != null) mix(faceSize[f.ordinal()], size, 1, weight);
             faceMoved |= at != null || size != null;
         }
-        Set<Bone> free = going > 0 ? Going.free(def) : Set.of();
+        Set<Bone> free = going > 0 ? Going.free(def) : Set.of(), own = bearing.keeps(def);
         for (Bone b : BONES) {
-            float much = free.contains(b) ? weight * (1 - going) : weight;
+            float much = own.contains(b) ? 0 : free.contains(b) ? weight * (1 - going) : weight;
             if (much <= 0) continue;
             V3 r = TurnCurve.at(def, b, time), p = sample(def, b, AnimDef.Key::pos, time);
+            if (!own.isEmpty() && Bearing.TRUNK.contains(b)) {
+                if (r != null) angles(Bearing.more(turn(b), r, much), rot[b.ordinal()]);
+                if (p != null) pos[b.ordinal()].sub((float) p.x() * much, (float) p.y() * much, (float) p.z() * much);
+                continue;
+            }
             if (r != null) bend(b, r, much);
             if (p != null) mix(pos[b.ordinal()], p, -1, much);
         }
         if (!def.binds().isEmpty()) Binds.apply(this, def, time, weight);
+    }
+
+    /** What is added later is laid over a bearing of its own: somebody bent stays bent while they nod (D253). */
+    public Bearing bearing(Bearing next) {
+        Bearing was = bearing;
+        bearing = next;
+        return was;
     }
 
     /** From now on this body goes, 0..1: what is added later leaves the legs to the walk that is in here already (D188). */
@@ -231,6 +244,7 @@ public final class BodyPose {
         places = p.places;
         upright = p.upright;
         going = p.going;
+        bearing = p.bearing;
         faceMoved = p.faceMoved;
         touched();
         moved = p.moved;

@@ -58,10 +58,13 @@ final class QuestChecks {
     void tick(MinecraftServer server) {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (p.isSpectator()) continue;
-            for (var e : active(p.getUUID())) {
-                quests.def(e.getKey()).ifPresent(def -> checkNow(p, e.getKey(), def, e.getValue()));
-            }
+            look(p);
         }
+    }
+
+    void look(ServerPlayer p) {
+        for (var e : active(p.getUUID()))
+            quests.def(e.getKey()).ifPresent(def -> checkNow(p, e.getKey(), def, e.getValue()));
     }
 
     void checkNow(ServerPlayer p, ResourceLocation id, QuestDef def, QuestProgress progress) {
@@ -100,10 +103,26 @@ final class QuestChecks {
                         quests.completeObjective(p, id, def, oid);
                     }
                 }
+                case QuestDef.Think t -> {
+                    if (progress.count(oid) == 0) {
+                        if (so(p, t.when(), true)) quests.comes(p, id, def, t);
+                    } else if (so(p, t.until(), false)) quests.completeObjective(p, id, def, oid);
+                }
                 default -> {}
             }
             if (progress.status != QuestProgress.Status.ACTIVE) return;
         }
+    }
+
+    /** Those that are there from the beginning. */
+    void thoughts(ServerPlayer p, QuestDef def, QuestProgress progress, java.util.function.Consumer<QuestDef.Think> then) {
+        for (QuestDef.Objective o : def.objectives())
+            if (o instanceof QuestDef.Think t && !progress.done(t.info().id()) && so(p, t.when(), true)) then.accept(t);
+    }
+
+    private static boolean so(ServerPlayer p, Optional<dev.mce.data.expr.Expr> when, boolean without) {
+        if (when.isEmpty()) return without;
+        return Evaluator.eval(when.get(), MceServices.get().npcs().context(p)) instanceof Value.Bool(boolean b) && b;
     }
 
     /** A quest of the world shows what the one with the most of it has, not each player in turn. */

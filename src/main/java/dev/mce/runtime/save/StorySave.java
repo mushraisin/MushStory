@@ -8,6 +8,7 @@ import dev.mce.runtime.net.ScenePayloads;
 import dev.mce.runtime.npc.Acquaintances;
 import dev.mce.runtime.quest.QuestService;
 import dev.mce.runtime.story.NoteBook;
+import dev.mce.runtime.story.StoryOpen;
 import dev.mce.runtime.story.StoryProgress;
 import dev.mce.runtime.trigger.TriggerService;
 import dev.mce.runtime.variables.VariableStore;
@@ -89,6 +90,7 @@ public final class StorySave extends SavedData {
         intact &= part(data, "picked", picked::load);
         intact &= part(data, "notes", notes::load);
         intact &= part(data, "progress", progress::load);
+        intact &= part(data, "open", StoryOpen::load);
         // the next world save overwrites the file, so keep what could not be read or was converted
         if (!intact || data != tag) backup(tag);
         return s;
@@ -140,6 +142,7 @@ public final class StorySave extends SavedData {
         put(tag, "picked", picked.save());
         put(tag, "notes", notes.save());
         put(tag, "progress", progress.save());
+        put(tag, "open", StoryOpen.save());
         return tag;
     }
 
@@ -201,10 +204,12 @@ public final class StorySave extends SavedData {
 
     /** The world is saved right after this: make sure the last second of changes is in it. */
     public void onServerStopping() {
+        StoryOpen.stopping(net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer());
         if (current != null) current.setDirty();
     }
 
     public void onServerStopped() {
+        StoryOpen.clear();
         current = null;
         quests.clear();
         triggers.clear();

@@ -52,4 +52,30 @@ class QuestLogicTest {
         assertEquals(QuestProgress.Status.ACTIVE, back.status());
         assertEquals(3, back.count("wood"));
     }
+
+    private static QuestDef.Think think(String id) {
+        return new QuestDef.Think(
+                new QuestDef.Info(id, "k", false, false, java.util.Optional.empty()),
+                java.util.Optional.empty(), java.util.Optional.empty(), java.util.Optional.empty());
+    }
+
+    private static QuestDef with(List<QuestDef.Objective> goals) {
+        return new QuestDef("t", java.util.Optional.empty(), dev.mce.data.model.Enums.QuestScope.PLAYER, java.util.Optional.empty(),
+                true, goals, List.of(), List.of(), List.of(), java.util.Optional.empty(), java.util.Optional.empty());
+    }
+
+    @Test
+    void thoughtsHoldNothingUp() {
+        QuestProgress p = new QuestProgress();
+        QuestDef both = with(List.of(FIND.objectives().get(0), think("a"), FIND.objectives().get(1), think("b")));
+        assertEquals(List.of("talk", "a", "b"), QuestLogic.open(both, p).stream().map(o -> o.info().id()).toList());
+        p.done.add("talk");
+        p.done.add("wood");
+        assertTrue(QuestLogic.complete(both, p), "the goals are done");
+        QuestDef only = with(List.of(think("a"), think("b")));
+        assertTrue(only.thoughts() && !QuestLogic.complete(only, p), "thoughts are closed one by one");
+        p.done.add("a");
+        p.done.add("b");
+        assertTrue(QuestLogic.complete(only, p));
+    }
 }

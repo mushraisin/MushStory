@@ -50,6 +50,7 @@ public final class EditorService {
             FileKind.QUEST,
             FileKind.NOTE,
             FileKind.REALM,
+            FileKind.ROLE,
             FileKind.PANEL,
             FileKind.SCENE,
             FileKind.ANIMATION,
@@ -228,6 +229,7 @@ public final class EditorService {
                 var talk = registry().dialogues().get(id);
                 if (talk != null) TryOut.talk(p, talk);
                 s.dialogues().start(p, id, at[1]);
+                s.dialogues().turns.voice(p.getUUID()); // to hear it, nobody has to be looked for
             }
             case SCENE -> s.scenes().start(id, p, List.of(p), at[1].isEmpty() ? 0 : Integer.parseInt(at[1]));
             case QUEST -> {
@@ -239,6 +241,7 @@ public final class EditorService {
             case ANIMATION -> s.animations().play(p, id, false, 1);
             case NOTE -> s.notes().give(p, id, true);
             case REALM -> s.progress().own(p, new dev.mce.data.model.Crossing.Realm(id, dev.mce.data.model.Crossing.How.GO, false), "try " + id);
+            case ROLE -> s.progress().own(p, new dev.mce.data.model.Roles.Look(List.of(), Optional.of(id)), "try " + id);
             case PANEL -> s.progress().own(p, new dev.mce.data.model.Paneled.Panel(id, true), "try " + id);
             case EFFECT -> s.effects().inFront(p, id);
             case PROJECT -> {
@@ -286,6 +289,7 @@ public final class EditorService {
             case ANIMATION -> r.animations();
             case NOTE -> r.notes();
             case REALM -> r.realms();
+            case ROLE -> r.roles();
             case PANEL -> r.panels();
             case EFFECT -> r.effects();
             case VARIABLES -> SingleFiles.variables(r);
@@ -306,6 +310,7 @@ public final class EditorService {
                     case ANIMATION -> AnimDef.CODEC;
                     case NOTE -> NoteDef.CODEC;
                     case REALM -> dev.mce.data.model.RealmDef.CODEC;
+                    case ROLE -> dev.mce.data.model.RoleDef.CODEC;
                     case PANEL -> dev.mce.data.model.PanelDef.CODEC;
                     case EFFECT -> dev.mce.data.model.EffectDef.CODEC;
                     case VARIABLES -> VariableDecl.File.CODEC;

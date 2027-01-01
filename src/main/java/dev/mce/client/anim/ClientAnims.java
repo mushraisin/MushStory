@@ -9,6 +9,7 @@ import dev.mce.data.model.Manner;
 import dev.mce.data.model.TrackKey;
 import dev.mce.runtime.anim.AnimVariants;
 import dev.mce.runtime.anim.AnimationService;
+import dev.mce.runtime.anim.Bearing;
 import dev.mce.runtime.anim.BodyPose;
 import dev.mce.runtime.anim.Play;
 import dev.mce.runtime.anim.PlayList;
@@ -188,6 +189,7 @@ public final class ClientAnims {
         for (var e : mc.level.entitiesForRendering()) {
             if (e instanceof NpcEntity npc) {
                 observe(npc);
+                speakers.looks(npc, this);
                 go(npc);
                 lives(npc);
             } else if (e instanceof AbstractClientPlayer p) {
@@ -275,6 +277,7 @@ public final class ClientAnims {
         BodyPose out = new BodyPose().build(Bodies.build(who));
         AnimDef rest = def((who instanceof NpcEntity npc ? manner.apply(npc) : Manner.USUAL).idle().orElse(BREATHE));
         out.add(rest, Play.inside(rest, 0).time(alive), 1);
+        if (who instanceof NpcEntity npc && manner.apply(npc).own()) out.bearing(Bearing.OWN);
         steps.scene(out, scene, id, time);
         for (List<TrackKey.Anim> layer : scene.animations(id, time)) {
             PlayList.stack(out, PlayList.linked(layer.stream().map(this::play).toList()), time);
@@ -375,6 +378,8 @@ public final class ClientAnims {
             if (l != null && !gaits.containsKey(npc.getId())) l.pose(out, ways(npc, null), partial);
         } else if (who instanceof AbstractClientPlayer p) usual.pose(out, p, partial, now);
         gait(out, who, partial, now);
+        boolean own = gaits.containsKey(who.getId()) || who instanceof NpcEntity npc && manner.apply(npc).own();
+        if (own) out.bearing(Bearing.OWN);
         live(out, who, partial, Double.NEGATIVE_INFINITY);
         if (who instanceof NpcEntity npc) speakers.apply(out, npc, now);
         return out;

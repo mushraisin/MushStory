@@ -58,6 +58,8 @@ public final class Plays {
     private final RealmsView realms;
     private final SkipView skip;
     private final PanelView panels;
+    private final RolesView roles;
+    private final InventoryDoors doors;
 
     /** @param film a scene or a talk has the picture */
     public Plays(BooleanSupplier film, PlayTools tools, IEventBus modBus, IEventBus bus) {
@@ -84,6 +86,7 @@ public final class Plays {
         BagView bag = new BagView(belt, purse, key(modBus, "turn", GLFW.GLFW_KEY_R));
         all.put("bag", bag);
         bag.listen(bus);
+        doors = bag.doors;
         bus.addListener(RenderTooltipEvent.Color.class, e -> TipLook.color(e, bag.active()));
         all.put("climb", new ClimbView(hints));
         all.put("hook", new HookView(hook, hints));
@@ -96,6 +99,7 @@ public final class Plays {
         all.put("clue", book);
         all.put("board", clues = new BoardView(tools, book, board, hints));
         all.put("realms", realms = new RealmsView(tools));
+        all.put("roles", roles = new RolesView(tools, key(modBus, "roles", InputConstants.UNKNOWN.getValue())));
         all.put("inquiry", new InquiryView(tools, book));
         all.put("photo", camera);
         lens = new LensView(tools);
@@ -200,7 +204,6 @@ public final class Plays {
         all.put("outdoors", new OutdoorsView(bus, tools.lights(), tools.sky(), tools.lamps()));
         all.put("style", new StyleView(tools.style()));
         all.put("react", new ReactView(tools.anims()));
-        all.put("act", new ActView(tools.anims()));
         all.put("chat", new ChatView(tools));
         all.put("hints", hints);
         bus.addListener(SoundLevelEvent.class, focus::onLevel);
@@ -249,6 +252,11 @@ public final class Plays {
         return k;
     }
 
+    /** The journal is opened from the inventory, too. */
+    public void journal(InventoryDoors.Journal j) {
+        doors.journal(j);
+    }
+
     /** The player looks through something: what the game shows in the corners is not in it. */
     public boolean alone() {
         return camera.up()
@@ -260,6 +268,7 @@ public final class Plays {
                 || shop.busy()
                 || clues.busy()
                 || realms.busy()
+                || roles.busy()
                 || grow.busy()
                 || Minecraft.getInstance().screen instanceof CareScreen;
     }
@@ -317,13 +326,14 @@ public final class Plays {
 
     public void render(GuiGraphics g, DeltaTracker delta) {
         boolean hidden =
-                Minecraft.getInstance().options.hideGui && !night.busy() && !shop.busy() && !clues.busy() && !realms.busy(); // these are windows: F1 leaves them
+                Minecraft.getInstance().options.hideGui && !night.busy() && !shop.busy() && !clues.busy() && !realms.busy() && !roles.busy(); // these are windows: F1 leaves them
         if (hidden || filmed()) return;
         float partial = delta.getGameTimeDeltaPartialTick(false);
         if (night.busy()) night.render(g, partial);
         else if (shop.busy()) shop.render(g, partial);
         else if (clues.busy()) clues.render(g, partial);
         else if (realms.busy()) realms.render(g, partial);
+        else if (roles.busy()) roles.render(g, partial);
         else
             all.values().forEach(v -> {
                 if (v != belt || !belt.away.getAsBoolean()) v.render(g, partial);

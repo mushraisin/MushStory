@@ -1,0 +1,73 @@
+{
+ "left": -4,
+ "back": -2,
+ "floor": -1,
+ "palette": {
+  "a": "minecraft:barrel[facing=up]",
+  "b": "minecraft:cake",
+  "c": "minecraft:furnace[facing=south]",
+  "d": "minecraft:glass",
+  "e": "minecraft:hay_block",
+  "f": "minecraft:lantern",
+  "g": "minecraft:lantern[hanging=true]",
+  "h": "minecraft:light_blue_glazed_terracotta",
+  "i": "minecraft:melon",
+  "j": "minecraft:oak_log[axis=x]",
+  "k": "minecraft:oak_planks",
+  "l": "minecraft:oak_slab[type=top]",
+  "m": "minecraft:oak_stairs[facing=north,half=top]",
+  "n": "minecraft:oak_trapdoor[facing=south,half=top]",
+  "o": "minecraft:potted_dandelion",
+  "p": "minecraft:pumpkin",
+  "q": "minecraft:smoker[facing=south,lit=true]",
+  "r": "minecraft:spruce_planks",
+  "s": "minecraft:stripped_oak_log[axis=y]",
+  "t": "minecraft:white_carpet",
+  "u": "minecraft:white_terracotta",
+  "v": "minecraft:yellow_carpet"
+ },
+ "layers": [
+  [
+   "rrrrrrrrr",
+   "rrrrrrrrr",
+   "rrrrrrrrr",
+   "rrrrrrrrr",
+   "jjjjjjjjj"
+  ],
+  [
+   "shhhhhhhs",
+   "hmlm qach",
+   "h  vtv ih",
+   "he vtv ph",
+   "s       s"
+  ],
+  [
+   "skkkduuus",
+   "ub o nnnu",
+   "u       u",
+   "uf      u",
+   "s       s"
+  ],
+  [
+   "skkkduuus",
+   "u    nnnu",
+   "u       u",
+   "u       u",
+   "s       s"
+  ],
+  [
+   "suuuuuuus",
+   "u       u",
+   "u n g n u",
+   "u       u",
+   "s       s"
+  ],
+  [
+   "kkkkkkkkk",
+   "kkkkkkkkk",
+   "kkkkkkkkk",
+   "kkkkkkkkk",
+   "jjjjjjjjj"
+  ]
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "left": -4,
+ "back": -2,
+ "floor": -1,
+ "palette": {
+  "a": "minecraft:anvil[facing=north]",
+  "b": "minecraft:barrel[facing=south]",
+  "c": "minecraft:blast_furnace[facing=east,lit=true]",
+  "d": "minecraft:bricks",
+  "e": "minecraft:cauldron",
+  "f": "minecraft:crafting_table",
+  "g": "minecraft:grindstone[face=floor,facing=west]",
+  "h": "minecraft:iron_bars[east=true,west=true]",
+  "i": "minecraft:iron_trapdoor[facing=south,half=top]",
+  "j": "minecraft:lantern[hanging=true]",
+  "k": "minecraft:oak_log[axis=x]",
+  "l": "minecraft:oak_planks",
+  "m": "minecraft:oak_slab[type=top]",
+  "n": "minecraft:polished_andesite",
+  "o": "minecraft:redstone_torch",
+  "p": "minecraft:smithing_table",
+  "q": "minecraft:stone_bricks",
+  "r": "minecraft:stonecutter[facing=north]",
+  "s": "minecraft:stripped_oak_log[axis=y]"
+ },
+ "layers": [
+  [
+   "nnnnnnnnn",
+   "nnnnnnnnn",
+   "nnnnnnnnn",
+   "nnnnnnnnn",
+   "kkkkkkkkk"
+  ],
+  [
+   "sqqqqqqqs",
+   "qfmr bpbq",
+   "qe     gq",
+   "qc     aq",
+   "s       s"
+  ],
+  [
+   "sllldddds",
+   "do   iiid",
+   "d       d",
+   "dd      d",
+   "s       s"
+  ],
+  [
+   "slllhddds",
+   "d    iiid",
+   "d       d",
+   "dd      d",
+   "s       s"
+  ],
+  [
+   "sddddddds",
+   "d       d",
+   "d   j   d",
+   "dd      d",
+   "s       s"
+  ],
+  [
+   "lllllllll",
+   "lllllllll",
+   "lllllllll",
+   "lllllllll",
+   "kkkkkkkkk"
+  ]
+ ]
+}

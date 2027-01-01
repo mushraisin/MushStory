@@ -64,6 +64,7 @@ final class QuestPlan extends Plan {
         Icon icon = Icon.of(kind, switch (kind) {
             case "give" -> Icon.GIVE;
             case "flag" -> Icon.WAIT;
+            case "think" -> Icon.PENCIL;
             default -> Icon.GOAL;
         });
         Block b = Block.of(icon, TEAL, (i + 1) + ". " + say("goal." + kind), words.isBlank() ? values.gist(o, path) : words, path);
@@ -95,8 +96,8 @@ final class QuestPlan extends Plan {
 
     @Override
     void tiles(Card c) {
-        for (String k : new String[] {"talk", "reach", "give", "collect", "kill", "flag"}) {
-            Icon icon = Icon.of(k, k.equals("give") ? Icon.GIVE : k.equals("flag") ? Icon.WAIT : Icon.GOAL);
+        for (String k : new String[] {"talk", "reach", "give", "collect", "kill", "flag", "think"}) {
+            Icon icon = Icon.of(k, k.equals("give") ? Icon.GIVE : k.equals("flag") ? Icon.WAIT : k.equals("think") ? Icon.PENCIL : Icon.GOAL);
             c.tile(icon, say("goal." + k), false, () -> element(GOALS, k));
         }
         c.tile(Icon.STAR, say("quest.reward"), false, () -> on.list("rewards"));

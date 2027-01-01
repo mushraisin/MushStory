@@ -17,6 +17,7 @@ import net.minecraft.util.FormattedCharSequence;
 /** Quest journal (J): quests on the left, the selected one on the right; click to track. */
 final class JournalScreen extends Screen implements Aside {
     private static final int ROW = 13;
+    private static final String[] PARTS = {"", "mce.quest.thoughts", "mce.quest.done"};
 
     private final ClientQuests quests;
     private final StoryKit kit;
@@ -48,8 +49,32 @@ final class JournalScreen extends Screen implements Aside {
 
     private List<QuestPayloads.Quest> ordered() {
         List<QuestPayloads.Quest> out = new ArrayList<>();
-        quests.quests().stream().filter(q -> q.status() == 1).forEach(out::add);
-        quests.quests().stream().filter(q -> q.status() != 1).forEach(out::add);
+        for (int part = 0; part < PARTS.length; part++)
+            for (QuestPayloads.Quest q : quests.quests()) if (part(q) == part) out.add(q);
+        return out;
+    }
+
+    /** Tasks, then what the hero thinks about, then all that is over. */
+    private static int part(QuestPayloads.Quest q) {
+        return q.status() != 1 ? 2 : q.thoughts() ? 1 : 0;
+    }
+
+    /** One line of the left page: a quest, or the name of a part with -1. */
+    private record Line(int quest, int y, String head) {}
+
+    private List<Line> lines(List<QuestPayloads.Quest> list, Book b) {
+        List<Line> out = new ArrayList<>();
+        int y = b.top(), now = 0;
+        for (int i = scroll; i < list.size() && y < b.bottom() - ROW; i++) {
+            if (part(list.get(i)) != now) {
+                now = part(list.get(i));
+                y += i == scroll ? 0 : 4;
+                out.add(new Line(-1, y, PARTS[now]));
+                y += ROW;
+            }
+            out.add(new Line(i, y, ""));
+            y += ROW;
+        }
         return out;
     }
 
@@ -59,29 +84,25 @@ final class JournalScreen extends Screen implements Aside {
         Font font = this.font;
         List<QuestPayloads.Quest> list = ordered();
         Book b = Book.of(this);
-        int left = b.x(), top = b.top(), bottom = b.bottom();
+        int left = b.x(), top = b.top();
         if (list.isEmpty()) {
             Game.words(g, font, Component.translatable("mce.quest.none"), left, top, Game.muted());
             return;
         }
         selected = Math.min(selected, list.size() - 1);
-        int y = top;
-        boolean finishedHeader = false;
-        for (int i = scroll; i < list.size() && y < bottom - ROW; i++) {
-            QuestPayloads.Quest q = list.get(i);
-            if (q.status() != 1 && !finishedHeader) {
-                finishedHeader = true;
-                y += 4;
-                Game.words(g, font, Component.translatable("mce.quest.done"), left, y, Game.muted());
-                y += ROW;
+        for (Line l : lines(list, b)) {
+            int i = l.quest(), y = l.y();
+            if (i < 0) {
+                Game.words(g, font, Component.translatable(l.head()), left, y, Game.muted());
+                continue;
             }
+            QuestPayloads.Quest q = list.get(i);
             boolean hover = mouseX >= left && mouseX < left + b.wide() && mouseY >= y && mouseY < y + ROW;
             if (i == selected || hover)
                 g.fill(left - 3, y - 3, left + b.wide(), y + ROW - 3, Ui.fade(Game.picked(), i == selected ? 1 : 0.5f));
             int color = q.status() == 1 ? Game.text() : q.status() == 2 ? Game.green() : Game.red();
-            (q.status() == 1 ? Sign.QUEST : q.status() == 2 ? Sign.STAR : Sign.CROSS).draw(g, left, y - 1, 1);
+            (q.thoughts() ? Sign.NOTE : q.status() == 1 ? Sign.QUEST : q.status() == 2 ? Sign.STAR : Sign.CROSS).draw(g, left, y - 1, 1);
             Game.words(g, font, Ui.fit(font, quests.text(q.titleKey()), b.wide() - 16), left + 14, y, color);
-            y += ROW;
         }
         renderDetail(g, font, list.get(selected), b.right(), top, b.wide());
     }
@@ -94,7 +115,7 @@ final class JournalScreen extends Screen implements Aside {
         Game.diamond(g, x + 2, y + 2, 2, Game.gold(), 1);
         Game.rule(g, x + 7, x + w, y + 2, Game.line(), 1);
         y += 10;
-        if (q.status() != 1) {
+        if (q.status() != 1 && !q.thoughts()) {
             Game.words(
                     g,
                     font,
@@ -117,6 +138,10 @@ final class JournalScreen extends Screen implements Aside {
             y += 6;
         }
         for (QuestPayloads.Objective o : q.objectives()) {
+            if (o.kind().equals("think")) {
+                y = thought(g, font, o, x, y, w);
+                continue;
+            }
             int color = o.done() ? Game.green() : o.optional() ? Game.muted() : Game.text();
             (o.done() ? Sign.CHECK : ClientQuests.sign(o)).draw(g, x, y - 1, 1);
             String count = o.need() > 1 ? " (" + o.have() + "/" + o.need() + ")" : "";
@@ -136,24 +161,35 @@ final class JournalScreen extends Screen implements Aside {
         }
     }
 
+    /** The hero writes to themselves: slanted, and under it what came of it. */
+    private int thought(GuiGraphics g, Font font, QuestPayloads.Objective o, int x, int y, int w) {
+        int from = y;
+        var slanted = net.minecraft.network.chat.Style.EMPTY.withItalic(true);
+        for (FormattedCharSequence line : font.split(Component.literal(quests.text(o.textKey())).withStyle(slanted), w - 10)) {
+            Game.words(g, font, line, x + 8, y, o.done() ? Game.muted() : Game.text());
+            y += 10;
+        }
+        g.fill(x, from - 1, x + 1, y - 2, o.done() ? Game.line() : Game.gold());
+        if (o.answer().isPresent()) {
+            y += 2;
+            for (FormattedCharSequence line : font.split(Component.literal(quests.text(o.answer().get())).withStyle(slanted), w - 22)) {
+                Game.words(g, font, line, x + 20, y, Game.soft());
+                y += 10;
+            }
+        }
+        return y + 5;
+    }
+
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (super.mouseClicked(mouseX, mouseY, button)) return true;
         List<QuestPayloads.Quest> list = ordered();
         Book b = Book.of(this);
-        int y = b.top();
-        boolean finishedHeader = false;
-        for (int i = scroll; i < list.size(); i++) {
-            if (list.get(i).status() != 1 && !finishedHeader) {
-                finishedHeader = true;
-                y += 4 + ROW;
-            }
-            if (b.onLeft(mouseX, mouseY) && mouseY >= y && mouseY < y + ROW) {
-                selected = i;
-                if (list.get(i).status() == 1) quests.track(list.get(i).id());
-                return true;
-            }
-            y += ROW;
+        for (Line l : lines(list, b)) {
+            if (l.quest() < 0 || !b.onLeft(mouseX, mouseY) || mouseY < l.y() || mouseY >= l.y() + ROW) continue;
+            selected = l.quest();
+            if (list.get(selected).status() == 1) quests.track(list.get(selected).id());
+            return true;
         }
         return false;
     }

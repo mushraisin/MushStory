@@ -1,0 +1,37 @@
+# The window of characters (D257): three of them, one is locked
+size 1920 1009
+cmd gamemode survival
+cmd difficulty peaceful
+cmd clear @s
+quiet
+cmd time set 13000
+cmd weather clear
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd tp @s 200 100 120 0 5
+settle
+cmd fill 190 99 110 215 99 140 minecraft:grass_block
+cmd fill 190 100 110 215 108 140 minecraft:air
+cmd tp @s 200 100 120 0 5
+wait 20
+hud off
+cmd mce dialogue start gallery:roles_three
+settle
+wait 160
+shot 01_house
+mouse 960 500
+wait 20
+shot 02_over
+key right
+wait 50
+shot 03_room
+mouse 1230 330
+wait 10
+shot 04_thing
+click 1230 330
+wait 10
+key enter
+wait 30
+shot 05_learned
+key right
+wait 50
+shot 06_second

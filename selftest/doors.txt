@@ -1,0 +1,32 @@
+# Buttons of the journal and the characters in the inventory (D257)
+size 1920 1009
+cmd gamemode survival
+cmd difficulty peaceful
+cmd clear @s
+quiet
+cmd time set 13000
+cmd weather clear
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd tp @s 200 100 120 0 5
+settle
+cmd fill 190 99 110 215 99 140 minecraft:grass_block
+cmd fill 190 100 110 215 108 140 minecraft:air
+cmd tp @s 200 100 120 0 5
+wait 20
+settle
+wait 160
+cmd mce quest start gallery:first_go
+wait 40
+press key.inventory
+wait 20
+shot 01_inventory
+mouse 1085 510
+wait 20
+shot 02_over
+key escape
+wait 10
+cmd mce dialogue start gallery:bag
+wait 90
+press key.inventory
+wait 30
+shot 03_bag

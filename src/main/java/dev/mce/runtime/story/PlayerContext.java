@@ -179,6 +179,7 @@ public class PlayerContext implements EvalContext {
         if (of.equals("lens")) return dev.mce.runtime.play.Lenses.looks(player) ? 1 : 0;
         if (of.equals("lit")) return dev.mce.runtime.play.Handlights.shines(player) ? 1 : 0;
         if (of.equals("hidden") || of.equals("hunted")) return dev.mce.runtime.play.Hunts.level(of, player);
+        if (of.startsWith("role_")) return online().map(p -> dev.mce.runtime.play.RoleBook.level(p, of, what)).orElse(0);
         if (of.equals("bond"))
             return (int) Math.round(dev.mce.runtime.play.BondRun.of(player, ResourceLocation.parse(what)));
         return MceServices.get().progress().own(of).of(player, "")

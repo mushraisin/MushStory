@@ -1,0 +1,28 @@
+# Somebody bent stays bent while the face changes (D253)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 0 180 0 0 5
+settle
+cmd fill -8 179 -2 8 179 12 minecraft:smooth_stone
+cmd tp @s 0 180 0 0 8
+settle
+cmd execute positioned 0 180 3 rotated 180 0 run mce npc spawn gallery:bent
+hud off
+wait 80
+shot 0_stands
+cmd mce dialogue start gallery:bent
+wait 3
+shot 1_happy
+wait 20
+shot 1_later
+wait 17
+shot 2_sad
+wait 40
+shot 3_angry
+wait 25
+shot 3_over
+wait 20
+shot 4_surprised

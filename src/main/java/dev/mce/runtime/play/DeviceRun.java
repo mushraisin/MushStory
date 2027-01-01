@@ -153,12 +153,13 @@ public final class DeviceRun extends OwnRun<Far.Device> {
 
     @Override
     protected void done(ServerPlayer p, JsonObject o) {
-        if (!o.has("talk") || busy(p) || !holds(p, what.by())) return;
+        if (!o.has("talk") || inTalk(p) || !holds(p, what.by())) return;
         Far.Contact c = what.contacts().get(o.get("talk").getAsInt());
         if (c.talk().isEmpty() || !there(p, c)) return;
         with = c.key();
         MceServices.get().dialogues().start(p, c.talk().get());
-        if (busy(p)) talked.add(with);
+        MceServices.get().dialogues().turns.voice(p.getUUID());
+        if (inTalk(p)) talked.add(with);
         else with = null;
     }
 
@@ -166,7 +167,7 @@ public final class DeviceRun extends OwnRun<Far.Device> {
     protected boolean tick(ServerPlayer p) {
         if (!given && what.gives()) give(p, what.by());
         given = true;
-        if (with != null && !busy(p)) with(null);
+        if (with != null && !inTalk(p)) with(null);
         if (++age % 20 == 0 && told != null && !known.equals(known(p))) told = null;
         return true;
     }

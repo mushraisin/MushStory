@@ -42,10 +42,21 @@ final class Living {
 
     /** The player was with this one and has gone away; a voice from afar was never near and is heard. */
     boolean left(ServerPlayer p, ResourceLocation id) {
-        if (!how.alive() || how.away() != Enums.Away.WAIT || !met.contains(id)) return false;
+        if (!how.alive() || how.away() != Enums.Away.WAIT || id == null) return false;
+        // who was never near is a voice of a device, or stands somewhere else and has to be found (D258)
+        if (voice && !met.contains(id)) return false;
         boolean gone = far(p, null, id) > how.far();
         if (gone) owes = id;
         return gone;
+    }
+
+    /** It comes out of a device: it is heard from anywhere. */
+    boolean voice;
+
+    /** Nothing is said until the player is with the one who speaks again. */
+    boolean waiting(ServerPlayer p) {
+        if (!how.alive() || how.away() != Enums.Away.WAIT) return false;
+        return owes != null ? left(p, owes) : waits && far(p, who, whom) >= how.far() * BACK;
     }
 
     /** How far they are, also when their land is not loaded; -1: they are nowhere. */

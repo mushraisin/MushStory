@@ -150,6 +150,7 @@ public sealed interface Grow extends Own {
      * @param fades after so many minutes of play a memory is gone, one of the story three times later; 0: never
      * @param deeds what becomes a memory; without them those of the mod
      */
+    /** @param others the skills also help while the player plays another character; else they rest and cannot be opened (D259) */
     record Skills(
             boolean on,
             String look,
@@ -158,6 +159,7 @@ public sealed interface Grow extends Own {
             boolean keep,
             boolean earn,
             int fades,
+            boolean others,
             List<Kind> kinds,
             List<Skill> skills,
             List<Deed> deeds)
@@ -165,7 +167,7 @@ public sealed interface Grow extends Own {
         public static final int FADES = 90;
 
         public static Skills usual(Where where) {
-            return new Skills(true, "wing", "facing", where, false, true, FADES, List.of(), List.of(), List.of());
+            return new Skills(true, "wing", "facing", where, false, true, FADES, false, List.of(), List.of(), List.of());
         }
 
         public String type() {
@@ -182,6 +184,7 @@ public sealed interface Grow extends Own {
                     keep,
                     earn,
                     fades,
+                    others,
                     kinds.isEmpty() ? GrowUsual.KINDS : kinds,
                     skills.isEmpty() ? GrowUsual.SKILLS : skills,
                     !earn ? List.of() : deeds.isEmpty() ? usualDeeds() : deeds);
@@ -277,6 +280,7 @@ public sealed interface Grow extends Own {
                                         opt("earn", Codec.BOOL, true).forGetter(Skills::earn),
                                         opt("fades", Primitives.intRange(0, 10000), Skills.FADES)
                                                 .forGetter(Skills::fades),
+                                        opt("others", Codec.BOOL, false).forGetter(Skills::others),
                                         opt("kinds", IndexedListCodec.of(Kind.CODEC, 0, 5), List.<Kind>of())
                                                 .forGetter(Skills::kinds),
                                         opt("skills", IndexedListCodec.of(Skill.CODEC, 0, 8), List.<Skill>of())

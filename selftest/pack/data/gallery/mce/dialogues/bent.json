@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "entry": "n0",
+ "nodes": [
+  {
+   "id": "n0",
+   "type": "do",
+   "do": [
+    {
+     "type": "face",
+     "npc": "gallery:bent",
+     "mood": "happy"
+    }
+   ],
+   "next": "w0"
+  },
+  {
+   "id": "w0",
+   "type": "wait",
+   "ticks": 40,
+   "next": "n1"
+  },
+  {
+   "id": "n1",
+   "type": "do",
+   "do": [
+    {
+     "type": "face",
+     "npc": "gallery:bent",
+     "mood": "sad"
+    }
+   ],
+   "next": "w1"
+  },
+  {
+   "id": "w1",
+   "type": "wait",
+   "ticks": 40,
+   "next": "n2"
+  },
+  {
+   "id": "n2",
+   "type": "do",
+   "do": [
+    {
+     "type": "face",
+     "npc": "gallery:bent",
+     "mood": "angry",
+     "seconds": 1
+    }
+   ],
+   "next": "w2"
+  },
+  {
+   "id": "w2",
+   "type": "wait",
+   "ticks": 40,
+   "next": "n3"
+  },
+  {
+   "id": "n3",
+   "type": "do",
+   "do": [
+    {
+     "type": "face",
+     "npc": "gallery:bent",
+     "mood": "surprised"
+    }
+   ],
+   "next": "w3"
+  },
+  {
+   "id": "w3",
+   "type": "wait",
+   "ticks": 40,
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

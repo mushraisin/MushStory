@@ -40,6 +40,7 @@ abstract class Plan {
             case "quest" -> new QuestPlan(on);
             case "trigger" -> new EventPlan(on);
             case "realm" -> new RealmPlan(on);
+            case "role" -> new RolePlan(on);
             case "panel" -> new PanelPlan(on);
             case "note" -> new NotePlan(on);
             default -> new PersonPlan(on);
@@ -47,7 +48,7 @@ abstract class Plan {
     }
 
     static boolean has(String kind) {
-        return kind.matches("quest|trigger|npc|realm|panel|note");
+        return kind.matches("quest|trigger|npc|realm|role|panel|note");
     }
 
     abstract List<Group> groups();

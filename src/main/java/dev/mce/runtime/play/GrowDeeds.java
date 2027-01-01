@@ -192,7 +192,7 @@ final class GrowDeeds {
         if (!(who instanceof ServerPlayer p)) return;
         MceServices.get().triggers().did(p, does, of, much, false);
         if (!lives(p)) return;
-        GrowRun.of(p.getUUID()).ifPresent(r -> r.deeds.add(p, does, of, much));
+        GrowRun.of(p.getUUID()).filter(r -> !r.rests(p)).ifPresent(r -> r.deeds.add(p, does, of, much));
     }
 
     static void listen(IEventBus bus) {
@@ -278,7 +278,7 @@ final class GrowDeeds {
         if (!(by instanceof ServerPlayer p) || by == who) return;
         boolean enemy = who instanceof Enemy;
         MceServices.get().triggers().did(p, Does.KILL, kind(who), 1, !enemy);
-        if (lives(p)) GrowRun.of(p.getUUID()).ifPresent(r -> r.deeds.add(p, Does.KILL, kind(who), 1, !enemy));
+        if (lives(p)) GrowRun.of(p.getUUID()).filter(r -> !r.rests(p)).ifPresent(r -> r.deeds.add(p, Does.KILL, kind(who), 1, !enemy));
         if (enemy && p.getHealth() <= p.getMaxHealth() * 0.3f) did(p, Does.EDGE, kind(who), 1);
         if (enemy && who.getMaxHealth() >= LARGE) did(p, Does.GIANT, kind(who), 1);
     }

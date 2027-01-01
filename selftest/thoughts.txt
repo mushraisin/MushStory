@@ -1,0 +1,32 @@
+# The journal: thoughts beside quests, a page of thoughts alone (D255)
+size 1920 1009
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 100 385 415 112 415 minecraft:air
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd tp @s 400.5 100 404.5 180 0
+settle
+wait 60
+cmd mce quest start gallery:first_go
+cmd mce quest start gallery:thoughts
+wait 60
+shot 01_corner
+press key.mce.journal
+wait 30
+shot 02_journal
+click 180 200
+wait 15
+shot 03_thoughts
+key escape
+wait 5
+cmd mce quest complete gallery:thoughts
+wait 20
+press key.mce.journal
+wait 20
+click 180 200
+wait 15
+shot 04_answer

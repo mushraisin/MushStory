@@ -27,7 +27,7 @@ record AddGroups(Map<String, List<Piece>> groups) {
 
     private static final Map<String, String> SCENE = ordered(
             "people",
-            "anim move_player actor pose_track wounded_after hold touch handshake hug do_errand do_errand_fetch do_errand_take do_errand_give do_errand_off do_chat do_chat_secret do_chat_walk do_chat_trade do_chat_quarrel do_chat_off do_offer do_offer_story do_ask do_ask_show do_ask_any do_ask_off do_act do_walk do_together do_apart do_reveal do_wear do_wear_off do_move do_move_free do_stand do_stand_more do_stand_away",
+            "anim move_player actor pose_track wounded_after hold touch handshake hug do_errand do_errand_fetch do_errand_take do_errand_give do_errand_off do_chat do_chat_secret do_chat_walk do_chat_trade do_chat_quarrel do_chat_off do_offer do_offer_story do_ask do_ask_show do_ask_any do_ask_off do_act do_walk do_together do_apart do_reveal do_wear do_wear_off do_face_on do_face_off do_move do_move_free do_stand do_stand_more do_stand_away",
             "camera",
             "camera smooth_move eyes eyes_of look",
             "bond",
@@ -67,13 +67,13 @@ record AddGroups(Map<String, List<Piece>> groups) {
             "dream",
             "do_dream do_dream_memory do_dream_nightmare do_dream_off",
             "world",
-            "do_realm_open do_realm_lock do_realm_hide do_realm_go do_realms sky planet time weather do_time do_time_stay do_disaster do_blizzard do_sandstorm do_quake do_disaster_off do_build do_twin do_twin_swap do_twin_off do_loop do_loop_off do_zone_calm do_zone_whole do_zone_in do_zone_out do_zone_off",
+            "do_realm_open do_realm_lock do_realm_hide do_realm_go do_realms do_role_open do_role_lock do_role_hide do_role_play do_role_points do_role_learn do_role_forget do_roles sky planet time weather do_time do_time_stay do_disaster do_blizzard do_sandstorm do_quake do_disaster_off do_build do_twin do_twin_swap do_twin_off do_loop do_loop_off do_zone_calm do_zone_whole do_zone_in do_zone_out do_zone_off",
             "story",
             "do_heroes do_hero_as do_hero_offer do_hero_free do_hero_shut do_heroes_off do_quest do_set do_scene do_chapter do_ending do_teleport do_revive do_revive_off do_skip do_skip_time do_later do_await do_signal do_timer do_timer_stop do_check do_random do_once do_once_day do_function do_command checkpoint jump_to");
 
     private static final Map<String, String> ACTIONS = ordered(
             "people",
-            "stand stand_more stand_away errand errand_fetch errand_take errand_give errand_off chat chat_secret chat_walk chat_trade chat_quarrel chat_off offer offer_story ask ask_show ask_any ask_off walk act act_player wear wear_off wounded move move_free together apart reveal",
+            "stand stand_more stand_away errand errand_fetch errand_take errand_give errand_off chat chat_secret chat_walk chat_trade chat_quarrel chat_off offer offer_story ask ask_show ask_any ask_off walk act act_player wear wear_off face_on face_off wounded move move_free together apart reveal",
             "bond",
             "camp bond bond_less bond_by",
             "far",
@@ -109,7 +109,7 @@ record AddGroups(Map<String, List<Piece>> groups) {
             "dream",
             "dream dream_memory dream_nightmare dream_off",
             "world",
-            "realm_open realm_lock realm_hide realm_go realms time time_stay disaster blizzard sandstorm quake disaster_off build twin twin_swap twin_off loop loop_off zone_calm zone_whole zone_in zone_out zone_off",
+            "realm_open realm_lock realm_hide realm_go realms role_open role_lock role_hide role_play role_points role_learn role_forget roles time time_stay disaster blizzard sandstorm quake disaster_off build twin twin_swap twin_off loop loop_off zone_calm zone_whole zone_in zone_out zone_off",
             "story",
             "heroes hero_as hero_offer hero_free hero_shut heroes_off quest set chapter ending teleport revive revive_off skip skip_time",
             "when",
@@ -132,7 +132,7 @@ record AddGroups(Map<String, List<Piece>> groups) {
             "if_near if_spot if_biome if_dimension if_stands_on if_looks_at if_light if_height if_powered if_open_at"
                     + " if_lit_at if_block_at if_all_at",
             "people",
-            "if_bond if_bond_less if_knows if_talked if_away if_heard if_chose if_npc_near if_npc_at if_npc_does if_npc_holds if_dead if_seen"
+            "if_bond if_bond_less if_knows if_talked if_away if_heard if_chose if_npc_near if_npc_at if_npc_does if_npc_holds if_dead if_seen if_role if_role_points if_role_step"
                     + " if_together",
             "story",
             "if_done if_quest if_objective if_reached if_happened if_since if_note if_realm if_realm_seen if_clue if_flag if_value if_advancement if_score if_mod",

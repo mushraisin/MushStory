@@ -27,7 +27,8 @@ public final class Manners {
             Manner.USUAL.air(),
             Manner.USUAL.climb(),
             Manner.USUAL.water(),
-            true);
+            true,
+            Manner.USUAL.mood());
 
     public static final Supplier<AttachmentType<Manner>> OF = ATTACHED.register(
             "manner",

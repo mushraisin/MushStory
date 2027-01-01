@@ -68,11 +68,21 @@ public final class HeroesRun extends OwnRun<Hero.Heroes> {
     private int known(String hero) {
         int i = index(hero);
         if (i >= 0) return i;
-        all.add(new Kept(Hero.One.of(hero), false));
+        var role = RoleBook.one(hero);
+        all.add(new Kept(role.orElse(Hero.One.of(hero)), role.isPresent()));
         return all.size() - 1;
     }
 
+    /** Whom the player becomes as soon as they are there as the one before (D258); what was to happen then is not lost. */
+    private record Wish(String hero, List<Action> then) {}
+
+    private Wish wish;
+
     private void become(String hero, List<Action> after) {
+        if (next >= 0 && moved) {
+            wish = new Wish(hero, after);
+            return;
+        }
         then = after;
         offer.close();
         go(known(hero));
@@ -277,12 +287,13 @@ public final class HeroesRun extends OwnRun<Hero.Heroes> {
         if (next < 0 && guarded != (offer.must && chooses)) p.setInvulnerable(guarded = !guarded); // nobody is hurt meanwhile
         if (offer.late()) told = null;
         if (next < 0) return true;
-        if (next == now && !moved) {
+        if (next == now && !moved) { // they are this one already
             next = -1;
+            ready(p);
             return true;
         }
         if (clock == 0) {
-            if (busy(p)) return true; // the talk first
+            if (inTalk(p)) return true; // the talk first
             Kept to = all.get(next);
             if (to.at == null) HeroStands.find(p, to, 0);
             told = null;
@@ -307,6 +318,10 @@ public final class HeroesRun extends OwnRun<Hero.Heroes> {
         if (all.get(now).def.doing().isPresent()) still(p);
         Actions.run(p, all.get(now).def.can(), where);
         ready(p);
+        if (wish == null) return;
+        Wish w = wish;
+        wish = null;
+        become(w.hero, w.then);
     }
 
     private void ready(ServerPlayer p) {
@@ -355,6 +370,10 @@ public final class HeroesRun extends OwnRun<Hero.Heroes> {
         o.addProperty("clock", clock);
         o.addProperty("moved", moved);
         o.add("then", HeroOffer.actions(then));
+        if (wish != null) {
+            o.addProperty("wish", wish.hero);
+            o.add("wished", HeroOffer.actions(wish.then));
+        }
         offer.save(o);
     }
 
@@ -371,6 +390,7 @@ public final class HeroesRun extends OwnRun<Hero.Heroes> {
         clock = o.get("clock").getAsInt();
         moved = o.get("moved").getAsBoolean();
         then = HeroOffer.actions(o, "then");
+        wish = o.has("wish") ? new Wish(o.get("wish").getAsString(), HeroOffer.actions(o, "wished")) : null;
         offer.load(o);
         was = o.has("life") ? o.get("life").getAsFloat() : 0;
     }

@@ -27,7 +27,11 @@ public final class Actions {
                     }
                 }
                 case Action.Quest q -> s.quests().apply(player, q.quest(), q.action(), q.objective());
-                case Action.PlayScene p -> s.scenes().start(p.scene(), player, List.of(player));
+                case Action.PlayScene p -> {
+                    // one after the other
+                    if (s.scenes().watching(player.getUUID()).isPresent()) s.progress().after(player, List.of(a), where);
+                    else s.scenes().start(p.scene(), player, List.of(player));
+                }
                 case Action.OpenDialogue d -> s.dialogues().startOrQueue(player, d.dialogue());
                 case Action.Reveal r -> s.npcs().acquaintances().reveal(player.getUUID(), r.npc());
                 case Action.Pair t -> s.npcs().pairs().start(player, t);

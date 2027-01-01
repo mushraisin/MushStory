@@ -45,6 +45,8 @@ final class ActionPieces {
             p("act", "{'type':'act','npc':'@npc','anim':'mce:wave'}"),
             p("wear", "{'type':'wear','npc':'@npc','wears':['minecraft:iron_helmet']}"),
             p("wear_off", "{'type':'wear','npc':'@npc'}"),
+            p("face_on", "{'type':'face','npc':'@npc','mood':'sad'}"),
+            p("face_off", "{'type':'face','npc':'@npc'}"),
             p("act_player", "{'type':'act','anim':'mce:wave'}"),
             p(
                     "wounded",
@@ -139,6 +141,7 @@ final class ActionPieces {
                     ComicPieces.ACTIONS,
                     PanelPieces.ACTIONS,
                     GrowPieces.ACTIONS,
+                    RolePieces.ACTIONS,
                     MoneyPieces.ACTIONS,
                     JourneyPieces.ACTIONS,
                     GroundPieces.ACTIONS,
@@ -205,7 +208,7 @@ final class ActionPieces {
                     p("shut", "'@text'"),
                     p("changes", "[{'require':{'fn':'flag','id':'@variable'},'state':'open'}]"),
                     p("first", "[{'type':'message','text':'@text'}]"),
-                    p("enter", "[{'type':'message','text':'@text'}]")), Pieces.condition("require"))),
+                    p("enter", "[{'type':'message','text':'@text'}]")), Piece.join(WorldPieces.ALL, Pieces.condition("require")))),
             Map.entry("realm_change", List.of(
                     p("name", "realm_name", "'@text'"),
                     p("about", "realm_about", "'@text'"),
@@ -422,6 +425,7 @@ final class ActionPieces {
             Map.entry("action:set", List.of(p("op", "'='"))),
             Map.entry("action:later", Piece.join(List.of(p("ticks", "60")), ConditionPieces.of("until"))),
             Map.entry("action:wear", List.of(p("wears", "['minecraft:iron_helmet']"))),
+            Map.entry("action:face", List.of(p("mood", "'happy'"), p("anim", "face_anim", "'mce:face_smile'"), p("seconds", "5.0"))),
             Map.entry("action:signal", List.of(p("all", "true"))),
             Map.entry(
                     "action:word",

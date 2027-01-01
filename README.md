@@ -17,7 +17,9 @@ editor inside the game. No code is needed.
 - **Quests, triggers and conditions**, notes, maps, a journal, saved places of a story.
 - **Mechanics**, each with a switch and settings: wounds, hunger, bag, skills, map, locks, inquiry, boss, duel, chase, trade, horror.
 - **Panels**: an own hotbar, inventory, bars and windows with buttons, put together with the mouse.
-- **Worlds**: a gate where the player chooses where to go; the story opens, locks and hides worlds.
+- **Characters of the player**: a house where each has a room, own upgrades, quests and talks; the story opens, locks and hides them.
+- **Worlds**: a gate where the player chooses where to go; the story opens, locks and hides worlds. Each can have own rules of death, coming
+  back, the void, building and monsters.
 - **Own look**: pictures, colours, words and sounds of every window, own main menu.
 - **Locations**: separate worlds to build sets for cutscenes in.
 - **Soft light** of torches, lamps and own lights with colour and shadows.

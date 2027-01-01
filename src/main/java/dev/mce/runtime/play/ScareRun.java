@@ -14,6 +14,11 @@ final class ScareRun extends OwnRun<Horror.Scare> {
     }
 
     @Override
+    protected boolean waits() {
+        return true;
+    }
+
+    @Override
     protected boolean tick(ServerPlayer p) {
         return ++age < Horror.Scare.LONG;
     }

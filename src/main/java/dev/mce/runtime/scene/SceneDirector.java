@@ -12,6 +12,7 @@ import dev.mce.runtime.npc.Acquaintances;
 import dev.mce.runtime.npc.NpcService;
 import dev.mce.runtime.story.Actions;
 import dev.mce.runtime.story.PlayerContext;
+import dev.mce.runtime.story.StoryOpen;
 import dev.mce.runtime.timeline.SceneClock;
 import dev.mce.runtime.timeline.ScenePlaces;
 import dev.mce.runtime.timeline.SceneTimeline;
@@ -87,6 +88,25 @@ public final class SceneDirector {
 
     /** @param from the moment to begin with, for an author who tries a piece (D125) */
     public StartResult start(ResourceLocation id, ServerPlayer origin, Collection<ServerPlayer> viewers, int from) {
+        return start(id, origin, viewers, from, false);
+    }
+
+    /** What the player was in the middle of when they left (D258). */
+    public void goOn(ServerPlayer p, ResourceLocation id, int at) {
+        start(id, p, List.of(p), at, true);
+    }
+
+    /** The scene a player sees now, and its moment. */
+    public Optional<com.google.gson.JsonObject> open(UUID player) {
+        return watching(player).map(s -> {
+            var o = new com.google.gson.JsonObject();
+            o.addProperty("id", s.sceneId.toString());
+            o.addProperty("at", s.coming ? 0 : s.clock.tick());
+            return o;
+        });
+    }
+
+    private StartResult start(ResourceLocation id, ServerPlayer origin, Collection<ServerPlayer> viewers, int from, boolean goesOn) {
         server = origin.server;
         StoryRegistry r = registry.get();
         SceneDef def = r.scenes().get(id);
@@ -96,8 +116,10 @@ public final class SceneDirector {
         for (ServerPlayer v : viewers) if (!live && watching(v.getUUID()).isPresent()) return StartResult.BUSY;
 
         if (!live) rewind.point(origin, "scene", id);
-        SceneInstance inst = SceneStart.make(this, nextInstance++, id, def, origin, viewers, this::free);
+        SceneInstance inst = SceneStart.make(this, nextInstance++, id, def, origin, viewers,
+                goesOn ? p -> free(p) && StoryOpen.leftScene(p.getUUID(), id) : this::free); // others have seen it
         inst.from = Math.max(0, from);
+        inst.goesOn = goesOn;
         active.put(inst.id, inst);
         inst.brought = inst.coming = !live && trips.leave(inst, online(inst).toList());
         if (!inst.coming) begin(inst, origin);

@@ -31,6 +31,7 @@ import org.junit.jupiter.api.TestFactory;
 class GoldenRoundTripTest {
     private static final Map<FileKind, Codec<?>> CODECS = Map.ofEntries(
             Map.entry(FileKind.REALM, dev.mce.data.model.RealmDef.CODEC),
+            Map.entry(FileKind.ROLE, dev.mce.data.model.RoleDef.CODEC),
             Map.entry(FileKind.PANEL, dev.mce.data.model.PanelDef.CODEC),
             Map.entry(FileKind.NOTE, dev.mce.data.model.NoteDef.CODEC),
             Map.entry(FileKind.PROJECT, ProjectDef.CODEC),
@@ -49,7 +50,7 @@ class GoldenRoundTripTest {
                 .filter(f -> f.kind() != FileKind.LANG)
                 .toList();
         assertEquals(
-                CODECS.keySet().size() - 3, // these are in the other pack
+                CODECS.keySet().size() - 4, // these are in the other pack
                 files.stream().map(RawFile::kind).distinct().count(),
                 "every kind covered");
         return files.stream().map(f -> DynamicTest.dynamicTest(f.display(), () -> roundTrip(f)));

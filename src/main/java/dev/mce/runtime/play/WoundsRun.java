@@ -8,6 +8,7 @@ import dev.mce.data.model.Wounds.Cloth;
 import dev.mce.data.model.Wounds.Cure;
 import dev.mce.data.model.Wounds.Kind;
 import dev.mce.data.model.Wounds.Part;
+import dev.mce.runtime.story.StoryPause;
 import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.PlayPayloads;
 import dev.mce.runtime.story.Actions;
@@ -206,7 +207,7 @@ public final class WoundsRun extends OwnRun<Wounds> implements Measured {
 
     @Override
     protected boolean tick(ServerPlayer p) {
-        if (!what.on()) return true;
+        if (!what.on() || StoryPause.on(p.getUUID())) return true;
         age++;
         if (p.isDeadOrDying()) { // a new life begins well
             for (Spot s : all) s.well();

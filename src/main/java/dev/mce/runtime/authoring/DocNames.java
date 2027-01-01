@@ -46,6 +46,8 @@ final class DocNames {
             case ProjectDef x -> text.apply(x.title());
             case NoteDef n -> text.apply(n.title());
             case dev.mce.data.model.RealmDef r -> text.apply(r.name());
+            case dev.mce.data.model.RoleDef r -> r.name().map(text).orElseGet(() -> r.hero().equals("me") ? "" : text.apply(
+                    dev.mce.MceServices.get().npcs().name(ResourceLocation.parse(r.hero())).orElse("")));
             case dev.mce.data.model.PanelDef r -> r.name().map(text).orElse("");
             default -> text.apply(key(kind.label, id));
         };

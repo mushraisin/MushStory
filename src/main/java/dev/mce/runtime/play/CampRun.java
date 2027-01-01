@@ -236,10 +236,10 @@ final class CampRun extends OwnRun<Camp.Rest> {
             return true;
         }
         if (stage == Stage.WOKE) {
-            if (busy(p)) clock = 0;
+            if (inTalk(p)) clock = 0;
             return clock < STAYS && p.level() == fire.level && p.position().distanceTo(seat) < GONE;
         }
-        boolean talking = busy(p);
+        boolean talking = inTalk(p);
         if (talks && !talking) settle(p);
         talks = talking;
         if (!talking) hold(p);
@@ -321,7 +321,7 @@ final class CampRun extends OwnRun<Camp.Rest> {
 
     @Override
     protected void done(ServerPlayer p, JsonObject o) {
-        if (stage != Stage.SITS || busy(p)) return;
+        if (stage != Stage.SITS || inTalk(p)) return;
         if (o.has("talk")) {
             Seat s = seats.get(o.get("talk").getAsInt());
             if (s.guest.talk().isEmpty()) return;

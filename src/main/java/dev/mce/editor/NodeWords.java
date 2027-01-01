@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 
 /** The parts of a talk in words: what they are, what they say or do, and which trouble they have. */
 final class NodeWords {
-    private static final List<String> NAMED = List.of("npc", "quest", "scene", "note", "realm", "panel", "dialogue");
+    private static final List<String> NAMED = List.of("npc", "quest", "scene", "note", "realm", "role", "panel", "dialogue");
 
     private final DocTree tree;
     private final Known names;

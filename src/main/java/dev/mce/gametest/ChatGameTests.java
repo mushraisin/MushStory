@@ -63,8 +63,10 @@ public final class ChatGameTests {
                 p,
                 "gtchata",
                 "'heard':[{'type':'give','item':'minecraft:apple'}],'then':[{'type':'give','item':'minecraft:bone'}]");
-        helper.runAfterDelay(20, () -> helper.assertTrue(b.getMainHandItem().is(Items.EMERALD), "has it in the hand"));
+        boolean[] had = {false}; // at any moment: on a busy computer the place comes up later
+        helper.onEachTick(() -> had[0] |= b.getMainHandItem().is(Items.EMERALD));
         helper.succeedWhen(() -> {
+            helper.assertTrue(had[0], "never had it in the hand");
             helper.assertTrue(p.getInventory().countItem(Items.BONE) == 1, "not over yet");
             helper.assertTrue(p.getInventory().countItem(Items.STICK) == 1, "the line was understood");
             helper.assertTrue(p.getInventory().countItem(Items.APPLE) == 1, "all was understood");

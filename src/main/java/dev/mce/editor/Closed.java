@@ -21,6 +21,10 @@ final class Closed {
     static String of(DocTree tree, DocTree.Row r) {
         if (r.key() == null) return "";
         JsonObject owner = owner(r);
+        String world = r.path().equals(r.key()) ? WorldPieces.closed(tree, r.key()) : "";
+        if (!world.isEmpty()) return world;
+        String role = RolePieces.closed(tree, r.key());
+        if (!role.isEmpty()) return role;
         return switch (r.key()) {
             case "action" -> owner.has("quest") ? "start advance complete fail" : "";
             case "op" ->
@@ -85,7 +89,7 @@ final class Closed {
                 CuePieces.ALL.stream().map(Piece::name).filter(n -> !n.matches("until|wear")).collect(Collectors.joining(" "));
             case "mode" -> text(owner, "action").equals("control") ? "choose hold mash" : "global per_player live";
             case "open" -> text(owner, "type").equals("heroes") ? "once always never" : "";
-            case "be" -> "open lock hide usual go";
+            case "be" -> owner.has("role") ? "open lock hide usual points learn forget play" : "open lock hide usual go";
             case "state" -> tree.kind.equals("realm") ? "open locked hidden" : "";
             case "how" ->
                 JourneyPieces.how(r, text(owner, "type")) != null
@@ -118,7 +122,7 @@ final class Closed {
                         ? "anywhere places never"
                         : tree.kind.equals("effect") ? "ball box ring" : "";
             case "hurt", "heal" -> BODY;
-            case "wounds", "bag", "hunger", "focus", "map", "growth", "fragments", "sky", "belt", "trade", "stall" -> PartPieces.rule(tree.kind, r.key());
+            case "wounds", "bag", "hunger", "focus", "map", "growth", "fragments", "sky", "belt", "trade", "stall", "pause", "tasks" -> PartPieces.rule(tree.kind, r.key());
             case "figure", "where" ->
                 !text(owner, "type").equals("growth") ? "" : r.key().equals("figure") ? "facing away" : "place fire story";
             case "way" -> tree.kind.equals("panel") ? "right left up down" : r.path().contains("cures[") ? "hold wind turn rub stitch drink" : "";

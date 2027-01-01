@@ -63,6 +63,11 @@ final class LightsRun extends OwnRun<Horror.Lights> {
     }
 
     @Override
+    protected boolean waits() {
+        return true;
+    }
+
+    @Override
     protected boolean tick(ServerPlayer p) {
         if (level == null && !plan(p)) return false;
         age++;

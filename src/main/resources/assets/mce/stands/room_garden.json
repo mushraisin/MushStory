@@ -1,0 +1,76 @@
+{
+ "left": -4,
+ "back": -2,
+ "floor": -1,
+ "palette": {
+  "a": "minecraft:allium",
+  "b": "minecraft:azalea",
+  "c": "minecraft:birch_log[axis=x]",
+  "d": "minecraft:birch_planks",
+  "e": "minecraft:birch_slab[type=top]",
+  "f": "minecraft:birch_trapdoor[facing=south,half=top]",
+  "g": "minecraft:cave_vines[berries=true]",
+  "h": "minecraft:composter[level=3]",
+  "i": "minecraft:composter[level=7]",
+  "j": "minecraft:dirt_path",
+  "k": "minecraft:fern",
+  "l": "minecraft:flower_pot",
+  "m": "minecraft:flowering_azalea",
+  "n": "minecraft:grass_block",
+  "o": "minecraft:lantern[hanging=true]",
+  "p": "minecraft:light_blue_stained_glass",
+  "q": "minecraft:lily_of_the_valley",
+  "r": "minecraft:moss_block",
+  "s": "minecraft:mossy_stone_bricks",
+  "t": "minecraft:pink_petals[flower_amount=4]",
+  "u": "minecraft:potted_blue_orchid",
+  "v": "minecraft:potted_red_tulip",
+  "w": "minecraft:short_grass",
+  "x": "minecraft:stripped_birch_log[axis=y]",
+  "y": "minecraft:stripped_birch_wood"
+ },
+ "layers": [
+  [
+   "nnnnnnnnn",
+   "nnnnnnnnn",
+   "nnnjjjnnn",
+   "nnnjjjnnn",
+   "ccccccccc"
+  ],
+  [
+   "xsssssssx",
+   "seee imhs",
+   "sk     qs",
+   "sa     bs",
+   "x w   t x"
+  ],
+  [
+   "xyyyprrrx",
+   "rvul fffr",
+   "r       r",
+   "r       r",
+   "x       x"
+  ],
+  [
+   "xyyyprrrx",
+   "r    fffr",
+   "r       r",
+   "r       r",
+   "x       x"
+  ],
+  [
+   "xpppppppx",
+   "r       r",
+   "rg  o  gr",
+   "r       r",
+   "x       x"
+  ],
+  [
+   "ddddddddd",
+   "ddddddddd",
+   "ddddddddd",
+   "ddddddddd",
+   "ccccccccc"
+  ]
+ ]
+}

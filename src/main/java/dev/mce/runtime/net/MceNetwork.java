@@ -233,9 +233,14 @@ public final class MceNetwork {
         r.playToServer(
                 PlayPayloads.Done.TYPE,
                 PlayPayloads.Done.CODEC,
-                (p, c) -> server(c).filter(limiter::allow).ifPresent(sp -> {
+                (p, c) -> server(c).filter(sp -> p.part().equals("pause") || limiter.allow(sp)).ifPresent(sp -> {
+                    if (p.part().equals("pause")) {
+                        dev.mce.runtime.story.StoryPause.says(sp, p.what().contains("true"));
+                        return;
+                    }
                     var part = MceServices.get().progress().own(p.part());
                     if (part != null) part.onDone(sp, p.json());
+                    else if (p.part().equals("roles_open")) dev.mce.runtime.play.RoleGifts.look(sp);
                     else if (p.part().equals(dev.mce.runtime.play.Panels.KEYS)) dev.mce.runtime.play.Panels.pressed(sp, p.json());
                 }));
         r.playToClient(

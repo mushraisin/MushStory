@@ -1,0 +1,69 @@
+{
+ "left": -4,
+ "back": -2,
+ "floor": -1,
+ "palette": {
+  "a": "minecraft:amethyst_block",
+  "b": "minecraft:amethyst_cluster[facing=up]",
+  "c": "minecraft:brewing_stand[has_bottle_0=true,has_bottle_1=true]",
+  "d": "minecraft:cyan_stained_glass",
+  "e": "minecraft:cyan_terracotta",
+  "f": "minecraft:end_rod[facing=down]",
+  "g": "minecraft:iron_trapdoor[facing=south,half=top]",
+  "h": "minecraft:light_gray_concrete",
+  "i": "minecraft:lodestone",
+  "j": "minecraft:polished_diorite",
+  "k": "minecraft:quartz_pillar[axis=x]",
+  "l": "minecraft:quartz_pillar[axis=y]",
+  "m": "minecraft:sculk_shrieker",
+  "n": "minecraft:sea_lantern",
+  "o": "minecraft:sea_pickle[pickles=3,waterlogged=false]",
+  "p": "minecraft:smooth_quartz",
+  "q": "minecraft:smooth_stone",
+  "r": "minecraft:smooth_stone_slab[type=top]"
+ },
+ "layers": [
+  [
+   "jjjjjjjjj",
+   "jjjjjjjjj",
+   "jjjjjjjjj",
+   "jjjjjjjjj",
+   "kkkkkkkkk"
+  ],
+  [
+   "leeeeeeel",
+   "errr imie",
+   "e       e",
+   "ed     ae",
+   "l       l"
+  ],
+  [
+   "lhhhdpppl",
+   "pc o gggp",
+   "p       p",
+   "pn     bp",
+   "l       l"
+  ],
+  [
+   "lhhhdpppl",
+   "p    gggp",
+   "p       p",
+   "pd      p",
+   "l       l"
+  ],
+  [
+   "lpppppppl",
+   "p       p",
+   "p   f   p",
+   "p       p",
+   "l       l"
+  ],
+  [
+   "qqqqqqqqq",
+   "qqqqqqqqq",
+   "qqqqqqqqq",
+   "qqqqqqqqq",
+   "kkkkkkkkk"
+  ]
+ ]
+}

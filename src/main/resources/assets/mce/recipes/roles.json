@@ -1,0 +1,213 @@
+{
+ "icon": "STAR",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": {
+     "range": 8.0
+    },
+    "model": {
+     "kind": "player",
+     "skin": "minecraft:textures/entity/player/slim/makena.png",
+     "slim": true
+    },
+    "dialogue": "NS:ID_talk"
+   }
+  },
+  {
+   "kind": "quest",
+   "id": "NS:ID_way",
+   "doc": {
+    "title": "@quest",
+    "objectives": [
+     {
+      "id": "talk",
+      "kind": "talk",
+      "text": "@goal",
+      "npc": "NS:ID_friend"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID_fire",
+   "doc": {
+    "entry": "a",
+    "nodes": [
+     {
+      "id": "a",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@fire",
+      "next": "end"
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "role",
+   "id": "NS:ID_friend",
+   "doc": {
+    "hero": "NS:ID_friend",
+    "state": "locked",
+    "shut": "@shut",
+    "room": "garden",
+    "color": "#9fe07a",
+    "items": [
+     {
+      "item": "minecraft:bow"
+     },
+     {
+      "item": "minecraft:arrow",
+      "count": 16
+     }
+    ],
+    "steps": [
+     {
+      "id": "blow",
+      "name": "@blow",
+      "item": "minecraft:iron_axe",
+      "cost": 1,
+      "gives": [
+       {
+        "what": "power",
+        "much": 15
+       }
+      ]
+     }
+    ],
+    "talks": [
+     {
+      "dialogue": "NS:ID_fire",
+      "name": "@rest",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "kind": "role",
+   "id": "NS:ID_me",
+   "doc": {
+    "steps": [
+     {
+      "id": "heart",
+      "name": "@heart",
+      "item": "minecraft:golden_apple",
+      "cost": 1,
+      "gives": [
+       {
+        "what": "health",
+        "much": 2
+       }
+      ],
+      "times": 3,
+      "more": 1
+     },
+     {
+      "id": "run",
+      "name": "@run",
+      "item": "minecraft:leather_boots",
+      "cost": 2,
+      "gives": [
+       {
+        "what": "speed",
+        "much": 10
+       }
+      ],
+      "needs": [
+       "heart"
+      ]
+     }
+    ],
+    "tasks": [
+     {
+      "quest": "NS:ID_way",
+      "points": 3
+     }
+    ],
+    "talks": [
+     {
+      "dialogue": "NS:ID_fire",
+      "name": "@rest",
+      "with": "NS:ID_friend",
+      "require": {
+       "fn": "role_open",
+       "role": "NS:ID_friend"
+      },
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID_talk",
+   "doc": {
+    "entry": "hello",
+    "nodes": [
+     {
+      "id": "hello",
+      "type": "line",
+      "speaker": "NS:ID_friend",
+      "text": "@hello",
+      "next": "open"
+     },
+     {
+      "id": "open",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "role",
+        "role": "NS:ID_friend"
+       },
+       {
+        "type": "message",
+        "text": "@open"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "a",
+    "nodes": [
+     {
+      "id": "a",
+      "type": "do",
+      "next": "end",
+      "do": [
+       {
+        "type": "roles"
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "type": "end"
+     }
+    ]
+   }
+  }
+ ]
+}

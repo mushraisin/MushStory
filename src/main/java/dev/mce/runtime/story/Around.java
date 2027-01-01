@@ -110,6 +110,7 @@ final class Around {
                 p.pick(SIGHT, 1, false) instanceof BlockHitResult hit
                         && hit.getType() == HitResult.Type.BLOCK
                         && Deed.fits(level.getBlockState(hit.getBlockPos()).getBlockHolder(), what);
+            case "role_open" -> dev.mce.runtime.play.RoleBook.open(p, ResourceLocation.parse(what));
             case "realm_open" -> dev.mce.runtime.play.Realms.open(p, ResourceLocation.parse(what));
             case "realm_seen" -> dev.mce.runtime.play.Realms.seen(p.getUUID(), ResourceLocation.parse(what));
             case "dead" -> dev.mce.runtime.npc.NpcPlaces.dead(p.server, ResourceLocation.parse(what));

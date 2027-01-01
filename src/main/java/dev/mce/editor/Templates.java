@@ -66,6 +66,9 @@ final class Templates {
             case "realm" -> """
                     { "name": "%s", "color": "#6fb4ff" }
                     """.formatted(key.make("name", first("realm", "New world")));
+            case "role" -> """
+                    { "hero": "me" }
+                    """;
             case "panel" -> """
                     { "window": false, "always": true, "hides": [], "parts": [] }
                     """;

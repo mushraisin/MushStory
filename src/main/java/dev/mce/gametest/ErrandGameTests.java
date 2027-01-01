@@ -40,6 +40,18 @@ public final class ErrandGameTests {
         return npc;
     }
 
+    /** What is to be seen when something does not happen. */
+    private static String what(GameTestHelper helper, NpcEntity npc, ServerPlayer p, BlockPos at) {
+        StringBuilder land = new StringBuilder();
+        for (int y = 0; y < 3; y++)
+            for (int z = 0; z < 4; z++) {
+                land.append(z == 0 ? " /" : " ");
+                for (int x = 0; x < 8; x++) land.append(helper.getBlockState(new BlockPos(x, y, z)).isAir() ? '.' : '#');
+            }
+        return "at " + helper.relativeVec(npc.position()) + " player " + helper.relativeVec(p.position()) + (p.isDeadOrDying() ? " dead" : "") + (npc.isRemoved() ? " gone" : "")
+                + " talks " + npc.talkingTo + " directed " + (npc.directed != null) + " " + helper.getBlockState(at) + land;
+    }
+
     /** {@code steps} are counted from the player. */
     private static void begin(ServerPlayer p, String who, String steps, String then) {
         MceServices.get()
@@ -150,7 +162,7 @@ public final class ErrandGameTests {
 
     /** A lamp of the world goes into the hand and to the player, with its name; a new beginning puts it back. */
     @SuppressWarnings("removal")
-    @GameTest(template = "empty", timeoutTicks = 2400)
+    @GameTest(template = "empty", batch = "errand_lamp", timeoutTicks = 2400) // its floor is wider than its piece of land
     public static void bringsTheLampThatStoodThere(GameTestHelper helper) {
         ServerPlayer p = helper.makeMockServerPlayerInLevel();
         NpcEntity npc = npc(helper, p, "gterrandfetch:one");
@@ -159,7 +171,7 @@ public final class ErrandGameTests {
         helper.setBlock(lamp, Blocks.LANTERN);
         begin(p, "gterrandfetch:one", "{'how':'take','pos':[5,0.5,0]}", "{'type':'give','item':'minecraft:stick'}");
         helper.startSequence()
-                .thenWaitUntil(() -> helper.assertTrue(p.getInventory().countItem(Items.STICK) == 1, "not taken yet"))
+                .thenWaitUntil(() -> helper.assertTrue(p.getInventory().countItem(Items.STICK) == 1, "not taken yet: " + what(helper, npc, p, lamp)))
                 .thenIdle(5)
                 .thenExecute(() -> {
                     helper.assertBlockPresent(Blocks.AIR, lamp);

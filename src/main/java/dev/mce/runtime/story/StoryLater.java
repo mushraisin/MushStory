@@ -31,6 +31,8 @@ final class StoryLater {
         private final String where;
         private final Optional<Expr> until;
         private int left;
+        /** A scene has put it off: it does not wait for the end of it. */
+        private boolean inScene;
 
         private Item(UUID player, List<Action> what, String where, int left, Optional<Expr> until) {
             this.until = until;
@@ -44,7 +46,21 @@ final class StoryLater {
     private final List<Item> items = new ArrayList<>();
 
     void add(ServerPlayer p, Action.Later l, String where) {
-        if (items.size() < MOST) items.add(new Item(p.getUUID(), l.actions(), where, l.ticks(), l.until()));
+        if (items.size() >= MOST) return;
+        Item i = new Item(p.getUUID(), l.actions(), where, l.ticks(), l.until());
+        i.inScene = MceServices.get().scenes().watching(i.player).isPresent();
+        items.add(i);
+    }
+
+    /** When the scene is over. */
+    void after(ServerPlayer p, List<Action> what, String where) {
+        if (items.size() < MOST) items.add(new Item(p.getUUID(), what, where, 1, Optional.empty()));
+    }
+
+    private static boolean waits(ServerPlayer p, Item i) {
+        boolean watches = MceServices.get().scenes().watching(i.player).isPresent();
+        if (!watches) i.inScene = false;
+        return p.isDeadOrDying() || StoryPause.on(i.player) || watches && !i.inScene;
     }
 
     /** What it waits for has come, and nothing else holds the player. */
@@ -62,7 +78,7 @@ final class StoryLater {
         if (items.isEmpty()) return false;
         for (Item i : List.copyOf(items)) { // what is run may put off more
             ServerPlayer p = server.getPlayerList().getPlayer(i.player);
-            if (p == null || p.isDeadOrDying() || (i.left = Math.max(0, i.left - 1)) > 0 || !due(p, i)) continue;
+            if (p == null || waits(p, i) || (i.left = Math.max(0, i.left - 1)) > 0 || !due(p, i)) continue;
             items.remove(i);
             Actions.run(p, i.what, i.where);
         }

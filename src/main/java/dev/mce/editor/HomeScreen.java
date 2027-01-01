@@ -26,7 +26,7 @@ import net.minecraft.network.chat.Component;
 final class HomeScreen extends Screen implements Side.On, TopBar.On {
     /** The kinds a beginner makes, in this order. */
     private static final List<String> BLANK = List.of(
-            "scene", "play", "npc", "dialogue", "quest", "trigger", "realm", "panel", "note", "effect", "animation");
+            "scene", "play", "npc", "dialogue", "quest", "trigger", "realm", "role", "panel", "note", "effect", "animation");
 
     /** What to begin with; they stand first. */
     private static final List<String> FIRST = List.of("beginning", "story", "wounded");

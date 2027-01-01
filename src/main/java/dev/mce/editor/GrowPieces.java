@@ -91,6 +91,7 @@ final class GrowPieces {
                     p("keep", "true"),
                     p("fades", "60"),
                     p("earn", "false"),
+                    p("others", "true"),
                     p("deeds", DEEDS_OF_ALL),
                     p("kinds", KINDS_OF_ALL),
                     p("on", "false")),

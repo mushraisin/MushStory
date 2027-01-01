@@ -249,12 +249,29 @@ public final class ActingGameTests {
             s.next();
         });
         s.done((h, x) -> {
-            h.assertTrue(first[0], "not at the first place: " + one.position());
+            h.assertTrue(first[0], "not at the first place: " + one.position() + ", has lived for " + one.tickCount + " of " + helper.getTick() + ", removed " + one.isRemoved() + ", at " + x.node());
             h.assertTrue(first[1], "not at the second place: " + one.position());
             h.assertTrue(x.node().equals("c"), "still takes: " + x.node());
             h.assertTrue(x.player.getInventory().countItem(Items.BREAD) == 1, "did not take one");
             h.assertTrue(one.getMainHandItem().is(Items.BREAD), "holds " + one.getMainHandItem());
         });
+    }
+
+    /** The talk begins while the land is still loading: whoever comes up a moment later does what they were told. */
+    @GameTest(template = "empty", timeoutTicks = 2400)
+    public static void doesItWhenItComesUpLater(GameTestHelper helper) {
+        Stage s = new Stage(helper, "gtlate", """
+                {"schemaVersion": 1, "entry": "a", "participants": ["@one"], "nodes": [
+                  {"id": "a", "type": "line", "speaker": "@one", "text": "mce.story.gt.hi", "next": "end", "acts": [
+                    {"act": "go", "pos": [3, 0, 0]}, {"act": "go", "pos": [3, 0, 3]}]},
+                  {"id": "end", "type": "end"}]}
+                """);
+        var from = s.player.position();
+        s.start(0);
+        NpcEntity[] one = {null};
+        helper.runAfterDelay(40, () -> one[0] = s.npc("one", 1, 4));
+        s.done((h, x) -> h.assertTrue(
+                one[0] != null && one[0].position().distanceTo(from.add(3, 0, 3)) < 1.3, "has not gone: " + (one[0] == null ? "" : one[0].position())));
     }
 
     /** It is taken in one talk and handed over in another one, by somebody who has to come for it. */
@@ -314,15 +331,18 @@ public final class ActingGameTests {
         NpcEntity one = s.npc("one", 2, 2);
         int[] worked = {0}, far = {0};
         helper.onEachTick(() -> {
-            if (!s.node().equals("a")) return;
+            if (s.runner() == null || !s.node().equals("a")) return;
             boolean there = one.position().distanceTo(helper.absolutePos(new BlockPos(6, 1, 6)).getBottomCenter()) < 2.2;
             if (one.getMainHandItem().is(Items.HONEY_BOTTLE) && worked[0] < 55) far[0]++;
             if (there) worked[0]++;
         });
-        s.start(0);
-        s.talks.onActed(s.player, new DialoguePayloads.Acted(s.runner().token(), 4));
-        s.next(); // whoever is in a hurry waits too
         helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(one.tickCount >= 5, "the land is not awake yet"))
+                .thenExecute(() -> {
+                    s.start(0);
+                    s.talks.onActed(s.player, new DialoguePayloads.Acted(s.runner().token(), 4));
+                    s.next(); // whoever is in a hurry waits too
+                })
                 .thenWaitUntil(() -> helper.assertTrue(s.node().equals("b"), "still at " + s.node()))
                 .thenExecute(() -> {
                     helper.assertTrue(worked[0] >= 55, "worked only " + worked[0]);

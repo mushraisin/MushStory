@@ -71,6 +71,7 @@ public final class Realms {
                 c.shut().or(d::shut),
                 d.changes(),
                 d.first(),
-                d.enter());
+                d.enter(),
+                d.rules());
     }
 }

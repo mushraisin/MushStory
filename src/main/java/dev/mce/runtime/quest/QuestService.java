@@ -37,6 +37,9 @@ public final class QuestService {
     public static final UUID WORLD = new UUID(0, 0);
 
     private final Supplier<StoryRegistry> registry;
+    /** Kinds of news: see {@link QuestPayloads.Notify}. */
+    private static final int THOUGHT = 8, ANSWER = 9;
+
     private final VariableStore variables;
     final Map<UUID, Map<ResourceLocation, QuestProgress>> progress = new HashMap<>();
     /** Start order, so the newest quest is tracked first. */
@@ -123,7 +126,8 @@ public final class QuestService {
                 .put(quest, ++counter);
         variables.resetQuest(quest);
         changed(player, def.get());
-        notify(player, def.get(), 0, Optional.empty());
+        notify(player, def.get(), def.get().thoughts() ? THOUGHT : 0, Optional.empty());
+        checks.thoughts(player, def.get(), p, o -> p.counts.put(o.info().id(), 1));
         checks.checkNow(player, quest, def.get(), p);
         return true;
     }
@@ -134,7 +138,7 @@ public final class QuestService {
         QuestProgress p = progress(player.getUUID(), quest);
         if (p.status != QuestProgress.Status.ACTIVE) return;
         String id = objective.orElseGet(() -> QuestLogic.open(def.get(), p).stream()
-                .filter(o -> !o.info().optional())
+                .filter(o -> QuestLogic.needs(def.get(), o))
                 .findFirst()
                 .map(o -> o.info().id())
                 .orElse(null));
@@ -149,11 +153,18 @@ public final class QuestService {
                 .filter(o -> o.info().id().equals(objective))
                 .findFirst()
                 .ifPresent(o -> {
-                    if (!o.info().hidden())
+                    if (o instanceof QuestDef.Think t) t.answer().ifPresent(a -> notify(player, def, ANSWER, Optional.of(a)));
+                    else if (!o.info().hidden())
                         notify(player, def, 1, Optional.of(o.info().text()));
                 });
         changed(player, def);
         if (QuestLogic.complete(def, p)) complete(player, quest);
+    }
+
+    /** One more thought comes up. */
+    void comes(ServerPlayer player, ResourceLocation quest, QuestDef def, QuestDef.Think t) {
+        count(player, quest, def, t.info().id(), 1);
+        notify(player, def, THOUGHT, Optional.of(t.info().text()));
     }
 
     void count(ServerPlayer player, ResourceLocation quest, QuestDef def, String objective, int value) {
@@ -170,8 +181,10 @@ public final class QuestService {
         if (p.status == QuestProgress.Status.COMPLETED) return;
         p.status = QuestProgress.Status.COMPLETED;
         changed(player, def.get());
-        notify(player, def.get(), 2, Optional.empty());
-        MomentRun.keep(player, def.get().title(), 10, quest.toString());
+        if (!def.get().thoughts()) {
+            notify(player, def.get(), 2, Optional.empty());
+            MomentRun.keep(player, def.get().title(), 10, quest.toString());
+        }
         Rewards.give(player, def.get().rewards(), quest.toString());
         Actions.run(player, def.get().onComplete(), "quest " + quest);
         def.get().next().ifPresent(next -> start(player, next));
@@ -184,7 +197,7 @@ public final class QuestService {
         if (p.status != QuestProgress.Status.ACTIVE) return;
         p.status = QuestProgress.Status.FAILED;
         changed(player, def.get());
-        notify(player, def.get(), 3, Optional.empty());
+        if (!def.get().thoughts()) notify(player, def.get(), 3, Optional.empty());
         Actions.run(player, def.get().onFail(), "quest " + quest);
     }
 
@@ -261,6 +274,7 @@ public final class QuestService {
             var sound = switch (kind) {
                 case 2 -> SoundEvents.PLAYER_LEVELUP;
                 case 3 -> SoundEvents.VILLAGER_NO;
+                case THOUGHT, ANSWER -> SoundEvents.BOOK_PAGE_TURN;
                 default -> SoundEvents.EXPERIENCE_ORB_PICKUP;
             };
             p.playNotifySound(sound, SoundSource.PLAYERS, 0.6f, kind == 1 ? 1.4f : 1f);
@@ -295,6 +309,11 @@ public final class QuestService {
             if (!now.equals(wanted.put(u, now))) dev.mce.MceServices.get().npcs().sendTable(p);
         }
         journalDirty.clear();
+    }
+
+    /** Looks at all goals at once; else it is done every ten ticks. */
+    public void look(ServerPlayer player) {
+        checks.look(player);
     }
 
     public void sendJournal(ServerPlayer player) {

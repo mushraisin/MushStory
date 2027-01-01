@@ -59,7 +59,8 @@ public final class QuickEnd {
             for (ServerLevel level : server.getAllLevels()) {
                 ServerChunkCache land = level.getChunkSource();
                 land.removeTicketsOnClosing();
-                land.tick(() -> true, false);
+                long now = System.currentTimeMillis() + 100; // what is still being written is put back into the same queue
+                land.tick(() -> System.currentTimeMillis() < now, false);
                 while (land.pollTask() && System.currentTimeMillis() < end) {}
             }
         if (works(server)) leave(server);

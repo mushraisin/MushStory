@@ -35,6 +35,7 @@ final class PartPieces {
                     p("kill", "{'id':'@id','kind':'kill','text':'@text','entity':'minecraft:zombie','count':3}"),
                     p("reach", "{'id':'@id','kind':'reach','text':'@text','pos':[0,0,0],'anchor':'@anchor'}"),
                     p("flag", "{'id':'@id','kind':'flag','text':'@text','when':{'fn':'flag','id':'@variable'}}"),
+                    p("think", "{'id':'@id','kind':'think','text':'@text'}"),
                     p("custom", "{'id':'@id','kind':'custom','text':'@text','event':'@newid'}")),
             "rewards",
             List.of(
@@ -70,6 +71,8 @@ final class PartPieces {
             case "fragments" -> "off story rare usual often";
             case "trade" -> "fragments emeralds off";
             case "stall" -> "wagon hold jars";
+            case "pause" -> "story world off";
+            case "tasks" -> "short always never";
             default -> "off story long usual short";
         };
         return kind.equals("project") || key.matches("wounds|bag|hunger") ? all : "";
@@ -78,7 +81,7 @@ final class PartPieces {
     static final Map<String, List<Piece>> FIELDS = Map.ofEntries(
             Map.entry(
                     "doc:project",
-                    List.of(
+                    Piece.join(WorldPieces.ALL, List.of(
                             p("start", "{'scene':'@scene'}"),
                             p("autoStart", "true"),
                             p("titles", "{'look':{'as':'wall'},'previously':60}"),
@@ -100,7 +103,9 @@ final class PartPieces {
                             p("fine", "story_fine", "[]"),
                             p("moves", "story_moves", "{'walk':'mce:walk_calm'}"),
                             p("face", "story_face", "{'eyes':true,'brows':true,'mouth':true}"),
-                            p("style", "'oak'"))),
+                            p("pause", "story_pause", "'world'"),
+                            p("tasks", "story_tasks", "'always'"),
+                            p("style", "'oak'")))),
             Map.entry(
                     "chapter",
                     with(p("music", "chapter_music", "'minecraft:music_disc.cat'"), ConditionPieces.of("unlock"))),
@@ -163,6 +168,7 @@ final class PartPieces {
             Map.entry("objective:kill", goal(p("count", "3"))),
             Map.entry("objective:reach", goal(p("radius", "3.0"), p("anchor", "'@anchor'"))),
             Map.entry("objective:flag", goal()),
+            Map.entry("objective:think", Piece.join(List.of(p("answer", "think_answer", "'@text'")), Piece.join(Pieces.condition("when"), Pieces.condition("until")))),
             Map.entry("objective:custom", goal()),
             Map.entry("reward:item", List.of(p("count", "1"))));
 }

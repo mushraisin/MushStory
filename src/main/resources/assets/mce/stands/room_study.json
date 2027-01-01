@@ -1,0 +1,72 @@
+{
+ "left": -4,
+ "back": -2,
+ "floor": -1,
+ "palette": {
+  "a": "minecraft:bookshelf",
+  "b": "minecraft:candle[candles=3,lit=true]",
+  "c": "minecraft:chiseled_bookshelf[facing=south,slot_0_occupied=true,slot_1_occupied=true,slot_3_occupied=true,slot_5_occupied=true]",
+  "d": "minecraft:dark_oak_log[axis=x]",
+  "e": "minecraft:dark_oak_planks",
+  "f": "minecraft:dark_oak_slab[type=top]",
+  "g": "minecraft:dark_oak_stairs[facing=north,half=top]",
+  "h": "minecraft:dark_oak_trapdoor[facing=south,half=top]",
+  "i": "minecraft:decorated_pot[facing=south]",
+  "j": "minecraft:glass",
+  "k": "minecraft:lantern",
+  "l": "minecraft:lantern[hanging=true]",
+  "m": "minecraft:orange_carpet",
+  "n": "minecraft:potted_azalea_bush",
+  "o": "minecraft:potted_fern",
+  "p": "minecraft:red_carpet",
+  "q": "minecraft:spruce_planks",
+  "r": "minecraft:spruce_stairs[facing=south]",
+  "s": "minecraft:stripped_birch_wood",
+  "t": "minecraft:stripped_dark_oak_log[axis=y]",
+  "u": "minecraft:stripped_spruce_wood"
+ },
+ "layers": [
+  [
+   "qqqqqqqqq",
+   "qqqqqqqqq",
+   "qqqqqqqqq",
+   "qqqqqqqqq",
+   "ddddddddd"
+  ],
+  [
+   "tuuuuuuut",
+   "ugfg acau",
+   "u rpmp au",
+   "ua pmp iu",
+   "t       t"
+  ],
+  [
+   "tsssjeeet",
+   "eb o hhhe",
+   "e      ke",
+   "en      e",
+   "t       t"
+  ],
+  [
+   "tsssjeeet",
+   "e    hhhe",
+   "e       e",
+   "e       e",
+   "t       t"
+  ],
+  [
+   "teeeeeeet",
+   "e       e",
+   "e   l   e",
+   "e       e",
+   "t       t"
+  ],
+  [
+   "qqqqqqqqq",
+   "qqqqqqqqq",
+   "qqqqqqqqq",
+   "qqqqqqqqq",
+   "ddddddddd"
+  ]
+ ]
+}

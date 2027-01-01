@@ -3,10 +3,14 @@ package dev.mce.client.anim;
 import dev.mce.data.model.AnimDef;
 import dev.mce.data.model.Enums.Mood;
 import dev.mce.data.model.TrackKey;
+import dev.mce.runtime.anim.Bearing;
 import dev.mce.runtime.anim.BodyPose;
+import dev.mce.runtime.anim.Play;
+import dev.mce.runtime.anim.PlayList;
 import dev.mce.runtime.anim.Speech;
 import dev.mce.runtime.anim.Typing;
 import dev.mce.runtime.npc.NpcEntity;
+import dev.mce.runtime.npc.NpcFace;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -85,8 +89,20 @@ public final class Speakers {
         for (Talk t : talks.values()) if (t.typing != null) t.typing.goOn(mark, now - t.start);
     }
 
-    /** What a remark puts on a face, also between the lines; null takes it away. */
-    public void mood(int entity, Mood mood) {
+    private final Map<Integer, String> looks = new HashMap<>();
+    private final Map<Integer, PlayList> masks = new HashMap<>();
+
+    /** What a character has on its face, also between the lines (D253). */
+    void looks(NpcEntity npc, ClientAnims anims) {
+        int entity = npc.getId();
+        String look = npc.looks();
+        String was = look.isEmpty() ? looks.remove(entity) : looks.put(entity, look);
+        if (look.equals(was == null ? "" : was)) return;
+        boolean anim = look.startsWith(NpcFace.ANIM);
+        PlayList mask = anim ? masks.computeIfAbsent(entity, k -> new PlayList()) : masks.get(entity);
+        if (anim) mask.start(new Play(anims.def(ResourceLocation.tryParse(look.substring(NpcFace.ANIM.length()))), now, true, 1));
+        else if (mask != null) mask.start(new Play(PlayList.NOTHING, now));
+        Mood mood = anim || look.isEmpty() ? null : Mood.named(look).orElse(Mood.NEUTRAL);
         if (mood != null) told.put(entity, new Talk("", mood, now, Double.POSITIVE_INFINITY, Speech.PACE));
         else if (told.containsKey(entity)) told.get(entity).end = now;
     }
@@ -132,17 +148,24 @@ public final class Speakers {
         reactions.tick(ticks);
         talks.values().removeIf(t -> t.end + QUIET < now);
         told.values().removeIf(t -> t.end + QUIET < now);
+        masks.values().removeIf(m -> m.over(now));
     }
 
     void clear() {
         talks.clear();
         told.clear();
+        looks.clear();
+        masks.clear();
         reactions.clear();
     }
 
     /** {@code time}: the clock of {@link ClientAnims#now()} with the part of a tick. */
     public void apply(BodyPose out, NpcEntity npc, double time) {
+        Bearing was = out.bearing(Bearing.GESTURE);
         reactions.apply(out, npc.getId(), time);
+        out.bearing(was);
+        PlayList mask = masks.get(npc.getId());
+        if (mask != null) mask.pose(out, time);
         Talk has = told.get(npc.getId());
         if (has != null) say(out, has, has.mood, time);
         if (talks.isEmpty()) return;

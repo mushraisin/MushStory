@@ -18,7 +18,7 @@ public final class Journey {
     private Journey() {}
 
     /** What is done at once. */
-    public sealed interface Step extends Action.Kit permits Stand, Signal, Word, Wear {}
+    public sealed interface Step extends Action.Kit permits Stand, Signal, Word, Wear, Face {}
 
     /**
      * It gets dark, and when it is light again some time has gone by.
@@ -197,6 +197,27 @@ public final class Journey {
     }
 
     /**
+     * What is on the face of a character from now on, or for some seconds (D253).
+     *
+     * @param mood without it and without {@code anim}: the usual look again
+     * @param anim an animation of the face instead of a mood
+     */
+    public record Face(
+            ResourceLocation npc, Optional<Enums.Mood> mood, Optional<ResourceLocation> anim, Optional<Double> seconds)
+            implements Step {
+        static final MapCodec<Face> MAP = RecordCodecBuilder.mapCodec(i -> i.group(
+                        req("npc", Primitives.ID).forGetter(Face::npc),
+                        opt("mood", Enums.Mood.CODEC).forGetter(Face::mood),
+                        opt("anim", Primitives.ID).forGetter(Face::anim),
+                        opt("seconds", Primitives.doubleRange(0, 3600)).forGetter(Face::seconds))
+                .apply(i, Face::new));
+
+        public String type() {
+            return "face";
+        }
+    }
+
+    /**
      * The player writes a word of their own, and the story keeps it (D179).
      *
      * @param into the variable that keeps it
@@ -221,6 +242,7 @@ public final class Journey {
                 .add("signal", Signal.MAP)
                 .add("word", Word.MAP)
                 .add("wear", Wear.MAP)
+                .add("face", Face.MAP)
                 .add(
                         "skip",
                         RecordCodecBuilder.<Skip>mapCodec(i -> i.group(

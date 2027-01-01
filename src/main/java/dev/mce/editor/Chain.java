@@ -12,8 +12,8 @@ final class Chain {
     /** What can come after a document of this kind. */
     static List<String> after(String kind) {
         return switch (kind) {
-            case "trigger", "dialogue", "scene" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "panel");
-            case "quest" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "panel", "trigger");
+            case "trigger", "dialogue", "scene" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "role", "panel");
+            case "quest" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "role", "panel", "trigger");
             case "npc" -> List.of("dialogue");
             default -> List.of();
         };

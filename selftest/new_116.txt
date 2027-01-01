@@ -1,0 +1,33 @@
+# What came into the editor with 1.1.6: characters of the player, rules of a world, thoughts (D254, D255, D257)
+size 1920 1009
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 100 385 415 112 415 minecraft:air
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd tp @s 400.5 100 404.5 180 0
+settle
+wait 60
+press key.mce.editor
+wait 40
+open role gallery:me
+wait 40
+shot 01_role
+scroll 300 440 -6
+wait 8
+shot 02_role_low
+open realm gallery:embers
+wait 40
+shot 03_realm
+scroll 300 440 -6
+wait 8
+shot 04_realm_low
+open quest gallery:thoughts
+wait 40
+shot 05_thoughts
+open npc gallery:mira
+wait 40
+shot 06_person

@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 final class PersonPlan extends Plan {
     private static final String WHO = "name unknownName gender nameColor nameplate bond seenIf",
             LOOK = "model looks mainhand offhand wears aura light sign portraits",
-            WAY = "idle walk run speed doors lookAt lively flies persistent invulnerable patrol senses",
+            WAY = "idle walk run mood speed doors lookAt lively flies persistent invulnerable patrol senses",
             TALK = "dialogue interaction bubbles";
     static final String PLACE = Offers.STANDS, ROUND = "routine";
 

@@ -28,6 +28,9 @@ class CoverageTest {
 
     /** What only the engine needs, or has a tool of its own instead of a line in a form. */
     private static final Set<String> ELSEWHERE = Set.of(
+            "objective:think optional", // a thought is no goal
+            "objective:think hidden",
+            "objective:think marker",
             "action type step_done", // the game writes it by itself while a step is waited for
             "node type start", // a talk begins with its first part, nothing else is needed
             "doc:project mce",

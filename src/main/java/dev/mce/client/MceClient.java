@@ -199,6 +199,7 @@ public final class MceClient {
                 modBus,
                 NeoForge.EVENT_BUS);
         kit.shops(plays::shop);
+        plays.journal(new dev.mce.client.play.InventoryDoors.Journal(journalKey, quests::any, quests::open));
         modBus.addListener(
                 EntityRenderersEvent.RegisterRenderers.class,
                 e -> e.registerEntityRenderer(MceServices.get().npcs().types().carrier(), RideView.Look::new));
@@ -319,6 +320,8 @@ public final class MceClient {
         NeoForge.EVENT_BUS.addListener(StorySoundEvent.Open.class, menus::onOpen);
         NeoForge.EVENT_BUS.addListener(SelectMusicEvent.class, menus::onMusic);
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> menus.tick());
+        var window = new dev.mce.client.play.OwnWindow();
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> window.tick());
         NeoForge.EVENT_BUS.addListener(MenusEvent.class, e -> e.answer(menus));
         ClientSounds sounds = new ClientSounds();
         ClientMusic music = new ClientMusic(scenes.sounds::music, config::storyMusic);

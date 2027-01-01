@@ -27,6 +27,7 @@ final class GrowOpenRun extends OwnRun<Grow.Open> {
         if (skills(p).isEmpty()) MceServices.get().progress().own(p, Grow.Skills.usual(Grow.Where.PLACE), where);
         var r = skills(p).orElseThrow();
         if (r.told != p) return true; // the client does not know it yet
+        if (r.rests(p)) return false; // nothing to see for the one they play; the story goes on
         r.open(p);
         shown = true;
         return true;

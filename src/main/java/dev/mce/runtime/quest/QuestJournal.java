@@ -1,5 +1,7 @@
 package dev.mce.runtime.quest;
 
+import dev.mce.MceServices;
+import dev.mce.data.model.ProjectDef;
 import dev.mce.data.model.QuestDef;
 import dev.mce.data.model.Target;
 import dev.mce.runtime.net.QuestPayloads;
@@ -31,9 +33,13 @@ final class QuestJournal {
                 if (def.isEmpty()) return;
                 List<QuestPayloads.Objective> objectives = new ArrayList<>();
                 for (QuestDef.Objective o : def.get().objectives()) {
-                    boolean done = p.done(o.info().id());
+                    boolean think = o instanceof QuestDef.Think;
+                    // a quest that is over has closed all its thoughts
+                    boolean done = p.done(o.info().id())
+                            || think && p.status == QuestProgress.Status.COMPLETED && p.count(o.info().id()) > 0;
                     boolean open = QuestLogic.isOpen(def.get(), p, o.info().id());
-                    if (o.info().hidden() && !done
+                    if (think && !done && p.count(o.info().id()) == 0) continue;
+                    if (!think && o.info().hidden() && !done
                             || !done && !open && def.get().sequential()) continue;
                     int need = QuestLogic.needed(o);
                     objectives.add(new QuestPayloads.Objective(
@@ -42,7 +48,8 @@ final class QuestJournal {
                             done,
                             o.info().optional(),
                             done ? need : p.count(o.info().id()),
-                            need));
+                            need,
+                            o instanceof QuestDef.Think t && done ? t.answer() : Optional.empty()));
                 }
                 Optional<Vec3> marker = p.status == QuestProgress.Status.ACTIVE
                         ? QuestLogic.open(def.get(), p).stream()
@@ -62,7 +69,7 @@ final class QuestJournal {
             });
         }
         out.sort(Comparator.comparingLong(QuestPayloads.Quest::order).reversed());
-        return new QuestPayloads.Journal(out);
+        return new QuestPayloads.Journal(out, MceServices.get().progress().plays(player.getUUID()).map(ProjectDef::tasks).orElse(ProjectDef.Tasks.SHORT));
     }
 
     /** Where an objective's marker points (reach objectives point at their target without one). */

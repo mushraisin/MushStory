@@ -45,6 +45,7 @@ data/<ns>/mce/quests/<path>.json
 data/<ns>/mce/notes/<path>.json
 data/<ns>/mce/triggers/<path>.json
 data/<ns>/mce/realms/<path>.json        (D233: worlds to choose at a gate)
+data/<ns>/mce/roles/<path>.json         (D257: characters of the player)
 data/<ns>/mce/panels/<path>.json        (D236: what an author draws on the screen)
 data/<ns>/mce/sounds/<name>.ogg|.wav    (D64: own sounds, id <ns>:mce/sounds/<name>.ogg)
 data/<ns>/mce/lang/<locale>.json        (D2: source of truth for mce.story.*)
@@ -72,6 +73,8 @@ The id of a file is derived from its path: `data/demo/mce/scenes/prologue/crash.
 | `defaultLocale` | string | O [`"en_us"`] | |
 | `start` | ref | O | `{ "dialogue": id }` or `{ "scene": id }` or `{ "quest": id }`; what `/mce start <story>` begins with |
 | `autoStart` | bool | O [`false`] | begins by itself, once, for a player who joins |
+| `pause` | `story\|world\|off` | O [`story`] | what waits while the player looks into a window of their own - the bag, the journal, the wounds (D256): talks, clocks, `later`, events, chases, hunts and fights of the story, bleeding and hunger; `world`: as soon as all players here do so, everything that lives stands still, too. Each player has their own pause; what several are in waits only when all of them look away |
+| `tasks` | `short\|always\|never` | O [`short`] | when the box with the quest is on the screen (D261): `short` for some seconds after something in it changed and after a look into the journal |
 | `style` | string | O | style of the windows while this story goes on: `moth paper oak deepslate forest machine nether` or one of your own (§9d) |
 | `titles` | object | O | `look: TitleLook?` of names of chapters and endings (a wall), `previously: int` (0) memories are shown after so many minutes of absence, 0 never, `last: 1..12` (4) how many (D107) |
 | `focus` | string | O | concentration: `off short usual long` (game rule `mceFocus`, D126) |
@@ -194,6 +197,9 @@ Operators: `== != > >= < <=` (any comparable, same type), `and or not` (bool),
 | `npc_holds` | `npc`, `item: id` or `#tag` in one of its hands (D245) | bool |
 | `npc_at`, `player_at`, `all_at` | `pos`, `anchor?`, `range`; `npc` for the first; `all_at`: every player of the world | bool |
 | `growth` | `id: skill`, `kind?`; how many memories are in the skill (D109) | int |
+| `role_open` | `role: id`: the player may look at and play this character (D257) | bool |
+| `role_points` | `role: id`: points the character has to learn with | int |
+| `role_step` | `role: id`, `step: string`: how often this was learned | int |
 | `objective_done` | `quest: id`, `objective: string` | bool |
 | `distance_to` | `target: "anchor:<id>"\|"actor:<id>"\|[x,y,z]` | float (blocks) |
 | `player_count` | `range: float [-1]` (`-1` = whole server) | int |
@@ -260,7 +266,7 @@ Cue (D147), what happens before word `at [0]` of a line, or in turn in an `act`:
 | `look` | `to`: `player`, a character, `away`, `down`, or `pos` + `anchor?`; `head: bool` only the head turns |
 | `pose` | `anim: id?` stays in it until the next one; without it as usual again |
 | `move` | `anim: id` once |
-| `face` | `mood` |
+| `face` | `mood` or `anim` (an animation of the face alone); `seconds`: so long; `stays: true`: after the talk too, until something else is told; without both as long as the talk lasts (D253) |
 | `hold` | `item: id?` in the hand; without it the hand is empty |
 | `go` | to `pos` + `anchor?` or `to` somebody, `speed [0.8]`, `anim: id?` how they go; waits for somebody who is not there yet or is in another world (D228) |
 | `use` | `pos` + `anchor?`, `how` as in `errand` (sit, open, work, out ...), `item?`, `anim?`, `seconds?` |
@@ -642,6 +648,7 @@ Words anywhere on the screen, also over a black one: names, dates, titles, the l
 | `routine` | `{ "steps": Step[], "anchor"?, "speed": 0.6, "begins"?, "ends"? }` | O | done over and over (D221), steps as in `errand`; between the hours `begins` and `ends`, else always; goes before `day` and `patrol` |
 | `mainhand`, `offhand` | id | O | what it holds from the beginning (D220) |
 | `wears` | id[] | O | what it has on: armour goes where it belongs, any other item or block on the head (D249) |
+| `mood` | Mood | O | what is on the face while nothing else is (D253) |
 | `reacts` | `[{ "to", "item"?, "near"?, "seconds"?, "says": key[], "mood"?, "anim"?, "moves"?, "again": 6, "require"?, "do": Action[], "last": Action[] }]` | O | what the NPC does about the player (D119). `to`: `weapon aim holds wears wound stare light sneak near` (while it lasts), `bump hit steals breaks kills` (once). `item` (or `#tag`): what counts as a weapon, is held or worn. `seconds`: how long it has to last first. `says`: each time the next words, `again` seconds apart. `moves`: `stay back flee come`. `last`: once, with the last words. What is left out is the usual for `to` |
 | `invulnerable` | bool | O [`true`] | takes no harm from attacks, except those that bypass invulnerability; a fight or companion keeps its own health instead (D227) |
 | `persistent` | bool | O [`true`] | not despawned by vanilla |
@@ -731,7 +738,7 @@ With `free` the player lets go by crouching for a second. The character stays wh
   left_leg left_shin`. `rot` in degrees: an arm or a leg with minus x goes forward, the body with
   plus x bends forward, elbows bend with minus x, knees with plus x. `pos` in pixels: right, up,
   forward; not for elbows, knees and the chest.
-- Face, all -1..1: `look [right, up, 0]`, `lids [right, left, 0]`, `brows [right, left, angry]`,
+- Face, -1..1: `look [right, up, 0]`, `lids [right, left, 0]`, `brows [right, left, angry]`,
   `mouth [open, smile, width]`. The mouth has few shapes (D153): closed below 0.2, a little open, wide open from 0.65;
   a smile above 0.3, sad below -0.3.
 - Event: `t` and any of `sound`, `volume`, `shake`, `particle`, `count`, `effect` (§9b), `at` (the spot of the body the
@@ -770,6 +777,7 @@ Objective (common: `id`, `text: key`, `optional [false]`, `hidden [false]`, `mar
 | `reach` | `pos: vec`, `radius: float [3]`, `anchor?` (without it: offset from where the quest started) |
 | `flag` | `when: Expr` |
 | `custom` | `event: id` - completed by an `event` key / API call with that id |
+| `think` | `when: Expr?`, `until: Expr?`, `answer: key?` - what the hero thinks or asks themselves (D255): there at once or as soon as `when` is so; nothing is to be done, it is closed by `until` or by the action `quest` (`advance` with this `objective`, or `complete` for all), then `answer` is written under it. Beside other goals it holds nothing up. A quest of thoughts only has its own part of the journal, is not shown in the corner and gives no news when it is over |
 
 Marker: `{ "target": "actor:<id>|anchor:<id>|[x,y,z]", "icon": id? }`.
 Reward: `{ "item": id, "count": 1 }`, `{ "xp": 50 }`, `{ "set": var, "value": Expr }`.
@@ -846,6 +854,7 @@ Used by quests, triggers, dialogue options, senses and scene controls.
 | `once` | `do: Action[]` only the first time for each player, `often: once\|day\|always` (once), `else: Action[]` the other times (D176) |
 | `zone` | rules of a place (D181): `on: bool` (true; false without `name` ends all), `name?`, `shape` as in §10, `anchor?`, `break build use fight harm monsters enter leave: bool` (true: allowed), `text?` said instead of the usual words, `require?` only while it is so. Not in creative mode |
 | `revive` | the player comes back here after a death: `on: bool` (true), `anchor?`, `pos?` (neither: where they are), `then: Action[]` each time (D181) |
+| `face` | `npc`, `mood?` or `anim?`, `seconds?` - what is on the face from now on, or for so long; without `mood` and `anim` the usual look again (D253) |
 | `wear` | `npc`, `wears: id[]` ([]) - the character has these things on from now on and nothing else, until the story begins anew (D249) |
 | `signal` | `name` - events with `when: signal` happen, `all: false` for every player (D178) |
 | `word` | the player writes something: `text: key` the question, `into: id` a text variable, `longest: 1..32` (16), `then: Action[]` (D179) |
@@ -855,7 +864,7 @@ Used by quests, triggers, dialogue options, senses and scene controls.
 | `previously` | the memories pass by on a wall: `title: key?` ("Previously"), `last: 1..12` (4) of the newest, `look: TitleLook?`, `then: Action[]` (D107) |
 | `credits` | the credits: `lines: Credit[]` (up to 60: `npc?` stands there, `name?` text (else as the character is called), `role?` text, `text?` text, `move?` animation), `speed: 0.3..4` (1), `look: TitleLook?`, `then: Action[]` (D107) |
 | `comic` | pages with pictures: `panels: Panel[]` (`picture?` an id like `story:mce/pictures/shot.png`, `size: small\|wide\|row\|page` (small: a third of a row, wide: two thirds), `zoom: 1..4` (1), `shift: [x, y]?` from -1 to 1, which part is seen, `words: Words[]`, `sound?`, `shake: 0..1` (0), `turn: bool` (false) begins a new page), `style?: night\|ink\|noir\|paper\|plain` (suits the style of the windows), `then: Action[]` after the last page. Words: `text`, `kind: say\|think\|shout\|box\|boom` (say), `at: [x, y]?`, `to: [x, y]?` the end of the tail; both are parts of the panel from 0 to 1 (D108) |
-| `growth` | skills of the player that grow from memories: `on: bool` (true), `look: wing\|window\|jug\|own` (wing; `own` stands over the picture `mce:textures/gui/grow/own/back.png`, a skill may have `item` as its sign and `at: [x, y]`, 0 to 1, its place there; D197), `figure: facing\|away` (facing) with the wing: the player looks at the moth or is turned away, `where: place\|fire\|story` (place) where they are changed: at the still bowl (`mce:still_bowl`), also at a lit campfire and in a camp, only by `growth_open` (D177), `keep: bool` (false) a memory cannot be taken out, `fades: 90` minutes of play a memory for a deed lasts, 0: for ever; one of the story three times longer; it gives less from the half on and is gone at the end, `earn: bool` (true) deeds in the game give memories, `deeds: Deed[]` (the usual 25), `kinds: Kind[]` (up to 5; courage, kindness, loss, wonder, work), `skills: Skill[]` (up to 8; heart, blade, legs, hands, eyes, will, care, pack). Kind: `id`, `name: key`, `color: "#rrggbb"`, `item: id`. Skill: `id`, `name: key`, `about: key?`, `holds: 1..3` (2), `gives: Gift[]`, `then: Action[]` after the first memory. Gift, for every memory in the skill: `kind: id?` only for this kind, `with: id?` only together with a memory of this kind (once; the same kind: two of it), `what: health\|armor\|speed\|jump\|power\|mining\|reach\|fall\|breath\|quiet\|focus\|fear\|hunger\|mend\|climb\|recover\|care\|dressing\|bag\|light\|trade\|strike\|knock\|push\|far\|sneak\|swim\|step\|burn\|luck\|crit\|rage\|back\|arrow\|leech\|second\|ward\|yield\|learn\|slot` (`slot`: small slots at hand, D154) or the id of an attribute, `much: 10`. Deed: `id`, `name: key` of the memory, `kind: id`, `does: kill\|edge\|giant\|breed\|tame\|trade\|treat\|die\|lose\|break\|hurt\|place\|chest\|walk\|world\|mine\|harvest\|craft\|build\|fish\|sleep\|eat\|get\|use\|drop\|smelt\|hit\|ride\|wander`, `of: id?` or `#tag` only this, `count` how many (`wander`: minutes on the way until a moth comes). A repeated deed takes half as much more each time, up to three times; this is forgotten in 40 minutes of play (D109, D130) |
+| `growth` | skills of the player that grow from memories: `on: bool` (true), `look: wing\|window\|jug\|own` (wing; `own` stands over the picture `mce:textures/gui/grow/own/back.png`, a skill may have `item` as its sign and `at: [x, y]`, 0 to 1, its place there; D197), `figure: facing\|away` (facing) with the wing: the player looks at the moth or is turned away, `where: place\|fire\|story` (place) where they are changed: at the still bowl (`mce:still_bowl`), also at a lit campfire and in a camp, only by `growth_open` (D177), `keep: bool` (false) a memory cannot be taken out, `fades: 90` minutes of play a memory for a deed lasts, 0: for ever; one of the story three times longer; it gives less from the half on and is gone at the end, `others: bool` (false) they also work while the player plays another character; else they cannot be opened then, give nothing, and no memory comes or fades (D259), `earn: bool` (true) deeds in the game give memories, `deeds: Deed[]` (the usual 25), `kinds: Kind[]` (up to 5; courage, kindness, loss, wonder, work), `skills: Skill[]` (up to 8; heart, blade, legs, hands, eyes, will, care, pack). Kind: `id`, `name: key`, `color: "#rrggbb"`, `item: id`. Skill: `id`, `name: key`, `about: key?`, `holds: 1..3` (2), `gives: Gift[]`, `then: Action[]` after the first memory. Gift, for every memory in the skill: `kind: id?` only for this kind, `with: id?` only together with a memory of this kind (once; the same kind: two of it), `what: health\|armor\|speed\|jump\|power\|mining\|reach\|fall\|breath\|quiet\|focus\|fear\|hunger\|mend\|climb\|recover\|care\|dressing\|bag\|light\|trade\|strike\|knock\|push\|far\|sneak\|swim\|step\|burn\|luck\|crit\|rage\|back\|arrow\|leech\|second\|ward\|yield\|learn\|slot` (`slot`: small slots at hand, D154) or the id of an attribute, `much: 10`. Deed: `id`, `name: key` of the memory, `kind: id`, `does: kill\|edge\|giant\|breed\|tame\|trade\|treat\|die\|lose\|break\|hurt\|place\|chest\|walk\|world\|mine\|harvest\|craft\|build\|fish\|sleep\|eat\|get\|use\|drop\|smelt\|hit\|ride\|wander`, `of: id?` or `#tag` only this, `count` how many (`wander`: minutes on the way until a moth comes). A repeated deed takes half as much more each time, up to three times; this is forgotten in 40 minutes of play (D109, D130) |
 | `memory_moth` | a moth with a memory: `text: key`, `kind: id` (wonder), `anchor: id?` it waits there (else it comes somewhere ahead and leaves after 100 seconds), `hops: 0..8` (0) flies away so many times when somebody comes near, `lasts: int?` as of `moment`, `then: Action[]` when it is touched (D130) |
 | `skip` | it gets dark and everybody is somewhere else (D169): `text?`, `sub?` words in the dark, `anchor?`, `pos?` where the player is then (without both they stay), `turn?` degrees, `with: Stand[]` who is there too, without a place of their own beside the player, `hour?: 0..24`, `weather?`, `all: bool` (true) players within 24 blocks come along, `look: dark`, `dark?` seconds (4.5 with words, else 2), `fade: 1.2` seconds, `do: Action[]` in the dark, `then: Action[]` when it is light. A talk waits for it |
 | `scatter` | fragments lie about, every player finds their own: `count: 1..6400` (5) in all, in at most nine heaps, `anchor: id?` the middle (else where the player stands), `radius: 0..32` (2.5), `id: id` (fragments) several go on side by side, `then: Action[]` when the last one is taken (D168) |
@@ -867,6 +876,8 @@ Used by quests, triggers, dialogue options, senses and scene controls.
 | `command` | `run: string` any command of the game or a mod where the player stands, with the rights of a function (D201) |
 | `outdoors` | sky, clouds and light of the world for this player, instead of `sky` in `project.json` (D198): `on` (true), `sky: bool` (true) its colours by the hour and the weather, and from 0 to 1 `clouds` (0.42), `shadows` of the sun (0, off; 0.65 is a good one), `glare` (0.6), `lamps` (1) the coloured light of torches, lanterns, lava and all blocks of other mods that shine, with shadows; `soft` (1) how far the flat light the game gives around such blocks goes away, so that theirs stands in for it (D235); both 0: as in the game. `water` (0, off; 0.7 is a good one): waves and reflections. `tone` (`film`; or `warm cold rich soft dark old game`): the colours of the picture, and from -1 to 1 how far from it: `bright`, `contrast`, `colour`, `warm` (D213). A scene with a sky of its own and a shader pack go before it |
 | `realm` | a world of the story becomes another one for the player: `realm: id`, `be: open\|lock\|hide\|usual\|go` (open; `usual`: as its document says, `go`: the player goes there, open or not), `all: bool` (false) for all who play now (D233, §9f) |
+| `role` | a character of the player (§9g): `role: id`, `be: open\|lock\|hide\|usual\|points\|learn\|forget\|play` [`open`], `much: int` [1] points, `step` that is learned, `all: bool`: for everybody who plays now. `forget` gives back what was paid |
+| `roles` | the window of characters: `only: id[]` (empty: all), `at: id?` whom it shows first (D257) |
 | `realms` | the window where a world is chosen: `only: id[]` (empty: all), `title?` (D233) |
 | `panel` | shows a panel of the author or takes it away: `panel: id`, `on: bool` (true) (D236, §9e) |
 | `device` | a radio, a phone or a mirror the player has: `on: bool` (true), `by: radio\|phone\|mirror` (radio), `look?` radio `field handset cabinet`, phone `slate glass flip`, mirror `moth hand shard` or a file `assets/mce/far/<look>.json` of a resource pack, `contacts: Contact[]` (up to 12: `npc?` or `name?`, `talk?` a dialogue, `at?` frequency 88-108 of a radio, `anchor?` / `pos?` where the signal comes from, `far: 60` blocks it is heard, `require?` a condition). `gives: bool` (true) the player gets the item. One of each kind; a new one takes the place of the old one. Used with `mce:radio`, `mce:phone` or `mce:mirror` in the hand and the right button (D105, D126) |
@@ -1061,7 +1072,59 @@ in a window. Things are moved between slots as in the game, and the server decid
 | `changes` | list | O | `require` and any of the fields above that become other then; the last one that fits counts |
 | `first`, `enter` | Action[] | O | at the first arrival, at every arrival |
 
+**Rules of a world** (D254): the same fields stand in a realm, for that world, and in `project.json`, for all others. What is not
+said in the realm is asked in the project, then it is as in the game. Of several realms in one dimension the one whose place is
+nearest counts; each location is a world of its own.
+
+| Field | Values | Without it |
+|---|---|---|
+| `comes` | `spawn`, `last`: where the player left it | `spawn` |
+| `death` | `here`: one comes back in this world, `game`: bed or first spawn | `here`; in the usual world `game` while neither `death` nor `spawn` is there |
+| `spawn` | place one comes back to | the `anchor` of the realm, or where the location begins |
+| `beds` | bool: a bed or the action `revive` in the same world goes before (`revive` always) | true |
+| `keeps` | `drop all worn lose`; `worn` is the hotbar, armour, belt and backpack | `drop` |
+| `xp` | bool | as `keeps: all` |
+| `revived` | Action[]: when the player is back | |
+| `abyss` | `death`, `spawn`, `back`: to the ground they fell from | `death` |
+| `below` | height under which the void begins | where there is no ground down to the end of the world |
+| `hurt` | half hearts the way back costs | 0 |
+| `builds monsters pvp fall starve` | bool | true |
+| `mode` | `survival adventure`; whoever is in creative mode is left alone | |
+
 The block `mce:gate` opens the window; the action `realms` does it anywhere.
+
+### 9g. Character of the player - `roles/<path>.json` (D257)
+
+| Field | Type | R/O | Notes |
+|---|---|---|---|
+| `hero` | `me` or npc id | O [`me`] | who it is |
+| `name`, `about` | key | O | without a name the one of the character |
+| `color` | `#rrggbb` | O | the lamp of their room |
+| `room` | `study workshop garden cabin camp cellar kitchen lab` | O [`study`] | the look of their room |
+| `state` | `open\|locked\|hidden` | O [`open`] | until the story says otherwise (action `role`) |
+| `require` | Expr | O | locked while this is not so |
+| `shut` | key | O | what is read when they are locked |
+| `changes` | list | O | `require` and any of `name about state shut room` that become other then; the last one that fits counts |
+| `plays` | bool | O [true] | the player can go on as them from the window |
+| `price` | `points\|fragments\|levels` | O [`points`] | what learning costs. Points belong to this character alone. Without the mod of ready mechanics `fragments` are points |
+| `steps` | list, 24 at most | O | `id`, `name`, `about?`, `item`, `cost` [1], `more` [0]: dearer each time, `times` [1], `needs: id[]`, `require?`, `gives: {what, much}[]` as in a skill (§9.1 `growth`), `then: Action[]`. It counts while this character is played |
+| `tasks` | list | O | `quest`, `require?`: it is not seen before, `points` [1] for doing it |
+| `talks` | list | O | `dialogue`, `name`, `with?`: who sits there too, `require?`, `points` [0], `again` [true] |
+| `anchor items health speed power doing can` | | O | as of a character in the action `heroes` |
+
+A quest or a talk begun in the window makes the player this character first, unless `plays` is false.
+
+### 9h. What waits for a player (D148, D183, D256, D258)
+
+| The player | What waits |
+|---|---|
+| looks into a window of their own | as `pause` of the project says (§3) |
+| is dead | talks, timers, `later`, events, disasters, failing lamps, frights |
+| watches a scene | the same; what a scene itself has put off goes on in it |
+| is far from who speaks | a talk on the way (`presentation: hud`), as its `away` says. Also one whose speaker was never near: they have to be found. `go_on`: it is heard from anywhere. A call with a device always is |
+| talks with somebody else | the talk on the way is put aside. While one waits for somebody far away, others can begin |
+| has left, or the world was closed | everything. A scene goes on at its moment, a talk at its line, talks that waited for their turn come after |
+| is in a scene, a talk or a window at the hour of an event | the event comes right after |
 
 ## 10. Trigger - `triggers/<path>.json`
 

@@ -1,0 +1,45 @@
+{
+ "icon": "PENCIL",
+ "group": "play",
+ "spawn": "NS:ID_friend",
+ "docs": [
+  {
+   "kind": "npc",
+   "id": "NS:ID_friend",
+   "doc": {
+    "name": "@person",
+    "nameplate": "near",
+    "lookAt": { "range": 8.0 },
+    "model": { "kind": "player", "skin": "minecraft:textures/entity/player/wide/kai.png", "slim": false },
+    "dialogue": "NS:ID"
+   }
+  },
+  {
+   "kind": "quest",
+   "id": "NS:ID",
+   "doc": {
+    "title": "@page",
+    "objectives": [
+     { "id": "where", "kind": "think", "text": "@first", "answer": "@answer" },
+     { "id": "more", "kind": "think", "text": "@second", "when": { "fn": "objective_done", "quest": "NS:ID", "objective": "where" } }
+    ]
+   }
+  },
+  {
+   "kind": "dialogue",
+   "id": "NS:ID",
+   "doc": {
+    "entry": "again",
+    "nodes": [
+     { "id": "again", "type": "branch", "cases": [
+       { "if": { "op": "==", "args": [ { "fn": "quest_state", "id": "NS:ID" }, "active" ] }, "next": "said" } ], "else": "say" },
+     { "id": "say", "type": "line", "speaker": "NS:ID_friend", "text": "@say", "next": "think" },
+     { "id": "think", "type": "quest", "quest": "NS:ID", "action": "start", "next": "end" },
+     { "id": "said", "type": "line", "speaker": "NS:ID_friend", "text": "@said", "next": "close" },
+     { "id": "close", "type": "quest", "quest": "NS:ID", "action": "advance", "objective": "where", "next": "end" },
+     { "id": "end", "type": "end" }
+    ]
+   }
+  }
+ ]
+}

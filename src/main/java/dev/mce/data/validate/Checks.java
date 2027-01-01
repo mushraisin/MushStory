@@ -262,6 +262,14 @@ final class Checks implements TypeChecker.Vars {
                     ref(f, join(p, "only[" + i + "]"), "realm", reg.realms(), r.only().get(i));
                 r.look(seen(f, p));
             }
+            case dev.mce.data.model.Roles.Role r -> {
+                ref(f, join(p, "role"), "role", reg.roles(), r.role());
+                RoleChecks.step(f, join(p, "step"), reg, r);
+            }
+            case dev.mce.data.model.Roles.Look r -> {
+                for (int i = 0; i < r.only().size(); i++) ref(f, join(p, "only[" + i + "]"), "role", reg.roles(), r.only().get(i));
+                r.at().ifPresent(x -> ref(f, join(p, "at"), "role", reg.roles(), x));
+            }
             case Play x -> x.look(seen(f, p));
             case Action.Heart h -> {}
             case Action.HeartStop h -> {}
@@ -304,6 +312,10 @@ final class Checks implements TypeChecker.Vars {
             case Journey.Wear w -> {
                 ref(f, join(p, "npc"), "npc", reg.npcs(), w.npc());
                 w.wears().forEach(x -> item(f, join(p, "wears"), x));
+            }
+            case Journey.Face x -> {
+                ref(f, join(p, "npc"), "npc", reg.npcs(), x.npc());
+                x.anim().ifPresent(a -> ref(f, join(p, "anim"), "animation", reg.animations(), a));
             }
             case Journey.Word w -> {
                 write(f, p, w.into(), Enums.SetOp.ASSIGN, new Expr.Literal(new Value.Str("")));

@@ -39,9 +39,15 @@ final class RealmPlan extends Plan {
         actions(first, "first", RED);
         first.add(Block.empty(Icon.PLUS, say("event.does"), () -> acts("first")));
         actions(enter, "enter", BLUE);
+        List<Block> rules = cards();
+        rules.add(Block.own(Icon.KILL, RED, say("realm.dies"), WorldPieces.words(d, WorldPieces.DIES, "mce.editor.world.dies"), WorldPieces.DIES));
+        rules.add(Block.own(Icon.OPEN, VIOLET, say("realm.void"), WorldPieces.words(d, WorldPieces.VOID, "mce.editor.world.void"), WorldPieces.VOID));
+        rules.add(Block.own(Icon.REACH, TEAL, say("realm.comes"), WorldPieces.words(d, "comes", "mce.editor.world.comes.spawn"), "comes"));
+        rules.add(Block.own(Icon.LOCK, GOLD, say("realm.may"), WorldPieces.words(d, WorldPieces.MAY, "mce.editor.world.may"), WorldPieces.MAY));
         enter.add(Block.empty(Icon.PLUS, say("event.does"), () -> acts("enter")));
         return List.of(
                 new Group(say("realm.itself"), "", itself),
+                new Group(say("realm.rules"), "", rules),
                 new Group(say("realm.open"), "", open),
                 new Group(say("realm.later"), "changes", later),
                 new Group(say("realm.first"), "first", first),

@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "hero": "gallery:daryna",
+ "about": "mce.story.gallery.role.daryna.about",
+ "color": "#9fe07a",
+ "room": "garden",
+ "steps": [
+  {
+   "id": "heart",
+   "name": "mce.story.gallery.role.s.heart",
+   "item": "minecraft:golden_apple",
+   "gives": [
+    {
+     "what": "health",
+     "much": 2
+    }
+   ],
+   "cost": 1,
+   "times": 3,
+   "more": 1,
+   "about": "mce.story.gallery.role.s.heart.about"
+  },
+  {
+   "id": "run",
+   "name": "mce.story.gallery.role.s.run",
+   "item": "minecraft:leather_boots",
+   "gives": [
+    {
+     "what": "speed",
+     "much": 10
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "id": "axe",
+   "name": "mce.story.gallery.role.s.axe",
+   "item": "minecraft:iron_axe",
+   "gives": [
+    {
+     "what": "power",
+     "much": 15
+    }
+   ],
+   "cost": 2,
+   "needs": [
+    "heart"
+   ]
+  },
+  {
+   "id": "jump",
+   "name": "mce.story.gallery.role.s.jump",
+   "item": "minecraft:rabbit_foot",
+   "gives": [
+    {
+     "what": "jump",
+     "much": 20
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "id": "shield",
+   "name": "mce.story.gallery.role.s.shield",
+   "item": "minecraft:shield",
+   "gives": [
+    {
+     "what": "armor",
+     "much": 2
+    }
+   ],
+   "cost": 4,
+   "needs": [
+    "axe"
+   ]
+  }
+ ],
+ "talks": [
+  {
+   "dialogue": "gallery:nell_usual",
+   "name": "mce.story.gallery.role.t.nell",
+   "with": "gallery:nell"
+  }
+ ]
+}

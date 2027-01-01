@@ -36,7 +36,42 @@ public record ProjectDef(
         Map<String, List<Double>> curves,
         Optional<String> style,
         Rules rules,
-        Optional<Titles> titles) {
+        Optional<Titles> titles,
+        Pause pause,
+        Tasks tasks) {
+
+    /** When the box with the quest is on the screen (D261). */
+    public enum Tasks {
+        /** For some seconds after something in it has changed, and after a look into the journal. */
+        SHORT("short"),
+        ALWAYS("always"),
+        NEVER("never");
+
+        public final String id;
+
+        Tasks(String id) {
+            this.id = id;
+        }
+
+        static final Codec<Tasks> CODEC = Primitives.enumOf(values(), o -> o.id);
+    }
+
+    /** What waits while the player looks into the bag, the journal or at their wounds (D256). */
+    public enum Pause {
+        /** Talks, clocks, fights of the story and what comes by itself. */
+        STORY("story"),
+        /** All that lives, too, as soon as everybody here looks into a window. */
+        WORLD("world"),
+        OFF("off");
+
+        public final String id;
+
+        Pause(String id) {
+            this.id = id;
+        }
+
+        static final Codec<Pause> CODEC = Primitives.enumOf(values(), o -> o.id);
+    }
 
     /**
      * How the story shows the names of its chapters and endings, and what was before (D107).
@@ -103,6 +138,8 @@ public record ProjectDef(
                             .forGetter(ProjectDef::curves),
                     opt("style", Codec.STRING).forGetter(ProjectDef::style),
                     Rules.MAP.forGetter(ProjectDef::rules),
-                    opt("titles", Titles.CODEC).forGetter(ProjectDef::titles))
+                    opt("titles", Titles.CODEC).forGetter(ProjectDef::titles),
+                    opt("pause", Pause.CODEC, Pause.STORY).forGetter(ProjectDef::pause),
+                    opt("tasks", Tasks.CODEC, Tasks.SHORT).forGetter(ProjectDef::tasks))
             .apply(i, ProjectDef::new)));
 }

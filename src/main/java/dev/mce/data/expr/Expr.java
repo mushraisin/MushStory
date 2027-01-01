@@ -79,7 +79,8 @@ public sealed interface Expr {
 
         /** Those about the player and somebody or something else, by the field that names it. */
         public static final Map<String, String> ABOUT =
-                Map.of("bond", "npc", "far_from", "npc", "talked", "npc", "away", "npc", "since", "event", "score", "board");
+                Map.of("bond", "npc", "far_from", "npc", "talked", "npc", "away", "npc", "since", "event", "score", "board",
+                        "role_points", "role", "role_step", "role");
     }
 
     /**
@@ -108,6 +109,7 @@ public sealed interface Expr {
                 Map.entry("heard", "dialogue"),
                 Map.entry("chose", "answer"),
                 Map.entry("realm_open", "realm"),
+                Map.entry("role_open", "role"),
                 Map.entry("realm_seen", "realm"));
 
         /** Where only some words are possible. */

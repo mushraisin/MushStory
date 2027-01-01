@@ -67,7 +67,11 @@ final class TalkWords {
                     default -> whom.isEmpty() ? I18n.get(key + ".back") : I18n.get(key, whom);
                 };
             case "pose", "move" -> c.has("anim") ? I18n.get(key, value(c, path, "anim")) : I18n.get(key + ".back");
-            case "face" -> c.has("mood") ? I18n.get(key, value(c, path, "mood")) : I18n.get(key + ".back");
+            case "face" -> {
+                String what = value(c, path, c.has("anim") ? "anim" : "mood");
+                String says = what.isEmpty() ? I18n.get(key + ".back") : I18n.get(key, what);
+                yield c.has("stays") ? I18n.get(key + ".stays", says) : c.has("seconds") ? I18n.get(key + ".for", says, seconds(c)) : says;
+            }
             case "hold" -> c.has("item") ? I18n.get(key, value(c, path, "item")) : I18n.get(key + ".back");
             case "give", "take" -> {
                 String to = whom.isEmpty() ? person(Cue.PLAYER) : whom;

@@ -48,7 +48,7 @@ final class HideRun extends OwnRun<Hunted.Hide> {
     // --- in and out ---
 
     boolean enter(ServerPlayer p, BlockPos pos) {
-        if (!what.on() || place != null || p.isSpectator() || p.isPassenger() || busy(p)) return false;
+        if (!what.on() || place != null || p.isSpectator() || p.isPassenger() || inTalk(p)) return false;
         Direction to = Direction.fromYRot(p.getYRot() + 180);
         HidePlace h = HidePlace.at(p.level(), pos, what, to);
         if (h == null || taken(p, h)) return false;
@@ -129,7 +129,7 @@ final class HideRun extends OwnRun<Hunted.Hide> {
         clock++;
         if (found) return true;
         if (clock == DOORS) Wardrobe.open(p.level(), place.pos(), false);
-        if (!place.still(p.level(), what) || p.hurtTime > 0 && clock > DOORS || busy(p)) {
+        if (!place.still(p.level(), what) || p.hurtTime > 0 && clock > DOORS || inTalk(p)) {
             leave(p);
             return true;
         }

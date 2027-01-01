@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mce.client.ui.Icon;
 import dev.mce.data.model.Cue;
+import dev.mce.data.model.Enums.Mood;
 import dev.mce.data.model.Errand.How;
 import dev.mce.editor.CutMenu.Line;
 import dev.mce.editor.TalkFlow.Laid;
@@ -91,6 +92,7 @@ final class TalkWhere {
             case "look" -> somebody(this::look, false);
             case "until" -> somebody(this::until, false);
             case "wear" -> somebody(this::dress, false);
+            case "face" -> somebody(this::face, false);
             case "give", "take", "hold" -> somebody(this::things, true);
             default -> does(act, c -> {});
         }
@@ -169,6 +171,27 @@ final class TalkWhere {
             out.add(new Line(Icon.EYE, name(to), "", () -> does("look", c -> c.addProperty("to", to))));
         other(out, this::look, false);
         open(out);
+    }
+
+    /** What is on the face, and then for how long. */
+    private void face() {
+        List<Line> out = new ArrayList<>();
+        for (Mood m : Mood.values())
+            out.add(new Line(Icon.FACE, EditorText.value("mood", m.id), "", () -> lasts(c -> c.addProperty("mood", m.id))));
+        out.add(Line.GAP);
+        out.add(new Line(Icon.FACE, say("face_other"), "", () -> does("face", c -> {
+            c.remove("mood");
+            c.addProperty("anim", "mce:face_think");
+        })));
+        other(out, this::face, false);
+        open(out);
+    }
+
+    private void lasts(Consumer<JsonObject> what) {
+        open(List.of(
+                new Line(Icon.FACE, say("face_talk"), "", () -> does("face", what)),
+                new Line(Icon.PAUSE, say("face_seconds"), "", () -> does("face", what.andThen(c -> c.addProperty("seconds", 4)))),
+                new Line(Icon.LOOP, say("face_stays"), "", () -> does("face", what.andThen(c -> c.addProperty("stays", true))))));
     }
 
     private void things() {

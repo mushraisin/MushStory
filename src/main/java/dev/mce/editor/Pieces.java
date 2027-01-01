@@ -125,6 +125,8 @@ final class Pieces {
     }
 
     private static List<Piece> known(DocTree tree, String path) {
+        List<Piece> mine = RolePieces.elements(tree, path);
+        if (mine != null) return mine;
         String list = path.substring(path.lastIndexOf('.') + 1);
         if (path.matches("nodes\\[\\d+]\\.says")) return NodePieces.WORDS;
         if (list.equals("keys") && tree.kind.equals("animation")) return ELEMENTS.get("poses");
@@ -167,7 +169,7 @@ final class Pieces {
                 ErrandPieces.FIELDS,
                 ReactPieces.FIELDS,
                 ChatPieces.FIELDS,
-                RealmPieces.FIELDS,
+                RealmPieces.FIELDS, RolePieces.FIELDS,
                 PanelPieces.FIELDS,
                 InnerPieces.FIELDS,
                 MovePieces.FIELDS,
@@ -210,13 +212,15 @@ final class Pieces {
 
     /** Lists of what happens. */
     private static final Set<String> ACTS = Set.of(
-            ("actions do right wrong then else found solved won lost again full healed empty hungry slept missed can caught first enter onComplete onFail consequences taken refused other last heard noticed fine")
+            ("actions do revived right wrong then else found solved won lost again full healed empty hungry slept missed can caught first enter onComplete onFail consequences taken refused other last heard noticed fine")
                     .split(" "));
 
     /** What kind of object lives at a path: doc:npc, node:line, option, objective, ... */
     static String context(DocTree tree, String path, JsonObject o) {
         if (o.has("fn")) return "fn:" + o.get("fn").getAsString();
         if (path.isEmpty()) return "doc:" + tree.kind;
+        String role = tree.kind.equals("role") ? RolePieces.context(path) : null;
+        if (role != null) return role;
         if (path.matches(Form.MODEL) && o.has("kind"))
             return o.get("kind").getAsString().equals("player") ? "model" : "model:geckolib";
         if (tree.kind.equals("scene") && (path.endsWith(".then") || path.endsWith(".else"))) return "outcome";

@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "title": "mce.story.gallery.q_thoughts",
+ "objectives": [
+  {
+   "id": "a",
+   "kind": "think",
+   "text": "mce.story.gallery.q_why"
+  },
+  {
+   "id": "b",
+   "kind": "think",
+   "text": "mce.story.gallery.q_who",
+   "answer": "mce.story.gallery.q_who_a"
+  },
+  {
+   "id": "c",
+   "kind": "think",
+   "text": "mce.story.gallery.q_later",
+   "when": {
+    "fn": "happened",
+    "event": "gallery:never"
+   }
+  }
+ ]
+}

@@ -40,6 +40,8 @@ final class BagScreen extends Screen implements Aside {
         int x = Math.round(places.figureX * places.scale), y = Math.round(places.figureEnd * places.scale) + 4;
         addRenderableWidget(new GameButton(Component.translatable("mce.bag.sort"), x, y, 98, 18, hands::sort));
         if (view.purse()) addRenderableWidget(new PurseButton(x + 49, y + 23));
+        int low = y + (view.purse() ? 27 + PurseView.HIGH : 23);
+        view.doors.into(this::addRenderableWidget, () -> new int[] {x + 28, low});
     }
 
     @Override

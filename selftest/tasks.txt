@@ -1,0 +1,24 @@
+# The box with the quest comes for a while and goes again (D261)
+size 1920 1009
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd tp @s 400.5 100 404.5 180 0
+settle
+wait 30
+cmd mce quest start gallery:first_go
+wait 40
+shot 01_came
+wait 180
+shot 02_gone
+press key.mce.journal
+wait 20
+key escape
+wait 20
+shot 03_after_the_journal
+wait 110
+shot 04_gone_again

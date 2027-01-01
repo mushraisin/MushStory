@@ -79,7 +79,7 @@ final class DreamRun extends OwnRun<Dream> {
                     p.hurtMarked = true;
                     say(p, "blink");
                 }
-                if (what.seconds() == 0 || --left > 0) return true;
+                if (what.seconds() == 0 || dev.mce.runtime.story.StoryPause.away(p) || --left > 0) return true;
                 now = Now.WAKING;
                 age = 0;
                 say(p, "close");

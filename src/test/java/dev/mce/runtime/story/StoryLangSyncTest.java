@@ -26,6 +26,7 @@ class StoryLangSyncTest {
                 Map.of(),
                 Map.of(),
                 Map.of(),
+                Map.of(),
                 lang,
                 ValidationReport.EMPTY,
                 7);

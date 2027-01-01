@@ -1,0 +1,71 @@
+{
+ "left": -4,
+ "back": -2,
+ "floor": -1,
+ "palette": {
+  "a": "minecraft:barrel[facing=south]",
+  "b": "minecraft:barrel[facing=up]",
+  "c": "minecraft:brown_carpet",
+  "d": "minecraft:brown_wool",
+  "e": "minecraft:cake",
+  "f": "minecraft:campfire[lit=true]",
+  "g": "minecraft:coarse_dirt",
+  "h": "minecraft:grass_block",
+  "i": "minecraft:green_wool",
+  "j": "minecraft:hay_block",
+  "k": "minecraft:lantern",
+  "l": "minecraft:lantern[hanging=true]",
+  "m": "minecraft:podzol",
+  "n": "minecraft:short_grass",
+  "o": "minecraft:spruce_log[axis=x]",
+  "p": "minecraft:spruce_slab[type=top]",
+  "q": "minecraft:spruce_trapdoor[facing=south,half=top]",
+  "r": "minecraft:stripped_spruce_log[axis=y]",
+  "s": "minecraft:white_carpet",
+  "t": "minecraft:white_wool"
+ },
+ "layers": [
+  [
+   "ggggggggg",
+   "ggggggggg",
+   "ghgmhgmhg",
+   "ghgmhgmhg",
+   "ooooooooo"
+  ],
+  [
+   "rdddddddr",
+   "dbpp jajd",
+   "ds      d",
+   "dc     fd",
+   "r  n    r"
+  ],
+  [
+   "rtttiiiir",
+   "ik e qqqi",
+   "i       i",
+   "i       i",
+   "r       r"
+  ],
+  [
+   "rtttiiiir",
+   "i    qqqi",
+   "i       i",
+   "i       i",
+   "r       r"
+  ],
+  [
+   "riiiiiiir",
+   "i       i",
+   "i   l   i",
+   "i       i",
+   "r       r"
+  ],
+  [
+   "iiiiiiiii",
+   "iiiiiiiii",
+   "iiiiiiiii",
+   "iiiiiiiii",
+   "ooooooooo"
+  ]
+ ]
+}

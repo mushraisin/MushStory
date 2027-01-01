@@ -1,0 +1,13 @@
+{
+  "hero": "w:smith",
+  "name": "mce.story.w.npc.smith",
+  "about": "mce.story.w.smith.about",
+  "state": "locked",
+  "shut": "mce.story.w.smith.shut",
+  "price": "fragments",
+  "room": "workshop",
+  "steps": [
+    {"id": "strong", "name": "mce.story.w.smith.strong", "item": "minecraft:iron_sword", "cost": 2, "gives": [{"what": "power", "much": 12.5}]},
+    {"id": "tough", "name": "mce.story.w.smith.tough", "item": "minecraft:shield", "needs": ["strong"], "times": 3}
+  ]
+}

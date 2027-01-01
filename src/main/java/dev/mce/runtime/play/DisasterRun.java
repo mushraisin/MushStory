@@ -31,6 +31,11 @@ final class DisasterRun extends OwnRun<Realm.Disaster> {
     }
 
     @Override
+    protected boolean waits() {
+        return true;
+    }
+
+    @Override
     protected boolean tick(ServerPlayer p) {
         age++;
         cover(p);

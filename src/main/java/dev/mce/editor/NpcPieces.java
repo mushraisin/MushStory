@@ -52,6 +52,7 @@ final class NpcPieces {
                                     p("speed", "1.0"),
                                     p("doors", "'all'"),
                                     p("lively", "false"),
+                                    p("mood", "npc_mood", "'sad'"),
                                     p("interaction", "{'prompt':'@text','range':3.0}"),
                                     p("bond", "npc_bond", "{'start':10}"),
                                     p("reacts", "[{'to':'weapon','says':['@text','@text']}]"),

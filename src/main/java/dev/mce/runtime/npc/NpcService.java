@@ -113,8 +113,13 @@ public final class NpcService {
                 this::warnOnce);
     }
 
-    /** Stands in a dialogue or watches a scene: no barks, no new conversations. A talk on the way is none of this. */
+    /** The same, or looks into a window of their own, when the story waits. Not for what is asked from such a window. */
     public boolean busy(UUID player) {
+        return dev.mce.runtime.story.StoryPause.on(player) || held(player);
+    }
+
+    /** Stands in a dialogue or watches a scene: no barks, no new conversations. A talk on the way is none of this. */
+    public boolean held(UUID player) {
         return dialogues != null && dialogues.held(player)
                 || scenes != null && scenes.watching(player).isPresent();
     }

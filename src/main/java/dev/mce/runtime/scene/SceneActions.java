@@ -41,6 +41,7 @@ final class SceneActions {
     /** The keys a scene begins with; of what was before {@code from} only what still counts there. */
     static List<SceneTimeline.Fired> begin(SceneInstance s, int from) {
         List<SceneTimeline.Fired> all = new java.util.ArrayList<>(s.clock.begin(from));
+        if (s.goesOn) all.removeIf(f -> f.key().t() < from && f.key() instanceof TrackKey.Do);
         all.removeIf(f -> f.key().t() < from && !counts(f.key()) && !(f.key() instanceof TrackKey.Anim a && a.loop()));
         return all;
     }

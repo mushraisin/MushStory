@@ -35,6 +35,7 @@ public record StoryRegistry(
         Map<ResourceLocation, AnimDef> animations,
         Map<ResourceLocation, NoteDef> notes,
         Map<ResourceLocation, RealmDef> realms,
+        Map<ResourceLocation, dev.mce.data.model.RoleDef> roles,
         Map<ResourceLocation, dev.mce.data.model.PanelDef> panels,
         Map<ResourceLocation, EffectDef> effects,
         Map<String, Map<String, String>> lang,
@@ -42,6 +43,7 @@ public record StoryRegistry(
         int revision) {
 
     public static final StoryRegistry EMPTY = new StoryRegistry(
+            Map.of(),
             Map.of(),
             Map.of(),
             Map.of(),

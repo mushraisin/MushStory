@@ -21,6 +21,7 @@ final class BagView extends PlayView {
     private boolean on;
 
     private final PurseView money;
+    final InventoryDoors doors = new InventoryDoors();
 
     BagView(BeltView belt, PurseView money, KeyMapping turn) {
         this.belt = belt;
@@ -35,6 +36,7 @@ final class BagView extends PlayView {
         bus.addListener(ScreenEvent.Opening.class, this::onOpening);
         bus.addListener(ScreenEvent.Init.Pre.class, window::onBefore);
         bus.addListener(ScreenEvent.Init.Post.class, window::onAfter);
+        bus.addListener(ScreenEvent.Init.Post.class, doors::onInit);
         bus.addListener(ScreenEvent.Closing.class, window::onClosing);
         bus.addListener(ScreenEvent.Render.Pre.class, window::onDraw);
         bus.addListener(ContainerScreenEvent.Render.Foreground.class, window::onSlots);

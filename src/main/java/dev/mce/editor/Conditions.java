@@ -161,6 +161,7 @@ final class Conditions {
             case "npc_does" -> not(I18n.get(IF + fn + "." + text(o, "is"), who), no);
             case "npc_holds" -> I18n.get(key, who, called(name, "item_or_tag", o, "item"));
             case "npc_at" -> I18n.get(key, who, place(o));
+            case "role_open" -> I18n.get(key, called(name, "role", o, "role"));
             case "realm_open", "realm_seen" -> I18n.get(key, called(name, "realm", o, "realm"));
             case "has_note" -> I18n.get(key, called(name, "note", o, "note"));
             case "flag", "var" -> I18n.get(IF + "flag" + (no ? ".no" : ""), called(name, "variable", o, "id"));

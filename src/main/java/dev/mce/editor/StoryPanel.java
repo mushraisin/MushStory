@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 /** Beside the map of the story: what the picked part is, what is around it and what can come next (D137). */
 final class StoryPanel {
     static final int LINE = 13;
-    private static final List<String> ALONE = List.of("trigger", "npc", "dialogue", "quest", "scene", "realm", "panel", "note");
+    private static final List<String> ALONE = List.of("trigger", "npc", "dialogue", "quest", "scene", "realm", "role", "panel", "note");
 
     /** A line that can be clicked. */
     private record Row(int y, String kind, Runnable does) {}

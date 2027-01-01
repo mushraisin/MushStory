@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mce.MceServices;
 import dev.mce.data.model.Hunger;
+import dev.mce.runtime.story.StoryPause;
 import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.PlayPayloads;
 import dev.mce.runtime.story.Actions;
@@ -144,7 +145,7 @@ public final class HungerRun extends OwnRun<Hunger> implements Measured {
 
     @Override
     protected boolean tick(ServerPlayer p) {
-        if (!what.on()) return true;
+        if (!what.on() || StoryPause.on(p.getUUID()) && !p.isDeadOrDying()) return true;
         age++;
         var f = p.getFoodData();
         if (food < 0 || p.isDeadOrDying()) {

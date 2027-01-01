@@ -4,6 +4,7 @@ import static dev.mce.data.codec.Fields.opt;
 import static dev.mce.data.codec.Fields.req;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.mce.data.codec.Primitives;
 import java.util.Comparator;
@@ -26,6 +27,7 @@ import net.minecraft.resources.ResourceLocation;
  * @param speed of going
  * @param how what is done at a block
  * @param meanwhile what comes next, words too, does not wait until this is done
+ * @param stays what is on the face stays after the talk too, until something else is told (D253)
  */
 public record Cue(
         int at,
@@ -43,7 +45,8 @@ public record Cue(
         Enums.TalkView view,
         List<Action> does,
         Errand.How how,
-        boolean meanwhile) {
+        boolean meanwhile,
+        boolean stays) {
     public static final String PLAYER = "player", AWAY = "away", DOWN = "down";
 
     private static final double PAUSE = 0.7;
@@ -91,6 +94,15 @@ public record Cue(
         }
     }
 
+    /** Three fields read as one: a codec group holds 16 at most. */
+    private record Way(Errand.How how, boolean meanwhile, boolean stays) {
+        static final MapCodec<Way> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                        opt("how", Errand.How.CODEC, Errand.How.AUTO).forGetter(Way::how),
+                        opt("meanwhile", Codec.BOOL, false).forGetter(Way::meanwhile),
+                        opt("stays", Codec.BOOL, false).forGetter(Way::stays))
+                .apply(i, Way::new));
+    }
+
     public static final Codec<Cue> CODEC = RecordCodecBuilder.create(i -> i.group(
                     opt("at", Primitives.intRange(0, 1000), 0).forGetter(Cue::at),
                     req("act", Act.CODEC).forGetter(Cue::act),
@@ -106,9 +118,29 @@ public record Cue(
                     opt("speed", Primitives.doubleRange(0.05, 4), 0.8).forGetter(Cue::speed),
                     opt("view", Enums.TalkView.CODEC, Enums.TalkView.FACE).forGetter(Cue::view),
                     opt("do", KitCodecs.NESTED, List.<Action>of()).forGetter(Cue::does),
-                    opt("how", Errand.How.CODEC, Errand.How.AUTO).forGetter(Cue::how),
-                    opt("meanwhile", Codec.BOOL, false).forGetter(Cue::meanwhile))
-            .apply(i, Cue::new));
+                    Way.CODEC.forGetter(c -> new Way(c.how, c.meanwhile, c.stays)))
+            .apply(i, Cue::of));
+
+    private static Cue of(
+            int at,
+            Act act,
+            Optional<String> who,
+            Optional<String> to,
+            Optional<V3> pos,
+            Optional<String> anchor,
+            boolean head,
+            Optional<ResourceLocation> anim,
+            Enums.Mood mood,
+            Optional<ResourceLocation> item,
+            Optional<Double> seconds,
+            double speed,
+            Enums.TalkView view,
+            List<Action> does,
+            Way way) {
+        return new Cue(
+                at, act, who, to, pos, anchor, head, anim, mood, item, seconds, speed, view, does, way.how,
+                way.meanwhile, way.stays);
+    }
 
     /** In the order they happen. */
     public static List<Cue> sorted(List<Cue> cues) {

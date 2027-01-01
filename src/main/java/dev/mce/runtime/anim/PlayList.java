@@ -1,8 +1,10 @@
 package dev.mce.runtime.anim;
 
+import com.google.common.collect.MapMaker;
 import dev.mce.data.model.AnimDef;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** Animations one body played lately, oldest first: each new one takes over from the one before (D164). */
 public final class PlayList {
@@ -14,16 +16,30 @@ public final class PlayList {
     /** Stands for "back to normal": takes over like any animation but moves no bones. */
     public static final AnimDef NOTHING = new AnimDef(1, false, true, 6, List.of(), List.of());
 
+    private static final Map<AnimDef, Boolean> FACES = new MapMaker().weakKeys().makeMap();
+
     private final List<Play> plays = new ArrayList<>();
 
     public void start(Play play) {
-        Play was = last();
+        Play was = body(plays);
         if (was != null && !moves(play.def())) {
             Play back = back(was, play.start());
             if (back != null) play = back;
         }
         plays.add(play);
-        if (plays.size() > MEMORY) plays.remove(0);
+        if (plays.size() > MEMORY) plays.remove(plays.get(0) == body(plays) ? 1 : 0);
+    }
+
+    /** The last one that is not only a face: a face on its own leaves the body as it is (D253). */
+    private static Play body(List<Play> plays) {
+        for (int i = plays.size() - 1; i >= 0; i--) if (!faceOnly(plays.get(i).def())) return plays.get(i);
+        return null;
+    }
+
+    public static boolean faceOnly(AnimDef def) {
+        return FACES.computeIfAbsent(def, d -> !d.keys().isEmpty()
+                && d.binds().isEmpty()
+                && d.keys().stream().allMatch(k -> k.rot().isEmpty() && k.pos().isEmpty()));
     }
 
     private static boolean moves(AnimDef def) {
@@ -78,7 +94,21 @@ public final class PlayList {
     }
 
     /** What the plays make of a body that stands or goes as {@code out} says. */
-    public static void stack(BodyPose out, List<Play> plays, double now) {
+    public static void stack(BodyPose out, List<Play> all, double now) {
+        List<Play> plays = all.stream().filter(p -> !faceOnly(p.def())).toList();
+        bodies(out, plays, now);
+        if (plays.size() == all.size()) return;
+        for (int i = 0; i < all.size(); i++) {
+            Play p = all.get(i);
+            if (p.start() > now || !faceOnly(p.def())) continue;
+            double end = Math.min(ends(p), i + 1 < all.size() ? all.get(i + 1).start() : Double.POSITIVE_INFINITY);
+            double soft = Math.max(1, p.def().blend());
+            double much = Math.min(1, (now - p.start() + 1) / soft) * Math.clamp(1 - (now - end) / soft, 0, 1);
+            if (much > 0) out.add(p.def(), p.time(now), (float) much);
+        }
+    }
+
+    private static void bodies(BodyPose out, List<Play> plays, double now) {
         List<Part> parts = new ArrayList<>();
         for (int i = 0; i < plays.size(); i++) {
             Play p = plays.get(i);

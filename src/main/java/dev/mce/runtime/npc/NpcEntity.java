@@ -51,6 +51,9 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     /** It walks ahead by itself and the player holds its hand. */
     private static final EntityDataAccessor<Boolean> LED = data(EntityDataSerializers.BOOLEAN);
 
+    /** What is on its face: see {@link NpcFace}. */
+    private static final EntityDataAccessor<String> FACE = data(EntityDataSerializers.STRING);
+
     private static <T> EntityDataAccessor<T> data(EntityDataSerializer<T> of) {
         return SynchedEntityData.defineId(NpcEntity.class, of);
     }
@@ -126,6 +129,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     final NpcBarks barks = new NpcBarks(this);
     final NpcReacts reacts = new NpcReacts(this);
     private final NpcHeld held = new NpcHeld(this);
+    public final NpcFace face = new NpcFace(this);
 
     public NpcEntity(EntityType<? extends NpcEntity> type, Level level) {
         super(type, level);
@@ -141,6 +145,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         builder.define(SCENE, false);
         builder.define(PAIR, "");
         builder.define(LED, false);
+        builder.define(FACE, "");
     }
 
     @Override
@@ -246,6 +251,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
             if (!sceneActor()) def().ifPresent(d -> held.wears(d.held()));
             def().map(MceServices.get().npcs()::size).ifPresent(s -> measure(s.width(), s.height()));
         }
+        if (!level().isClientSide()) face.tick();
         if (level().isClientSide() || sceneActor()) return;
         doors.tick();
         var def = def();
@@ -342,6 +348,15 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         entityData.set(ANIM, anim + "|" + loop + "|" + speed + "|" + (++animSerial) + "|" + level().getGameTime());
     }
 
+    void shows(String look) {
+        entityData.set(FACE, look);
+    }
+
+    /** A mood, or an animation of the face after {@link NpcFace#ANIM}; empty: as the skin has it. */
+    public String looks() {
+        return entityData.get(FACE);
+    }
+
     /** No story animation is showing, so a small gesture would not spoil anything. */
     public boolean idleNow() {
         return NpcAnimator.idle(this);
@@ -388,6 +403,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     /** As it was before the story. */
     public void returns() {
         held.returns();
+        face.forget();
     }
 
     @Override
@@ -398,6 +414,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         for (var a : net.minecraft.core.Direction.Axis.values()) tag.putDouble("mce_home_" + a.getName(), h.get(a));
         if (directed != null) directed.saved(tag);
         held.save(tag);
+        face.save(tag);
         motion.round.save(tag);
     }
 
@@ -406,6 +423,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         super.readAdditionalSaveData(tag);
         entityData.set(NPC_ID, tag.getString("mce_npc"));
         held.load(tag);
+        face.load(tag);
         motion.round.load(tag);
         if (tag.contains("mce_home_x"))
             home = new Vec3(tag.getDouble("mce_home_x"), tag.getDouble("mce_home_y"), tag.getDouble("mce_home_z"));

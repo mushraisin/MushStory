@@ -29,7 +29,7 @@ record ConditionRefs(StoryRegistry reg, IssueSink.FileScope f) {
             case Expr.With w -> w.npc().ifPresent(n -> named(path, "npc", "npc", reg.npcs(), n));
             case Expr.Level l -> {
                 String field = Expr.Level.ABOUT.get(l.of());
-                if (field != null) named(path, field, l.what());
+                if (field != null) named(path, field, l.of().equals("role_step") ? l.what().replaceFirst("/[^/]*$", "") : l.what());
             }
             case Expr.Who w -> named(path, "npc", "npc", reg.npcs(), w.npc());
             case Expr.Now n -> named(path, Expr.Now.KEYS.get(n.of()), n.what());
@@ -50,6 +50,7 @@ record ConditionRefs(StoryRegistry reg, IssueSink.FileScope f) {
                     case "npc" -> reg.npcs();
                     case "event" -> reg.triggers();
                     case "realm" -> reg.realms();
+                    case "role" -> reg.roles();
                     case "dialogue" -> reg.dialogues();
                     default -> null;
                 };

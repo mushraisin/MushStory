@@ -2,6 +2,34 @@
 
 ## [Unreleased]
 
+## [1.1.6]
+
+New:
+- characters of the player: a window with a house where each has a room. Each has own upgrades, quests, talks and things.
+  The story opens, locks and hides them; the author makes it all in one document "Character of the player";
+- the journal and the characters have buttons in the inventory. The key of the characters is not set, it can be chosen in the controls;
+- rules of a world: where one appears and comes back to after death, what is kept, falling into the void, building, monsters, game mode.
+  In the document of a world, and for all worlds in the settings of the story;
+- skills with the moth belong to the player's own character: whoever is played instead cannot open them and has nothing of them.
+  The author can allow it;
+- thoughts of the hero in a quest: notes to themselves that appear and close as the story goes on;
+- the story waits while the player looks at wounds, the bag or the journal. The author chooses: the story, the whole world, or nothing;
+- a character keeps an emotion for so many seconds, until another one, or for good.
+
+Changed:
+- the box with the quest no longer stays on the screen all the time: it comes when something changed or the journal was closed, and goes again.
+  The author can choose: always or never;
+- a scene or a talk broken off by leaving the world goes on at the same place;
+- a character who is far away waits with their words until the player comes, also at the beginning of a talk. Others can speak meanwhile;
+- an event at an hour does not get lost when the player is busy at that time; a scene begun during another one comes after it;
+- disasters, failing lamps and frights wait for a player who has died or has a window open.
+
+Fixed:
+- a change to another character that came while the player was still on the way to one was lost, and so was what should have happened after it;
+- a character with an own way of standing stood up for a moment when the emotion changed;
+- a talk that began in the moment the player came somewhere lost what a character was told there, because the land was still loading,
+  or the character gave up its way before the first step.
+
 ## [1.1.5]
 
 New:

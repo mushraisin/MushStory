@@ -22,12 +22,18 @@ public final class ChosenGameTests {
     private ChosenGameTests() {}
 
     @GameTestGenerator
-    public static List<TestFunction> chosen() throws ReflectiveOperationException {
+    public static List<TestFunction> chosen() {
         List<TestFunction> out = new ArrayList<>();
         for (String one : System.getProperty("mce.only", "").split(",")) {
             if (one.isBlank()) continue;
             String[] said = one.split("[.:]");
-            Method m = Class.forName("dev.mce.gametest." + said[0] + "GameTests").getMethod(said[1], GameTestHelper.class);
+            Method m;
+            try {
+                m = Class.forName("dev.mce.gametest." + said[0] + "GameTests").getMethod(said[1], GameTestHelper.class);
+            } catch (ReflectiveOperationException e) { // thrown from here the game runs nothing and says all is well
+                out.add(new TestFunction("unknown", "unknown", NAMESPACE + ":empty", Rotation.NONE, 20, 0, true, false, 1, 1, false, h -> h.fail("no test " + one)));
+                continue;
+            }
             GameTest how = m.getAnnotation(GameTest.class);
             int times = said.length > 2 ? Integer.parseInt(said[2]) : 1;
             for (int i = 0; i < times; i++) // one batch each: they share players and names

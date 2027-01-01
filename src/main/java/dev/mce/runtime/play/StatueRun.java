@@ -60,7 +60,7 @@ final class StatueRun extends BodyRun<Unwatched.Statue> {
 
     @Override
     protected boolean tick(ServerPlayer p) {
-        if (what.seconds() > 0 && ++age > what.seconds() * 20) return false;
+        if (what.seconds() > 0 && !dev.mce.runtime.story.StoryPause.away(p) && ++age > what.seconds() * 20) return false;
         if (!find(p)) return true;
         if (lead != null) {
             if (peace > 0) peace--;

@@ -12,6 +12,7 @@ public enum FileKind {
     QUEST("quest", "quests/", false),
     NOTE("note", "notes/", false),
     REALM("realm", "realms/", false),
+    ROLE("role", "roles/", false),
     PANEL("panel", "panels/", false),
     ANIMATION("animation", "animations/", false),
     EFFECT("effect", "effects/", false),

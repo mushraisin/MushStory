@@ -16,11 +16,12 @@ final class Offers {
     static final String STANDS = "@stands";
 
     private static final Map<String, List<String>> MAIN = Map.of(
+            "doc:role", List.of("hero", "name", "about", "room", "state", "require", "shut", "price", "anchor", "health", "speed", "power", "doing"),
             "doc:npc", List.of(STANDS, "dialogue", "talks", "day", "routine", "mainhand", "wears", "looks", "idle", "speed"),
             "model", List.of("skin"),
             "doc:quest", List.of("giver", "rewards", "next"),
             "doc:trigger", List.of("require"),
-            "doc:realm", List.of("about", "anchor", "state", "require", "shut"),
+            "doc:realm", List.of("about", "anchor", "state", "require", "shut", "comes", "death", "spawn", "keeps", "abyss", "hurt", "builds", "monsters", "pvp", "fall", "starve", "mode"),
             "doc:panel", List.of("key", "require"),
             "doc:project",
                     List.of(
@@ -39,7 +40,12 @@ final class Offers {
                             "belt",
                             "fine",
                             "moves",
-                            "face"));
+                            "face",
+                            "pause",
+                            "tasks",
+                            "death",
+                            "keeps",
+                            "abyss"));
 
     private Offers() {}
 

@@ -4,6 +4,7 @@ import dev.mce.MceServices;
 import dev.mce.data.StoryRegistry;
 import dev.mce.data.model.DialogueDef;
 import dev.mce.data.model.DialogueNode;
+import dev.mce.runtime.story.StoryPause;
 import dev.mce.runtime.net.DialoguePayloads;
 import dev.mce.runtime.npc.Acquaintances;
 import dev.mce.runtime.npc.NpcEntity;
@@ -47,9 +48,9 @@ public final class DialogueService implements SceneDirector.DialoguePort {
     private final Supplier<StoryRegistry> registry;
     private final VariableStore variables;
     private final Acquaintances acquaintances;
-    private final Map<UUID, DialogueRunner> sessions = new HashMap<>();
-    private final Map<UUID, List<DialogueRunner>> aside = new HashMap<>();
-    private final Map<UUID, ArrayDeque<ResourceLocation>> queued = new HashMap<>();
+    final Map<UUID, DialogueRunner> sessions = new HashMap<>();
+    final Map<UUID, List<DialogueRunner>> aside = new HashMap<>();
+    final Map<UUID, ArrayDeque<ResourceLocation>> queued = new HashMap<>();
     private final PickedAnswers picked = new PickedAnswers();
     private final Map<UUID, String> checkpoints = new HashMap<>();
     private final Map<UUID, Integer> rejects = new HashMap<>();
@@ -59,6 +60,8 @@ public final class DialogueService implements SceneDirector.DialoguePort {
     private NpcService npcs;
     private int tokens;
     final TalkVotes votes = new TalkVotes(this);
+    /** Which of several talks goes on, and what is left of them when the player goes. */
+    public final TalkTurns turns = new TalkTurns(this);
 
     public DialogueService(Supplier<StoryRegistry> registry, VariableStore variables, Acquaintances acquaintances) {
         this.registry = registry;
@@ -160,13 +163,17 @@ public final class DialogueService implements SceneDirector.DialoguePort {
 
     /** @param from the node to begin with, for an author who tries a part of the talk; empty for its beginning */
     public StartResult start(ServerPlayer player, ResourceLocation id, String from) {
+        return start(player, id, from, from.isEmpty());
+    }
+
+    StartResult start(ServerPlayer player, ResourceLocation id, String from, boolean keep) {
         server = player.server;
         StoryRegistry r = registry.get();
         DialogueDef def = r.dialogues().get(id);
         if (def == null) return StartResult.UNKNOWN_DIALOGUE;
         UUID uuid = player.getUUID();
         MceServices.get().scenes().rewind.point(player, "dialogue", id);
-        aside(uuid, id, from.isEmpty());
+        aside(uuid, id, keep);
         // tokens are unique across sessions so a reply to an old dialogue never matches a new one
         PlayerHost host = new PlayerHost(this, uuid, id, def, r);
         DialogueRunner runner = new DialogueRunner(id, def, host, tokens += 1000);
@@ -193,7 +200,7 @@ public final class DialogueService implements SceneDirector.DialoguePort {
         });
     }
 
-    private static void waits(DialogueRunner r, boolean aside) {
+    static void waits(DialogueRunner r, boolean aside) {
         if (r.host() instanceof PlayerHost h) h.acting.aside = aside;
     }
 
@@ -204,7 +211,7 @@ public final class DialogueService implements SceneDirector.DialoguePort {
         DialogueRunner back = all.remove(all.size() - 1);
         sessions.put(uuid, back);
         waits(back, false);
-        back.goOn();
+        if (player(uuid).filter(p -> TalkTurns.waitsFar(p, back)).isEmpty()) back.goOn();
         afterChange(uuid, back);
     }
 
@@ -284,7 +291,7 @@ public final class DialogueService implements SceneDirector.DialoguePort {
         if (sessions.isEmpty()) return;
         for (Map.Entry<UUID, DialogueRunner> e : new ArrayList<>(sessions.entrySet())) {
             ServerPlayer p = player(e.getKey()).orElse(null);
-            if (p == null) continue; // paused while offline
+            if (p == null || StoryPause.on(e.getKey())) continue; // paused while offline, or with a window open
             if (e.getValue().host() instanceof PlayerHost h) {
                 h.acting.tick();
                 if (!h.living.tick(p, e.getValue(), h.acting.speaker(), h.elsewhere(p), h::call))
@@ -292,6 +299,7 @@ public final class DialogueService implements SceneDirector.DialoguePort {
             }
             if (!votes.counts(e.getValue())) e.getValue().tick();
             afterChange(e.getKey(), e.getValue());
+            if (sessions.get(e.getKey()) == e.getValue()) turns.next(p, e.getValue());
         }
     }
 
@@ -317,7 +325,7 @@ public final class DialogueService implements SceneDirector.DialoguePort {
     }
 
     /** Drops finished sessions and starts a queued follow-up dialogue, if any. */
-    private void afterChange(UUID uuid, DialogueRunner runner) {
+    void afterChange(UUID uuid, DialogueRunner runner) {
         if (runner.state() != DialogueRunner.State.DONE) return;
         if (sessions.get(uuid) == runner) sessions.remove(uuid);
         if (runner.completed()) player(uuid).ifPresent(p -> endListener.accept(p, runner.id()));
@@ -369,7 +377,8 @@ public final class DialogueService implements SceneDirector.DialoguePort {
 
     /** Starts now, or after the current dialogue of this player ends. */
     public void startOrQueue(ServerPlayer player, ResourceLocation dialogue) {
-        if (inDialogue(player.getUUID())) queue(player.getUUID(), dialogue);
+        DialogueRunner now = sessions.get(player.getUUID());
+        if (now != null && !TalkTurns.waitsFar(player, now)) queue(player.getUUID(), dialogue);
         else if (start(player, dialogue) == StartResult.UNKNOWN_DIALOGUE)
             warnOnce("unknown_dialogue", dialogue.toString());
     }

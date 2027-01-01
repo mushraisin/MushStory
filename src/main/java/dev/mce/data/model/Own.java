@@ -43,6 +43,7 @@ public sealed interface Own extends Play
                 Money,
                 Journey.Skip,
                 Crossing,
+                Roles,
                 Paneled,
                 Show {
     /** False ends it. */

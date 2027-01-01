@@ -22,7 +22,7 @@ final class FormEdit {
 
     private static final String POINT = "+point";
 
-    private static final Set<String> MADE = Set.of("npc", "dialogue", "quest", "scene", "note", "realm", "panel", "animation", "effect");
+    private static final Set<String> MADE = Set.of("npc", "dialogue", "quest", "scene", "note", "realm", "role", "panel", "animation", "effect");
     private static final Pattern OF_MANY = Pattern.compile("(.*)\\.(all|any)\\[(\\d+)]");
 
     private final DocTree tree;

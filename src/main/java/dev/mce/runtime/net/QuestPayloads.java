@@ -1,5 +1,6 @@
 package dev.mce.runtime.net;
 
+import dev.mce.data.model.ProjectDef;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -18,11 +19,11 @@ public final class QuestPayloads {
         return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("mce", path));
     }
 
-    /** {@code have}/{@code need} show "3/8" for kill and collect objectives (need 1 otherwise). */
-    public record Objective(String kind, String textKey, boolean done, boolean optional, int have, int need) {
+    /** @param answer what is written under a thought that is closed; {@code have}/{@code need} show "3/8" for kill and collect objectives (need 1 otherwise). */
+    public record Objective(String kind, String textKey, boolean done, boolean optional, int have, int need, Optional<String> answer) {
         static Objective read(FriendlyByteBuf b) {
             return new Objective(
-                    b.readUtf(), b.readUtf(), b.readBoolean(), b.readBoolean(), b.readVarInt(), b.readVarInt());
+                    b.readUtf(), b.readUtf(), b.readBoolean(), b.readBoolean(), b.readVarInt(), b.readVarInt(), b.readOptional(x -> x.readUtf()));
         }
 
         void write(FriendlyByteBuf b) {
@@ -32,6 +33,7 @@ public final class QuestPayloads {
             b.writeBoolean(optional);
             b.writeVarInt(have);
             b.writeVarInt(need);
+            b.writeOptional(answer, (x, a) -> x.writeUtf(a));
         }
     }
 
@@ -44,6 +46,11 @@ public final class QuestPayloads {
             List<Objective> objectives,
             Optional<Vec3> marker,
             long order) {
+        /** What the hero thinks, no task (D255). */
+        public boolean thoughts() {
+            return !objectives.isEmpty() && objectives.stream().allMatch(o -> o.kind().equals("think"));
+        }
+
         static Quest read(FriendlyByteBuf b) {
             String id = b.readUtf(), title = b.readUtf();
             Optional<String> desc = b.readBoolean() ? Optional.of(b.readUtf()) : Optional.empty();
@@ -75,18 +82,20 @@ public final class QuestPayloads {
         }
     }
 
-    public record Journal(List<Quest> quests) implements CustomPacketPayload {
+    /** @param tasks when the box with the quest is on the screen */
+    public record Journal(List<Quest> quests, ProjectDef.Tasks tasks) implements CustomPacketPayload {
         public static final Type<Journal> TYPE = typeOf("quest_journal");
         public static final StreamCodec<RegistryFriendlyByteBuf, Journal> CODEC = CustomPacketPayload.codec(
                 (p, b) -> {
                     b.writeVarInt(p.quests.size());
                     p.quests.forEach(q -> q.write(b));
+                    b.writeEnum(p.tasks);
                 },
                 b -> {
                     int n = Math.min(b.readVarInt(), 1024);
                     List<Quest> list = new ArrayList<>(n);
                     for (int i = 0; i < n; i++) list.add(Quest.read(b));
-                    return new Journal(list);
+                    return new Journal(list, b.readEnum(ProjectDef.Tasks.class));
                 });
 
         @Override
@@ -95,7 +104,7 @@ public final class QuestPayloads {
         }
     }
 
-    /** {@code kind}: 0 started, 1 objective done, 2 completed, 3 failed. */
+    /** {@code kind}: 0 started, 1 objective done, 2 completed, 3 failed, 8 a thought, 9 what a thought was answered with. */
     public record Notify(int kind, String titleKey, Optional<String> textKey) implements CustomPacketPayload {
         public static final Type<Notify> TYPE = typeOf("quest_notify");
         public static final StreamCodec<RegistryFriendlyByteBuf, Notify> CODEC = CustomPacketPayload.codec(

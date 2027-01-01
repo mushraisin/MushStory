@@ -81,6 +81,8 @@ public final class OwnParts {
         m.put("style", new OwnPart<>(StyleRun::new));
         m.put("realm", new OwnPart<>(RealmRun::new));
         m.put("panel", new OwnPart<>(PanelRun::new));
+        m.put("role", new OwnPart<>(RoleRun::new));
+        m.put("roles", new OwnPart<>(RolesRun::new));
         m.put("realms", new OwnPart<>(RealmsRun::new));
         return m;
     }

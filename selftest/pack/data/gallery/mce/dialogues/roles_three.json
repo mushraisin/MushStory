@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "next": "end",
+   "do": [
+    {
+     "type": "role",
+     "role": "gallery:me",
+     "be": "points",
+     "much": 6
+    },
+    {
+     "type": "roles",
+     "only": [
+      "gallery:me",
+      "gallery:kai",
+      "gallery:nell"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

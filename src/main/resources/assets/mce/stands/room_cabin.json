@@ -1,0 +1,75 @@
+{
+ "left": -4,
+ "back": -2,
+ "floor": -1,
+ "palette": {
+  "a": "minecraft:barrel[facing=east]",
+  "b": "minecraft:barrel[facing=south]",
+  "c": "minecraft:barrel[facing=up]",
+  "d": "minecraft:barrel[facing=west]",
+  "e": "minecraft:blue_carpet",
+  "f": "minecraft:blue_stained_glass",
+  "g": "minecraft:candle[candles=2,lit=true]",
+  "h": "minecraft:cartography_table",
+  "i": "minecraft:chest[facing=south]",
+  "j": "minecraft:dark_oak_log[axis=x]",
+  "k": "minecraft:dark_oak_log[axis=y]",
+  "l": "minecraft:dark_oak_planks",
+  "m": "minecraft:lantern",
+  "n": "minecraft:lantern[hanging=true]",
+  "o": "minecraft:light_gray_carpet",
+  "p": "minecraft:potted_bamboo",
+  "q": "minecraft:sea_pickle[pickles=2,waterlogged=false]",
+  "r": "minecraft:spruce_planks",
+  "s": "minecraft:spruce_slab[type=top]",
+  "t": "minecraft:spruce_trapdoor[facing=south,half=top]",
+  "u": "minecraft:stripped_oak_wood",
+  "v": "minecraft:stripped_spruce_wood[axis=x]",
+  "w": "minecraft:target",
+  "x": "minecraft:white_wool"
+ },
+ "layers": [
+  [
+   "uuuuuuuuu",
+   "uuuuuuuuu",
+   "uuuuuuuuu",
+   "uuuuuuuuu",
+   "jjjjjjjjj"
+  ],
+  [
+   "klllllllk",
+   "lhsb cibl",
+   "lw eoe  l",
+   "la eoe dl",
+   "k       k"
+  ],
+  [
+   "kxxxfvvvk",
+   "vq g tttv",
+   "v       v",
+   "vp     mv",
+   "k       k"
+  ],
+  [
+   "kxxxfvvvk",
+   "v    tttv",
+   "v       v",
+   "v       v",
+   "k       k"
+  ],
+  [
+   "kvvvvvvvk",
+   "v       v",
+   "v   n   v",
+   "vt     tv",
+   "k       k"
+  ],
+  [
+   "rrrrrrrrr",
+   "rrrrrrrrr",
+   "rrrrrrrrr",
+   "rrrrrrrrr",
+   "jjjjjjjjj"
+  ]
+ ]
+}

@@ -191,6 +191,21 @@ public final class Stages extends SavedData {
         return null;
     }
 
+    /** Whether both spots are in one world: in the lands of the locations each is a world of its own. */
+    public static boolean same(ServerLevel level, Vec3 a, Vec3 b) {
+        if (!Ground.stage(level.dimension())) return true;
+        Stages all = get(level.getServer());
+        return all.at(level, a) == all.at(level, b);
+    }
+
+    /** The place where the location around this spot begins. */
+    public static java.util.Optional<String> around(ServerLevel level, Vec3 at) {
+        if (!Ground.stage(level.dimension())) return java.util.Optional.empty();
+        Stages all = get(level.getServer());
+        Stage s = all.at(level, at);
+        return all.all.entrySet().stream().filter(e -> e.getValue() == s).map(Map.Entry::getKey).findFirst();
+    }
+
     /** Before somebody is seen there: its own hour and weather. */
     public static void air(ServerLevel level, Vec3 at) {
         if (!Ground.stage(level.dimension())) return;

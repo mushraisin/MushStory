@@ -121,6 +121,7 @@ public final class GrowGameTests {
                                 false,
                                 true,
                                 1,
+                                false,
                                 List.of(),
                                 List.of(one),
                                 List.of(pigs)),
@@ -229,7 +230,7 @@ public final class GrowGameTests {
     }
 
     /** The skills are changed only at one (D177): it is put there and clicked. */
-    private static void bowl(ServerPlayer p) {
+    static void bowl(ServerPlayer p) {
         var at = p.blockPosition().east();
         p.level().setBlockAndUpdate(at, dev.mce.runtime.play.StillBowl.block().defaultBlockState());
         p.level()

@@ -44,6 +44,7 @@ final class FormValues {
         "dialogue",
         "note",
         "realm",
+        "role",
         "panel",
         "of",
         "var",
@@ -67,7 +68,7 @@ final class FormValues {
     }
 
     private static final java.util.Set<String> DOCS =
-            java.util.Set.of("npc", "dialogue", "scene", "quest", "trigger", "note", "effect", "realm", "panel");
+            java.util.Set.of("npc", "dialogue", "scene", "quest", "trigger", "note", "effect", "realm", "role", "panel");
 
     /** It names a document that is not there any more. */
     boolean gone(DocTree.Row r) {

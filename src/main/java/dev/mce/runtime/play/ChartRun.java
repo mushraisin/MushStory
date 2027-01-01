@@ -276,7 +276,7 @@ public final class ChartRun extends OwnRun<Atlas.Chart> {
                 .orElse(null);
         if (at == null || !at.travel() || !found.contains(id) || !spots.containsKey(id) || !there(p, at)) return "way";
         if (what.from() == Atlas.From.NEVER) return "way";
-        if (busy(p)) return "busy";
+        if (inTalk(p)) return "busy";
         if (MceServices.get().progress().fights().fights(p.getUUID())) return "fight";
         if (p.getLastHurtByMob() != null && p.tickCount - p.getLastHurtByMobTimestamp() < 120) return "fight";
         if (p.fallDistance > 2) return "busy";

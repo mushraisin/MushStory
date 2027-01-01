@@ -22,6 +22,8 @@ public final class SceneInstance {
     final WorldState world;
     final SceneActors actors;
     final SceneClock clock;
+    /** It goes on where it was broken off: what was done before is not done again (D258). */
+    boolean goesOn;
     /** A talk in the scene is on, or an author has stopped it. */
     boolean paused, held;
     /** The players are still on their way to it. */

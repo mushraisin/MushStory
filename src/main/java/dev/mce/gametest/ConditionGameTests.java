@@ -253,15 +253,19 @@ public final class ConditionGameTests {
                         helper.absoluteVec(new Vec3(1.5, 1, 2.5)),
                         0);
         String does = "{'fn':'npc_does','npc':'gtdoes:one','is':'%s'}", lamp = "{'fn':'npc_holds','npc':'gtdoes:one','item':'minecraft:lantern'}";
+        int[] age = new int[1];
         helper.startSequence()
-                .thenExecuteAfter(5, () -> {
+                .thenWaitUntil(() -> helper.assertTrue(npc.tickCount >= 5, "the land is not awake yet"))
+                .thenExecute(() -> {
+                    age[0] = npc.tickCount;
                     check(helper, p, true, does.formatted("stands"));
                     check(helper, p, false, lamp, does.formatted("walks"), does.formatted("fights"));
                     npc.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.LANTERN));
                     check(helper, p, true, lamp);
                     npc.motion().walkTo(helper.absoluteVec(new Vec3(6.5, 1, 2.5)), 0.8);
                 })
-                .thenExecuteAfter(4, () -> {
+                .thenWaitUntil(() -> helper.assertTrue(npc.tickCount >= age[0] + 4, "it does not go on"))
+                .thenExecute(() -> {
                     check(helper, p, true, does.formatted("walks"));
                     npc.discard();
                 })
@@ -290,7 +294,17 @@ public final class ConditionGameTests {
                     run(p, "gtwears", "{'type':'wear','npc':'gtwears:one'}");
                     helper.assertTrue(npc.getItemBySlot(EquipmentSlot.FEET).isEmpty(), "still has boots on");
                     run(p, "gtwears", "{'type':'wear','npc':'gtwears:one','wears':['minecraft:iron_boots']}");
+                    run(p, "gtwears", "{'type':'face','npc':'gtwears:one','mood':'sad'}");
+                    run(p, "gtwears", "{'type':'face','npc':'gtwears:one','mood':'angry','seconds':0.5}");
+                    helper.assertTrue(npc.looks().equals("angry"), "is not angry");
+                })
+                .thenWaitUntil(() -> helper.assertTrue(npc.looks().equals("sad"), "did not stay sad"))
+                .thenExecute(() -> {
+                    npc.face.brief("happy", 0);
+                    npc.face.over();
+                    helper.assertTrue(npc.looks().equals("sad"), "the talk took it away");
                     MceServices.get().progress().world().restore(p.server, "gtwears");
+                    helper.assertTrue(npc.looks().isEmpty(), "still sad in a new story");
                     helper.assertTrue(npc.getItemBySlot(EquipmentSlot.FEET).isEmpty(), "has them on in a new story");
                     npc.discard();
                 })
