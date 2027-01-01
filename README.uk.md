@@ -7,9 +7,11 @@
 
 ## Встановлення
 
-1. NeoForge 21.1.368 або новіша 21.1.x.
+1. NeoForge 21.1.268 або новіша 21.1.x.
 2. Поклади в теку `mods`:
-   - `mushstory-1.1.3.jar`
+   - `mushstory-1.1.5.jar` - сам рушій: редактор, персонажі, розмови, катсцени, завдання, події, світи, панелі
+   - `mushstory-mechanics-1.1.5.jar` - готові механіки: рани, голод, сумка, хотбар, карта, уміння, фрагменти. Без нього гра має
+     звичайний інвентар, а механіки робить автор
    - [GeckoLib](https://modrinth.com/mod/geckolib) 4.7.7 для NeoForge 1.21.1
    - [playerAnimator](https://modrinth.com/mod/playeranimator) 2.0.4 для NeoForge 1.21.1
 

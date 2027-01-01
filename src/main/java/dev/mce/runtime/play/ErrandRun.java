@@ -12,6 +12,7 @@ import dev.mce.runtime.npc.Guests;
 import dev.mce.runtime.scene.AnchorStore;
 import dev.mce.runtime.story.Actions;
 import java.util.List;
+import dev.mce.runtime.story.Inventories;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -23,6 +24,8 @@ final class ErrandRun extends BodyRun<Errand> {
     private static final int SAYS = 80, HEARD = 16;
     /** So near the player has to be for the character to be looked for. */
     private static final double NEAR = 48;
+    /** A thing is handed over from so near. */
+    private static final double REACH = 3.2;
 
     private int step;
     /** How many steps have been done in all, so that others who play see each one once. */
@@ -75,6 +78,7 @@ final class ErrandRun extends BodyRun<Errand> {
         }
         if (!find(p, what.npc(), () -> Guests.place(p, 3))) return true;
         last = npc.position();
+        npc.errand(step + 1, what.steps().size());
         if (owed != null && hears(p)) says(p, owed);
         if (lead instanceof ErrandRun l) return follows(p, l);
         boolean held = npc.talkingTo != null
@@ -83,9 +87,15 @@ final class ErrandRun extends BodyRun<Errand> {
         if (held && (deed == null || !deed.arrived() || !deed.rests())) return true;
         if (deed == null) deed = begin(p);
         if (deed == null) return true; // its place is not there
+        if (misses(p)) {
+            deed.stop();
+            deed = null;
+            return true;
+        }
         boolean was = deed.did(), over = deed.tick();
         if (deed.did() && !was) {
             count++;
+            before = deed.holds(before);
             did(p, step);
         }
         boolean end = step == what.steps().size() - 1 && !what.again();
@@ -98,6 +108,11 @@ final class ErrandRun extends BodyRun<Errand> {
         if (end) return false;
         step = (step + 1) % what.steps().size();
         return true;
+    }
+
+    /** The player has walked away before the thing was in their hands: after them. */
+    private boolean misses(ServerPlayer p) {
+        return deed.how() == How.GIVE && deed.arrived() && !deed.did() && npc.distanceTo(p) > REACH;
     }
 
     /** What the other one's run does is seen here too; each player's story hears of it once. */
@@ -122,7 +137,8 @@ final class ErrandRun extends BodyRun<Errand> {
 
     private Deed begin(ServerPlayer p) {
         Errand.Step s = step();
-        Vec3 at = s.how() == How.PLAYER
+        boolean up = s.how() == How.PLAYER || s.how() == How.GIVE;
+        Vec3 at = up
                 ? p.position()
                         .add(npc.position().subtract(p.position()).normalize().scale(1.7))
                 : s.pos().map(v -> place(p, v)).orElse(null);
@@ -132,14 +148,15 @@ final class ErrandRun extends BodyRun<Errand> {
                 .map(a -> a.yaw())
                 .orElse(0f);
         How how = s.how() == How.PLAYER ? How.GO : s.how();
-        Float turn = s.how() == How.PLAYER
+        Float turn = up
                 ? Float.valueOf((float) Math.toDegrees(Math.atan2(at.x - p.getX(), p.getZ() - at.z)))
                 : s.turn().map(t -> zero + t.floatValue()).orElse(null);
         boolean end = step == what.steps().size() - 1 && !what.again();
         How real = Deed.meant(npc.level(), at, how);
         double seconds = s.seconds()
                 .orElse(end && real.lasts() ? -1.0 : real.usual(s.anim().isPresent()));
-        return new Deed(npc, at, how, s.item(), s.anim(), turn, seconds, what.speed(), where);
+        return new Deed(npc, at, how, s.item(), s.anim(), turn, seconds, what.speed(), where)
+                .gives(x -> Inventories.hand(p, x));
     }
 
     private void did(ServerPlayer p, int which) {

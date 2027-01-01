@@ -77,7 +77,7 @@ final class ThemeColors extends ThemeScreen {
 
     private int at(double mx, double my) {
         int i = (int) Math.floor((my - TOP - 6) / HIGH);
-        return mx < LEFT + 5 || mx >= width - RIGHT - 5 || i < 0 || i >= groups.get(group).size() ? -1 : i;
+        return mx < edge() + 5 || mx >= width - RIGHT - 5 || i < 0 || i >= groups.get(group).size() ? -1 : i;
     }
 
     @Override
@@ -120,7 +120,7 @@ final class ThemeColors extends ThemeScreen {
         String id = groups.get(group).get(i);
         pick(id);
         int y = Math.min(TOP + 6 + (i + 1) * HIGH, height - ColorBox.HEIGHT - 6);
-        box.open(LEFT + 60, y, all.get(id).now() & 0xFFFFFF, () -> undo.push(mine.deepCopy()), c -> {
+        box.open(edge() + 60, y, all.get(id).now() & 0xFFFFFF, () -> undo.push(mine.deepCopy()), c -> {
             mine.addProperty(id, LookTake.hex(c));
             Tint.of(mine); // seen at once, written when the mouse is let go
         });

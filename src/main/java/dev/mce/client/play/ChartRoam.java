@@ -92,12 +92,12 @@ final class ChartRoam {
     }
 
     /** The eye does not go further than the known land. */
-    void hold() {
+    Vec3 hold(Vec3 f) {
         ChartLand l = screen.stage.land;
         int[] e = screen.chart.edges;
-        if (e == null || e[2] <= e[0]) return;
-        Vec3 f = screen.stage.focus;
-        screen.stage.focus = new Vec3(
+        if (e == null) return new Vec3(Mth.clamp(f.x, 0, l.cells), f.y, Mth.clamp(f.z, 0, l.cells));
+        if (e[2] <= e[0]) return f;
+        return new Vec3(
                 Mth.clamp(f.x, (e[0] - l.x0) / (double) l.step, (e[2] - l.x0) / (double) l.step),
                 f.y,
                 Mth.clamp(f.z, (e[1] - l.z0) / (double) l.step, (e[3] - l.z0) / (double) l.step));
@@ -140,10 +140,11 @@ final class ChartRoam {
         ChartLand was = stage.land, now = m.land;
         if (was != null && !begins) {
             double k = was.step / (double) now.step;
-            stage.focus = over(stage.focus, was, now);
+            stage.focus = now.from(stage.focus, was);
+            screen.hand.over(was, now);
             stage.away *= (float) k;
-            if (stage.mothAt != null) stage.mothAt = over(stage.mothAt, was, now);
-            if (screen.lifted != null) screen.lifted = over(screen.lifted, was, now);
+            if (stage.mothAt != null) stage.mothAt = now.from(stage.mothAt, was);
+            if (screen.lifted != null) screen.lifted = now.from(screen.lifted, was);
         } else stage.mothAt = null;
         screen.chart.land = now;
         world = screen.chart.world;
@@ -158,15 +159,6 @@ final class ChartRoam {
         else stage.show(now, m.lamps, screen.here());
         if (begins) screen.begin(home || screen.chart.places.isEmpty() && screen.chart.edges != null);
         begins = home = false;
-    }
-
-    /** The same place of the world on another piece of land. */
-    private static Vec3 over(Vec3 at, ChartLand was, ChartLand now) {
-        double k = was.step / (double) now.step;
-        return new Vec3(
-                (was.x0 + at.x * was.step - now.x0) / now.step,
-                at.y * k,
-                (was.z0 + at.z * was.step - now.z0) / now.step);
     }
 
     /** The window is closed; what is still being made is thrown away. */

@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "mce:block/still_bowl"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "mce:block/still_bowl"
+  },
+  "facing=east": {
+   "model": "mce:block/still_bowl",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "mce:block/still_bowl",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "mce:block/still_bowl",
+   "y": 270
   }
+ }
 }

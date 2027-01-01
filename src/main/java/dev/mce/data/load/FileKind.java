@@ -11,6 +11,8 @@ public enum FileKind {
     NPC("npc", "npcs/", false),
     QUEST("quest", "quests/", false),
     NOTE("note", "notes/", false),
+    REALM("realm", "realms/", false),
+    PANEL("panel", "panels/", false),
     ANIMATION("animation", "animations/", false),
     EFFECT("effect", "effects/", false),
     TRIGGER("trigger", "triggers/", false),

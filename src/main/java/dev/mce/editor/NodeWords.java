@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 
 /** The parts of a talk in words: what they are, what they say or do, and which trouble they have. */
 final class NodeWords {
-    private static final List<String> NAMED = List.of("npc", "quest", "scene", "note", "dialogue");
+    private static final List<String> NAMED = List.of("npc", "quest", "scene", "note", "realm", "panel", "dialogue");
 
     private final DocTree tree;
     private final Known names;
@@ -39,7 +39,8 @@ final class NodeWords {
             List<String> out = new ArrayList<>();
             for (var a : all) {
                 JsonObject o = a.getAsJsonObject();
-                out.add(FormWords.piece("action:" + DialogueGraph.text(o, "type"), o, 0));
+                if (DialogueGraph.text(o, "type").equals("wear")) out.add(clothes(o));
+                else out.add(FormWords.piece("action:" + DialogueGraph.text(o, "type"), o, 0));
             }
             return String.join(", ", out);
         }
@@ -59,6 +60,14 @@ final class NodeWords {
         }
         if (n.has("view")) return EditorText.value("view", DialogueGraph.text(n, "view"));
         return n.has("ticks") ? n.get("ticks").getAsInt() / 20f + " " + I18n.get("mce.editor.key.seconds") : "";
+    }
+
+    private String clothes(JsonObject o) {
+        String who = names.name("npc", DialogueGraph.text(o, "npc"));
+        if (!(o.get("wears") instanceof JsonArray all) || all.isEmpty()) return I18n.get("mce.editor.cue.bare", who);
+        List<String> on = new ArrayList<>();
+        all.forEach(x -> on.add(Called.brief("item", x.getAsString())));
+        return I18n.get("mce.editor.cue.wear", who, String.join(", ", on));
     }
 
     /** The problem the server found in a node, or null. */

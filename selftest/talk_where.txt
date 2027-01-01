@@ -66,16 +66,13 @@ shot 02_way
 press key.mce.editor
 wait 12
 shot 03_page
-mouse 200 300
-button mce.editor.deed.thing
-wait 4
+click 200 45
+wait 6
+button mce.editor.talk.act
+wait 6
 shot 04_thing
-click 240 253
-wait 10
-shot 05_shelf
-click 100 100
-wait 10
-shot 06_after
+key escape
+wait 6
 button mce.editor.save
 wait 20
 click 14 52

@@ -1,11 +1,14 @@
 package dev.mce.editor;
 
 import com.google.gson.JsonObject;
+import dev.mce.client.selftest.Told;
 import dev.mce.client.ui.Icon;
 import dev.mce.client.ui.Ui;
 import dev.mce.client.ui.UiButton;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -16,8 +19,8 @@ import org.lwjgl.glfw.GLFW;
  * The whole story at once (D44): its talks, scenes, quests, places and notes, and what leads to what.
  * A click shows what is before and after, the second one opens the document.
  */
-final class StoryScreen extends Screen {
-    static final int TOP = 30, SIDE = 172;
+final class StoryScreen extends Screen implements Side.On, TopBar.On, Told {
+    static final int TOP = 23, SIDE = 172;
     /** The words can still be read at this size. */
     private static final float CLEAR = 0.8f;
 
@@ -33,13 +36,16 @@ final class StoryScreen extends Screen {
 
     private String message = "";
     private boolean placed, panning;
-    private UiButton story, open, play, rename, bin;
+    private TopBar bar;
+    private UiButton open, play, rename, bin;
     private NameCard naming;
     /** Something is being saved, or null. */
     private ChainMaker maker;
     /** Something new is on the map and has to be shown. */
     boolean made;
     private boolean begins;
+    /** Where the scene that is being made plays, or empty: here. */
+    private String elsewhere = "";
 
     /** The next click ties the picked one to what is under the mouse. */
     private boolean tying;
@@ -71,22 +77,21 @@ final class StoryScreen extends Screen {
             answer = m;
             build();
         };
-        if (session.known.of("npc").isEmpty()) session.request("list", "", "");
+        session.request("list", "", "");
         session.request("map", "", "");
+        bar = new TopBar(this, left(), this::addRenderableWidget).back(this::onClose);
+        bar.add("mce.editor.map.new", Icon.PLUS, () -> go(() -> minecraft.setScreen(new HomeScreen(session)))).primary();
+        bar.small("mce.editor.map.whole", Icon.FIT, this::home);
         List<UiButton> row = new BarRow("mce.editor.map.")
-                .add("story", Icon.STAR, this::nextStory)
                 .add("open", Icon.FOLDER, this::open)
                 .add("play", Icon.PLAY, this::play)
                 .add("rename", Icon.PENCIL, this::rename)
                 .add("erase", Icon.TRASH, this::erase)
-                .add("whole", Icon.EYE, this::home)
-                .add("back", Icon.BACK, this::onClose)
-                .put(10, height - 24, Math.min(620, width - 20), this::addRenderableWidget);
-        story = row.get(0);
-        open = row.get(1);
-        play = row.get(2);
-        rename = row.get(3);
-        bin = row.get(4);
+                .put(left() + 6, height - 24, Math.min(420, width - SIDE - left() - 12), this::addRenderableWidget);
+        open = row.get(0);
+        play = row.get(1);
+        rename = row.get(2);
+        bin = row.get(3);
         if (answer != null) build();
         if (naming == null) return;
         row.forEach(b -> b.active = false);
@@ -99,10 +104,6 @@ final class StoryScreen extends Screen {
         if (session.story == null || !stories.contains(session.story))
             session.story = stories.isEmpty() ? null : stories.get(0);
         graph = new StoryGraph(answer, session.story);
-        story.visible = stories.size() > 1;
-        String name = session.story == null ? "-" : session.names.words(session.story);
-        int room = story.getWidth() - Icon.SIZE - 10 - font.width(Component.translatable("mce.editor.map.story", ""));
-        story.setMessage(Component.translatable("mce.editor.map.story", Ui.fit(font, name, room)));
         if (!placed) home(CLEAR);
         placed = true;
         pick(picked);
@@ -110,18 +111,30 @@ final class StoryScreen extends Screen {
         made = false;
     }
 
-    private void nextStory() {
-        List<String> stories = StoryGraph.stories(answer);
-        session.story = stories.get((stories.indexOf(session.story) + 1) % stories.size());
-        placed = false;
-        build();
+    private int left() {
+        return session.side.left(width);
+    }
+
+    @Override
+    public void go(Runnable then) {
+        then.run();
+    }
+
+    @Override
+    public String here() {
+        return "map";
+    }
+
+    @Override
+    public boolean busy() {
+        return naming != null || waits();
     }
 
     void look(String node) {
         pick(node);
         StoryGraph.Box b = graph.box(node);
         double x = b.x() + StoryGraph.WIDTH / 2.0, y = b.y() + StoryGraph.HEIGHT / 2.0;
-        canvas.show(x, y, (width - SIDE) / 2.0, (TOP + bottom()) / 2.0, 1);
+        canvas.show(x, y, (left() + width - SIDE) / 2.0, (TOP + bottom()) / 2.0, 1);
     }
 
     /** All of it in the picture, as far as it stays readable. */
@@ -140,10 +153,10 @@ final class StoryScreen extends Screen {
                 .mapToInt(b -> b.y() + StoryGraph.HEIGHT)
                 .max()
                 .orElse(1);
-        float zoom = Math.min((width - SIDE - 40f) / right, (height - TOP - 50f) / down);
+        float zoom = Math.min((width - left() - SIDE - 40f) / right, (height - TOP - 50f) / down);
         zoom = Mth.clamp(zoom, least, 1);
-        double middle = Math.max(0, (width - SIDE - 40 - right * zoom) / 2);
-        canvas.show(0, 0, 16 + middle, TOP + 10, zoom);
+        double middle = Math.max(0, (width - left() - SIDE - 40 - right * zoom) / 2);
+        canvas.show(0, 0, left() + 16 + middle, TOP + 10, zoom);
     }
 
     private void pick(String node) {
@@ -193,6 +206,7 @@ final class StoryScreen extends Screen {
     }
 
     private void asked() {
+        if (naming != null && maker == null) elsewhere = naming.made() ? elsewhere : "";
         naming = null;
         rebuildWidgets();
     }
@@ -210,7 +224,7 @@ final class StoryScreen extends Screen {
     void add(String kind) {
         if (kind.equals("trigger"))
             minecraft.setScreen(new WhenScreen(this, (when, does, name) -> add(kind, name, when, does)));
-        else add(kind, I18n.get("mce.editor.home.name." + kind), "", "");
+        else add(kind, session.known.fresh(kind, I18n.get("mce.editor.home.name." + kind)), "", "");
     }
 
     /** An event that begins the picked part. */
@@ -219,6 +233,25 @@ final class StoryScreen extends Screen {
             begins = true;
             add("trigger", name, when, does);
         }));
+    }
+
+    /** The next cutscene plays in another place or world, or the player only goes there (D231). */
+    void there(boolean only) {
+        StoryGraph.Box from = graph.box(picked);
+        if (from == null) return;
+        Places.pick(this, session, only ? "mce.editor.map.travel" : "mce.editor.map.there", "", place -> {
+            if (only) run(ChainMaker.travel(session, locale, from, place));
+            else {
+                elsewhere = place;
+                add("scene");
+            }
+        });
+    }
+
+    void move() {
+        StoryGraph.Box scene = graph.box(picked);
+        if (scene != null)
+            Places.pick(this, session, "mce.editor.map.move", "", place -> run(ChainMaker.move(session, locale, scene, place)));
     }
 
     private void add(String kind, String called, String when, String does) {
@@ -231,6 +264,8 @@ final class StoryScreen extends Screen {
             DocTree made = Templates.fresh(kind, id);
             if (!when.isEmpty()) WhenScreen.put(made, when, does, session.known);
             made.call(name);
+            if (!elsewhere.isEmpty()) ChainMaker.put(session, made, elsewhere);
+            elsewhere = "";
             SpotEdit.first(session, made, () -> run(first ? ChainMaker.begin(session, locale, from, made) : ChainMaker.next(session, locale, from, made)));
         });
     }
@@ -240,6 +275,12 @@ final class StoryScreen extends Screen {
         tying = true;
     }
 
+    @Override
+    public Optional<ScreenRectangle> told(String words) {
+        int at = panel.line(words);
+        return at < 0 ? Optional.empty() : Optional.of(new ScreenRectangle(width - SIDE + 3, at, SIDE - 16, StoryPanel.LINE - 1));
+    }
+
     private void run(ChainMaker m) {
         maker = m;
         maker.go();
@@ -247,7 +288,7 @@ final class StoryScreen extends Screen {
 
     private void result(JsonObject r) {
         message = EditorText.result(r);
-        if (maker == null) return;
+        if (maker == null || r.get("message").getAsString().startsWith("mce.editor.anchor_set:")) return; // a place set on the way
         boolean good = r.get("message").getAsString().startsWith("mce.editor.saved:");
         if (good && maker.go()) return;
         if (good) {
@@ -353,12 +394,13 @@ final class StoryScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g, mx, my, partial);
-        g.drawString(font, title, 10, 10, Ui.gold());
         if (graph == null) {
-            g.drawString(font, Component.translatable("mce.editor.loading"), 14, TOP + 6, Ui.muted());
+            bar.render(g, Icon.CHOICE, title.getString(), false);
+            for (var w : renderables) w.render(g, mx, my, partial);
+            g.drawString(font, Component.translatable("mce.editor.loading"), left() + 14, TOP + 6, Ui.muted());
             return;
         }
-        boolean over = mx < width - SIDE && my >= TOP && my < bottom();
+        boolean over = mx >= left() && mx < width - SIDE && my >= TOP && my < bottom();
         StoryGraph.Box hot = over ? graph.at(canvas.x(mx), canvas.y(my)) : null;
         canvas.draw(g, TOP, bottom(), () -> graph.render(g, font, picked, hot));
         g.pose().pushPose();
@@ -370,15 +412,18 @@ final class StoryScreen extends Screen {
         String hint = tying
                 ? I18n.get("mce.editor.map.tie_to")
                 : message.isEmpty() ? I18n.get("mce.editor.map.hint") : message;
-        int left = 20 + font.width(title), room = width - left - 20 - Help.room(font);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 120);
         g.drawString(
                 font,
-                font.plainSubstrByWidth(hint, room),
-                left,
-                10,
+                Ui.fit(font, hint, width - SIDE - left() - 20),
+                left() + 8,
+                height - 36,
                 message.isEmpty() && !tying ? Ui.muted() : Ui.gold());
+        g.pose().popPose();
         g.pose().pushPose();
         g.pose().translate(0, 0, 200);
+        bar.render(g, Icon.CHOICE, title.getString(), false);
         if (naming != null) naming.back(g, font);
         for (var w : renderables) w.render(g, mx, my, partial);
         g.pose().popPose();

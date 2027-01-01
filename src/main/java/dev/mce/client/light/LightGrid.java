@@ -62,8 +62,28 @@ final class LightGrid {
                 || Math.abs(lamp.getZ() - from.getZ() - half) > SPARE;
     }
 
-    boolean old(long now) {
-        return now - made > OLD;
+    /** Where blocks have changed lately and when, the last ones over the first. */
+    private static final BlockPos[] CHANGED = new BlockPos[256];
+
+    private static final long[] WHEN = new long[256];
+    private static int changes;
+
+    static void changed(BlockPos at) {
+        CHANGED[changes & 255] = at.immutable();
+        WHEN[changes++ & 255] = net.minecraft.Util.getMillis();
+    }
+
+    /** @param world of the world, where it is known what changes; else it is looked again and again */
+    boolean old(long now, boolean world) {
+        if (!world) return now - made > OLD;
+        if (now - made > 16 * OLD) return true; // land that has come later
+        for (int i = 0; i < CHANGED.length; i++) {
+            BlockPos p = CHANGED[i];
+            if (p == null || WHEN[i] < made) continue;
+            int x = p.getX() - from.getX(), y = p.getY() - from.getY(), z = p.getZ() - from.getZ();
+            if (x >= 0 && y >= 0 && z >= 0 && x < size && y < size && z < size) return true;
+        }
+        return false;
     }
 
     /** @param from its corner */

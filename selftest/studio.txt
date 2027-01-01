@@ -1,0 +1,35 @@
+# The editors of quests, events and characters (D232): cards below, the world in the middle, what to add at the right
+size 1920 1009
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 100 385 415 112 415 minecraft:air
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd tp @s 400.5 100 404.5 180 0
+wait 20
+cmd mce anchor set bell_camp
+cmd mce anchor set bell_wait
+settle
+press key.mce.editor
+wait 20
+open quest bell:tongue
+wait 40
+shot 01_quest
+click 170 400
+wait 10
+shot 02_giver
+click 300 430
+wait 20
+shot 03_goal
+click 330 220
+wait 10
+shot 04_placed
+click 760 58
+wait 15
+shot 05_added
+key escape
+wait 5
+shot 06_words

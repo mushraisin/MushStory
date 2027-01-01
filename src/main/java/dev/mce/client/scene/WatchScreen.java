@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /**
- * A dead player goes on watching the scene (PROMPT §9, D42): this empty window stands in for the
+ * A dead player goes on watching the scene: this empty window stands in for the
  * window of death until the scene is over, asks for something, or Esc is pressed.
  */
 public final class WatchScreen extends Screen {

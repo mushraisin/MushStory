@@ -1,5 +1,6 @@
 package dev.mce.editor;
 
+import dev.mce.client.selftest.Told;
 import dev.mce.client.ui.Icon;
 import dev.mce.client.ui.Ui;
 import net.minecraft.Util;
@@ -18,10 +19,15 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 final class Lessons {
     private static final int W = 236, PAD = 9;
 
+    private final Side side;
     private Lesson lesson;
     private int step;
     private int x, y, h, nextX, w = W;
     private boolean next;
+
+    Lessons(Side side) {
+        this.side = side;
+    }
 
     void start(Lesson l) {
         lesson = l;
@@ -65,6 +71,7 @@ final class Lessons {
                 return at < 0 ? null : new ScreenRectangle(left, at, StoryScreen.SIDE - 16, StoryPanel.LINE - 1);
             }
         }
+        if (want.equals("@map")) return s instanceof Side.On ? side.map(s) : null;
         if (want.startsWith("*"))
             return s instanceof TimelineScreen t ? t.picture.where(I18n.get("mce.editor." + want.substring(1))) : null;
         String words = want.startsWith("?") ? DocWords.large(EditorText.value("when", want.substring(1))) : null;
@@ -75,7 +82,7 @@ final class Lessons {
                             ? w.getMessage().getString().equals(words)
                             : w.getMessage().getContents() instanceof TranslatableContents t
                                     && t.getKey().equals(want))) return w.getRectangle();
-        return null;
+        return want.isEmpty() || !(s instanceof Told t) ? null : t.told(I18n.get(want)).orElse(null);
     }
 
     void onClick(ScreenEvent.MouseButtonPressed.Pre e) {
@@ -134,10 +141,20 @@ final class Lessons {
             return;
         }
         if (b == null) return;
+        if (now().button().equals("@map")) { // the list at the left stays in sight
+            x = b.right() + 8;
+            y = b.top();
+            return;
+        }
         if (s instanceof StoryScreen m
                 && !m.naming()
                 && b.left() > s.width - StoryScreen.SIDE) { // the list stays in sight
             x = b.left() - w - 12;
+            y = s.height - h - 34;
+            return;
+        }
+        if (s instanceof TalkScreen && b.left() > s.width / 2 && b.top() > 40) { // the cards at the right stay in sight
+            x = s.width * 2 / 3 - w - 12;
             y = s.height - h - 34;
             return;
         }

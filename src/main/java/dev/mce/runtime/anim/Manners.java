@@ -57,7 +57,7 @@ public final class Manners {
                     ? progress.plays(p.getUUID())
                             .map(ProjectDef::rules)
                             .flatMap(r -> r.moves())
-                            .orElse(Manner.USUAL)
+                            .orElse(dev.mce.core.Ready.here() ? Manner.USUAL : AS_THE_GAME)
                     : AS_THE_GAME;
             if (!want.equals(p.getData(OF))) p.setData(OF, want);
         }

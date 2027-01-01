@@ -184,7 +184,7 @@ final class TalkFlow {
 
     /** How wide something that happens between words is. */
     private int chip(JsonObject cue, String speaker) {
-        if (CuePieces.act(cue).equals("wait")) return 15 + font.width(TalkWords.seconds(cue));
+        if (CuePieces.pause(cue)) return 15 + font.width(TalkWords.seconds(cue));
         return 13 + (other(cue, speaker) ? 10 : 0);
     }
 

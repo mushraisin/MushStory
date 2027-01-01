@@ -238,14 +238,14 @@ final class BrowserScreen extends Screen {
         if (kind.equals("variables") || kind.equals("project")) { // one file per story
             String id = ns + ":" + kind;
             if (session.known.has(kind, id)) session.request("open", kind, id);
-            else minecraft.setScreen(new DocumentScreen(this, session, Templates.fresh(kind, id), locale));
+            else Opened.show(this, session, Templates.fresh(kind, id), locale);
             return;
         }
         if (kind.equals("trigger"))
             minecraft.setScreen(new WhenScreen(this, (when, does, name) -> ask(kind, name, when, does)));
         else {
             String usual = "mce.editor.home.name." + kind;
-            ask(kind, I18n.get(I18n.exists(usual) ? usual : "mce.editor.one." + kind), "", "");
+            ask(kind, session.known.fresh(kind, I18n.get(I18n.exists(usual) ? usual : "mce.editor.one." + kind)), "", "");
         }
     }
 

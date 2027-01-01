@@ -7,6 +7,7 @@ import dev.mce.data.model.NpcDef;
 import dev.mce.runtime.anim.PlayList;
 import dev.mce.runtime.anim.Touch;
 import java.util.Optional;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -21,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 /** A character goes to a block and does one thing there (D118). */
 public final class Deed {
     /** Ticks to sit down with a pose that has no way in of its own. */
-    private static final int SITS = 10, STUCK = 100;
+    private static final int SITS = 10;
 
     private enum Stage {
         GOES,
@@ -46,14 +47,19 @@ public final class Deed {
     private Uses.Spot rests;
     /** Where the body touches the block, for a movement that says so. */
     private Uses.Spot leans;
+
     private Vec3 begins;
     private Stage stage = Stage.GOES;
-    private int age, stuck, sits = SITS;
-    private double best = Double.MAX_VALUE;
+    private int age, sits = SITS;
     private boolean did, lid, tidy;
     private Works works;
     private String plays = "";
     private ItemStack carried = ItemStack.EMPTY;
+    /** What was picked up, put down or given away. */
+    private ItemStack moved = ItemStack.EMPTY;
+
+    /** Who gets what is given. */
+    private Consumer<ItemStack> gets;
 
     /**
      * @param at where it is; null: where the character is
@@ -82,9 +88,11 @@ public final class Deed {
         this.seconds = seconds;
         this.speed = speed;
         leans = leans(at);
-        stand = leans != null ? leans.pos() : at == null || this.how == How.GO && Uses.top(level, this.at) == 0
-                ? at == null ? npc.position() : npc.flight.over(floor(at))
-                : npc.flight.over(Uses.before(level, this.at, this.how, npc.position()));
+        stand = leans != null
+                ? leans.pos()
+                : at == null || this.how == How.GIVE || this.how == How.GO && Uses.top(level, this.at) == 0
+                        ? at == null ? npc.position() : npc.flight.over(floor(at))
+                        : npc.flight.over(Uses.before(level, this.at, this.how, npc.position()));
     }
 
     /** What {@link How#AUTO} means there. */
@@ -125,6 +133,24 @@ public final class Deed {
     Deed tidy() {
         tidy = true;
         return this;
+    }
+
+    /** Without it nothing leaves the hand. */
+    public Deed gives(Consumer<ItemStack> to) {
+        gets = to;
+        return this;
+    }
+
+    /** What they hold for good after it, when it was {@code own} before: what they took stays in the hand. */
+    public ItemStack holds(ItemStack own) {
+        if (!did || moved.isEmpty()) return own;
+        if (how == How.TAKE) return moved.copy();
+        return own.is(moved.getItem()) ? ItemStack.EMPTY : own;
+    }
+
+    /** Where one stands for it. */
+    public Vec3 stand() {
+        return stand;
     }
 
     public How how() {
@@ -193,10 +219,6 @@ public final class Deed {
         double left = npc.position().distanceTo(stand);
         boolean near = left < 0.5 || left < 1 && npc.getNavigation().isDone();
         if (!near) {
-            if (left < best - 0.25) {
-                best = left;
-                stuck = 0;
-            } else if (++stuck > STUCK) npc.teleportTo(stand.x, stand.y, stand.z);
             npc.motion().walkTo(stand, speed);
             return;
         }
@@ -275,6 +297,7 @@ public final class Deed {
         return switch (how) {
             case SIT, LIE, LEAN -> sits;
             case TAKE, PUT -> low() ? 18 : 9;
+            case GIVE -> 9;
             case OPEN, USE, LIGHT, OUT -> 9;
             default -> 1;
         };
@@ -283,7 +306,7 @@ public final class Deed {
     private int length() {
         int least = switch (how) {
             case TAKE, PUT -> low() ? 40 : 22;
-            case OPEN, USE, LIGHT, OUT -> 22;
+            case OPEN, USE, LIGHT, OUT, GIVE -> 22;
             default -> 0;
         };
         return Math.max(least, hits() + (int) Math.round(seconds * 20));
@@ -295,14 +318,14 @@ public final class Deed {
         } else {
             float yaw = turn != null
                     ? turn
-                    : how == How.GO || at.equals(npc.blockPosition())
+                    : how == How.GO || how == How.GIVE || at.equals(npc.blockPosition())
                             ? npc.getYRot()
                             : Uses.yaw(npc.position(), at.getCenter());
             float now = Mth.approachDegrees(npc.getYRot(), yaw, 18);
             npc.setYRot(now);
             npc.setYBodyRot(now);
             Vec3 eyes = DeedWorld.place(level, at, how);
-            if (how != How.GO) npc.getLookControl().setLookAt(eyes.x, eyes.y, eyes.z);
+            if (how != How.GO && how != How.GIVE) npc.getLookControl().setLookAt(eyes.x, eyes.y, eyes.z);
         }
         if (age == hits()) {
             did = true;
@@ -323,11 +346,23 @@ public final class Deed {
             case LIGHT -> DeedWorld.light(level, at, true, where);
             case OUT -> DeedWorld.light(level, at, false, where);
             case USE -> DeedWorld.use(level, at, npc, where);
-            case TAKE -> hand(tidy ? Harvest.take(level, at, item, where) : DeedWorld.take(level, at, item, where));
+            case TAKE -> {
+                moved = tidy ? Harvest.take(level, at, item, where) : DeedWorld.take(level, at, item, where);
+                hand(moved.copy());
+                if (!tidy && !moved.isEmpty()) npc.took();
+            }
+            case GIVE -> {
+                if (gets == null) return;
+                moved = npc.getMainHandItem().copy();
+                hand(ItemStack.EMPTY);
+                if (!moved.isEmpty()) gets.accept(moved.copy());
+            }
             case PUT -> {
                 ItemStack s = npc.getMainHandItem();
+                moved = s.copy();
                 if (tidy && Harvest.into(level, at)) lid(true);
-                else if (!s.isEmpty() && !(tidy && Harvest.lies(level, at, s))) DeedWorld.put(level, at, s.copyWithCount(1), npc.getYRot(), where);
+                else if (!s.isEmpty() && !(tidy && Harvest.lies(level, at, s)))
+                    DeedWorld.put(level, at, s.copyWithCount(1), npc.getYRot(), where);
                 hand(ItemStack.EMPTY);
             }
             default -> {}

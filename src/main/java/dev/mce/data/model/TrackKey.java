@@ -115,6 +115,9 @@ public sealed interface TrackKey {
     record Subtitle(int t, String text, Optional<ResourceLocation> speaker, int ticks, Optional<Enums.Mood> mood)
             implements TrackKey {}
 
+    /** Free words on the screen. */
+    record Text(int t, String text, int ticks, ScreenText look) implements TrackKey {}
+
     /** Event track keys, dispatched on "action". */
     sealed interface Event extends TrackKey {
         String action();

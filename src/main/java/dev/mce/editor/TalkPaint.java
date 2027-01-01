@@ -159,7 +159,7 @@ final class TalkPaint {
 
     /** Something that happens at a word: a small sign between the words. */
     private void chip(GuiGraphics g, Bit b, JsonObject cue, String speaker, boolean picked, boolean lit) {
-        boolean pause = CuePieces.act(cue).equals("wait");
+        boolean pause = CuePieces.pause(cue);
         String who = DialogueGraph.text(cue, "who");
         int color = pause ? Ui.gold() : TalkWords.body(cue) ? cast.color(who.isEmpty() ? speaker : who) : 0xFF7FD3D0;
         cap(g, b, color, picked, lit);
@@ -184,8 +184,8 @@ final class TalkPaint {
     /** Something done between the lines, in words. */
     private void deed(GuiGraphics g, Bit b, JsonObject cue, boolean picked, boolean lit) {
         String who = DialogueGraph.text(cue, "who");
-        boolean body = TalkWords.body(cue);
-        int color = body ? cast.color(who) : CuePieces.act(cue).equals("wait") ? Ui.gold() : 0xFF7FD3D0, x = b.x() + 2;
+        boolean body = TalkWords.body(cue) && !CuePieces.until(cue); // whom it waits for is in its words
+        int color = body ? cast.color(who) : CuePieces.pause(cue) ? Ui.gold() : 0xFF7FD3D0, x = b.x() + 2;
         cap(g, b, color, picked, lit);
         TalkWords.icon(cue).draw(g, x, b.y() - 1, color);
         x += 12;

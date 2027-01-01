@@ -97,7 +97,11 @@ public final class DialogueRunner {
         if (state != State.AWAIT_ADVANCE || held) return Reply.NOT_WAITING;
         if (replyToken != token) return Reply.STALE_TOKEN;
         host.said();
-        jump(((DialogueNode.Line) node).next());
+        if (host.going()) { // the next words come when they are there
+            state = State.WAITING;
+            waitTicks = 1;
+            host.suspend(++token);
+        } else jump(((DialogueNode.Line) node).next());
         return Reply.ACCEPTED;
     }
 
@@ -163,7 +167,7 @@ public final class DialogueRunner {
         }
         if (held) return;
         if (state == State.WAITING && --waitTicks <= 0) {
-            if ((waitTicks = node instanceof DialogueNode.Mime ? host.mimes() : host.travels() ? 1 : 0) > 0) return;
+            if ((waitTicks = node instanceof DialogueNode.Mime ? host.mimes() : host.travels() || walks() ? 1 : 0) > 0) return;
             jump(((DialogueNode.Linear) node).next());
         } else if (state == State.AWAIT_CHOICE && timeoutLeft > 0 && --timeoutLeft == 0) {
             int silent = Offers.silent(offers);
@@ -172,6 +176,8 @@ public final class DialogueRunner {
             if (next.isPresent()) jump(next.get());
         }
     }
+
+    private boolean walks() { return node instanceof DialogueNode.Line && host.going(); }
 
     /** The player went away or listens to somebody else: nothing is said until {@link #goOn}. */
     public void hold() {
@@ -339,14 +345,8 @@ public final class DialogueRunner {
                 host.suspend(++token);
                 return null;
             }
-            case DialogueNode.Reveal r -> {
-                host.reveal(r.npc());
-                return r.next();
-            }
-            case DialogueNode.Checkpoint c -> {
-                host.checkpoint(c.name());
-                return c.next();
-            }
+            case DialogueNode.Reveal r -> { host.reveal(r.npc()); return r.next(); }
+            case DialogueNode.Checkpoint c -> { host.checkpoint(c.name()); return c.next(); }
             case DialogueNode.End e -> {
                 completed = true;
                 finish(e.ending());

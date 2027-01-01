@@ -58,6 +58,13 @@ final class KitCodecs {
                                         opt("look", TitleLook.CODEC).forGetter(Action.Title::look))
                                 .apply(i, Action.Title::new)))
                 .add(
+                        "screen_text",
+                        RecordCodecBuilder.<Action.Words>mapCodec(i -> i.group(
+                                        req("text", Primitives.TEXT_KEY).forGetter(Action.Words::text),
+                                        opt("ticks", Primitives.intRange(1, 72000), 80).forGetter(Action.Words::ticks),
+                                        ScreenText.MAP.forGetter(Action.Words::look))
+                                .apply(i, Action.Words::new)))
+                .add(
                         "code",
                         RecordCodecBuilder.<Action.Code>mapCodec(i -> i.group(
                                         req("text", Primitives.TEXT_KEY).forGetter(Action.Code::text),
@@ -117,7 +124,7 @@ final class KitCodecs {
                                         opt("idle", Primitives.ID).forGetter(Action.Move::idle),
                                         opt("speed", Codec.doubleRange(0.05, 3), 1.0)
                                                 .forGetter(Action.Move::speed),
-                                        opt("perspective", Enums.Perspective.CODEC, Enums.Perspective.THIRD)
+                                        opt("perspective", Enums.Perspective.CODEC)
                                                 .forGetter(Action.Move::perspective),
                                         opt("blend", Primitives.TICKS, 40).forGetter(Action.Move::blend),
                                         opt("run", Codec.BOOL, false).forGetter(Action.Move::run),

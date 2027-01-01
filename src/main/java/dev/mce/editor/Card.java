@@ -5,6 +5,7 @@ import dev.mce.client.ui.Ui;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.function.DoubleConsumer;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -36,6 +37,9 @@ final class Card {
             return mx >= x && mx < x + w && my >= y && my < y + h;
         }
     }
+
+    /** How wide it is; tiles share that by three. */
+    int wide = WIDTH;
 
     private List<Part> parts = List.of(), next = new ArrayList<>();
     /** Small pictures in the head, for a card that is only a line; the one under the hand is said in words. */
@@ -83,7 +87,7 @@ final class Card {
     private void part(
             String kind, String words, Icon i, String value, boolean on, double p, Runnable r, DoubleConsumer d, int h) {
         rows();
-        next.add(new Part(kind, words, i, value, on, p, r, d, left + 4, at, WIDTH - 8, h));
+        next.add(new Part(kind, words, i, value, on, p, r, d, left + 4, at, wide - 8, h));
         at += h;
     }
 
@@ -93,14 +97,14 @@ final class Card {
     }
 
     void tile(Icon i, String words, boolean on, Runnable does) {
-        int w = (WIDTH - 12) / 3, x = left + 5 + tiles % 3 * (w + 1);
+        int w = (wide - 12) / 3, x = left + 5 + tiles % 3 * (w + 1);
         next.add(new Part("tile", words, i, "", on, 0, does, null, x, at, w - 1, TILE));
         if (++tiles % 3 == 0) at += TILE + 2;
     }
 
     /** A tile with colours instead of a picture: from the top down, then a light in it. */
     void colors(int[] tones, String words, boolean on, Runnable does) {
-        int w = (WIDTH - 12) / 3, x = left + 5 + tiles % 3 * (w + 1);
+        int w = (wide - 12) / 3, x = left + 5 + tiles % 3 * (w + 1);
         String all = tones[0] + " " + tones[1] + " " + tones[2] + " " + tones[3];
         next.add(new Part("colors", words, null, all, on, 0, does, null, x, at, w - 1, TILE));
         if (++tiles % 3 == 0) at += TILE + 2;
@@ -108,15 +112,20 @@ final class Card {
 
     void mark(Icon i, String words, Runnable does) {
         int n = marks.size() + 1;
-        marks.add(new Part("mark", words, i, "", false, 0, does, null, left + WIDTH - 2 - n * MARK, top + 1, MARK, HEAD - 2));
+        marks.add(new Part("mark", words, i, "", false, 0, does, null, left + wide - 2 - n * MARK, top + 1, MARK, HEAD - 2));
     }
 
     /** Where the tile or the mark with these words is, or null. */
     ScreenRectangle where(String words) {
-        for (Part p : marks) if (p.words.equals(words)) return new ScreenRectangle(p.x, p.y, p.w, p.h);
+        for (Part p : marks) if (p.words.equalsIgnoreCase(words)) return new ScreenRectangle(p.x, p.y, p.w, p.h);
         for (Part p : parts)
-            if (p.kind.matches("tile|colors") && p.words.equals(words)) return new ScreenRectangle(p.x, p.y, p.w, p.h);
+            if (p.kind.matches("tile|colors|choice|button") && p.words.equalsIgnoreCase(words)) return new ScreenRectangle(p.x, p.y, p.w, p.h);
         return null;
+    }
+
+    /** The first of some cards that has it. */
+    static Optional<ScreenRectangle> told(String words, Card... of) {
+        return java.util.Arrays.stream(of).filter(c -> c.on).map(c -> c.where(words)).filter(java.util.Objects::nonNull).findFirst();
     }
 
     void line(String words) {
@@ -149,15 +158,15 @@ final class Card {
     }
 
     boolean over(double mx, double my) {
-        return on && mx >= left && mx < left + WIDTH && my >= top && my < bottom;
+        return on && mx >= left && mx < left + wide && my >= top && my < bottom;
     }
 
     boolean click(double mx, double my) {
         if (!over(mx, my)) return false;
         if (my < top + HEAD) {
             for (Part p : marks) if (p.has(mx, my)) p.does.run();
-            if (remove != null && mx >= left + WIDTH - 16) remove.run();
-            else if (copy != null && mx >= left + WIDTH - 30 && mx < left + WIDTH - 16) copy.run();
+            if (remove != null && mx >= left + wide - 16) remove.run();
+            else if (copy != null && mx >= left + wide - 30 && mx < left + wide - 16) copy.run();
             return true;
         }
         for (Part p : parts)
@@ -196,7 +205,7 @@ final class Card {
 
     void render(GuiGraphics g, Font font, double mx, double my) {
         if (!on) return;
-        Ui.panel(g, left, top, left + WIDTH, bottom);
+        Ui.panel(g, left, top, left + wide, bottom);
         icon.draw(g, left + 5, top + 5, Ui.gold());
         String said = title;
         for (Part p : marks) {
@@ -204,13 +213,13 @@ final class Card {
             if (hot) said = p.words;
             p.icon.draw(g, p.x + p.w / 2f, p.y + 8, 9, 0, hot ? 0xFFFFFFFF : Ui.soft(), false);
         }
-        int room = WIDTH - (marks.isEmpty() ? 52 : 22 + marks.size() * MARK);
+        int room = wide - (marks.isEmpty() ? 52 : 22 + marks.size() * MARK);
         g.drawString(font, Ui.fit(font, said, room), left + 18, top + 6, Ui.gold(), false);
         boolean head = over(mx, my) && my < top + HEAD;
         if (copy != null)
-            Icon.COPY.draw(g, left + WIDTH - 28, top + 5, head && mx >= left + WIDTH - 30 && mx < left + WIDTH - 16 ? 0xFFFFFFFF : Ui.soft());
+            Icon.COPY.draw(g, left + wide - 28, top + 5, head && mx >= left + wide - 30 && mx < left + wide - 16 ? 0xFFFFFFFF : Ui.soft());
         if (remove != null)
-            Icon.TRASH.draw(g, left + WIDTH - 14, top + 5, head && mx >= left + WIDTH - 16 ? 0xFFFFFFFF : Ui.red());
+            Icon.TRASH.draw(g, left + wide - 14, top + 5, head && mx >= left + wide - 16 ? 0xFFFFFFFF : Ui.red());
         for (Part p : parts) draw(g, font, p, held == null ? p.has(mx, my) : held.words.equals(p.words));
     }
 

@@ -3,6 +3,7 @@ package dev.mce.client.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.mce.MceServices;
+import dev.mce.client.light.StoryLights;
 import dev.mce.client.light.SunGrid;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -33,5 +34,6 @@ abstract class ClientLevelMixin {
     @Inject(method = "sendBlockUpdated", at = @At("HEAD"))
     private void mce$changed(BlockPos at, BlockState was, BlockState now, int flags, CallbackInfo info) {
         SunGrid.changed(at);
+        StoryLights.changed(at);
     }
 }

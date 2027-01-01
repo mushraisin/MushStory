@@ -91,6 +91,17 @@ final class IsleLook implements BlockAndTintGetter, AutoCloseable {
         build();
     }
 
+    /** How much stronger lamps have to be for it: 1 for grass, more for obsidian and the like. */
+    float needs() {
+        double light = blocks.values().stream()
+                .mapToInt(s -> s.getMapColor(level, BlockPos.ZERO).col)
+                .filter(c -> c != 0)
+                .mapToDouble(c -> ((c >> 16 & 255) * 0.3 + (c >> 8 & 255) * 0.59 + (c & 255) * 0.11) / 255)
+                .average()
+                .orElse(0.4);
+        return (float) Math.clamp(0.36 / Math.max(light, 0.05), 1, 2.6);
+    }
+
     static BlockState state(String s) {
         try {
             return BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), s, false)
@@ -179,6 +190,22 @@ final class IsleLook implements BlockAndTintGetter, AutoCloseable {
     StoryLights.Room room(Matrix4f there) {
         Matrix4f in = new Matrix4f(there).translate(-IN - 0.5f, -IN, -IN - 0.5f).invertAffine();
         return new StoryLights.Room(this, 2 * IN, in);
+    }
+
+    /** How high the blocks of a column reach, counted from the feet. */
+    int top(int x, int z) {
+        for (int y = 2 * IN - 1; y >= IN; y--) if (blocks.containsKey(new BlockPos(x + IN, y, z + IN))) return y - IN + 1;
+        return 0;
+    }
+
+    /** Where one could stand in a column, or {@link Integer#MIN_VALUE} where there is nothing. */
+    int ground(int x, int z) {
+        for (int y = 2 * IN - 1; y >= 0; y--) {
+            BlockPos at = new BlockPos(x + IN, y, z + IN);
+            BlockState s = getBlockState(at);
+            if (s.isCollisionShapeFullBlock(this, at) && !s.is(net.minecraft.tags.BlockTags.LEAVES) && !s.is(net.minecraft.tags.BlockTags.LOGS)) return y - IN + 1;
+        }
+        return Integer.MIN_VALUE;
     }
 
     /** Chests, beds and the like, which are no part of a mesh. */

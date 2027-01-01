@@ -1,0 +1,85 @@
+# Many lamps of the world at once: a street, a house of two floors, a mine; as the game has them and as soft light, frame times (D235)
+size 1920 1009
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd gamerule doDaylightCycle false
+cmd gamerule doFireTick false
+cmd difficulty peaceful
+cmd time set 18000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 380 100 460 180
+cmd tp @s 420 130 120 0 15
+settle
+wait 40
+cmd fill 390 119 100 450 119 170 minecraft:grass_block
+cmd fill 390 120 100 450 130 135 minecraft:air
+cmd fill 390 120 136 450 130 170 minecraft:air
+cmd fill 418 119 100 422 119 170 minecraft:cobblestone
+cmd fill 424 119 124 436 119 134 minecraft:oak_planks
+cmd fill 424 120 124 436 128 134 minecraft:stone_bricks hollow
+cmd fill 425 124 125 435 124 133 minecraft:oak_planks
+cmd fill 424 120 128 424 122 130 minecraft:air
+cmd fill 424 121 126 424 121 126 minecraft:glass
+cmd fill 424 126 126 424 126 127 minecraft:glass
+cmd fill 424 126 131 424 126 132 minecraft:glass
+cmd setblock 430 123 129 minecraft:lantern[hanging=true]
+cmd setblock 430 127 129 minecraft:lantern[hanging=true]
+cmd setblock 432 120 131 minecraft:barrel
+cmd setblock 428 120 131 minecraft:oak_stairs
+cmd setblock 434 120 126 minecraft:bookshelf
+cmd fill 404 120 126 414 126 142 minecraft:stone hollow
+cmd fill 414 120 132 414 122 135 minecraft:air
+cmd setblock 408 119 134 minecraft:lava
+cmd setblock 406 122 129 minecraft:glowstone
+cmd setblock 413 122 138 minecraft:wall_torch[facing=west]
+cmd setblock 405 121 139 minecraft:wall_torch[facing=east]
+cmd setblock 417 120 110 minecraft:oak_fence
+cmd setblock 417 121 110 minecraft:oak_fence
+cmd setblock 417 122 110 minecraft:torch
+cmd setblock 423 120 118 minecraft:oak_fence
+cmd setblock 423 121 118 minecraft:oak_fence
+cmd setblock 423 122 118 minecraft:lantern
+cmd setblock 417 120 146 minecraft:oak_fence
+cmd setblock 417 121 146 minecraft:oak_fence
+cmd setblock 417 122 146 minecraft:torch
+cmd setblock 423 120 156 minecraft:sea_lantern
+cmd setblock 417 120 164 minecraft:soul_campfire
+cmd setblock 428 120 112 minecraft:campfire
+cmd setblock 411 120 116 minecraft:jack_o_lantern
+cmd setblock 412 120 154 minecraft:redstone_torch
+cmd setblock 430 120 150 minecraft:shroomlight
+cmd tp @s 420.5 120 104 0 5
+hud off
+cmd mce dialogue start gallery:light_soft
+wait 60
+frames begin
+wait 100
+frames
+shot 1_street_new
+cmd tp @s 426 120 129.5 -80 5
+wait 50
+shot 2_house_new
+cmd tp @s 412.5 120 133.5 120 10
+wait 50
+shot 3_mine_new
+cmd tp @s 400 132 112 -35 25
+wait 60
+shot 4_above_new
+cmd mce dialogue start gallery:light_game
+wait 60
+shot 4_above_old
+cmd tp @s 412.5 120 133.5 120 10
+wait 40
+shot 3_mine_old
+cmd tp @s 426 120 129.5 -80 5
+wait 40
+shot 2_house_old
+cmd tp @s 420.5 120 104 0 5
+wait 40
+frames begin
+wait 100
+frames
+shot 1_street_old
+quit

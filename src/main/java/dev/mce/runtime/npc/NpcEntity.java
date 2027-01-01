@@ -3,6 +3,7 @@ package dev.mce.runtime.npc;
 import dev.mce.MceServices;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.Together;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
@@ -12,12 +13,13 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -117,6 +119,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     }
 
     private final NpcSight sight = new NpcSight(this);
+    final NpcDoors doors = new NpcDoors(this);
     final NpcMotion motion = new NpcMotion(this);
     final NpcFlight flight = new NpcFlight(this);
     final NpcSenses senses = new NpcSenses(this);
@@ -221,18 +224,33 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
 
     // --- behaviour ---
 
+    /** How fast its legs go now, in the attribute of the game; set from its definition (D224). */
+    private double pace = -1;
+
+    private void pace(Optional<NpcDef> def) {
+        double want = NpcDef.BASE_SPEED * def.map(NpcDef::speed).orElse(NpcDef.USUAL_SPEED);
+        if (Math.abs(want - pace) < 1e-6) return;
+        pace = want;
+        var legs = getAttribute(Attributes.MOVEMENT_SPEED);
+        if (legs != null) legs.setBaseValue(want);
+    }
+
     @Override
     public void tick() {
+        if (!level().isClientSide()) {
+            pace(def());
+            def().ifPresent(d -> setInvulnerable(d.invulnerable()));
+        }
         super.tick();
         if (!level().isClientSide() && tickCount % 20 == 1) {
             if (!sceneActor()) def().ifPresent(d -> held.wears(d.held()));
             def().map(MceServices.get().npcs()::size).ifPresent(s -> measure(s.width(), s.height()));
         }
         if (level().isClientSide() || sceneActor()) return;
+        doors.tick();
         var def = def();
         if (tickCount % 10 == 0) sight.showAgain(def.flatMap(NpcDef::seenIf).isPresent());
         // without a definition (removed from the story) it still finishes a lead and stands still
-        def.ifPresent(d -> setInvulnerable(d.invulnerable()));
         if (!attached()) flight.tick(def.flatMap(NpcDef::flies));
         if (fighting) return; // what it does is up to the fight (D79)
         boolean told = directed != null && directed.holds();
@@ -257,7 +275,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     void wings(boolean on) {
         navigation.stop();
         navigation = on ? new FlyingPathNavigation(this, level()) : createNavigation(level());
-        moveControl = on ? new FlyingMoveControl(this, 20, true) : new MoveControl(this);
+        moveControl = on ? new FlyingMoveControl(this, 20, true) : new NpcSteps(this);
         setNoGravity(on);
     }
 
@@ -271,6 +289,24 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
 
     public UUID talkingTo; // it stops walking and faces them meanwhile
     public Directed directed; // a talk says what it does (D147)
+
+    private String errand;
+    private int errandAt;
+
+    /** An errand is at this step of so many; said once a tick. */
+    public void errand(int step, int of) {
+        errand = step + "/" + of;
+        errandAt = tickCount;
+    }
+
+    /** The step of the errand it is at now, or null. */
+    String errands() {
+        return errand != null && tickCount - errandAt < 5 ? errand : null;
+    }
+
+    boolean fighting() {
+        return fighting;
+    }
 
     /** Goes with a player (D82); a fight comes before it. */
     public void setCompanion(boolean on) {
@@ -289,7 +325,11 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     public boolean hurt(DamageSource by, float amount) {
         var story = MceServices.get().progress();
         if (fighting) return story.fights().hurt(this, by, amount);
-        return companion ? story.companions().hurt(this, by, amount) : super.hurt(by, amount);
+        if (companion) return story.companions().hurt(this, by, amount);
+        // a fight and a companion keep their own health; an ordinary character takes no harm at all
+        boolean wall = isInvulnerable() || def().map(NpcDef::invulnerable).orElse(false);
+        if (wall && !by.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        return super.hurt(by, amount);
     }
 
     @Override
@@ -331,6 +371,23 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     @Override
     public boolean shouldBeSaved() {
         return passing == null && !sceneActor() && super.shouldBeSaved();
+    }
+
+    /** It has taken a thing out of the world, which goes back when the story begins anew. */
+    void took() {
+        MceServices.get().progress().world().leaves(this);
+        held.took();
+    }
+
+    /** It has these things on from now on. */
+    public void wears(List<ResourceLocation> items) {
+        MceServices.get().progress().world().leaves(this);
+        held.puts(items);
+    }
+
+    /** As it was before the story. */
+    public void returns() {
+        held.returns();
     }
 
     @Override

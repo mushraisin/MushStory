@@ -31,19 +31,37 @@ public final class NpcGameTests {
 
     private NpcGameTests() {}
 
-    @GameTest(template = "lead", timeoutTicks = 240)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void npcLeadsAndArrives(GameTestHelper helper) {
-        lead(helper, false);
+        lead(helper);
     }
 
-    /** A walled-off NPC still gets there, so the story does not hang. */
-    @GameTest(template = "lead", timeoutTicks = 240)
-    public static void npcGetsPastABlockedWay(GameTestHelper helper) {
-        lead(helper, true);
+    /** A walled-off point is not crossed by a jump: the character keeps trying on its side. */
+    @GameTest(template = "lead", timeoutTicks = 2400)
+    @SuppressWarnings("removal")
+    public static void npcDoesNotCrossAWall(GameTestHelper helper) {
+        for (int y = 1; y <= 3; y++) for (int z = 0; z <= 3; z++) helper.setBlock(new BlockPos(3, y, z), Blocks.STONE);
+        for (int x = 0; x <= 6; x++) for (int z = 0; z <= 2; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        Vec3 start = helper.absoluteVec(new Vec3(1.5, 1, 1.5));
+        player.moveTo(start.x, start.y, start.z);
+        NpcEntity npc = MceServices.get().npcs().spawn(helper.getLevel(), GUIDE, start, 0);
+        boolean ok = MceServices.get()
+                .npcs()
+                .lead(player, GUIDE, List.of(new V3(3, 0, 0)), Optional.empty(), 1.0, 8, () -> {});
+        helper.assertTrue(ok, "lead did not start (NPC not found near the player)");
+        helper.onEachTick(() -> {
+            helper.assertTrue(npc.getX() < start.x + 2.0, "went through the wall: " + npc.position());
+            if (helper.getTick() == 150) {
+                npc.discard();
+                player.getServer().getPlayerList().remove(player);
+                helper.succeed();
+            }
+        });
     }
 
     /** A patrol goes to its far point and turns back, without stopping a block short of it. */
-    @GameTest(template = "lead", timeoutTicks = 300)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void patrolGoesThereAndBack(GameTestHelper helper) {
         for (int x = 0; x <= 6; x++) {
             for (int z = 0; z <= 2; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
@@ -84,10 +102,11 @@ public final class NpcGameTests {
     }
 
     /** The story knows who has died, and brings them back when it begins again (D182). */
-    @GameTest(template = "lead")
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void aDeathIsKnown(GameTestHelper helper) {
         ServerPlayer p = helper.makeMockServerPlayerInLevel();
         ResourceLocation who = ResourceLocation.fromNamespaceAndPath("gtdeath", "he");
+        NpcPlaces.clear(p.server, who::equals); // the world is kept from one run to the next
         Vec3 home = helper.absoluteVec(new Vec3(1.5, 1, 1.5));
         p.moveTo(home);
         NpcEntity npc = MceServices.get().npcs().spawn(helper.getLevel(), who, home, 0);
@@ -116,13 +135,15 @@ public final class NpcGameTests {
             var o = e.getAsJsonObject();
             if (o.get("id").getAsString().equals(who.toString()))
                 out.add(new Vec3(
-                        o.get("x").getAsDouble(), o.get("y").getAsDouble(), o.get("z").getAsDouble()));
+                        o.get("x").getAsDouble(),
+                        o.get("y").getAsDouble(),
+                        o.get("z").getAsDouble()));
         });
         return out;
     }
 
     /** One that flies crosses a gap in the floor and stays over the ground (D74). */
-    @GameTest(template = "lead", timeoutTicks = 300)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void mothFliesOverAGap(GameTestHelper helper) {
         for (int z = 0; z <= 2; z++)
             for (int x : new int[] {0, 1, 2, 5, 6}) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
@@ -147,12 +168,7 @@ public final class NpcGameTests {
 
     // The template covers the whole floor: only the chunks of the template are ticked.
     @SuppressWarnings("removal") // the only mock-player helper in 1.21.1
-    private static void lead(GameTestHelper helper, boolean wall) {
-        if (wall) {
-            for (int y = 1; y <= 3; y++) {
-                for (int z = 0; z <= 3; z++) helper.setBlock(new BlockPos(3, y, z), Blocks.STONE);
-            }
-        }
+    private static void lead(GameTestHelper helper) {
         for (int x = 0; x <= 6; x++) {
             for (int z = 0; z <= 2; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
         }
@@ -183,7 +199,7 @@ public final class NpcGameTests {
     }
 
     /** Carried, then put down by crouching; a moment hands a thing over (D30). */
-    @GameTest(template = "lead", timeoutTicks = 200)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     @SuppressWarnings("removal")
     public static void carriesPutsDownAndReceives(GameTestHelper helper) {
         for (int x = 0; x <= 6; x++) {

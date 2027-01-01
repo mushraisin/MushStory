@@ -111,7 +111,7 @@ final class TalkFilm {
             f.item = i == picked ? item : -1;
             t = f.part(graph.node(i), t);
         }
-        return new Film(f.scene(t), f.marks, f.names, f.texts);
+        return new Film(TalkReel.of(t, f.names, f.bodies.values(), f.subtitles, f.events), f.marks, f.names, f.texts);
     }
 
     // --- parts ---
@@ -139,6 +139,9 @@ final class TalkFilm {
         return item >= 0 && item < all.size() ? all.get(item).getAsJsonObject() : line;
     }
 
+    /** When each one is done with what they were sent for. */
+    private final Map<String, Integer> ends = new HashMap<>();
+
     private int line(JsonObject n, int t) {
         JsonObject said = said(n);
         String who = DialogueGraph.text(n, "speaker"), words = world.words(DialogueGraph.text(said, "text"));
@@ -147,7 +150,7 @@ final class TalkFilm {
         List<JsonObject> acts = new ArrayList<>();
         DialogueGraph.list(said, "acts").forEach(a -> acts.add(a.getAsJsonObject()));
         List<Typing.Mark> stops = acts.stream()
-                .map(a -> new Typing.Mark(word(a), CuePieces.act(a).equals("wait") ? pause(a) : 0))
+                .map(a -> new Typing.Mark(word(a), CuePieces.pause(a) ? pause(a) : 0))
                 .toList();
         Typing typing = new Typing(words, Typing.pace(Typing.WITH_REMARKS, 1, true), stops);
         int reads = Math.max(Speech.reads(words), (int) Math.ceil(typing.end()) + 12);
@@ -158,21 +161,45 @@ final class TalkFilm {
             if (whom != null) speaker.heed(t, whom);
             if (said.has("anim")) move(speaker, t, DialogueGraph.text(said, "anim"));
         }
-        subtitle(said, n, t, ticks, words);
+        int held = 0, first = 0; // the words wait for whoever is sent somewhere, before the first one too
         for (int i = 0; i < acts.size(); i++) {
-            int at = after(acts, i, t + (int) Math.round(typing.when(i)));
-            marks.add(new Mark(node, item, i, at, Math.max(at, cue(acts.get(i), at))));
+            JsonObject a = acts.get(i);
+            int come = t + held + (int) Math.round(typing.when(i)), at = after(acts, i, come);
+            int till = Math.max(at, CuePieces.until(a) ? until(a, at) : cue(a, at));
+            marks.add(new Mark(node, item, i, at, till));
+            ends(a, till);
+            if (holds(a)) held += till - come;
+            if (word(a) == 0) first = held;
         }
-        return t + ticks;
+        subtitle(said, n, t + first, ticks + held - first, words);
+        return t + ticks + held;
     }
 
-    /** Several ways at one word are one way: the next part begins where the one before it ends. */
+    /** What comes next waits for it, as in the game. */
+    private static boolean holds(JsonObject a) {
+        boolean meanwhile = a.has("meanwhile") && a.get("meanwhile").getAsBoolean();
+        return CuePieces.until(a) || !meanwhile && CuePieces.act(a).matches("go|use|leave|give|take");
+    }
+
+    private String doer(JsonObject a) {
+        return a.has("who") ? DialogueGraph.text(a, "who") : speaker == null ? "" : names.getOrDefault(speaker.id, speaker.id);
+    }
+
+    private void ends(JsonObject a, int till) {
+        if (CuePieces.act(a).matches("go|use|leave|give|take")) ends.merge(doer(a), till, Math::max);
+    }
+
+    private int until(JsonObject a, int t) {
+        return Math.max(t, ends.getOrDefault(doer(a), t));
+    }
+
+    /** One who is on the way while others speak goes on from there. */
     private int after(List<JsonObject> acts, int i, int at) {
         JsonObject a = acts.get(i);
         if (!CuePieces.act(a).matches("go|use|follow|leave")) return at;
-        for (int k = i - 1; k >= 0 && word(acts.get(k)) == word(a); k--) {
+        for (int k = i - 1; k >= 0; k--) {
             JsonObject b = acts.get(k);
-            if (!CuePieces.act(b).matches("go|use") || !DialogueGraph.text(a, "who").equals(DialogueGraph.text(b, "who"))) continue;
+            if (holds(b) || !CuePieces.act(b).matches("go|use") || !DialogueGraph.text(a, "who").equals(DialogueGraph.text(b, "who"))) continue;
             for (Mark m : marks) if (m.node() == node && m.item() == item && m.act() == k) return Math.max(at, m.till());
         }
         return at;
@@ -197,7 +224,8 @@ final class TalkFilm {
         speaker = null;
         for (int i = 0; i < acts.size(); i++) {
             JsonObject a = acts.get(i).getAsJsonObject();
-            int till = CuePieces.act(a).equals("wait") ? t + pause(a) : cue(a, t);
+            int till = CuePieces.until(a) ? until(a, t) : CuePieces.pause(a) ? t + pause(a) : cue(a, t);
+            ends(a, till);
             marks.add(new Mark(node, item, i, t, till));
             if (!a.has("meanwhile") || !a.get("meanwhile").getAsBoolean()) t = Math.max(t, till);
         }
@@ -352,45 +380,5 @@ final class TalkFilm {
         holds(gives ? b : other, t + 9, "");
         if (!item.isEmpty()) holds(gives ? other : b, t + 9, item);
         return done;
-    }
-
-    // --- the scene ---
-
-    private static void track(JsonArray to, String type, String target, JsonArray keys) {
-        if (keys.isEmpty()) return;
-        JsonObject t = new JsonObject();
-        t.addProperty("type", type);
-        if (target != null) t.addProperty("target", target);
-        t.add("keys", keys);
-        to.add(t);
-    }
-
-    private JsonObject scene(int end) {
-        JsonObject out = new JsonObject();
-        JsonArray actors = new JsonArray(), tracks = new JsonArray();
-        int last = end;
-        for (FilmBody b : bodies.values()) last = Math.max(last, b.done());
-        names.forEach((id, npc) -> {
-            JsonObject a = new JsonObject();
-            a.addProperty("id", id);
-            a.addProperty("npc", npc);
-            actors.add(a);
-        });
-        for (FilmBody b : bodies.values()) {
-            track(tracks, "actor", b.id, b.moves);
-            track(tracks, "anim", b.id, b.anims);
-            track(tracks, "anim", b.id, b.upper);
-            track(tracks, "anim", b.id, b.faces);
-        }
-        track(tracks, "subtitle", null, subtitles);
-        JsonArray sorted = new JsonArray();
-        events.asList().stream()
-                .sorted(java.util.Comparator.comparingInt(e -> e.getAsJsonObject().get("t").getAsInt()))
-                .forEach(sorted::add);
-        track(tracks, "event", null, sorted);
-        out.addProperty("duration", Math.clamp(last + 20, 1, 72000));
-        out.add("actors", actors);
-        out.add("tracks", tracks);
-        return out;
     }
 }

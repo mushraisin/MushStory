@@ -25,9 +25,12 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -160,15 +163,38 @@ final class DeedWorld {
             else world().taken(e);
             return s;
         }
-        if (!named.isEmpty()) return named;
+        if (named.isEmpty()) return lift(level, at, where);
+        // the very block that is meant goes with them, also when it stands on the one that was shown
+        for (BlockPos b : new BlockPos[] {at, at.above()})
+            if (itself(level, b).is(named.getItem())) return lift(level, b, where);
+        return named;
+    }
+
+    /** The block as a thing, with all that was set in it. */
+    private static ItemStack itself(ServerLevel level, BlockPos at) {
         BlockState s = level.getBlockState(at);
-        ItemStack out = new ItemStack(s.getBlock().asItem());
-        if (!out.isEmpty())
-            world().change(
-                            level,
-                            at,
-                            where,
-                            () -> level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL));
+        if (s.isAir()) return ItemStack.EMPTY;
+        ItemStack out = s.getBlock().getCloneItemStack(level, at, s).copyWithCount(1);
+        BlockEntity inside = level.getBlockEntity(at);
+        if (!out.isEmpty() && inside != null) inside.saveToItem(out, level.registryAccess());
+        return out;
+    }
+
+    /** It stands there no longer; what it held goes along and does not fall out. */
+    private static ItemStack lift(ServerLevel level, BlockPos at, String where) {
+        BlockState s = level.getBlockState(at);
+        ItemStack out = itself(level, at);
+        if (out.isEmpty()) return out;
+        Runnable away = () -> {
+            Clearable.tryClear(level.getBlockEntity(at));
+            level.setBlock(at, s.getFluidState().createLegacyBlock(), Block.UPDATE_ALL);
+        };
+        // both halves of what is two blocks high come back when the story begins anew
+        boolean tall = s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF);
+        BlockPos other = tall && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER
+                ? at.below()
+                : at.above();
+        world().change(level, at, where, tall ? () -> world().change(level, other, where, away) : away);
         return out;
     }
 

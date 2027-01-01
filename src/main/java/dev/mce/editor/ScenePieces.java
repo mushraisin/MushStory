@@ -15,6 +15,7 @@ final class ScenePieces {
     private static final Piece SMOOTH =
             p("smooth_move", "{'t':0,'pos':[-4,2,0],'target':'player','smooth':true,'sway':0.5}");
     private static final Piece SUBTITLE = p("subtitle", "{'t':0,'text':'@text','ticks':60}");
+    private static final Piece TEXT = p("screen_text", "{'t':0,'text':'@text','ticks':60}");
     private static final Piece AUDIO = p("audio", "{'t':0,'sound':'minecraft:block.bell.use'}");
     private static final Piece SKY = p("sky", "{'t':0,'look':'ash'}");
     private static final Piece PLANET = p("planet", "{'t':0,'near':0.3,'up':30}");
@@ -55,6 +56,7 @@ final class ScenePieces {
     private static final Map<String, List<Piece>> KEYS = Map.ofEntries(
             Map.entry("camera", List.of(CAMERA, EYES, EYES_OF, SMOOTH)),
             Map.entry("subtitle", List.of(SUBTITLE)),
+            Map.entry("text", List.of(TEXT)),
             Map.entry("audio", List.of(AUDIO)),
             Map.entry("sky", List.of(SKY)),
             Map.entry("planet", List.of(PLANET)),
@@ -77,6 +79,7 @@ final class ScenePieces {
             track("camera", "camera", "", CAMERA.json()),
             track("eyes", "camera", "", EYES.json()),
             track("subtitle", "subtitle", "", SUBTITLE.json()),
+            track("screen_text", "text", "", TEXT.json()),
             track("actor", "actor", "@actor", ACTOR.json()),
             track("move_player", "actor", "player", "{'t':0,'pos':[0,0,0]}"),
             track("anim", "anim", "player", ANIM.json()),
@@ -126,6 +129,20 @@ final class ScenePieces {
                             p("sway", "0.5"),
                             p("shot", "'wide'"))),
             Map.entry("key:subtitle", List.of(p("speaker", "'@npc'"), p("mood", "'happy'"))),
+            Map.entry(
+                    "key:text",
+                    List.of(
+                            p("at", "[0.5,0.5]"),
+                            p("size", "2.0"),
+                            p("color", "'#ffffff'"),
+                            p("align", "'left'"),
+                            p("comes", "'letters'"),
+                            p("fadeIn", "10"),
+                            p("fadeOut", "10"),
+                            p("gap", "2.0"),
+                            p("wide", "0.6"),
+                            p("bold", "true"),
+                            p("shade", "false"))),
             Map.entry(
                     "key:audio",
                     List.of(

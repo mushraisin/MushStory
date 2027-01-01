@@ -7,6 +7,7 @@ cmd time set 6000
 cmd weather clear
 cmd tp @s 0 121 0 0 15
 settle
+wait 40
 cmd fill -12 119 -12 12 119 12 minecraft:grass_block
 cmd fill -8 120 9 8 123 9 minecraft:oak_planks
 cmd tp @s 0.5 120 0.5 0 15
@@ -52,7 +53,7 @@ button mce.editor.talk.choice
 wait 6
 type Так, зараз
 wait 4
-button mce.editor.talk.more_parts
+button mce.editor.studio.more
 wait 6
 type завдан
 wait 4
@@ -78,7 +79,8 @@ button mce.editor.save
 wait 20
 button gui.back
 wait 10
-click 150 121
+wait 10
+click 150 117
 wait 5
 type Не зараз
 key enter
@@ -92,6 +94,12 @@ shot 21_saved
 button gui.back
 wait 10
 shot 22_npc
+wait 40
+button mce.editor.stands.into
+wait 15
+press key.attack
+wait 30
+shot 22_place
 button mce.editor.save
 wait 25
 key escape
@@ -100,7 +108,7 @@ shot 23_home
 key escape
 wait 10
 hud on
-cmd tp @s 0.5 120 0.5 0 10
+cmd tp @s 0.5 120 3.5 0 10
 wait 20
 shot 24_world
 press key.use
@@ -111,4 +119,7 @@ shot 26_talk
 key 1
 wait 30
 shot 27_taken
+cmd give @s minecraft:oak_log 4
+wait 40
+shot 28_wood
 quit

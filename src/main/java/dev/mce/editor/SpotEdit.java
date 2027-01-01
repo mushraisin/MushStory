@@ -44,12 +44,19 @@ final class SpotEdit {
         spots = new Spots(session, tree);
     }
 
-    /** A new character asks who it is, a new event asks for its block or place at once; {@code then} goes on, also when nothing was clicked. */
+    /** A new character asks who it is, a new world where it leads, a new event asks for its block or place at once; {@code then} goes on, also when nothing was clicked. */
     static void first(EditorSession session, DocTree tree, Runnable then) {
         if (tree.kind.equals("npc")) {
             Newcomer.begin(tree, tree.name(), session);
             PersonScreen.ask(session, tree, true, () -> {
                 session.add(tree, tree.name()); // talks and quests made from here on know them
+                then.run();
+            });
+            return;
+        }
+        if (tree.kind.equals("realm") && !tree.doc.has("anchor")) {
+            Places.pick(Minecraft.getInstance().screen, session, "mce.editor.studio.realm.where", "", to -> {
+                tree.doc.addProperty("anchor", to);
                 then.run();
             });
             return;
@@ -122,9 +129,28 @@ final class SpotEdit {
         });
     }
 
+    private Optional<Spots.Spot> stands() {
+        return spots.of(new DocTree.Row(Offers.STANDS, 0, tree.doc, tree.doc, Offers.STANDS, -1));
+    }
+
+    /** Whether the character is somewhere in a world. */
+    boolean stood() {
+        return stands().filter(s -> s.seen() || s.ok()).isPresent();
+    }
+
+    void stand(SuggestBox box) {
+        if (stood()) stands(box);
+        else pick("move", null);
+    }
+
+    private void pick(String how, Spots.Spot now) {
+        session.spot.start(Minecraft.getInstance().screen, SpotPick.Mode.STAND, now, 0, false, pick -> pick.ifPresent(p ->
+                stand(how, Uses.surface(Minecraft.getInstance().level, p.block()))));
+    }
+
     /** A character is put into the world, moved or taken away (D146). */
     void stands(SuggestBox box) {
-        Optional<Spots.Spot> now = spots.of(new DocTree.Row(Offers.STANDS, 0, tree.doc, tree.doc, Offers.STANDS, -1));
+        Optional<Spots.Spot> now = stands();
         boolean seen = now.isPresent() && now.get().seen(), any = seen || now.isPresent() && now.get().ok();
         List<Suggest.Option> how = new ArrayList<>();
         how.add(body(any ? "move" : "put"));
@@ -140,21 +166,12 @@ final class SpotEdit {
                 case "away" -> stand("away", null);
                 case "put_here", "move_here" ->
                     stand("move", Minecraft.getInstance().player.position());
-                default ->
-                    session.spot.start(
-                            Minecraft.getInstance().screen,
-                            SpotPick.Mode.STAND,
-                            now.orElse(null),
-                            0,
-                            false,
-                            pick -> pick.ifPresent(p -> stand(
-                                    o.value().equals("more") ? "more" : "move",
-                                    Uses.surface(Minecraft.getInstance().level, p.block()))));
+                default -> pick(o.value().equals("more") ? "more" : "move", now.orElse(null));
             }
         });
     }
 
-    private void stand(String how, Vec3 at) {
+    void stand(String how, Vec3 at) {
         if (tree.dirty || !session.known.has("npc", tree.id)) saves.run();
         session.request("stand", at == null ? how : how + " " + round(at.x) + " " + round(at.y) + " " + round(at.z), tree.id);
     }
@@ -191,7 +208,7 @@ final class SpotEdit {
 
     // --- into the file ---
 
-    private void take(SpotPick.Pick pick) {
+    void take(SpotPick.Pick pick) {
         if (Spots.block(on)) box(Spots.whole(pick.block()));
         else round(Uses.surface(Minecraft.getInstance().level, pick.block()), pick.radius());
     }

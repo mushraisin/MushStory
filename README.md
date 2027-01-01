@@ -16,8 +16,11 @@ editor inside the game. No code is needed.
   editor.
 - **Quests, triggers and conditions**, notes, maps, a journal, saved places of a story.
 - **Mechanics**, each with a switch and settings: wounds, hunger, bag, skills, map, locks, inquiry, boss, duel, chase, trade, horror.
+- **Panels**: an own hotbar, inventory, bars and windows with buttons, put together with the mouse.
+- **Worlds**: a gate where the player chooses where to go; the story opens, locks and hides worlds.
 - **Own look**: pictures, colours, words and sounds of every window, own main menu.
 - **Locations**: separate worlds to build sets for cutscenes in.
+- **Soft light** of torches, lamps and own lights with colour and shadows.
 - **Sky, shadows, water and colours** for the whole world. Shadows and waves are off until switched on. They step aside when an Iris shader pack is on.
 - Works with several players and with items, blocks and mobs of other mods.
 
@@ -32,6 +35,12 @@ editor inside the game. No code is needed.
 1. NeoForge 21.1.268 or a later 21.1.x.
 2. Put into `mods`: MushStory from [Releases](../../releases), [GeckoLib](https://modrinth.com/mod/geckolib) 4.7.7 and
    [playerAnimator](https://modrinth.com/mod/playeranimator) 2.0.4.
+
+There are two files of MushStory:
+
+- `mushstory` is the engine: the editor, characters, talks, cutscenes, quests, events, worlds, panels. It is enough to make a story
+  with own mechanics; the game keeps its usual inventory and hotbar.
+- `mushstory-mechanics` turns the ready mechanics on: wounds, hunger, bag, hotbar, map, skills, fragments. It needs the first one.
 
 With several players the server and every player need the same files.
 

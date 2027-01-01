@@ -145,6 +145,7 @@ final class SceneValidator {
                 c.key(f, ns, p + ".text", sub.text());
                 sub.speaker().ifPresent(sp -> c.ref(f, p + ".speaker", "npc", c.reg.npcs(), sp));
             }
+            case TrackKey.Text x -> c.key(f, ns, p + ".text", x.text());
             case TrackKey.Particle pa -> {
                 if (!c.known.particle(pa.particle()))
                     f.error(p + ".particle", "dangling_ref", "unknown particle " + pa.particle());

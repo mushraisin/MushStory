@@ -2,6 +2,98 @@
 
 ## [Unreleased]
 
+## [1.1.5]
+
+New:
+- two files: the engine alone and the ready mechanics (wounds, hunger, bag, hotbar, map, skills, fragments) as a second mod.
+  Without it the game keeps its own inventory and hotbar, and authors make theirs;
+- panels: an author puts together an own hotbar, inventory, bars and windows with buttons with the mouse. Ready sets to begin with;
+- event "key": a key of the author starts anything;
+- cutscenes: text anywhere on the screen. Write it, pull it to its place in the picture, choose size, colour and how it appears.
+  Events, talks and quests can show the same text;
+- a gate block and worlds to choose there: they can be added, locked, hidden and changed by the story;
+- notes have a window of their own: the sheet as the player holds it, a click on the title, the text or the signature writes there.
+  "Where it is" makes the place in the world where it is read;
+- effects and movements can be made right from the first window of the editor;
+- a character takes a thing that stands in the world, a lamp for example, keeps it in the hand as long as needed and gives it to
+  the player later: in the same event, in another talk or after a new login. "Take a thing" in the window of events, "Take a thing
+  that stands in the world" and "Give what they hold" in talks. The place is shown with the mouse, a new beginning puts it back;
+- talks: "wait until somebody is done". A character walks and talks on the way, and what comes after this mark waits until they
+  have come;
+- "State of the story" shows all characters of the story: what each does right now, at which step of an errand, whether it cannot
+  get through, is hidden by a condition or not placed at all, and how far it is. "Go to" and "Here" bring you together;
+- characters wear armour or a thing on the head, from the beginning or from a moment of the story on. The window that picks
+  clothes shows only what can be worn, and the figure in the editor wears it at once. In a talk it is one of the deeds at a word: put clothes on or take them off;
+- "What next" in the editors of effects and animations: a cutscene or an event with what was just made;
+- "State of the story" says for every event what it still waits for: how far its place is, which condition is not so yet;
+- fixed: where the land was still loading, a second character of the same kind could come beside the first;
+- lessons show the tiles and marks at the right of the talk, with their present names;
+- conditions and events about what a character does now (walks, stands, talks, fights, cannot get through) and what it holds;
+- lamps to place in the world with the mouse: colour, strength, distance, beam, shadows;
+- one kind of window for characters, scenes, quests, events, worlds and panels: what can be added is always at the right, what is there at the bottom.
+
+Changed:
+- the first value of a new list in a form is asked for at once;
+- effects and movements an author made are called by their own names everywhere, also in the editor of scenes;
+- the light of torches, lanterns and all other shining blocks, also of other mods, is replaced by soft light with shadows.
+  "Sky and light" of a story turns it down or off;
+- characters open doors and gates, walk stairs and find a way round instead of jumping or teleporting; a talk waits for them;
+- a new model of the quiet bowl.
+
+Fixed:
+- a character going through a gate no longer rubs against its post and then gives up for a while;
+- a talk now really waits for a character who goes somewhere or works there, unless "do not wait for this" is set: the words stop at
+  that place, and the next deeds come one after another. Lines where they were to speak on the way need that switch now;
+- a new part of a story takes the character who stands beside the author, not the first one of the list;
+- in a cutscene the hero no longer holds the block the player had in the hotbar ("the hero holds the player's items" brings it back);
+- `hold` with air now really empties a hand;
+- a character told to take a certain thing from a place took a copy of it, and the block stayed where it was;
+- what a character took in an errand no longer disappears from the hand when the errand is over;
+- a thing given to the player keeps its name and all that is set in it; whoever gives it comes near first;
+- a click on the text of a page of a note broke the window of the editor;
+- the map no longer jerks under the mouse: the place taken hold of stays exactly under the cursor, the camera does not jump over
+  hills and trees, the next part of the land comes in unseen, names stay sharp and do not blink, and a map that is let go glides
+  to a stop. The wheel is smooth too, and all of it works in the editor of the map;
+- a click on a line of a plain list (who takes part, points of a patrol, what a panel hides) no longer breaks the editor;
+- in the editor of movements the head no longer disappears when the figure is seen from below;
+- a long text that grows while it is written no longer hides its first lines;
+- a world whose place is only a platform in the air is shown as an island of its block; the name beside it no longer stands behind the lock;
+- the camera of "What next" in the editor of scenes no longer jumps.
+
+## [1.1.4]
+
+New:
+- characters have their own walking speed: `speed` from 0.25 to 3, usual 1. It speeds up or slows down every way they go: patrol,
+  day, routine, leading, chasing, holding a hand and work done while nobody sees them. In the character window there is a speed
+  slider beside height;
+- Ctrl+F in a document or a part window finds a field or a part by name or value; the chosen line unfolds and comes into view;
+- Shift+wheel over a number changes it without opening the field: whole numbers by 1, others by 0.1, seconds by half a second,
+  hours by 15 minutes. Undo remembers every step;
+- F1 in the character window tells its cards, turning, zoom and the two sliders;
+- a part of a list in a document can be copied: the copy icon at the end of its line or Ctrl+D under the mouse. The copy stands
+  right after it, gets its own id and text keys, and keeps its links to other parts;
+- F1 in a part window tells its tabs, fields, copying and saving.
+
+Changed:
+- Shift+Tab goes to the field before the current one;
+- PgUp, PgDn, Home and End scroll the list of a form; Del removes the line under the mouse when no field is being typed in;
+- the buttons at the bottom of a document window stand in one row and no longer overlap; the message ends before them;
+- undo keeps 100 steps.
+
+Fixed:
+- a copy of a list part no longer changes ids inside it that point to other parts;
+- deleting or adding a list part keeps collapsed lines with their parts;
+- repeated keys in the language files that hid Ctrl+F and a piece label in F1 help were removed;
+- a character with "cannot be hurt" on is now protected in every case, including scene actors, and the option no longer
+  disappears from the character form after saving;
+- a character sent to the player or another character finds the target and waits while it is not there yet or is in
+  another world; when the way is blocked it jumps, takes a fresh path and walks around the obstacle instead of stopping
+  and marking the action done;
+- walking to patrol points, lead points and far places no longer gets stuck when a path fails or the target is too far for
+  one path: the path is retried and far targets are walked to in steps the pathfinder can reach;
+- a character following somebody, a companion and a character coming to hand something over use the same pathing and go
+  around obstacles on foot.
+
 ## [1.1.3]
 
 Fixed:

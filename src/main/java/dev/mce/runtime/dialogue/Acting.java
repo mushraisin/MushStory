@@ -10,12 +10,12 @@ import dev.mce.data.model.Enums.Mood;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.V3;
 import dev.mce.runtime.npc.Guests;
+import dev.mce.runtime.npc.Deed;
 import dev.mce.runtime.npc.NpcEntity;
 import dev.mce.runtime.npc.NpcPlaces;
 import dev.mce.runtime.play.SkipRun;
 import dev.mce.runtime.story.Actions;
 import dev.mce.runtime.story.Travel;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,11 +31,14 @@ final class Acting {
     /** Who hears the one who speaks, and for how many ticks a player may be gone before all go their ways. */
     private static final double HEARS = 9, SEES = 24;
 
-    private static final int GONE = 1200, LONGEST = 1200;
+    private static final int GONE = 1200, LONGEST = 6000;
 
     /** For the camera of the talk. */
     interface Shots {
         void show(Enums.TalkView view, String about);
+
+        /** What the line has waited for at this remark is done. */
+        default void goOn(int mark) {}
     }
 
     private final Supplier<Optional<ServerPlayer>> online;
@@ -43,8 +46,7 @@ final class Acting {
     private final String where;
     private final Shots shots;
     private final Map<ResourceLocation, ActBody> bodies = new LinkedHashMap<>();
-    private final Map<ResourceLocation, NpcEntity> found = new HashMap<>();
-    private final Map<ResourceLocation, Integer> sought = new HashMap<>();
+    private final ActSearch search = new ActSearch(this::player);
     private final ActGifts given = new ActGifts(this);
     private final Hands hands;
 
@@ -52,13 +54,20 @@ final class Acting {
     private String to = Cue.PLAYER;
     private DialogueNode at;
     private List<Cue> cues = List.of();
-    private int done, waited;
-    private boolean begun, asked, over;
+    /** How many remarks are done, and how many the words have come to. */
+    private int done, due;
+
+    private int waited, onWay;
+    /** What comes next waits for this one. */
+    private Cue holds;
+
+    private boolean begun, asked, over, said;
     /** The player says this line. */
     private boolean mine;
 
     /** They talk with somebody else: whoever is needed there may go there. */
     boolean aside;
+
     private Vec3 from;
     private int seen, age;
 
@@ -74,14 +83,19 @@ final class Acting {
 
     void line(DialogueNode.Line l) {
         asked = false;
-        if (l == at) return; // it is only shown again
+        if (l == at && !said) { // it is only shown again
+            for (int i = 0; i < done; i++) if (cues.get(i).holds() && cues.get(i) != holds) shots.goOn(i);
+            return;
+        }
         begins(l, l.acts());
         mine = l.speaker().filter(DialogueNode.HERO::equals).isPresent();
         speaker = mine ? null : l.speaker().orElse(null);
         to = l.to().orElse(Cue.PLAYER);
         ActBody b = speaker == null ? null : body(speaker);
         acted((int) cues.stream().filter(c -> c.at() == 0).count());
-        if (mine) player().ifPresent(p -> l.anim().ifPresent(a -> MceServices.get().animations().play(p, a, false, 1)));
+        if (mine)
+            player().ifPresent(p ->
+                    l.anim().ifPresent(a -> MceServices.get().animations().play(p, a, false, 1)));
         if (b == null) return;
         l.anim().ifPresent(a -> b.move(a, Mood.NEUTRAL));
         boolean told = l.anim().isPresent()
@@ -94,19 +108,50 @@ final class Acting {
     private void begins(DialogueNode node, List<Cue> what) {
         at = node;
         cues = what;
-        done = 0;
-        begun = false;
+        done = due = waited = 0;
+        holds = null;
+        begun = said = false;
     }
 
     /** So many remarks of the line have come. */
     void acted(int count) {
-        while (done < Math.min(count, cues.size())) apply(cues.get(done++));
+        due = Math.max(due, Math.min(count, cues.size()));
+        flow();
+    }
+
+    /** One after another, and none before that which is waited for is done; true while it is not. */
+    private boolean flow() {
+        while (true) {
+            if (holds != null) {
+                if (busy(holds) && ++waited < LONGEST) return true;
+                holds = null;
+                shots.goOn(done - 1);
+            }
+            if (done >= due) return false;
+            Cue c = cues.get(done++);
+            apply(c);
+            waited = 0;
+            if (c.holds()) holds = c;
+        }
+    }
+
+    /** They are still at what this remark tells them. */
+    private boolean busy(Cue c) {
+        return who(c).map(bodies::get)
+                .filter(b -> !b.npc.isRemoved() && b.led() && (b.legs.busy() || given.busy(b)))
+                .isPresent();
+    }
+
+    /** Somebody is still on the way the last line sent them, and the next one is to come after that. */
+    boolean going() {
+        return ++onWay <= LONGEST && flow();
     }
 
     /** The line is over, also when it was not read to its end. */
     void said() {
+        onWay = 0;
         if (at instanceof DialogueNode.Line) acted(cues.size());
-        at = null;
+        said = true;
     }
 
     /** The player is asked something: all wait for what they say. */
@@ -141,15 +186,11 @@ final class Acting {
     }
 
     private int waits(Cue c, boolean first) {
+        if (c.holds() && who(c).map(bodies::get).isPresent()) return busy(c) ? 1 : 0;
         if (c.meanwhile()) return 0;
         return switch (c.act()) {
             case WAIT -> first ? c.pause() : 0;
-            case GO, USE, LEAVE -> who(c).map(bodies::get)
-                            .filter(b -> !b.npc.isRemoved() && b.legs.busy())
-                            .isPresent()
-                    ? 1
-                    : 0;
-            case GIVE, TAKE -> first ? ActGifts.HANDS * 2 : 0;
+            case GIVE, TAKE -> first ? ActGifts.HANDS * 2 : 0; // the player does it
             case DO -> player().filter(p -> SkipRun.on(p.getUUID())).isPresent() ? 1 : 0;
             case MOVE -> {
                 AnimDef a = c.anim().map(ActBody::def).orElse(null);
@@ -158,7 +199,9 @@ final class Acting {
             // the next remark begins when they stand or sit there
             case POSE -> {
                 // one that leans on something goes there first
-                if (who(c).map(bodies::get).filter(b -> b.legs.leans() && b.legs.busy()).isPresent()) yield 1;
+                if (who(c).map(bodies::get)
+                        .filter(b -> b.legs.leans() && b.legs.busy())
+                        .isPresent()) yield 1;
                 yield first ? c.anim().map(ActBody::def).map(AnimDef::into).orElse(0) : 0;
             }
             default -> 0;
@@ -191,7 +234,11 @@ final class Acting {
         var anims = MceServices.get().animations();
         if (c.act() == Cue.Act.MOVE) c.anim().ifPresent(a -> anims.play(p, a, false, 1));
         if (c.act() == Cue.Act.POSE)
-            anims.play(p, c.anim().orElse(dev.mce.runtime.anim.AnimationService.NONE), c.anim().isPresent(), 1);
+            anims.play(
+                    p,
+                    c.anim().orElse(dev.mce.runtime.anim.AnimationService.NONE),
+                    c.anim().isPresent(),
+                    1);
         given.mine(p, c);
     }
 
@@ -207,10 +254,27 @@ final class Acting {
                 else b.up().begin(c);
             }
             case FREE -> b.up().free();
-            case TAKE -> given.take(b, c);
-            case GIVE -> given.give(b, c);
+            case TAKE, GIVE -> {
+                if (b.legs.busy()) b.legs.then(c);
+                else if (b.legs.apart(c)) b.up().begin(c); // hands it over when it is there
+                else hands(b, c);
+            }
             default -> {}
         }
+    }
+
+    private void hands(ActBody b, Cue c) {
+        if (c.act() == Cue.Act.TAKE) given.take(b, c);
+        else given.give(b, c);
+    }
+
+    /** Whoever had to come nearer first is there. */
+    void hands(NpcEntity npc, Cue c) {
+        npc.npcId().map(bodies::get).ifPresent(b -> hands(b, c));
+    }
+
+    void after(NpcEntity npc, Deed d) {
+        npc.npcId().map(bodies::get).ifPresent(b -> b.after(d));
     }
 
     /** Whether it is the next part of a way: at the same word, or without words after one nobody waits for. */
@@ -220,7 +284,7 @@ final class Acting {
             if (x == c) break;
             if ((x.act() == Cue.Act.GO || x.act() == Cue.Act.USE) && who(x).equals(who(c))) was = x;
         }
-        return was != null && (at instanceof DialogueNode.Line ? was.at() == c.at() : was.meanwhile());
+        return was != null && was.meanwhile();
     }
 
     private void comes(ResourceLocation id, Cue c) {
@@ -233,19 +297,14 @@ final class Acting {
         if (pos == null) return;
         if (there != null) there.teleportTo(pos.x, pos.y, pos.z);
         else NpcPlaces.put(p, id, "move", pos.x + " " + pos.y + " " + pos.z);
-        found.remove(id);
-        sought.remove(id);
+        search.forget(id);
     }
 
     // --- who is there ---
 
-    boolean alive(int now) {
-        return !over && now - seen < GONE;
-    }
+    boolean alive(int now) { return !over && now - seen < GONE; }
 
-    Optional<ServerPlayer> player() {
-        return online.get();
-    }
+    Optional<ServerPlayer> player() { return online.get(); }
 
     String where() {
         return where;
@@ -254,8 +313,7 @@ final class Acting {
     /** Has things of its own to do and goes on with them. */
     boolean busy(NpcEntity npc) {
         if (!def.settings().alive() || def.settings().meanwhile() == Enums.Meanwhile.STAY) return false;
-        return npc.companion()
-                || npc.def().filter(NpcDef::busy).isPresent();
+        return npc.companion() || npc.def().filter(NpcDef::busy).isPresent();
     }
 
     boolean speaks(NpcEntity npc) {
@@ -290,15 +348,14 @@ final class Acting {
         return id == null ? null : look(id, false);
     }
 
+    /** For whom one sets out: near the player first, else near the one who goes. */
+    LivingEntity somebody(String name, NpcEntity from) {
+        LivingEntity near = somebody(name);
+        return near != null || name.equals(Cue.PLAYER) ? near : ActSearch.near(from, name);
+    }
+
     private NpcEntity look(ResourceLocation id, boolean now) {
-        NpcEntity n = found.get(id);
-        if (n != null && !n.isRemoved()) return n;
-        Integer last = sought.get(id);
-        if (!now && last != null && age - last < 10) return null;
-        sought.put(id, age);
-        n = player().flatMap(p -> MceServices.get().npcs().speaker(p, id)).orElse(null);
-        found.put(id, n);
-        return n;
+        return search.look(id, now, age);
     }
 
     /** To tell a character something; null when it is not near or somebody else tells it what to do. */
@@ -310,8 +367,7 @@ final class Acting {
         if (n.directed instanceof ActBody other && other.led()) return null;
         b = new ActBody(n, this);
         bodies.put(id, b);
-        if (def.settings().alive() && def.settings().meanwhile() == Enums.Meanwhile.FOLLOW)
-            b.legs.follow(Cue.PLAYER);
+        if (def.settings().alive() && def.settings().meanwhile() == Enums.Meanwhile.FOLLOW) b.legs.follow(Cue.PLAYER);
         return b;
     }
 
@@ -346,6 +402,7 @@ final class Acting {
         age = p.server.getTickCount();
         seen = age;
         given.tick();
+        if (at instanceof DialogueNode.Line) flow();
         // those who are named take part from the beginning, or as soon as they are near
         if (age % 20 == 0) def.participants().forEach(this::body);
     }

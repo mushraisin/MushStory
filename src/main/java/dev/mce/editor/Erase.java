@@ -208,7 +208,7 @@ final class Erase {
 
     // --- the card ---
 
-    private boolean open(Screen s) {
+    boolean open(Screen s) {
         if (at != s && step != Step.WAITS) at = null;
         return at != null && at == s;
     }

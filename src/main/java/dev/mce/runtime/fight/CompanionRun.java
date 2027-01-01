@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 /** One character beside a player (D82): goes along, waits, goes there, fights; falls and gets up again. */
 final class CompanionRun {
     private static final int DOWN = 200, SWING = 22, HIT = 9;
-    private static final double SEES = 9, SENT = 24, LOST = 26, REACH = 2.6;
+    private static final double SEES = 9, SENT = 24, REACH = 2.6;
 
     final Play.Companion what;
     final String where;
@@ -73,7 +73,7 @@ final class CompanionRun {
             return;
         }
         if (calm++ > 160 && health < what.health() && calm % 20 == 0) health = Math.min(what.health(), health + 2);
-        if (order == Order.FOLLOW && (p.level() != npc.level() || npc.distanceToSqr(p) > LOST * LOST)) {
+        if (order == Order.FOLLOW && p.level() != npc.level()) {
             if (p.onGround()) beside(p);
             return;
         }
@@ -98,7 +98,7 @@ final class CompanionRun {
         return true;
     }
 
-    /** Too far behind to come on foot. */
+    /** In another world, where it cannot walk to them. */
     private void beside(ServerPlayer p) {
         Vec3 at =
                 p.position().subtract(Vec3.directionFromRotation(0, p.getYRot()).scale(1.5));
@@ -132,18 +132,12 @@ final class CompanionRun {
             double far = npc.distanceTo(p);
             npc.getLookControl().setLookAt(p, 12, 30);
             if (far < 2.8) npc.getNavigation().stop();
-            else if (far > 4 && --repath <= 0) {
-                npc.getNavigation().moveTo(p, far > 8 || p.isSprinting() ? 1.75 : 1.2);
-                repath = 8;
-            }
+            else npc.motion().walkTo(p.position(), far > 8 || p.isSprinting() ? 1.75 : 1.2);
             return;
         }
         if (place == null) return;
         if (npc.position().distanceToSqr(place) < 1.4) npc.getNavigation().stop();
-        else if (--repath <= 0) {
-            npc.getNavigation().moveTo(place.x, place.y, place.z, 1.4);
-            repath = 20;
-        }
+        else npc.motion().walkTo(place, 1.4);
         if (npc.getNavigation().isDone()) npc.getLookControl().setLookAt(p, 8, 30);
     }
 

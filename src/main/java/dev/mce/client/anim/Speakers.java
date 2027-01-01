@@ -80,6 +80,11 @@ public final class Speakers {
         talks.put(npc, new Talk(text, mood, now, Double.POSITIVE_INFINITY, pace, typing));
     }
 
+    /** The line goes on after something it waited for. */
+    public void goOn(int mark) {
+        for (Talk t : talks.values()) if (t.typing != null) t.typing.goOn(mark, now - t.start);
+    }
+
     /** What a remark puts on a face, also between the lines; null takes it away. */
     public void mood(int entity, Mood mood) {
         if (mood != null) told.put(entity, new Talk("", mood, now, Double.POSITIVE_INFINITY, Speech.PACE));

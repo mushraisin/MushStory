@@ -1,0 +1,77 @@
+# Free words on the screen of a cutscene, made with the mouse from an empty scene
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 13500
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd tp @s 200 121 120 0 5
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 5
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.scene
+wait 8
+type Напис
+key enter
+wait 60
+shot a1_scene
+click 603 83
+wait 15
+shot b1_made
+type Одного дня
+wait 8
+key escape
+wait 8
+shot b2_typed
+click 497 72
+wait 8
+shot b3_name
+drag 215 145 215 70
+wait 8
+shot b4_moved
+click 594 106
+wait 8
+shot b5_colors
+key down
+key down
+key enter
+wait 8
+click 594 121
+wait 8
+key down
+key enter
+wait 8
+shot b6_letters
+button mce.editor.time.play
+wait 6
+shot c1_play
+wait 6
+shot c2_play
+wait 30
+shot c3_play
+button mce.editor.time.save
+wait 20
+shot d_saved
+key escape
+wait 10
+key escape
+wait 10
+key escape
+wait 10
+close
+
+cmd mce scene play bell:napys @s
+wait 6
+shot e1_game
+wait 12
+shot e2_game
+wait 20
+shot e3_game
+state
+quit

@@ -4,6 +4,7 @@
 // seen, in another how much hangs in the air. light_lay puts them over the world.
 
 uniform sampler2D Depth;
+uniform sampler2D Faces;   // the way each face looks, counted once for all lamps
 uniform sampler2D Grid;    // what each block does to light: layers of a cube beside each other
 uniform sampler2D Shapes;  // a row for each form: what gets through it, how many boxes, their corners
 uniform mat4 Back;
@@ -24,7 +25,7 @@ uniform mat4 Pane;         // to a place on it: 0 to 1 each way, and 0 deep
 uniform float Stained;
 uniform float House;       // 1: the thing at the lamp is its lantern, which does not become white by its own light
 uniform float Rays;        // to so many points of the lamp it is looked whether the way is free
-uniform float Part;        // 0 what falls on things, 1 what hangs in the air, 2 how hidden a place is
+uniform float Part;        // 0 what falls on things, 1 what hangs in the air, 2 how hidden a place is, 3 the way each face looks
 
 const int WHOLE = 255, LEAVES = 254, GLASS = 200;
 const float WIDE = 0.17;   // half of a lamp: it is no point, so the farther a shadow the softer
@@ -122,7 +123,7 @@ float bodies(vec3 p, vec3 way, float d, float start) {
         if (c.w <= 0.05) break;
         vec2 uv = c.xy / c.w;
         if (any(greaterThan(abs(uv), vec2(1.0)))) break;
-        float seen = length(point(uv, texture(Depth, uv * 0.5 + 0.5).r) - Eye), here = length(q - Eye);
+        float seen = length(point(uv, textureLod(Depth, uv * 0.5 + 0.5, 0.0).r) - Eye), here = length(q - Eye);
         float behind = here - seen;
         if (behind > 0.02 + 0.008 * here && behind < 0.6) return smoothstep(0.55, 1.0, s) * 0.9 + 0.06;
     }
@@ -151,7 +152,7 @@ float fall(float d) {
 
 // near a flame light is yellow, at its rim deep orange; a blue one gets deeper too, a white one stays as it is
 vec3 hue(float d) {
-    vec3 c = pow(Tint, vec3(mix(0.85, 1.8, smoothstep(0.0, 0.8, d / Range))));
+    vec3 c = pow(Tint, vec3(mix(0.85, House > 0.1 && House < 0.5 ? 1.35 : 1.8, smoothstep(0.0, 0.8, d / Range))));
     return c * most(Tint) / max(most(c), 1e-3);
 }
 
@@ -180,7 +181,7 @@ vec3 deep() {
 
 // corners and what stands on something get less of all light; from one point to the next it is looked elsewhere
 float hidden(ivec2 pixel, vec3 p, float grain) {
-    vec3 n = face(pixel, p);
+    vec3 n = texelFetch(Faces, pixel / 2, 0).xyz;
     float far = length(p - Eye), sum = 0.0;
     float wide = 0.45 * abs(Fwd[1][1] / max((Fwd * vec4(p, 1.0)).w, 0.05)); // a little less than half a block
     vec2 shape = vec2(float(textureSize(Depth, 0).y) / float(textureSize(Depth, 0).x), 1.0);
@@ -201,10 +202,12 @@ vec4 falls(ivec2 pixel, vec3 p, float grain) {
     if (d >= Range) return vec4(0.0);
     vec3 way = toLamp / max(d, 1e-4);
     float strength = fall(d) * cone(-way);
-    if (strength * Gain < 0.002) return vec4(0.0);
-    vec3 n = face(pixel, p), left = vec3(1.0);
+    if (strength * Gain < 0.004) return vec4(0.0);
+    vec3 n = texelFetch(Faces, pixel / 2, 0).xyz, left = vec3(1.0);
     float faces = dot(n, way);
     // the lantern itself: its flame colours the metal around it, more it does not get
+    // the flame of a torch in the world, and what holds it
+    if (House > 0.1 && House < 0.5 && d < 0.5) return vec4(hue(0.0) * Full * 1.6 * smoothstep(0.55, 0.1, d), 1.0) * cone(-way);
     if (House > 0.5 && d < 0.6 && faces < 0.15) return vec4((Tint - 1.0) * 0.75, 1.0) * smoothstep(0.6, 0.4, d);
     strength *= Size > 0.0 ? 0.2 + 0.8 * max(faces, 0.0) : 0.3 + 0.7 * max(faces, 0.0);
     if (Size > 0.0) {
@@ -219,10 +222,12 @@ vec4 falls(ivec2 pixel, vec3 p, float grain) {
             float a = (grain + i * 0.38197) * 6.2832, r = sqrt((i + 0.5) / Rays) * wide;
             off = (u * cos(a) + v * sin(a)) * r;
             vec3 one = through(start, room(At + off));
-            if (strength * Gain * most(one) > 0.002) one *= bodies(from, normalize(At + off - from), d, fract(grain * 7.13 + i * 0.618));
             left += one;
         }
         left /= Rays;
+        // one look for bodies is enough, its grain is smoothed; far away their small shadows are not seen
+        if (strength * Gain * most(left) > 0.002 && dot(p - Eye, p - Eye) < 784.0)
+            left *= bodies(from, normalize(At + off - from), d, fract(grain * 7.13));
     }
     float much = 1.0 - exp(-strength * Gain / Full);
     return vec4(hue(d) * Full * much * left * stain(p), clamp(much * (0.5 + 0.9 * most(left)), 0.0, 1.0)); // a shadow is not all blue
@@ -279,7 +284,8 @@ void main() {
     float depth = texelFetch(Depth, pixel, 0).r;
     vec3 p = point((vec2(pixel) + 0.5) / vec2(textureSize(Depth, 0)) * 2.0 - 1.0, depth);
     float grain = noise(gl_FragCoord.xy), far = depth < 1.0 ? length(p - Eye) : 1e4;
-    if (Part > 1.5) fragColor = vec4(depth < 1.0 ? hidden(pixel, p, grain) : 1.0);
+    if (Part > 2.5) fragColor = vec4(depth < 1.0 ? face(pixel, p) : vec3(0.0, 1.0, 0.0), 1.0);
+    else if (Part > 1.5) fragColor = vec4(depth < 1.0 ? hidden(pixel, p, grain) : 1.0);
     else if (Part > 0.5) fragColor = vec4(max(air(p, far, grain), 0.0), 0.0);
     else fragColor = depth < 1.0 ? falls(pixel, p, grain) : vec4(0.0);
 }

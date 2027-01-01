@@ -21,7 +21,11 @@ final class CutInput {
             s.picture.filming.stop();
             return true;
         }
-        if (s.words.typed() && code != GLFW.GLFW_KEY_ESCAPE) {
+        if (s.words.typed() && code == GLFW.GLFW_KEY_ESCAPE) { // only out of the field
+            s.setFocused(null);
+            return true;
+        }
+        if (s.words.typed()) {
             boolean done = code == GLFW.GLFW_KEY_ENTER;
             if (done) s.setFocused(null);
             if (save) s.save();

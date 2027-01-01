@@ -25,6 +25,7 @@ final class CutRows {
         DEEDS("event"),
         THING("prop"),
         WORDS("subtitle"),
+        TEXT("text"),
         SOUND("audio"),
         SKY("sky"),
         PLANET("planet"),
@@ -100,7 +101,8 @@ final class CutRows {
             case POSE -> Icon.BONE;
             case DEEDS -> Icon.PUT;
             case THING -> Icon.THING;
-            case WORDS -> Icon.TEXT;
+            case WORDS -> Icon.TALK;
+            case TEXT -> Icon.TEXT;
             case SOUND -> Icon.SOUND;
             case SKY -> Icon.SKY;
             case PLANET -> Icon.PLANET;
@@ -116,7 +118,7 @@ final class CutRows {
             case CAMERA -> Ui.gold();
             case BODY, MOVE, ANIM, POSE, DEEDS -> Ui.green();
             case THING -> 0xFFE9C46A;
-            case WORDS -> Ui.blue();
+            case WORDS, TEXT -> Ui.blue();
             case SOUND -> 0xFFD6A3FF;
             case SKY -> 0xFF8FC4F2;
             case PLANET -> 0xFF8FD6A8;
@@ -193,6 +195,7 @@ final class CutRows {
                             ? Kind.CAMERA
                             : type.equals("subtitle")
                                     ? Kind.WORDS
+                                    : type.equals("text") ? Kind.TEXT
                                     : type.equals("audio")
                                             ? Kind.SOUND
                                             : type.equals("sky") ? Kind.SKY : Kind.WORLD;
@@ -210,7 +213,7 @@ final class CutRows {
         out.add(plain(Kind.CAMERA, plain, into, off));
         bodies.forEach((who, parts) -> body(out, who, parts, tracks.getOrDefault(who, Map.of()), silent.contains(who)));
         out.addAll(things);
-        for (Kind k : new Kind[] {Kind.WORDS, Kind.SOUND, Kind.SKY, Kind.SCREEN, Kind.CHOICE, Kind.STORY, Kind.WORLD})
+        for (Kind k : new Kind[] {Kind.WORDS, Kind.TEXT, Kind.SOUND, Kind.SKY, Kind.SCREEN, Kind.CHOICE, Kind.STORY, Kind.WORLD})
             if (plain.containsKey(k) || k == Kind.WORDS) out.add(plain(k, plain, into, off));
         return out;
     }
@@ -264,7 +267,7 @@ final class CutRows {
 
     private String words(String type, JsonObject k) {
         return switch (type) {
-            case "subtitle" -> tree.text.getOrDefault(text(k, "text"), "");
+            case "subtitle", "text" -> tree.text.getOrDefault(text(k, "text"), "");
             case "anim" ->
                 text(k, "anim").equals("mce:none")
                         ? I18n.get("mce.editor.cut.freely")

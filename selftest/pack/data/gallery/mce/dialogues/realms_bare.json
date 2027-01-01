@@ -1,0 +1,35 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "realm",
+     "realm": "gallery:secret",
+     "be": "open"
+    },
+    {
+     "type": "realm",
+     "realm": "gallery:bare",
+     "be": "open"
+    },
+    {
+     "type": "realms",
+     "only": [
+      "gallery:secret",
+      "gallery:bare",
+      "gallery:meadow"
+     ]
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

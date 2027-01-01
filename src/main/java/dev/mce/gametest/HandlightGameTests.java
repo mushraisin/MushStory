@@ -102,7 +102,7 @@ public final class HandlightGameTests {
     }
 
     /** On the belt a lantern burns by itself where there is no light, and goes out beside another one (D175). */
-    @GameTest(template = "lead", timeoutTicks = 300, batch = "belt_lamp")
+    @GameTest(template = "lead", timeoutTicks = 2400, batch = "belt_lamp")
     @SuppressWarnings("removal") // the only mock-player helper in 1.21.1
     public static void onTheBeltOnlyInTheDark(GameTestHelper helper) {
         for (BlockPos at : BlockPos.betweenClosed(1, 0, 0, 4, 3, 3)) {

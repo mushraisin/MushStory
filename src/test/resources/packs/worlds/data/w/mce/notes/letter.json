@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "title": "mce.story.w.letter",
+  "pages": [
+    "mce.story.w.letter.one",
+    "mce.story.w.letter.two"
+  ],
+  "from": "mce.story.w.letter.from",
+  "look": "stone"
+}

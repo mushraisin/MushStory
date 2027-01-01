@@ -50,6 +50,29 @@ final class Pointer {
         if (mc.screen != null) released(mc.screen, tx, ty, button);
     }
 
+    private static double[] haul;
+    private static int hauled;
+
+    /** Takes hold and goes to another point step by step, as a hand does; the button stays down. */
+    static void haul(Screen s, String arg) {
+        haul = java.util.Arrays.stream(arg.split(" ")).mapToDouble(Double::parseDouble).toArray();
+        hauled = 0;
+        if (s != null) press(s, haul[0], haul[1], 0);
+    }
+
+    static boolean hauling() {
+        return haul != null;
+    }
+
+    static boolean hauls(Screen s) {
+        if (haul == null) return false;
+        double all = haul[4], dx = (haul[2] - haul[0]) / all, dy = (haul[3] - haul[1]) / all;
+        hauled++;
+        if (s != null) dragged(s, haul[0] + dx * hauled, haul[1] + dy * hauled, 0, dx, dy);
+        if (hauled >= all) haul = null;
+        return true;
+    }
+
     /** With what listens before the window does. */
     private static void dragged(Screen s, double x, double y, int button, double dx, double dy) {
         if (!ClientHooks.onScreenMouseDragPre(s, x, y, button, dx, dy)) s.mouseDragged(x, y, button, dx, dy);
@@ -76,7 +99,7 @@ final class Pointer {
 
     /** The same, after a list has been turned to it. */
     static boolean found(Screen s, String key) {
-        boolean still = s.getClass().getSimpleName().equals("TimelineScreen"); // the wheel moves the camera there
+        boolean still = s.getClass().getSimpleName().matches("(Timeline|Studio)Screen"); // the wheel moves the camera there
         for (int i = 0; i < 80 && !still; i++) {
             Integer y = null;
             for (var c : s.children())
@@ -89,6 +112,13 @@ final class Pointer {
         return button(s, key);
     }
 
+    /** A page of the list at the side of the editors, which is no button. */
+    static boolean page(String key) {
+        String page = key.startsWith("mce.editor.home.") ? key.substring(16) : key.startsWith("mce.editor.side.") ? key.substring(16) : "";
+        return !page.isEmpty()
+                && net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new dev.mce.client.SideEvent(page.equals("back") ? "learn" : page)).isCanceled();
+    }
+
     /** A button by its translation key, wherever it stands; false when there is none. */
     static boolean button(Screen s, String key) {
         for (var c : s.children())
@@ -98,6 +128,12 @@ final class Pointer {
                 press(s, w.getX() + w.getWidth() / 2.0, w.getY() + w.getHeight() / 2.0, 0);
                 return true;
             }
-        return false;
+        var drawn = s instanceof Told t ? t.told(net.minecraft.client.resources.language.I18n.get(key)) : java.util.Optional.<net.minecraft.client.gui.navigation.ScreenRectangle>empty();
+        drawn.ifPresent(r -> {
+            double x = r.left() + r.width() / 2.0, y = r.top() + r.height() / 2.0;
+            press(s, x, y, 0);
+            if (Minecraft.getInstance().screen == s) released(s, x, y, 0);
+        });
+        return drawn.isPresent();
     }
 }

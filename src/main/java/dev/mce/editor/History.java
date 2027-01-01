@@ -13,7 +13,7 @@ import org.lwjgl.glfw.GLFW;
  * in (D40): what was done on the time scale can be taken back in the plain list of fields.
  */
 final class History {
-    private static final int SIZE = 50;
+    private static final int SIZE = 100;
 
     private record State(JsonObject doc, Map<String, String> text) {
         static State of(DocTree tree) {

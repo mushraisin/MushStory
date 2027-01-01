@@ -221,7 +221,8 @@ final class SceneBodies {
     void tick(int before, int now) {
         if (scene == null) return;
         if (player != null && shown) {
-            SceneHands.hold(scene.timeline, player, now);
+            // who plays along needs the own sword
+            SceneHands.hold(scene.timeline, player, now, scene.live || scene.control >= 0 || scene.timeline.definition().players().ownHands());
             player.dress();
             step(player, SceneTimeline.PLAYER, before, now);
         }

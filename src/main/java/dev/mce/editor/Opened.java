@@ -17,9 +17,12 @@ final class Opened {
     static void show(Screen back, EditorSession session, DocTree tree, String locale) {
         Minecraft mc = Minecraft.getInstance();
         session.remember(tree.kind, tree.id);
+        String begun = tree.begun;
         DocumentScreen doc = new DocumentScreen(back, session, tree, locale);
         doc.direct = true;
         mc.setScreen(doc);
+        if (Plan.has(tree.kind) && !tree.kind.equals("npc")) // a character is written as a list, the world is a button away
+            mc.setScreen(new StudioScreen(doc, session, tree, locale, begun));
         if (tree.kind.equals("animation")) mc.setScreen(new PoseScreen(doc, session, tree, locale));
         if (tree.kind.equals("scene")) {
             TimelineScreen line = new TimelineScreen(doc, session, tree, locale);

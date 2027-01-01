@@ -29,6 +29,7 @@ final class CutAdds {
             case ANIM -> anim(r.who());
             case POSE -> s.acts.pose(r.who());
             case WORDS -> words();
+            case TEXT -> s.offers.named("screen_text");
             case SOUND -> s.offers.sounds();
             case SKY -> s.picture.sky.here(r.track());
             case PLANET -> s.picture.planet.here(r.who());

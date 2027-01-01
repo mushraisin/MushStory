@@ -112,7 +112,7 @@ final class ChatRun extends OwnRun<Chat> {
             talk.way = was.way;
         }
         if (!talk.cast.isEmpty()) return true;
-        if (last != null && last.distanceTo(p.position()) > NEAR || sought++ % 10 != 0) return false;
+        if (last != null && last.distanceTo(p.position()) > NEAR || sought++ % 10 != 0 || !Guests.may(p)) return false;
         for (ResourceLocation id : what.who()) {
             int i = talk.cast.size();
             NpcEntity n = MceServices.get().npcs().find(p, id, 64).orElseGet(() -> {

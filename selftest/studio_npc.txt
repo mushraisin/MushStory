@@ -1,0 +1,38 @@
+# The editor of characters (D232)
+size 1920 1009
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 100 385 415 112 415 minecraft:air
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd tp @s 400.5 100 404.5 180 0
+wait 20
+cmd mce anchor set bell_camp
+cmd mce anchor set bell_wait
+settle
+press key.mce.editor
+wait 20
+open npc bell:orest
+wait 40
+shot 01_person
+click 330 440
+wait 10
+shot 02_look
+click 190 440
+wait 10
+shot 03_place
+click 520 300
+wait 30
+shot 04_stands
+click 915 90
+wait 20
+shot 05_hour
+scroll 300 440 -8
+wait 5
+shot 06_rest
+click 836 117
+wait 10
+shot 07_step

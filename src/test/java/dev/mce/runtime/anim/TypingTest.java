@@ -49,4 +49,20 @@ class TypingTest {
         assertEquals(List.of(1, 6, 10), Typing.words(" one \ntwo six "));
         assertEquals(List.of(), Typing.words("  "));
     }
+
+    @Test
+    void waitsUntilItMayGoOn() {
+        Typing t = typing(new Mark(1, Typing.UNTIL), new Mark(2, Typing.UNTIL));
+        assertTrue(t.holds());
+        assertEquals(4, t.letters(500));
+        assertEquals(1, t.passed(500));
+        assertEquals(4, t.stops());
+        t.goOn(0, 50);
+        assertEquals(4, t.letters(50));
+        assertEquals(6, t.letters(52));
+        assertEquals(8, t.letters(500));
+        t.goOn(1, 52); // done before the words came so far
+        assertFalse(t.holds());
+        assertEquals(57, t.end());
+    }
 }

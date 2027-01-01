@@ -29,11 +29,13 @@ public final class ChartLand {
 
     private int base = Integer.MAX_VALUE;
     private final float tall;
+    private final boolean flat;
 
     public ChartLand(String packed, int x0, int z0, int step, int size, boolean flat) {
         this.x0 = x0;
         this.z0 = z0;
         this.step = step;
+        this.flat = flat;
         cells = size / step;
         int n = cells * cells;
         high = new float[n];
@@ -169,6 +171,14 @@ public final class ChartLand {
     /** Not known, though it is on the map. */
     private boolean dark(int x, int z) {
         return x >= 0 && z >= 0 && x < cells && z < cells && color[z * cells + x] == 0;
+    }
+
+    /** A point of another piece of land here: the same place and the same height of the world. */
+    public Vec3 from(Vec3 at, ChartLand was) {
+        double y = at.y;
+        if (!flat && base != Integer.MAX_VALUE && was.base != Integer.MAX_VALUE)
+            y = 3 + ((at.y - 3) / was.tall + was.base - base) * tall;
+        return new Vec3((was.x0 + at.x * was.step - x0) / step, y, (was.z0 + at.z * was.step - z0) / step);
     }
 
     float at(int x, int z) {

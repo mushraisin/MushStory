@@ -5,6 +5,7 @@ import dev.mce.data.expr.Expr;
 import dev.mce.data.expr.ExprType;
 import dev.mce.data.expr.TypeChecker;
 import dev.mce.data.expr.Value;
+import dev.mce.data.model.Crossing;
 import dev.mce.data.model.Action;
 import dev.mce.data.model.StepDone;
 import dev.mce.data.model.Enums;
@@ -167,6 +168,8 @@ final class Checks implements TypeChecker.Vars {
     void actions(IssueSink.FileScope f, String path, List<Action> actions) {
         for (int i = 0; i < actions.size(); i++) {
             String p = path + "[" + i + "]";
+            if (!dev.mce.core.Ready.action(actions.get(i).type()))
+                f.warn(join(p, "type"), "no_mechanic", "'" + actions.get(i).type() + "' needs the mod MushStory: Mechanics, it does nothing without it");
             switch (actions.get(i)) {
                 case Action.SetVar s -> write(f, p, s.var(), s.op(), s.value());
                 case Action.Give g -> item(f, join(p, "item"), g.item());
@@ -210,6 +213,7 @@ final class Checks implements TypeChecker.Vars {
                         ch.chapter(),
                         x -> x.chapters().stream().map(ProjectDef.Chapter::id));
             case Action.Ending e -> ending(f, join(p, "ending"), e.ending());
+            case Action.Words w -> text(f, join(p, "text"), w.text());
             case Action.Title t -> {
                 text(f, join(p, "text"), t.text());
                 t.sub().ifPresent(s -> text(f, join(p, "sub"), s));
@@ -251,6 +255,13 @@ final class Checks implements TypeChecker.Vars {
             }
             case Action.TimerStop t -> {}
             case Action.MoveFree m -> {}
+            case Crossing.Realm r -> ref(f, join(p, "realm"), "realm", reg.realms(), r.realm());
+            case dev.mce.data.model.Paneled.Panel r -> ref(f, join(p, "panel"), "panel", reg.panels(), r.panel());
+            case Crossing.Choose r -> {
+                for (int i = 0; i < r.only().size(); i++)
+                    ref(f, join(p, "only[" + i + "]"), "realm", reg.realms(), r.only().get(i));
+                r.look(seen(f, p));
+            }
             case Play x -> x.look(seen(f, p));
             case Action.Heart h -> {}
             case Action.HeartStop h -> {}
@@ -290,6 +301,10 @@ final class Checks implements TypeChecker.Vars {
             }
             case Journey.Stand s -> s.look(seen(f, p), "");
             case Journey.Signal s -> {}
+            case Journey.Wear w -> {
+                ref(f, join(p, "npc"), "npc", reg.npcs(), w.npc());
+                w.wears().forEach(x -> item(f, join(p, "wears"), x));
+            }
             case Journey.Word w -> {
                 write(f, p, w.into(), Enums.SetOp.ASSIGN, new Expr.Literal(new Value.Str("")));
                 actions(f, join(p, "then"), w.then());

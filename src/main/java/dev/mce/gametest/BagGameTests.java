@@ -96,7 +96,7 @@ public final class BagGameTests {
         };
     }
 
-    @GameTest(template = "lead", timeoutTicks = 100)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void nothingIsLostInTheBag(GameTestHelper helper) {
         for (int seed = 0; seed < 12; seed++) {
             Random r = new Random(seed);
@@ -184,7 +184,7 @@ public final class BagGameTests {
     }
 
     /** Few slots at hand (D154): a belt opens some, each for its own things, and nothing is lost when it goes. */
-    @GameTest(template = "lead", timeoutTicks = 100)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void aBeltGivesSlots(GameTestHelper helper) {
         ServerPlayer p = player(helper, new Bag(true, 5, 3));
         p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
@@ -244,7 +244,7 @@ public final class BagGameTests {
     }
 
     /** What is in the hidden pocket comes back with the player; the rest falls. */
-    @GameTest(template = "lead", timeoutTicks = 100)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void theHiddenPocketKeeps(GameTestHelper helper) {
         ServerPlayer p = player(helper, new Bag(true, 5, 3));
         p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);

@@ -149,13 +149,16 @@ final class NpcRound {
             boolean there = level.isPositionEntityTicking(BlockPos.containing(at));
             if (!there || npc.position().distanceTo(at) > SEEN / 2 && unseen(level, at)) {
                 if (now - since < took(level, r, s, npc.position())) {
-                    if (there || unseen(level, npc.position())) npc.getNavigation().stop();
+                    if (there || unseen(level, npc.position()))
+                        npc.getNavigation().stop();
                     else towards(level, at, r.speed());
                     return false;
                 }
                 if (!there) { // they have been there and are on their way back
-                    if (s.how() == How.TAKE) carries = s.item().map(NpcRound::stack).orElse(carries);
-                    if (s.how() == How.PUT) carries = npc.def().map(NpcRound::own).orElse(ItemStack.EMPTY);
+                    if (s.how() == How.TAKE)
+                        carries = s.item().map(NpcRound::stack).orElse(carries);
+                    if (s.how() == How.PUT)
+                        carries = npc.def().map(NpcRound::own).orElse(ItemStack.EMPTY);
                     hand(carries);
                     next(r, now);
                     return false;
@@ -172,7 +175,15 @@ final class NpcRound {
         How real = Deed.meant(npc.level(), at, how);
         carries = npc.getMainHandItem().copy();
         deed = new Deed(
-                npc, at, how, s.item(), s.anim(), turn, seconds(s, real), r.speed(), npc.npcId().map(Object::toString).orElse(""));
+                npc,
+                at,
+                how,
+                s.item(),
+                s.anim(),
+                turn,
+                seconds(s, real),
+                r.speed(),
+                npc.npcId().map(Object::toString).orElse(""));
         deed.tidy();
     }
 
@@ -184,7 +195,8 @@ final class NpcRound {
     private void towards(ServerLevel level, Vec3 at, double speed) {
         Vec3 way = at.subtract(npc.position()).multiply(1, 0, 1);
         Vec3 to = npc.position().add(way.normalize().scale(Math.min(12, way.length())));
-        if (!level.isPositionEntityTicking(BlockPos.containing(to))) npc.getNavigation().stop();
+        if (!level.isPositionEntityTicking(BlockPos.containing(to)))
+            npc.getNavigation().stop();
         else motion.walkTo(Stands.floor(level, to), speed);
     }
 
@@ -216,7 +228,8 @@ final class NpcRound {
     private int took(ServerLevel level, Routine r, Errand.Step s, Vec3 from) {
         Vec3 at = place(level, r, s);
         double far = at == null ? 0 : from.distanceTo(at);
-        return (int) Math.min(72000, far / (PACE * r.speed()) + 22 + seconds(s, s.how()) * 20);
+        double pace = PACE * r.speed() * npc.def().map(NpcDef::speed).orElse(NpcDef.USUAL_SPEED);
+        return (int) Math.min(72000, far / pace + 22 + seconds(s, s.how()) * 20);
     }
 
     /** It was not there for a while: now it is where it would have come to. */
@@ -265,14 +278,16 @@ final class NpcRound {
 
     /** All who are near hear it; what the story does then, it does for the nearest one. */
     private void done(ServerLevel level, Errand.Step s) {
-        s.say().ifPresent(text -> level.players().stream()
-                .filter(p -> p.distanceTo(npc) < HEARD
-                        && npc.seenBy(p)
-                        && !MceServices.get().npcs().busy(p.getUUID()))
-                .forEach(p -> MceNetwork.send(p, new NpcPayloads.Bark(npc.getId(), text, SAYS))));
+        s.say()
+                .ifPresent(text -> level.players().stream()
+                        .filter(p -> p.distanceTo(npc) < HEARD
+                                && npc.seenBy(p)
+                                && !MceServices.get().npcs().busy(p.getUUID()))
+                        .forEach(p -> MceNetwork.send(p, new NpcPayloads.Bark(npc.getId(), text, SAYS))));
         if (s.does().isEmpty()) return;
         ServerPlayer p = near(level, NEAR);
-        if (p != null) Actions.run(p, s.does(), "npc " + npc.npcId().map(Object::toString).orElse(""));
+        if (p != null)
+            Actions.run(p, s.does(), "npc " + npc.npcId().map(Object::toString).orElse(""));
     }
 
     // --- the file ---
@@ -283,7 +298,9 @@ final class NpcRound {
         tag.putLong("mce_step_since", since);
         tag.putLong("mce_step_last", last);
         if (carries != null && !carries.isEmpty())
-            tag.putString("mce_carries", BuiltInRegistries.ITEM.getKey(carries.getItem()).toString());
+            tag.putString(
+                    "mce_carries",
+                    BuiltInRegistries.ITEM.getKey(carries.getItem()).toString());
     }
 
     void load(CompoundTag tag) {

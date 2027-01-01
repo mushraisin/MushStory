@@ -47,6 +47,9 @@ final class Help {
         return switch (s) {
             case BrowserScreen b -> "browser";
             case DocumentScreen d -> "document";
+            case PartScreen p -> "part";
+            case StudioScreen t -> "studio";
+            case PersonScreen p -> "person";
             case FaceScreen f -> "face";
             case GraphScreen g -> "graph";
             case TalkScreen t -> "talk";
@@ -75,18 +78,18 @@ final class Help {
     }
 
     private static boolean brief(Screen s) {
-        return s instanceof BrowserScreen && s.width < 560 || s instanceof TimelineScreen t && !t.posing();
+        return s instanceof TopBar.On || s instanceof BrowserScreen && s.width < 560 || s instanceof TimelineScreen t && !t.posing();
     }
 
     private static int markY(Screen s) {
+        if (s instanceof TopBar.On) return 4;
         if (s instanceof MenuEditor) return s.height - 42; // above is the menu itself
         return s instanceof BrowserScreen
                 ? 13
-                : s instanceof DocumentScreen
+                : s instanceof PersonScreen
                                 || s instanceof FaceScreen
                                 || s instanceof PoseScreen
                                 || s instanceof EffectScreen
-                                || s instanceof StoryScreen
                                 || s instanceof LookScreen
                         ? 10
                         : s instanceof TimelineScreen t && !t.posing() ? 4 : 7;
@@ -128,9 +131,13 @@ final class Help {
         g.pose().pushPose();
         g.pose().translate(0, 0, 900); // over any panel
         int x = s.width - 10 - room(font, s), y = markY(s);
-        if (s instanceof TimelineScreen t && t.posing()) g.fill(x - 4, y - 5, s.width - 6, y + 13, Ui.deep(0xB0)); // over the picture
+        if (s instanceof TimelineScreen t && t.posing())
+            g.fill(x - 4, y - 5, s.width - 6, y + 13, Ui.deep(0xB0)); // over the picture
         if (tree(s) != null) {
-            boolean lit = e.getMouseX() >= x - 2 && e.getMouseX() < x + BIN - 2 && e.getMouseY() >= y - 3 && e.getMouseY() < y + 12;
+            boolean lit = e.getMouseX() >= x - 2
+                    && e.getMouseX() < x + BIN - 2
+                    && e.getMouseY() >= y - 3
+                    && e.getMouseY() < y + 12;
             Icon.TRASH.draw(g, x, y - 1, lit ? Ui.red() : Ui.soft());
             if (lit) g.renderTooltip(font, Component.translatable("mce.editor.delete"), e.getMouseX(), e.getMouseY());
             x += BIN;

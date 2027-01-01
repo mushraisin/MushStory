@@ -29,15 +29,22 @@ public final class AnchorStore extends SavedData {
     }
 
     private final Map<String, Anchor> anchors = new TreeMap<>();
+    private MinecraftServer server;
 
     public static AnchorStore get(MinecraftServer server) {
-        return server.overworld()
+        AnchorStore store = server.overworld()
                 .getDataStorage()
                 .computeIfAbsent(new SavedData.Factory<>(AnchorStore::new, AnchorStore::load), NAME);
+        store.server = server;
+        return store;
     }
 
     public Optional<Anchor> find(String name) {
-        return SceneActions.read(name).or(() -> Optional.ofNullable(anchors.get(name)));
+        return SceneActions.read(name).or(() -> Optional.ofNullable(anchors.get(name))).or(() -> {
+            Optional<Anchor> world = Worlds.find(server, name);
+            world.ifPresent(a -> put(name, a)); // the same place every time
+            return world;
+        });
     }
 
     public Map<String, Anchor> all() {

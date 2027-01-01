@@ -25,8 +25,8 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.common.NeoForge;
 
 /** A story as one file (D203): it is saved, given to others and put into another world. */
-final class PacksScreen extends Screen {
-    private static final int TOP = 74, ROW = 30;
+final class PacksScreen extends Screen implements Side.On, TopBar.On {
+    private static final int TOP = 68, ROW = 30;
 
     private final Screen back;
     private final EditorSession session;
@@ -35,6 +35,7 @@ final class PacksScreen extends Screen {
     private String story, version = "1.0.0", said = "", sure = "";
     private boolean asked;
     private int first;
+    private TopBar bar;
 
     PacksScreen(Screen back, EditorSession session, String story) {
         super(Component.translatable("mce.editor.packs"));
@@ -48,37 +49,51 @@ final class PacksScreen extends Screen {
         session.onPacks = this::told;
         if (!asked) session.request("packs", "", "");
         asked = true;
-        int at = Math.min(290, width - 188); // a small window has less room for the name of the story
+        bar = new TopBar(this, left(), this::addRenderableWidget).back(this::onClose);
+        int at = Math.min(left() + 290, width - 188); // a small window has less room for the name of the story
         addRenderableWidget(new UiButton(
-                        Component.translatable("mce.editor.state.story", session.names.words(story)), 16, 34, at - 90, 18, this::stories)
+                        Component.translatable("mce.editor.state.story", session.names.words(story)), left() + 16, 28, at - left() - 90, 18, this::stories)
                 .icon(Icon.FOLDER));
-        UiField v = new UiField(font, at - 68, 35, 60, 16);
+        UiField v = new UiField(font, at - 68, 29, 60, 16);
         v.setValue(version);
         v.setFilter(s -> s.matches("[0-9A-Za-z.-]{0,16}"));
         v.setResponder(s -> version = s);
         v.setTooltip(Tooltip.create(Component.translatable("mce.editor.packs.version")));
         addRenderableWidget(v);
-        addRenderableWidget(new UiButton(Component.translatable("mce.editor.packs.save"), at, 34, 150, 18, () -> {
+        addRenderableWidget(new UiButton(Component.translatable("mce.editor.packs.save"), at, 28, 150, 18, () -> {
                     if (!version.isBlank()) session.request("packs", "save", story + " " + version);
                 })
                 .icon(Icon.CHECK));
         Component away = Component.translatable("mce.editor.map.erase");
-        UiButton bin = new UiButton(away, at + 154, 34, 18, 18, () -> session.erase.story(this, story)).icon(Icon.TRASH);
+        UiButton bin = new UiButton(away, at + 154, 28, 18, 18, () -> session.erase.story(this, story)).icon(Icon.TRASH);
         bin.setTooltip(Tooltip.create(away));
         addRenderableWidget(bin);
         for (int i = first; i < files.size() && y(i) + ROW <= height - 36; i++) row(files.get(i), y(i));
         if (minecraft.hasSingleplayerServer()) { // else the files lie on another computer
-            int w = Math.min(150, (width - 100) / 3 - 6);
+            int w = Math.min(150, (width - left() - 16) / 3 - 6);
             below(0, w, "mce.editor.packs.bring", Icon.PLUS, this::bring);
             below(1, w, "mce.editor.packs.folder", Icon.FOLDER, this::folder);
             below(2, w, "mce.editor.game", Icon.STAR, () -> minecraft.setScreen(
                     new GameScreen(this, NeoForge.EVENT_BUS.post(new MenusEvent()).menus())));
         }
-        addRenderableWidget(new UiButton(Component.translatable("gui.done"), width - 80, height - 26, 70, 18, this::onClose));
+    }
+
+    private int left() {
+        return session.side.left(width);
+    }
+
+    @Override
+    public void go(Runnable then) {
+        then.run();
+    }
+
+    @Override
+    public String here() {
+        return "packs";
     }
 
     private void below(int i, int w, String key, Icon icon, Runnable does) {
-        addRenderableWidget(new UiButton(Component.translatable(key), 10 + i * (w + 6), height - 26, w, 18, does).icon(icon));
+        addRenderableWidget(new UiButton(Component.translatable(key), left() + 10 + i * (w + 6), height - 26, w, 18, does).icon(icon));
     }
 
     private int y(int i) {
@@ -127,7 +142,7 @@ final class PacksScreen extends Screen {
         List<Suggest.Option> all = session.known.stories().stream()
                 .map(ns -> new Suggest.Option(ns + ":", session.names.words(ns)))
                 .toList();
-        box.near(16, 54);
+        box.near(left() + 16, 48);
         box.open(all, o -> {
             story = o.value().substring(0, o.value().length() - 1);
             again();
@@ -194,15 +209,14 @@ final class PacksScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g, mx, my, partial);
-        g.drawString(font, title, 12, 12, Ui.gold());
-        g.drawString(font, Ui.fit(font, said, width - 40 - font.width(title)), 24 + font.width(title), 12, Ui.muted());
-        Ui.panel(g, 8, 28, width - 8, 58);
-        Ui.panel(g, 8, TOP - 8, width - 8, height - 32);
-        if (files.isEmpty()) g.drawString(font, I18n.get("mce.editor.packs.none"), 16, TOP + 4, Ui.muted());
+        bar.render(g, Icon.SAVE, title.getString() + (said.isEmpty() ? "" : "  -  " + said), false);
+        Ui.panel(g, left() + 6, 23, width - 8, 52);
+        Ui.panel(g, left() + 6, TOP - 8, width - 8, height - 32);
+        if (files.isEmpty()) g.drawString(font, I18n.get("mce.editor.packs.none"), left() + 16, TOP + 4, Ui.muted());
         for (int i = first; i < files.size() && y(i) + ROW <= height - 36; i++) {
             JsonObject o = files.get(i);
             boolean bad = o.has("broken");
-            Icon.FOLDER.draw(g, 16, y(i) + 6, bad ? Ui.muted() : Ui.gold());
+            Icon.FOLDER.draw(g, left() + 16, y(i) + 6, bad ? Ui.muted() : Ui.gold());
             String name = bad
                     ? o.get("file").getAsString()
                     : session.names.words(o.get("story").getAsString()) + "  " + o.get("version").getAsString();
@@ -211,8 +225,8 @@ final class PacksScreen extends Screen {
                     : o.get("file").getAsString() + ", "
                             + DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
                                     .format(new Date(o.get("time").getAsLong()));
-            g.drawString(font, Ui.fit(font, name, width - 220), 32, y(i) + 2, Ui.text());
-            g.drawString(font, Ui.fit(font, about, width - 220), 32, y(i) + 13, Ui.muted());
+            g.drawString(font, Ui.fit(font, name, width - left() - 220), left() + 32, y(i) + 2, Ui.text());
+            g.drawString(font, Ui.fit(font, about, width - left() - 220), left() + 32, y(i) + 13, Ui.muted());
         }
         for (var w : renderables) w.render(g, mx, my, partial);
         box.render(g, font, mx, my, width - 12, height - 34);

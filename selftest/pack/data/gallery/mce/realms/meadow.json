@@ -1,0 +1,8 @@
+{
+ "schemaVersion": 1,
+ "name": "mce.story.gallery.realm.meadow",
+ "about": "mce.story.gallery.realm.meadow.about",
+ "anchor": "world_overworld",
+ "color": "#8fd06a",
+ "item": "minecraft:grass_block"
+}

@@ -43,10 +43,19 @@ final class EditorText {
         return String.format(java.util.Locale.ROOT, "%d:%02d", minutes / 60, minutes % 60);
     }
 
+    /** Under which name the words of a line are looked for: those of a panel mean something else (D236). */
+    static String field(DocTree tree, DocTree.Row r) {
+        if (r.key() == null) return null;
+        boolean key = tree.kind.equals("panel") ? r.key().equals("key") : tree.kind.equals("trigger") && r.key().equals("of");
+        if (key) return "panel_key";
+        return tree.kind.equals("panel") && r.key().matches("of|side|look|way") ? "panel_" + r.key() : r.key();
+    }
+
     /** The same word may mean different things in two fields. */
     static String value(String field, String v) {
         String key = "mce.editor.value." + field + "." + v;
         if (field != null && I18n.exists(key)) return I18n.get(key);
+        if ("panel_key".equals(field)) return v.length() < 4 ? v.toUpperCase(java.util.Locale.ROOT) : v;
         if ("sign".equals(field) && v.indexOf(',') > 0) return I18n.get("mce.editor.sign.own");
         if ("look".equals(field) && I18n.exists("mce.editor.device.look." + v)) return DeviceScreen.name(v);
         String source = field == null

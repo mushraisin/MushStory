@@ -55,7 +55,9 @@ public final class Plays {
     private final TitleView titles;
     private final ShopView shop;
     private final BoardView clues;
+    private final RealmsView realms;
     private final SkipView skip;
+    private final PanelView panels;
 
     /** @param film a scene or a talk has the picture */
     public Plays(BooleanSupplier film, PlayTools tools, IEventBus modBus, IEventBus bus) {
@@ -69,7 +71,12 @@ public final class Plays {
         hands = new HandlightView(tools);
         belt = new BeltView(hunger, hands, tools.belt());
         all.put("belt", belt);
+        panels = new PanelView(tools);
+        panels.listen(bus);
+        all.put("panel", panels);
+        all.put("keys", panels.keys());
         belt.away = this::alone;
+        belt.less = panels::less;
         bus.addListener(ItemTooltipEvent.class, hunger::onTooltip);
         PurseView purse = new PurseView();
         purse.listen(bus);
@@ -88,6 +95,7 @@ public final class Plays {
         camera = new PhotoView(tools, book, photo, hints);
         all.put("clue", book);
         all.put("board", clues = new BoardView(tools, book, board, hints));
+        all.put("realms", realms = new RealmsView(tools));
         all.put("inquiry", new InquiryView(tools, book));
         all.put("photo", camera);
         lens = new LensView(tools);
@@ -130,6 +138,7 @@ public final class Plays {
         all.put("map", new ChartView(tools, key(modBus, "map", GLFW.GLFW_KEY_M), hints, modBus));
         titles = new TitleView(tools);
         all.put("title", titles);
+        all.put("words", new WordsView(tools));
         grow = new GrowView(tools);
         all.put("growth", grow);
         camp.skills = () -> grow.byFire() ? grow::ask : null;
@@ -165,6 +174,11 @@ public final class Plays {
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> e.registerBlockEntityRenderer(Fragments.lying(), c -> scatter.blocks()));
         BowlView bowl = new BowlView(tools);
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> e.registerBlockEntityRenderer(StillBowl.still(), c -> bowl));
+        AirLights air = new AirLights(tools.lights());
+        bus.addListener(net.neoforged.neoforge.client.event.RenderLevelStageEvent.class, air::onStage);
+        modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> e.registerBlockEntityRenderer(dev.mce.runtime.stage.LightBlock.kind(), c -> air));
+        GateView gate = new GateView(tools);
+        modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> e.registerBlockEntityRenderer(dev.mce.runtime.stage.GateBlock.kind(), c -> gate));
         modBus.addListener(FMLClientSetupEvent.class, e -> e.enqueueWork(PurseView::looks));
         all.put("shop", shop = new ShopView(tools));
         all.put("dream", new DreamView(tools));
@@ -229,7 +243,9 @@ public final class Plays {
 
     private static KeyMapping key(IEventBus modBus, String name, int code) {
         KeyMapping k = new KeyMapping("key.mce." + name, InputConstants.Type.KEYSYM, code, "key.categories.mce");
-        modBus.addListener(RegisterKeyMappingsEvent.class, e -> e.register(k));
+        modBus.addListener(RegisterKeyMappingsEvent.class, e -> {
+            if (dev.mce.core.Ready.here() || !java.util.Set.of("turn", "wounds", "map", "vision").contains(name)) e.register(k);
+        });
         return k;
     }
 
@@ -243,6 +259,7 @@ public final class Plays {
                 || camp.busy()
                 || shop.busy()
                 || clues.busy()
+                || realms.busy()
                 || grow.busy()
                 || Minecraft.getInstance().screen instanceof CareScreen;
     }
@@ -260,6 +277,7 @@ public final class Plays {
     /** What of the game is drawn otherwise. */
     public void onLayer(RenderGuiLayerEvent.Pre e) {
         belt.onLayer(e);
+        panels.onLayer(e);
     }
 
     /** Large words cover everything else. */
@@ -299,21 +317,23 @@ public final class Plays {
 
     public void render(GuiGraphics g, DeltaTracker delta) {
         boolean hidden =
-                Minecraft.getInstance().options.hideGui && !night.busy() && !shop.busy() && !clues.busy(); // these are windows: F1 leaves them
+                Minecraft.getInstance().options.hideGui && !night.busy() && !shop.busy() && !clues.busy() && !realms.busy(); // these are windows: F1 leaves them
         if (hidden || filmed()) return;
         float partial = delta.getGameTimeDeltaPartialTick(false);
         if (night.busy()) night.render(g, partial);
         else if (shop.busy()) shop.render(g, partial);
         else if (clues.busy()) clues.render(g, partial);
+        else if (realms.busy()) realms.render(g, partial);
         else
             all.values().forEach(v -> {
-                if (v != belt || !alone()) v.render(g, partial);
+                if (v != belt || !belt.away.getAsBoolean()) v.render(g, partial);
             });
     }
 
     /** For self-tests that wait for something. */
     public String describe() {
-        return hide.describe()
+        return panels.describe()
+                + hide.describe()
                 + hands.describe()
                 + lens.describe()
                 + offers.describe()

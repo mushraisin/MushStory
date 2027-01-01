@@ -135,7 +135,7 @@ final class PointOut {
         e.setSwingHand(false);
         if (e.isPickBlock()) return;
         if (e.isAttack() && !marks.isEmpty()) marks.remove(marks.size() - 1);
-        else if (e.isUseItem() && aimed != null) {
+        else if ((e.isUseItem() || !many) && aimed != null) {
             marks.add(mark());
             if (!many) {
                 stop();

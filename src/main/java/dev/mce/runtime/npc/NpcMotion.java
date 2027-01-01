@@ -5,7 +5,6 @@ import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.V3;
 import java.util.List;
 import java.util.UUID;
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -20,11 +19,6 @@ public final class NpcMotion {
     private static final double REACHED_SQR = 1.2 * 1.2;
     /** A lead gives up if the follower is gone this long (logout, other dimension). */
     private static final int LOST_TICKS = 20 * 60;
-
-    private static final int STUCK_TICKS = 100;
-    /** Navigation is re-issued this often while walking, in case a path failed. */
-    private static final int REPATH = 40;
-
     /** An active lead: walk the points, keep {@code follower} close, call back on arrival. */
     public record Lead(List<Vec3> points, double speed, double maxDistance, UUID follower, Runnable done) {}
 
@@ -32,23 +26,20 @@ public final class NpcMotion {
     private int patrolIndex;
     private int patrolDir = 1;
     private int waiting;
-    private int repath;
     private Lead lead;
     private int leadIndex;
-    private double bestLeft = Double.MAX_VALUE;
-    private int stuck;
     private int lost;
     private boolean leadWaiting;
 
     private final NpcDay day;
     final NpcRound round;
-    private final NpcDoors doors;
+    private final NpcWalk walk;
 
     NpcMotion(NpcEntity npc) {
         this.npc = npc;
         day = new NpcDay(npc, this);
         round = new NpcRound(npc, this);
-        doors = new NpcDoors(npc);
+        walk = new NpcWalk(npc);
     }
 
     /** To the place of the hour, without the way. */
@@ -84,16 +75,16 @@ public final class NpcMotion {
         broken();
         this.lead = lead;
         leadIndex = 0;
-        resetProgress();
         lost = 0;
         leadWaiting = false;
-        repath = 0;
+        walk.begin();
     }
 
     /** Stops a lead without calling its callback. */
     public void cancelLead() {
         lead = null;
         npc.getNavigation().stop();
+        walk.begin();
     }
 
     void tick(NpcDef def) { // def may be null
@@ -103,7 +94,6 @@ public final class NpcMotion {
             told = npc.directed = null;
         }
         if (told != null && told.holds() && !leading()) {
-            doors.tick();
             broken();
         } else own(def);
         if (told != null) told.look();
@@ -127,7 +117,6 @@ public final class NpcMotion {
             }
             if (p == null || !leading()) npc.talkingTo = null;
         }
-        doors.tick();
         if (lead != null) {
             tickLead();
             return;
@@ -161,7 +150,6 @@ public final class NpcMotion {
         if (leadWaiting ? dist > lead.maxDistance() * 0.6 : dist > lead.maxDistance()) {
             if (!leadWaiting) npc.getNavigation().stop();
             leadWaiting = true;
-            resetProgress();
             npc.getLookControl().setLookAt(follower);
             return;
         }
@@ -169,8 +157,6 @@ public final class NpcMotion {
         Vec3 target = npc.flight.over(lead.points().get(leadIndex));
         if (npc.position().distanceToSqr(target) < REACHED_SQR) {
             leadIndex++;
-            resetProgress();
-            repath = 0;
             if (leadIndex >= lead.points().size()) {
                 finishLead();
                 npc.getLookControl().setLookAt(follower);
@@ -178,23 +164,7 @@ public final class NpcMotion {
             }
             target = npc.flight.over(lead.points().get(leadIndex));
         }
-        double left = npc.position().distanceTo(target);
-        if (left < bestLeft - 0.25) {
-            bestLeft = left;
-            stuck = 0;
-        } else if (++stuck > STUCK_TICKS) {
-            // the way is blocked: a story must go on, so step over to the next point
-            npc.teleportTo(target.x, target.y, target.z);
-            npc.getNavigation().stop();
-            resetProgress();
-            return;
-        }
         walkTo(target, lead.speed());
-    }
-
-    private void resetProgress() {
-        bestLeft = Double.MAX_VALUE;
-        stuck = 0;
     }
 
     private void finishLead() {
@@ -202,7 +172,8 @@ public final class NpcMotion {
         lead = null;
         npc.getNavigation().stop();
         // who has a day goes back to it, and its places are counted from where they were put
-        if (npc.def().filter(d -> !d.day().isEmpty() || d.routine().isPresent()).isEmpty()) npc.setHome(npc.flight.place());
+        if (npc.def().filter(d -> !d.day().isEmpty() || d.routine().isPresent()).isEmpty())
+            npc.setHome(npc.flight.place());
         patrolIndex = 0;
         done.done().run();
     }
@@ -237,7 +208,6 @@ public final class NpcMotion {
         Vec3 target = npc.flight.over(home.add(p.x(), p.y(), p.z()));
         if (npc.position().distanceToSqr(target) < REACHED_SQR) {
             waiting = patrol.waitTicks();
-            repath = 0;
             int n = patrol.points().size();
             if (patrol.loop()) {
                 patrolIndex = (patrolIndex + 1) % n;
@@ -250,12 +220,14 @@ public final class NpcMotion {
         walkTo(target, patrol.speed());
     }
 
+    /** Goes there on its own legs, through doors and around what stands in the way. */
     public void walkTo(Vec3 target, double speed) {
-        if (npc.getNavigation().isDone() || --repath <= 0) {
-            // to the very block: the usual path stops one short, which is not "there" yet
-            npc.getNavigation().moveTo(npc.getNavigation().createPath(BlockPos.containing(target), 0), speed);
-            repath = REPATH;
-        }
+        walk.to(target, speed);
+    }
+
+    /** No way leads where it was sent; it stands as near as it can. */
+    public boolean blocked() {
+        return walk.blocked();
     }
 
     void lookAround(NpcDef def) {

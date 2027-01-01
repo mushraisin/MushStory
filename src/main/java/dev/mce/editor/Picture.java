@@ -38,6 +38,8 @@ final class Picture {
     final SkyCard sky;
     final PlanetCard planet;
     private final SoundCard sound;
+    private final TextCard text;
+    private final TextHand texts;
     private final java.util.List<Card> cards;
     private final BallHand lands;
     private final Viewport port = new Viewport();
@@ -75,7 +77,9 @@ final class Picture {
         sky = new SkyCard(s);
         planet = new PlanetCard(s);
         sound = new SoundCard(s);
-        cards = java.util.List.of(whole.card, shots.card, body.card, thing.card, sky.card, planet.card, sound.card);
+        text = new TextCard(s);
+        texts = new TextHand(s);
+        cards = java.util.List.of(whole.card, shots.card, body.card, thing.card, sky.card, planet.card, sound.card, text.card);
         lands = new BallHand(s, screen, planet);
     }
 
@@ -90,7 +94,7 @@ final class Picture {
     }
 
     boolean busy() {
-        return eye.busy() || handles.busy() || marks.busy() || spot.busy() || lands.busy() || filming.on();
+        return eye.busy() || handles.busy() || marks.busy() || spot.busy() || lands.busy() || texts.busy() || filming.on();
     }
 
     // --- the mouse ---
@@ -109,6 +113,7 @@ final class Picture {
         double x = port.x(mx), y = port.y(my);
         if (filming.on() || s.running) return eye.free() && eye.grab(x, y);
         if (answers.marks.grab(on, x, y)
+                || button == 0 && texts.grab(x, y)
                 || spot.grab(on, x, y)
                 || eye.free() && marks.grab(on, x, y)
                 || handles.grab(on, x, y, button)
@@ -137,7 +142,8 @@ final class Picture {
         double x = port.x(mx), y = port.y(my);
         for (Card c : cards) if (c.drag(mx)) return true;
         if (panel.drag(mx) || answers.marks.drag(on, x, y)) return true;
-        if (lands.busy()) lands.drag(x, y);
+        if (texts.busy()) texts.drag(x, y);
+        else if (lands.busy()) lands.drag(x, y);
         else if (spot.busy()) spot.drag(x, y);
         else if (handles.busy()) handles.drag(on, x, y);
         else if (marks.busy()) marks.drag(on, x, y);
@@ -148,6 +154,7 @@ final class Picture {
 
     void release() {
         cards.forEach(Card::release);
+        texts.release();
         lands.release();
         panel.release();
         answers.marks.release();
@@ -171,6 +178,7 @@ final class Picture {
         int way = -(int) Math.signum(by);
         if (script.scroll(mx, my, way) || panel.scroll(mx, my, way) || answers.scroll(mx, my, way)) return true;
         if (!port.has(mx, my)) return false;
+        if (!s.running && texts.scroll(port.x(mx), port.y(my), by)) return true;
         if (!s.running && lands.scroll(port.x(mx), port.y(my), by)) return true;
         eye.scroll(by);
         return true;
@@ -234,7 +242,8 @@ final class Picture {
         String type = key == null || shot != null || s.steps.on() ? "" : SceneClip.text(SceneKeys.track(tree.doc, s.track), "type");
         sky.layout(left, top, type.equals("sky") ? s.track : -1);
         sound.layout(left, top, type.equals("audio") ? key : null);
-        KeyCard own = land ? planet : type.equals("sky") ? sky : type.equals("audio") ? sound : null;
+        text.layout(left, top, type.equals("text") ? key : null);
+        KeyCard own = land ? planet : type.equals("sky") ? sky : type.equals("audio") ? sound : type.equals("text") ? text : null;
         if (own != null) top = own.card.bottom() + 3;
         words.place(left, top);
         if (words.box.visible) top = words.below();
@@ -288,6 +297,7 @@ final class Picture {
             handles.render(s, g, font, track, s.height, x, y);
             answers.marks.render(s, g, x, y);
             spot.render(s, g, x, y);
+            texts.render(g, x, y);
         }
         port.pop(g);
         if (filming.on()) film(g, font);

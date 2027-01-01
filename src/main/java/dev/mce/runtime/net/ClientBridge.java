@@ -16,6 +16,8 @@ public interface ClientBridge {
 
     void onClose(DialoguePayloads.Close payload);
 
+    void onGoOn(DialoguePayloads.GoOn payload);
+
     void onShot(DialoguePayloads.Shot payload);
 
     void onSceneStart(ScenePayloads.Start payload);

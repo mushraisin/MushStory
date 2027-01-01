@@ -1,11 +1,15 @@
 package dev.mce.editor;
 
 import com.google.gson.JsonObject;
+import dev.mce.client.selftest.Told;
 import dev.mce.client.ui.Deco;
+import dev.mce.client.ui.Icon;
 import dev.mce.client.ui.Ui;
 import dev.mce.editor.TalkFlow.Laid;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -15,8 +19,8 @@ import org.lwjgl.glfw.GLFW;
  * A talk as a script (D150): one page with who says what to whom, where they are silent and what they do
  * meanwhile. Words are written right on the page; at the right are all the fields of what is picked.
  */
-final class TalkScreen extends Screen {
-    private static final int TOP = 40, SIDE = 246, DOLL = 104;
+final class TalkScreen extends Screen implements Side.On, TopBar.On, Told {
+    private static final int TOP = 38, DOLL = 104, TELL = 13;
 
     private final DocumentScreen back;
     final EditorSession session;
@@ -34,11 +38,13 @@ final class TalkScreen extends Screen {
     private TalkCast cast;
     private TalkFlow flow;
     private TalkPaint paint;
-    private TalkBar bar;
+    private TalkSide side;
+    private TalkLane lane;
+    private TopBar line;
     TalkWhere where;
     TalkStage stage;
     private TalkHand hand;
-    private int scroll;
+    private int scroll, nth; // which of the rows is picked
     private TalkGrip grip;
     private String stranger;
     private String message = "";
@@ -55,16 +61,21 @@ final class TalkScreen extends Screen {
     }
 
     private int right() {
-        return width - SIDE - 8;
+        return width - (width >= 860 ? 236 : width >= 620 ? 204 : 186) - 8;
     }
 
+    /** Where the page ends, or the picture with the cards below it. */
     private int bottom() {
-        return height - 46;
+        return height - TELL - (cards() ? TalkLane.HEIGHT : 0);
     }
 
-    /** Where the page begins: under the picture when that is large. */
     private int top() {
-        return stage.large() ? (int) stage.port.bottom() + 4 : TOP;
+        return TOP;
+    }
+
+    /** The talk as cards below the world; else as a page to write on. */
+    boolean cards() {
+        return stage.large();
     }
 
     /** The picture has another size now. */
@@ -98,32 +109,64 @@ final class TalkScreen extends Screen {
             paint = new TalkPaint(font, flow, cast, graph);
             hand = new TalkHand(this, graph, session, write, flow, box);
             grip = new TalkGrip(tree, hand, flow, write, paint, figure);
-            bar = new TalkBar(this, hand, box);
+            side = new TalkSide(this, hand, box);
+            lane = new TalkLane(font, flow, cast, write, hand);
             stage = new TalkStage(this, graph, hand, say, write);
             form.shows.asks = where = new TalkWhere(this, hand, box);
         }
         place();
         stage.again();
-        addRenderableWidget(TalkWay.button(tree, width - 4 - TalkWay.WIDTH, 21, hand::change, this::rebuildWidgets));
-        int sound = width - 8 - TalkWay.WIDTH - LetterWay.WIDTH;
-        addRenderableWidget(LetterWay.button(tree, sound, 21, hand::change, this::rebuildWidgets));
-        bar.put(font, right(), width, height, this::addRenderableWidget);
+        addRenderableWidget(TalkWay.button(tree, right() - TalkWay.WIDTH, 20, hand::change, this::rebuildWidgets));
+        int sound = right() - 4 - TalkWay.WIDTH - LetterWay.WIDTH;
+        addRenderableWidget(LetterWay.button(tree, sound, 20, hand::change, this::rebuildWidgets));
+        line = new TopBar(this, left(), this::addRenderableWidget).back(this::onClose);
+        line.usual(this::save, this::test, () -> WhatNext.show(this, session, saver, tree, locale), tree, hand::again);
+        line.small("mce.editor.talk.graph", Icon.BRANCH, this::graph);
+        line.small(cards() ? "mce.editor.talk.script" : "mce.editor.talk.cards", cards() ? Icon.TEXT : Icon.WORLD, stage::turn);
+        line.small("mce.editor.side.list", Icon.CHOICE, session.side::toggle);
         layout();
-        if (hand.picked == null && !flow.rows.isEmpty()) hand.pick(flow.rows.get(0).row(), -1);
+        if (hand.picked == null && !flow.rows.isEmpty()) hand.begin(!session.known.has(tree.kind, tree.id));
         else hand.pick(hand.picked, hand.act);
+    }
+
+    private int left() {
+        return 0;
+    }
+
+    @Override
+    public boolean whole() {
+        return true;
+    }
+
+    @Override
+    public void go(Runnable then) {
+        form.enter();
+        hand.tidy();
+        saver.leave(this, () -> {
+            session.request("close", "", tree.ns);
+            then.run();
+        });
+    }
+
+    @Override
+    public String here() {
+        return "dialogue " + tree.id;
     }
 
     private void place() {
         int room = bottom() - 2 - TOP;
-        if (stage.large()) stage.place(width, height, 5, TOP + 1, right() - 1, room - 62);
-        else stage.place(width, height, right() + 5, TOP + 1, width - 5, room * 11 / 20);
+        if (cards()) stage.place(width, height, 4, TOP + 1, right() - 1, room);
+        else stage.place(width, height, right() + 5, TopBar.TALL + 3, width - 5, height > 420 ? room / 3 : room / 4);
     }
 
     void layout() {
-        flow.layout(right() - 10);
+        flow.layout(right() - left() - 10);
         stranger = write.stranger();
-        cast.layout(tree, stranger, 8, 22, width - TalkWay.WIDTH - LetterWay.WIDTH - 14);
-        if (hand.picked != null && hand.laid() == null) hand.pick(flow.rows.isEmpty() ? null : flow.rows.get(0).row(), -1);
+        cast.layout(tree, stranger, left() + 6, 21, right() - TalkWay.WIDTH - LetterWay.WIDTH - 10);
+        lane.layout(0, bottom(), width);
+        if (hand.picked != null && hand.laid() == null) // taken away or taken back: what stands there now
+            hand.pick(flow.rows.isEmpty() ? null : flow.rows.get(Math.min(nth, flow.rows.size() - 1)).row(), -1);
+        nth = hand.picked == null ? 0 : Math.max(0, flow.rows.indexOf(hand.laid()));
         scroll = Math.clamp(scroll, 0, Math.max(0, flow.height - (bottom() - top() - 4)));
     }
 
@@ -157,16 +200,23 @@ final class TalkScreen extends Screen {
     /** Shows its fields, and what can be put in there. */
     void picked(String root, boolean acts) {
         form.root = root;
-        bar.picked(acts);
+        line.test.setMessage(Component.translatable(hand.from().isEmpty() ? "mce.editor.test" : "mce.editor.test_here"));
+    }
+
+    @Override
+    public Optional<ScreenRectangle> told(String words) {
+        return side.told(words).or(() -> form.told(words));
     }
 
     void save() {
         form.enter();
+        hand.tidy();
         message = saver.save();
     }
 
     void test() {
         form.enter();
+        hand.tidy();
         message = saver.test(hand.from());
     }
 
@@ -178,12 +228,20 @@ final class TalkScreen extends Screen {
         back.follow(to);
     }
 
+    /** Where in the document the words of a row are. */
+    String words(Laid l) {
+        String field = l.line() || l.other() || l.row().kind() == TalkPage.Kind.WAY ? "text" : l.node().has("prompt") ? "prompt" : null;
+        return field == null ? null : form.root + "." + field;
+    }
+
     /** What the part is about is chosen right away. */
     void ask(String path) {
         form.reveal(path, true);
     }
 
     void see(Laid l) {
+        lane.layout(0, bottom(), width);
+        lane.see(l);
         int room = bottom() - top() - 4;
         scroll = Math.clamp(scroll, Math.max(0, l.y() + l.h() + 6 - room), Math.max(0, l.y() - 4));
     }
@@ -191,7 +249,7 @@ final class TalkScreen extends Screen {
     // --- mouse ---
 
     private double px(double mx) {
-        return mx - 9;
+        return mx - 9 - left();
     }
 
     private double py(double my) {
@@ -199,7 +257,7 @@ final class TalkScreen extends Screen {
     }
 
     private boolean onPage(double mx, double my) {
-        return mx >= 4 && mx < right() && my >= top() && my < bottom();
+        return !cards() && mx >= left() + 4 && mx < right() && my >= top() && my < bottom();
     }
 
     @Override
@@ -217,6 +275,7 @@ final class TalkScreen extends Screen {
             hand.cast(who, mx, my, hasShiftDown() || button == 1);
             return true;
         }
+        if (side.click(mx, my) || cards() && lane.click(mx, my)) return true;
         if (super.mouseClicked(mx, my, button)) return true;
         if (!stage.shown() && figure.doll.figure.over(mx, my) && figure.somebody(hand.laid(), hand.act) != null) {
             grip.turn();
@@ -230,18 +289,19 @@ final class TalkScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
-        return stage.mouse.drag(mx, my) || grip.drag(px(mx), py(my), dx, dy) || super.mouseDragged(mx, my, button, dx, dy);
+        return stage.mouse.drag(mx, my) || lane.drag(mx) || grip.drag(px(mx), py(my), dx, dy) || super.mouseDragged(mx, my, button, dx, dy);
     }
 
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
-        return stage.mouse.release(mx, my) || grip.drop() || super.mouseReleased(mx, my, button);
+        return stage.mouse.release(mx, my) || lane.release(tree) || grip.drop() || super.mouseReleased(mx, my, button);
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
         if (menu.scroll(-(int) Math.signum(dy) * 3)) return true;
         if (box.scroll(mx, my, -(int) Math.signum(dy) * 3) || form.scroll(mx, my, dy)) return true;
+        if (cards() && lane.scroll(mx, my, dy)) return true;
         if (stage.over(mx, my)) stage.eye.scroll(dy);
         else if (!stage.shown() && figure.doll.figure.over(mx, my)) figure.doll.figure.zoom(mx, my, dy);
         else scroll -= (int) (Math.signum(dy) * 26);
@@ -256,16 +316,17 @@ final class TalkScreen extends Screen {
         boolean ctrl = (mods & GLFW.GLFW_MOD_CONTROL) != 0, shift = (mods & GLFW.GLFW_MOD_SHIFT) != 0;
         if (menu.key(key) || stage.mouse.menu.key(key) || form.key(key, scan, mods)) return true;
         if (ctrl && key == GLFW.GLFW_KEY_S) {
-            message = saver.save();
+            save();
             return true;
         }
         if (box.key(key)) return true;
         if (tree.history.key(tree, key, mods)) {
             hand.again();
+            if (hand.laid() != null) see(hand.laid());
             return true;
         }
         if (!ctrl && leads() && stage.key(key)) return true;
-        if (hand.ink != null && hand.inkKey(key, ctrl, shift)) return true;
+        if (hand.ink != null && TalkKeys.write(hand, key, ctrl, shift)) return true;
         int i = hand.picked == null ? -1 : flow.rows.indexOf(flow.of(hand.picked));
         switch (key) {
             case GLFW.GLFW_KEY_UP, GLFW.GLFW_KEY_DOWN -> {
@@ -274,6 +335,7 @@ final class TalkScreen extends Screen {
                 else hand.pick(flow.rows.get(i).row(), -1);
                 see(flow.rows.get(i));
             }
+            case GLFW.GLFW_KEY_LEFT, GLFW.GLFW_KEY_RIGHT -> lane.step(key == GLFW.GLFW_KEY_LEFT ? -1 : 1);
             case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> hand.next();
             case GLFW.GLFW_KEY_DELETE -> hand.remove();
             case GLFW.GLFW_KEY_TAB -> hand.turn(shift);
@@ -300,7 +362,7 @@ final class TalkScreen extends Screen {
         if (c < ' ') return false;
         Laid l = hand.laid();
         if (hand.ink == null && hand.act < 0 && l != null && l.key() != null) hand.write(hand.picked, -1);
-        if (hand.ink == null) return super.charTyped(c, mods);
+        if (hand.ink == null) return form.type(c, mods) || super.charTyped(c, mods);
         hand.typed(() -> hand.ink.type(String.valueOf(c)));
         return true;
     }
@@ -312,51 +374,64 @@ final class TalkScreen extends Screen {
         place();
         if (stage.shown()) stage.window(g, mx, my);
         else renderBackground(g, mx, my, partial);
-        bar.writing();
-        g.fill(0, 0, width, TOP - 2, Ui.deep(0xE0));
-        g.fill(0, bottom(), width, height, Ui.deep(0xE0));
-        Deco.title(g, font, Kinds.title(tree, session.known).getString() + (tree.dirty ? " *" : ""), 10, 6);
+        g.fill(0, TopBar.TALL, right(), TOP - 1, Ui.deep(0xF0));
+        g.fill(0, bottom(), width, height, Ui.deep(0xF0));
+        line.render(g, Icon.TALK, Kinds.title(tree, session.known).getString(), tree.dirty);
         Laid l = hand.laid();
-        String error = l == null ? null : say.nodes.error(hand.picked.node()), said = error != null ? "! " + error : stranger != null && message.isEmpty() ? I18n.get("mce.editor.talk.stranger", stranger) : message;
-        String note = Ui.fit(font, said, width / 2);
-        g.drawString(font, note, width - 20 - Help.room(font) - font.width(note), 6, note.startsWith("!") ? Ui.red() : Ui.soft());
-        String speaks = figure.somebody(hand.laid(), hand.act);
+        String speaks = figure.somebody(l, hand.act);
         cast.render(g, mx, my, l != null && l.line() && hand.act < 0 ? DialogueGraph.text(l.node(), "speaker") : speaks);
-
-        int top = top(), low = bottom() - 2;
-        Ui.panel(g, 4, top, right(), low);
-        g.enableScissor(5, top + 1, right() - 1, low - 1);
-        g.pose().pushPose();
-        g.pose().translate(9, top() + 2 - scroll, 0);
-        boolean over = onPage(mx, my) && !box.inside(mx, my);
-        TalkPage.Row gap = grip.gap(over, px(mx), py(my));
-        Laid now = playing();
-        if (now != null) g.fill(-4, now.y() + 1, -2, now.y() + now.h() - 1, Ui.gold());
-        paint.page(g, new TalkPaint.State(hand.picked, hand.act, hand.ink, over ? px(mx) : -99, over ? py(my) : -99, gap, grip.word(), right() - 10));
-        g.pose().popPose();
-        g.disableScissor();
-        scrolled(g);
+        for (var r : renderables) r.render(g, mx, my, partial);
+        if (cards()) lane.render(g, menu.visible() ? -99 : mx, my, playing());
+        else page(g, mx, my);
 
         boolean doll = speaks != null && !stage.shown();
-        int split = doll ? low - DOLL : low;
-        form.place(right() + 4, stage.shown() && !stage.large() ? (int) stage.port.bottom() + 4 : TOP, width - 4, split);
+        int low = height - TELL - (cards() ? TalkLane.HEIGHT : 0) - 3, split = doll ? low - DOLL : low;
+        int from = stage.shown() && !cards() ? (int) stage.port.bottom() + 4 : TopBar.TALL + 2;
+        form.place(right() + 4, side.place(right() + 4, from, width - 4 - right(), split), width, split);
+        side.render(g, font, mx, my);
         form.render(g, mx, my, partial);
         if (stage.shown()) stage.render(g, font, mx, my);
-        figure.doll.figure.layout(right() + 4, split + 2, width - 4, doll ? low : split + 2);
+        figure.doll.figure.layout(right() + 4, split + 2, width, doll ? low : split + 2);
         if (doll) figure.doll.render(g);
+        g.fill(0, height - TELL, width, height, 0xFF0B0D14);
+        String told = told(l, mx, my);
+        g.drawString(font, Ui.fit(font, told, width - 12), 6, height - TELL + 3, told.startsWith("!") ? Ui.red() : message.isEmpty() ? Ui.muted() : Ui.gold(), false);
         g.pose().pushPose();
-        g.pose().translate(0, 0, 50);
-        String where = l == null || !l.acts() ? null : hand.where(l);
-        if (where == null) g.drawString(font, Ui.fit(font, I18n.get("mce.editor.talk.hint"), right() - 14), 8, height - 38, Ui.muted());
-        else g.drawString(font, Ui.fit(font, where, 90), 8, height - 38, Ui.soft());
-        for (var r : renderables) r.render(g, mx, my, partial);
+        g.pose().translate(0, 0, 200);
         form.renderBox(g, mx, my);
         box.render(g, font, mx, my, width - 10, height - 26);
-        TalkFlow.Bit b = over && grip.free() && flow.at(py(my)) != null ? TalkFlow.act(flow.at(py(my)), px(mx), py(my)) : null;
+        TalkFlow.Bit b = onPage(mx, my) && grip.free() && flow.at(py(my)) != null ? TalkFlow.act(flow.at(py(my)), px(mx), py(my)) : null;
         menu.render(g, font, mx, my);
         stage.tips(g, font, mx, my);
         if (b != null && !menu.visible()) tip(g, flow.at(py(my)), b.act(), mx, my);
         g.pose().popPose();
+    }
+
+    /** The line at the bottom: what is wrong, what is under the mouse, or what can be done. */
+    private String told(Laid l, int mx, int my) {
+        String error = l == null ? null : say.nodes.error(hand.picked.node()), lane = cards() ? this.lane.told(mx, my) : null;
+        if (lane != null) return lane;
+        if (error != null) return "! " + error;
+        if (!message.isEmpty()) return message;
+        if (stranger != null) return I18n.get("mce.editor.talk.stranger", stranger);
+        return I18n.get(cards() ? "mce.editor.studio.talk.hint" : "mce.editor.talk.hint");
+    }
+
+    /** The talk as a page to write on. */
+    private void page(GuiGraphics g, int mx, int my) {
+        int top = top(), low = bottom() - 2;
+        Ui.panel(g, left() + 4, top, right(), low);
+        g.enableScissor(left() + 5, top + 1, right() - 1, low - 1);
+        g.pose().pushPose();
+        g.pose().translate(left() + 9, top() + 2 - scroll, 0);
+        boolean over = onPage(mx, my) && !box.inside(mx, my);
+        TalkPage.Row gap = grip.gap(over, px(mx), py(my));
+        Laid now = playing();
+        if (now != null) g.fill(-4, now.y() + 1, -2, now.y() + now.h() - 1, Ui.gold());
+        paint.page(g, new TalkPaint.State(hand.picked, hand.act, hand.ink, over ? px(mx) : -99, over ? py(my) : -99, gap, grip.word(), right() - left() - 10));
+        g.pose().popPose();
+        g.disableScissor();
+        scrolled(g);
     }
 
     private void tip(GuiGraphics g, Laid l, int act, int mx, int my) {

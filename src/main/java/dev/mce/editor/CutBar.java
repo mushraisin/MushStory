@@ -42,7 +42,8 @@ final class CutBar {
         under.clear();
         int x = 3;
         make(over, "time.back", Icon.BACK, x, 18, s::onClose);
-        nameX = x + 24;
+        make(over, "side.list", Icon.CHOICE, x + 20, 18, s.session.side::toggle);
+        nameX = x + 44;
         int right = width - Help.room(font, s) - Veil.room(font, true) - 20;
         int save = wide("time.save"), test = wide("time.test");
         make(over, "time.save", Icon.SAVE, right -= save + GAP, save, s::save).primary();

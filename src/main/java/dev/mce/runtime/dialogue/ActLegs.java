@@ -7,6 +7,8 @@ import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.npc.Deed;
 import dev.mce.runtime.npc.Leaning;
 import dev.mce.runtime.npc.NpcEntity;
+import dev.mce.runtime.npc.Reach;
+import dev.mce.runtime.story.Inventories;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Optional;
@@ -20,22 +22,26 @@ import net.minecraft.world.phys.Vec3;
 
 /** Where a character of a talk goes and what it does there (D147). */
 final class ActLegs {
-    /** One who cannot come there steps over: a story goes on. */
-    private static final int STUCK = 100, SITS = 60;
+    /** How long an unset place, a way that is closed and somebody who is not there are waited for. */
+    private static final int STUCK = 100, CLOSED = 160, NOBODY = 600;
+    /** How long a pose with more to do lasts. */
+    private static final int SITS = 60;
+
     private int sat;
 
-    private static final double NEAR = 2.3, BESIDE = 1.4, LOST = 24;
+    private static final double NEAR = 2.3, BESIDE = 1.4, REACH = 3.2;
 
     private final NpcEntity npc;
     private final Acting talk;
 
     private Cue go;
-    private Vec3 goal, way = Vec3.ZERO, beside;
-    private double best;
-    private int stuck, repath;
+    private Vec3 goal, way = Vec3.ZERO;
+    private int stuck;
     private String with;
     private Deed deed;
     private boolean loose, strides, leans;
+    /** What it does ends by itself. */
+    private boolean timed;
     /** The other parts of its way. */
     private final Deque<Cue> after = new ArrayDeque<>();
 
@@ -84,7 +90,6 @@ final class ActLegs {
     void go(Cue c) {
         stand();
         go = c;
-        best = Double.MAX_VALUE;
         stuck = 0;
         goal = aimed(c) ? talk.place(npc, c) : null;
         gait(c.anim());
@@ -103,10 +108,12 @@ final class ActLegs {
     void use(Cue c) {
         stand();
         double seconds = c.seconds().orElse(-1.0);
+        timed = c.seconds().isPresent();
         Vec3 at = aimed(c) ? talk.place(npc, c) : null;
         How real = Deed.meant(npc.level(), at, c.how());
         if (c.seconds().isEmpty() && !real.lasts()) seconds = real == How.OPEN ? 2.5 : real == How.LOOK ? 3 : 0.3;
-        deed = new Deed(npc, at, c.how(), c.item(), c.anim(), null, seconds, c.speed(), talk.where());
+        deed = new Deed(npc, at, c.how(), c.item(), c.anim(), null, seconds, c.speed(), talk.where())
+                .gives(s -> talk.player().ifPresent(p -> Inventories.hand(p, s)));
     }
 
     /** Goes to the wall or the table a pose leans on; false when there is none. */
@@ -142,7 +149,8 @@ final class ActLegs {
     void stand() {
         if (deed != null) deed.stop();
         deed = null;
-        leans = false;
+        leans = timed = false;
+        sat = 0;
         go = null;
         goal = null;
         with = null;
@@ -162,6 +170,7 @@ final class ActLegs {
                         strides,
                         how.map(ResourceLocation::toString),
                         Optional.empty(),
+                        false,
                         false,
                         6,
                         true,
@@ -186,9 +195,11 @@ final class ActLegs {
         return deed != null && deed.arrived();
     }
 
-    /** What it was sent for is not done yet. */
+    /** What it was sent for is not done yet; who sits down for good has done it then, and who works is seen working first. */
     boolean busy() {
-        return go != null || deed != null && !deed.did() || !after.isEmpty();
+        if (go != null || !after.isEmpty()) return true;
+        if (deed == null) return false;
+        return !deed.did() || timed || !deed.how().lasts() || deed.how() == How.WORK && sat <= SITS;
     }
 
     /** At once at the end of what it was sent for. */
@@ -200,10 +211,18 @@ final class ActLegs {
     // --- every tick ---
 
     void tick() {
+        // who is sent far away is not forgotten there: the talk waits for them
+        if (busy() && npc.tickCount % 10 == 0 && npc.level() instanceof ServerLevel l) Reach.hold(l, npc.position(), 3);
         if (deed != null) {
-            boolean over = deed.tick();
+            boolean was = deed.did(), over = deed.tick();
+            if (deed.did() && !was) talk.after(npc, deed);
+            if (!deed.arrived() && lost()) {
+                NoWay.tell(npc, deed.stand());
+                deed.stop();
+                over = true;
+            }
             // whoever sits down on the way gets up again when there is more of it
-            if (!over && deed.did() && deed.how().lasts() && !after.isEmpty() && ++sat > SITS) {
+            if (!over && !timed && deed.did() && deed.how().lasts() && ++sat > SITS && !after.isEmpty()) {
                 deed.stop();
                 over = true;
             }
@@ -217,23 +236,58 @@ final class ActLegs {
         else if (with != null) follows();
     }
 
+    /** No way leads there. */
+    private boolean lost() {
+        stuck = npc.motion().blocked() ? stuck + 1 : 0;
+        return stuck > CLOSED;
+    }
+
     private void goes() {
-        LivingEntity to = goal == null ? talk.somebody(go.to().orElse("")) : null;
-        Vec3 at = goal != null ? goal : to == null ? null : to.position();
-        double left = at == null ? 0 : npc.position().distanceTo(at);
-        if (left < (goal != null ? 0.6 : NEAR) || goal != null && left < 1.2 && npc.getNavigation().isDone()) {
-            arrived();
+        if (goal == null && aimed(go)) {
+            // the place is not set yet: wait for it a little, then go on
+            npc.getNavigation().stop();
+            if (++stuck > STUCK) arrived();
             return;
         }
-        if (left < best - 0.25) {
-            best = left;
-            stuck = 0;
-        } else if (++stuck > STUCK) {
-            if (goal != null) npc.teleportTo(at.x, at.y, at.z);
+        LivingEntity to = goal == null ? talk.somebody(whom(go), npc) : null;
+        if (goal == null && (to == null || to.level() != npc.level())) {
+            // who is not there yet, or is in another world, is waited for rather than taken as reached
+            npc.getNavigation().stop();
+            if (++stuck > NOBODY) {
+                NoWay.tell(npc, null);
+                arrived();
+            }
+            return;
+        }
+        Vec3 at = goal != null ? goal : to.position();
+        double left = npc.position().distanceTo(at);
+        if (left < (goal != null ? 0.6 : NEAR)
+                || goal != null && left < 1.2 && npc.getNavigation().isDone()) {
             arrived();
             return;
         }
         npc.motion().walkTo(at, go.speed());
+        if (!npc.motion().blocked()) {
+            stuck = 0;
+        } else if (++stuck > CLOSED) { // it is never put there: it stays as near as it could come, and the author hears of it
+            NoWay.tell(npc, at);
+            arrived();
+        }
+    }
+
+    /** A thing is given to the player unless somebody else is named. */
+    private static String whom(Cue c) {
+        return c.to().orElse(handed(c) ? Cue.PLAYER : "");
+    }
+
+    private static boolean handed(Cue c) {
+        return c.act() == Cue.Act.GIVE || c.act() == Cue.Act.TAKE;
+    }
+
+    /** Too far from each other for a thing to go from hand to hand. */
+    boolean apart(Cue c) {
+        LivingEntity to = talk.somebody(whom(c), npc);
+        return to != null && to.level() == npc.level() && npc.distanceTo(to) > REACH;
     }
 
     private void arrived() {
@@ -241,6 +295,7 @@ final class ActLegs {
         stand();
         npc.setHome(npc.position());
         if (was.act() == Cue.Act.LEAVE) vanish();
+        else if (handed(was)) talk.hands(npc, was);
         else next();
     }
 
@@ -253,27 +308,20 @@ final class ActLegs {
 
     /** At the side of who walks, a little ahead, so that they see each other. */
     private void follows() {
-        LivingEntity whom = talk.somebody(with);
-        if (whom == null) return;
-        double far = npc.distanceTo(whom);
-        if (far > LOST && whom.onGround()) {
-            Vec3 at = whom.position()
-                    .subtract(Vec3.directionFromRotation(0, whom.getYRot()).scale(1.5));
-            if (npc.level().noCollision(npc.getType().getSpawnAABB(at.x, at.y, at.z)))
-                npc.teleportTo(at.x, at.y, at.z);
+        LivingEntity whom = talk.somebody(with, npc);
+        if (whom == null || whom.level() != npc.level()) {
+            npc.getNavigation().stop();
             return;
         }
+        double far = npc.distanceTo(whom);
         Vec3 step = whom instanceof ServerPlayer p ? p.getKnownMovement() : whom.getDeltaMovement();
-        boolean walks = step.horizontalDistance() > 0.06, idle = npc.getNavigation().isDone();
+        boolean walks = step.horizontalDistance() > 0.06;
+        if (!walks && far < (npc.getNavigation().isDone() ? 3.2 : 2.2)) {
+            npc.getNavigation().stop();
+            return;
+        }
         // where they walk is judged by some steps, not by one, or the place beside them would jump about
         if (walks) way = way.lerp(new Vec3(step.x, 0, step.z).normalize(), 0.2);
-        if (!walks && far < (idle ? 3.2 : 2.2)) {
-            npc.getNavigation().stop();
-            beside = null;
-            return;
-        }
-        if (--repath > 0) return;
-        repath = 6;
         Vec3 ahead = way.normalize();
         int side = talk.side(npc);
         Vec3 to = walks
@@ -281,9 +329,7 @@ final class ActLegs {
                         .add(-ahead.z * side * BESIDE, 0, ahead.x * side * BESIDE)
                         .add(ahead.scale(1.6))
                 : whom.position();
-        if (!idle && beside != null && beside.distanceTo(to) < 0.9) return;
-        beside = to;
-        npc.getNavigation().moveTo(to.x, to.y, to.z, Mth.clamp(0.55 + far * 0.13, 0.6, 1.7));
+        npc.motion().walkTo(to, Mth.clamp(0.55 + far * 0.13, 0.6, 1.7));
     }
 
     /** The talk is over. One who sits, lies or works there stays so until something else is wanted of it. */

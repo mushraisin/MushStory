@@ -123,7 +123,7 @@ final class ThemeSounds extends ThemeScreen {
 
     private int at(double mx, double my) {
         int i = (int) Math.floor((my - TOP - 5) / ROW);
-        return mx < LEFT + 5 || mx >= width - RIGHT - 5 || i < 0 || i >= groups.getOrDefault(group, List.of()).size() ? -1 : i;
+        return mx < edge() + 5 || mx >= width - RIGHT - 5 || i < 0 || i >= groups.getOrDefault(group, List.of()).size() ? -1 : i;
     }
 
     @Override

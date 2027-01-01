@@ -11,24 +11,27 @@ cmd tp @s 400.5 120 400.5 0 20
 settle
 cmd fill 390 118 390 412 118 414 minecraft:polished_deepslate
 cmd fill 390 119 390 412 126 414 minecraft:air
-cmd tp @s 400.5 119 400.5 0 24
+cmd tp @s 400.5 119 398.5 0 20
 cmd setblock 400 119 403 mce:still_bowl
 cmd setblock 404 119 405 mce:still_bowl
 cmd setblock 397 119 405 minecraft:oak_log
+cmd setblock 396 119 408 mce:gate[facing=north,half=lower]
+cmd setblock 396 120 408 mce:gate[facing=north,half=upper]
 wait 60
 shot near
-cmd tp @s 400.5 119.6 401.6 0 50
+cmd tp @s 400.5 119.6 400.6 0 34
 wait 30
 shot water
 cmd tp @s 396.5 120.5 397.5 -35 18
 wait 30
 shot far
 cmd time set 6000
+cmd tp @s 399 119.6 399.6 -22 24
 wait 30
 shot day
 cmd time set 18000
 cmd give @s mce:still_bowl
-cmd tp @s 400.5 119 400.8 0 25
+cmd tp @s 400.5 119 400.2 0 25
 hud on
 wait 30
 shot hint_none

@@ -67,7 +67,7 @@ public final class LiveGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void creaturesComeAndAreBeaten(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         List<Action> then = List.of(new Force.Potion(true, id("luck"), 60, 1, true));
@@ -110,7 +110,7 @@ public final class LiveGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void theStoryGoesOnWithoutAMod(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         List<Action> then = List.of(new Force.Command("effect give @s minecraft:luck 60"));

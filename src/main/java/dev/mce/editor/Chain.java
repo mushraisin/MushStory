@@ -12,8 +12,8 @@ final class Chain {
     /** What can come after a document of this kind. */
     static List<String> after(String kind) {
         return switch (kind) {
-            case "trigger", "dialogue", "scene" -> List.of("play", "dialogue", "quest", "scene", "note");
-            case "quest" -> List.of("play", "dialogue", "quest", "scene", "note", "trigger");
+            case "trigger", "dialogue", "scene" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "panel");
+            case "quest" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "panel", "trigger");
             case "npc" -> List.of("dialogue");
             default -> List.of();
         };
@@ -55,11 +55,30 @@ final class Chain {
         }
     }
 
+    /** Does something when the document is over. */
+    static void does(String from, JsonObject doc, JsonObject action) {
+        switch (from) {
+            case "trigger" -> list(doc, "actions").add(action);
+            case "quest" -> list(doc, "onComplete").add(action);
+            case "scene" -> scene(doc, action);
+            case "dialogue" -> {
+                JsonObject node = new JsonObject();
+                node.addProperty("type", "do");
+                JsonArray all = new JsonArray();
+                all.add(action);
+                node.add("do", all);
+                dialogue(doc, node);
+            }
+            default -> throw new IllegalArgumentException(from);
+        }
+    }
+
     private static JsonObject action(String to, String id) {
         JsonObject o = new JsonObject();
         o.addProperty("type", to);
         o.addProperty(to, id);
         if (to.equals("quest")) o.addProperty("action", "start");
+        if (to.equals("realm")) o.addProperty("be", "open");
         return o;
     }
 
@@ -88,15 +107,7 @@ final class Chain {
 
     /** All that went to the end goes to a new node first. */
     private static void dialogue(JsonObject doc, String to, String id) {
-        JsonArray nodes = list(doc, "nodes");
-        String end = "";
-        for (JsonElement e : nodes)
-            if (e.getAsJsonObject().get("type").getAsString().equals("end"))
-                end = e.getAsJsonObject().get("id").getAsString();
-        String name = "then";
-        for (int n = 2; taken(nodes, name); n++) name = "then" + n;
         JsonObject node = new JsonObject();
-        node.addProperty("id", name);
         if (to.equals("quest") || to.equals("scene")) {
             node.addProperty("type", to);
             node.addProperty(to, id);
@@ -107,6 +118,18 @@ final class Chain {
             all.add(action(to, id));
             node.add("do", all);
         }
+        dialogue(doc, node);
+    }
+
+    private static void dialogue(JsonObject doc, JsonObject node) {
+        JsonArray nodes = list(doc, "nodes");
+        String end = "";
+        for (JsonElement e : nodes)
+            if (e.getAsJsonObject().get("type").getAsString().equals("end"))
+                end = e.getAsJsonObject().get("id").getAsString();
+        String name = "then";
+        for (int n = 2; taken(nodes, name); n++) name = "then" + n;
+        node.addProperty("id", name);
         if (!end.isEmpty()) {
             for (JsonElement e : nodes) turn(e, end, name);
             node.addProperty("next", end);

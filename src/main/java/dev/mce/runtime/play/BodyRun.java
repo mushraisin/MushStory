@@ -26,10 +26,9 @@ abstract class BodyRun<A extends Own> extends OwnRun<A> {
         if (npc != null && npc.isRemoved()) npc = null;
         if (npc != null) return true;
         if (sought++ % 10 != 0) return false;
-        npc = MceServices.get()
-                .npcs()
-                .find(p, who, 64)
-                .orElseGet(() -> Guests.at(p.serverLevel(), who, begins != null ? begins : place.get(), p.getYRot()));
+        npc = MceServices.get().npcs().find(p, who, 64).orElse(null);
+        if (npc == null && !Guests.may(p)) return false;
+        if (npc == null) npc = Guests.at(p.serverLevel(), who, begins != null ? begins : place.get(), p.getYRot());
         MceServices.get().progress().world().leaves(npc);
         npc.setCompanion(true);
         npc.stopAnimation();

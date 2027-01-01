@@ -81,7 +81,7 @@ public final class ResetCommand {
     private static Set<String> stories() {
         StoryRegistry r = MceServices.get().stories().current();
         Set<String> out = new TreeSet<>();
-        Stream.of(r.dialogues(), r.quests(), r.scenes(), r.npcs(), r.triggers(), r.variables(), r.notes())
+        Stream.of(r.dialogues(), r.quests(), r.scenes(), r.npcs(), r.triggers(), r.variables(), r.notes(), r.realms(), r.panels())
                 .forEach(m -> m.keySet().forEach(id -> out.add(id.getNamespace())));
         return out;
     }

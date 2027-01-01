@@ -1,0 +1,163 @@
+# A long talk: forty lines typed one after another, taken back, moved, saved, played
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 12
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.dialogue
+wait 8
+key enter
+wait 40
+type Репліка номер 1 про дорогу
+key enter
+wait 2
+type Репліка номер 2 про дорогу
+key enter
+wait 2
+type Репліка номер 3 про дорогу
+key enter
+wait 2
+type Репліка номер 4 про дорогу
+key enter
+wait 2
+type Репліка номер 5 про дорогу
+key enter
+wait 2
+type Репліка номер 6 про дорогу
+key enter
+wait 2
+type Репліка номер 7 про дорогу
+key enter
+wait 2
+type Репліка номер 8 про дорогу
+key enter
+wait 2
+type Репліка номер 9 про дорогу
+key enter
+wait 2
+type Репліка номер 10 про дорогу
+key enter
+wait 2
+type Репліка номер 11 про дорогу
+key enter
+wait 2
+type Репліка номер 12 про дорогу
+key enter
+wait 2
+type Репліка номер 13 про дорогу
+key enter
+wait 2
+type Репліка номер 14 про дорогу
+key enter
+wait 2
+type Репліка номер 15 про дорогу
+key enter
+wait 2
+type Репліка номер 16 про дорогу
+key enter
+wait 2
+type Репліка номер 17 про дорогу
+key enter
+wait 2
+type Репліка номер 18 про дорогу
+key enter
+wait 2
+type Репліка номер 19 про дорогу
+key enter
+wait 2
+type Репліка номер 20 про дорогу
+key enter
+wait 2
+type Репліка номер 21 про дорогу
+key enter
+wait 2
+type Репліка номер 22 про дорогу
+key enter
+wait 2
+type Репліка номер 23 про дорогу
+key enter
+wait 2
+type Репліка номер 24 про дорогу
+key enter
+wait 2
+type Репліка номер 25 про дорогу
+key enter
+wait 2
+type Репліка номер 26 про дорогу
+key enter
+wait 2
+type Репліка номер 27 про дорогу
+key enter
+wait 2
+type Репліка номер 28 про дорогу
+key enter
+wait 2
+type Репліка номер 29 про дорогу
+key enter
+wait 2
+type Репліка номер 30 про дорогу
+key enter
+wait 2
+type Репліка номер 31 про дорогу
+key enter
+wait 2
+type Репліка номер 32 про дорогу
+key enter
+wait 2
+type Репліка номер 33 про дорогу
+key enter
+wait 2
+type Репліка номер 34 про дорогу
+key enter
+wait 2
+type Репліка номер 35 про дорогу
+key enter
+wait 2
+type Репліка номер 36 про дорогу
+key enter
+wait 2
+type Репліка номер 37 про дорогу
+key enter
+wait 2
+type Репліка номер 38 про дорогу
+key enter
+wait 2
+type Репліка номер 39 про дорогу
+key enter
+wait 2
+type Репліка номер 40 про дорогу
+key enter
+wait 2
+wait 5
+shot 1_long
+key ctrl+z
+wait 5
+key ctrl+z
+wait 5
+shot 2_back
+key ctrl+y
+wait 5
+shot 3_again
+scroll 200 200 60
+wait 5
+shot 4_top
+drag 60 60 60 130
+wait 10
+shot 5_moved
+button mce.editor.save
+wait 30
+shot 6_saved
+quit

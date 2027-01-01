@@ -31,6 +31,11 @@ final class ScenePlace {
     /** The scene plays in another world: from here nothing of it is seen, so the way there is offered. */
     void offer(TimelineScreen s) {
         if (anchor().isEmpty() || now().isPresent() || !session.known.has("anchor", anchor())) return;
+        if (session.fresh.equals(tree.id)) {
+            session.fresh = "";
+            session.travel(anchor(), s);
+            return;
+        }
         var words = Component.translatable("mce.editor.stage.there", session.known.called("anchor", anchor()));
         int w = Math.min(s.width - 40, Minecraft.getInstance().font.width(words) + 34);
         s.button(new UiButton(words, (s.width - w) / 2, 52, w, 20, () -> session.travel(anchor(), s)).icon(Icon.TELEPORT).primary());

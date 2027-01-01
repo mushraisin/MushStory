@@ -59,9 +59,9 @@ public record Routine(
         return i;
     }
 
-    /** The things in the hands of a character while nothing else is said (D220). */
-    public record Held(Optional<ResourceLocation> hand, Optional<ResourceLocation> offhand) {
-        public static final Held NOTHING = new Held(Optional.empty(), Optional.empty());
+    /** The things in the hands of a character while nothing else is said (D220), and what it has on (D249). */
+    public record Held(Optional<ResourceLocation> hand, Optional<ResourceLocation> offhand, List<ResourceLocation> wears) {
+        public static final Held NOTHING = new Held(Optional.empty(), Optional.empty(), List.of());
 
         public boolean nothing() {
             return hand.isEmpty() && offhand.isEmpty();

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,half=lower": {
+   "model": "mce:block/gate_low"
+  },
+  "facing=north,half=upper": {
+   "model": "mce:block/gate_high"
+  },
+  "facing=east,half=lower": {
+   "model": "mce:block/gate_low",
+   "y": 90
+  },
+  "facing=east,half=upper": {
+   "model": "mce:block/gate_high",
+   "y": 90
+  },
+  "facing=south,half=lower": {
+   "model": "mce:block/gate_low",
+   "y": 180
+  },
+  "facing=south,half=upper": {
+   "model": "mce:block/gate_high",
+   "y": 180
+  },
+  "facing=west,half=lower": {
+   "model": "mce:block/gate_low",
+   "y": 270
+  },
+  "facing=west,half=upper": {
+   "model": "mce:block/gate_high",
+   "y": 270
+  }
+ }
+}

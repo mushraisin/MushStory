@@ -1,0 +1,10 @@
+{
+ "schemaVersion": 1,
+ "name": "mce.story.gallery.realm.stars",
+ "about": "mce.story.gallery.realm.stars.about",
+ "anchor": "world_the_end",
+ "color": "#c9a3f0",
+ "item": "minecraft:end_stone",
+ "state": "locked",
+ "shut": "mce.story.gallery.realm.stars.shut"
+}

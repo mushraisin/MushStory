@@ -180,7 +180,7 @@ final class DialogueValidator {
             boolean aim = a.to().isPresent() || a.pos().isPresent() || a.anchor().isPresent();
             if (a.act() == Cue.Act.GO && !aim)
                 f.warn(ap, "nothing", "it is not said to whom or where");
-            if (a.act() == Cue.Act.GIVE && a.item().isEmpty()) f.warn(ap, "nothing", "it is not said what is given");
+            if (me && a.act() == Cue.Act.GIVE && a.item().isEmpty()) f.warn(ap, "nothing", "it is not said what is given");
             if (a.act() == Cue.Act.TAKE && a.item().isEmpty() && a.to().orElse(Cue.PLAYER).equals(Cue.PLAYER))
                 f.warn(ap, "nothing", "it is not said what is taken");
             if (a.act() == Cue.Act.MOVE && a.anim().isEmpty())
@@ -282,7 +282,7 @@ final class DialogueValidator {
             case Choice ch -> false;
             case Wait w -> false;
             case Until u -> false;
-            case Mime m -> m.acts().stream().noneMatch(a -> a.pause() > 0);
+            case Mime m -> m.acts().stream().noneMatch(a -> a.pause() > 0 || a.holds());
             case End e -> false;
             case Scene s -> !s.await();
             case Animation a -> !a.await();

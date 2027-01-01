@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "name": "mce.story.w.isle",
+  "about": "mce.story.w.isle.about",
+  "anchor": "isle_gate",
+  "item": "minecraft:moss_block",
+  "color": "#6fb4ff",
+  "state": "locked",
+  "shut": "mce.story.w.isle.shut",
+  "require": {
+    "fn": "has_item",
+    "item": "minecraft:gold_ingot",
+    "count": 2
+  },
+  "changes": [
+    {
+      "require": {
+        "fn": "flag",
+        "id": "w:burnt"
+      },
+      "name": "mce.story.w.isle.burnt",
+      "color": "#ff7a4d",
+      "state": "open"
+    }
+  ],
+  "first": [
+    {
+      "type": "message",
+      "text": "mce.story.w.isle.first"
+    }
+  ],
+  "enter": [
+    {
+      "type": "realm",
+      "realm": "w:isle",
+      "be": "lock",
+      "all": true
+    }
+  ]
+}

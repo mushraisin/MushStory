@@ -27,6 +27,7 @@ final class NameCard {
     private final Runnable cancel;
     private String name, story;
     private UiField first;
+    private boolean made;
     private int x, y;
 
     /** @param story null when only a name is asked for */
@@ -93,7 +94,13 @@ final class NameCard {
         return false;
     }
 
+    /** Whether it was taken and not left. */
+    boolean made() {
+        return made;
+    }
+
     private void make() {
+        made = true;
         if (story == null) {
             then.take("", name.strip());
             return;

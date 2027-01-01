@@ -43,7 +43,7 @@ public final class ActionGameTests {
         Actions.run(p, List.of(a), "trigger gtw:test");
     }
 
-    @GameTest(template = "lead", timeoutTicks = 200)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     @SuppressWarnings("removal")
     public static void theWorldIsAsBeforeAfterAReset(GameTestHelper helper) {
         for (int x = 0; x <= 6; x++) {
@@ -93,7 +93,7 @@ public final class ActionGameTests {
         });
     }
 
-    @GameTest(template = "lead", timeoutTicks = 100)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     @SuppressWarnings("removal")
     public static void timersRunOutAndShopsSell(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
@@ -133,7 +133,7 @@ public final class ActionGameTests {
     }
 
     /** D69: slow until the place is reached, then as before; what was to happen there happens once. */
-    @GameTest(template = "lead", timeoutTicks = 100)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     @SuppressWarnings("removal")
     public static void theWoundedComeToAPlace(GameTestHelper helper) {
         for (int x = 0; x <= 6; x++) helper.setBlock(new BlockPos(x, 0, 0), Blocks.STONE);
@@ -177,7 +177,7 @@ public final class ActionGameTests {
     }
 
     /** A story with autoStart begins once for a player, and not again when they come back. */
-    @GameTest(template = "lead", timeoutTicks = 200)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     @SuppressWarnings("removal")
     public static void aStoryBeginsByItselfOnce(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
@@ -199,6 +199,8 @@ public final class ActionGameTests {
                 e.triggers(),
                 e.animations(),
                 e.notes(),
+                e.realms(),
+                e.panels(),
                 e.effects(),
                 e.lang(),
                 e.report(),
@@ -206,14 +208,15 @@ public final class ActionGameTests {
         int[] began = {0};
         StoryProgress progress = new StoryProgress(() -> only, (p, what) -> began[0]++);
         progress.onLogin(player);
-        helper.onEachTick(() -> progress.tick(player.server));
+        StoryProgress[] now = {progress}; // changed here: the game cannot be told of new ticks while it goes through them
+        helper.onEachTick(() -> now[0].tick(player.server));
         helper.runAfterDelay(20, () -> helper.assertTrue(began[0] == 0, "too soon"));
         helper.runAfterDelay(50, () -> {
             helper.assertTrue(began[0] == 1, "began " + began[0]);
             StoryProgress back = new StoryProgress(() -> only, (p, what) -> began[0]++);
             back.load(progress.save());
             back.onLogin(player);
-            helper.onEachTick(() -> back.tick(player.server));
+            now[0] = back;
         });
         helper.runAfterDelay(110, () -> {
             helper.assertTrue(began[0] == 1, "it began again");

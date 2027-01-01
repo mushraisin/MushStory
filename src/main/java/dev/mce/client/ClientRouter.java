@@ -300,6 +300,11 @@ final class ClientRouter implements ClientBridge {
     }
 
     @Override
+    public void onGoOn(DialoguePayloads.GoOn payload) {
+        dialogue.onGoOn(payload);
+    }
+
+    @Override
     public void onClose(DialoguePayloads.Close payload) {
         dialogue.onClose(payload);
     }

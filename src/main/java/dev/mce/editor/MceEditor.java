@@ -9,6 +9,7 @@ import dev.mce.runtime.net.ScenePayloads;
 import dev.mce.runtime.npc.NpcEntity;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -61,6 +62,9 @@ public final class MceEditor {
         });
         NeoForge.EVENT_BUS.addListener(
                 net.neoforged.neoforge.client.event.RenderLevelStageEvent.class, session.screen::onRenderLevel);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderLevelStageEvent.class, e -> {
+            if (session.studio != null) session.studio.world(e);
+        });
         NeoForge.EVENT_BUS.addListener(
                 net.neoforged.neoforge.client.event.RenderLevelStageEvent.class, session.box::world);
         NeoForge.EVENT_BUS.addListener(
@@ -80,6 +84,7 @@ public final class MceEditor {
                 net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent.class, session.point::onWheel);
         NeoForge.EVENT_BUS.addListener(
                 net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent.class, session.spot::onWheel);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Opening.class, this::onPause);
         Guard.listen();
         NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, session.erase::onKey);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, session.erase::onClick);
@@ -87,6 +92,10 @@ public final class MceEditor {
         NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, session.leave::onKey);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, session.leave::onClick);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Render.Post.class, session.leave::render);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, session.side::onClick);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseScrolled.Pre.class, session.side::onWheel);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Render.Post.class, session.side::render);
+        NeoForge.EVENT_BUS.addListener(dev.mce.client.SideEvent.class, session.side::onAsk);
         Help help = new Help(session);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, help::onKey);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, help::onClick);
@@ -112,33 +121,28 @@ public final class MceEditor {
             session.lessons.tick(mc.screen);
             if (mc.level == null) session.trial.forget();
             while (key.consumeClick()) {
-                if (session.trial.running()) {
-                    session.trial.end();
-                    continue;
-                }
-                if (session.way.running()) {
-                    session.way.stop();
-                    continue;
-                }
-                if (session.point.running()) {
-                    session.point.stop();
-                    continue;
-                }
-                if (session.spot.running()) {
-                    session.spot.stop();
-                    continue;
-                }
-                if (session.box.running()) {
-                    session.box.stop();
-                    continue;
-                }
-                if (session.recorder.running()) {
-                    session.recorder.stop();
-                    continue;
-                }
+                if (ended()) continue;
                 if (mc.screen == null && mc.player != null) open(mc);
             }
         });
+    }
+
+    /** Ends what the author does in the world and brings them back to the editor. */
+    private boolean ended() {
+        if (session.trial.running()) session.trial.end();
+        else if (session.way.running()) session.way.stop();
+        else if (session.point.running()) session.point.stop();
+        else if (session.spot.running()) session.spot.stop();
+        else if (session.box.running()) session.box.stop();
+        else if (session.recorder.running()) session.recorder.stop();
+        else return false;
+        return true;
+    }
+
+    /** Escape goes back to the editor too, not to the menu of the game. */
+    private void onPause(ScreenEvent.Opening e) {
+        boolean asked = e.getNewScreen() instanceof PauseScreen && Minecraft.getInstance().isWindowActive();
+        if (asked && !session.trial.running() && ended()) e.setCanceled(true);
     }
 
     private void open(Minecraft mc) {
@@ -169,7 +173,8 @@ public final class MceEditor {
         String npc = mc.crosshairPickEntity instanceof NpcEntity e
                 ? e.npcId().map(Object::toString).orElse(null)
                 : null;
-        if (npc == null) HomeScreen.open(session);
+        if (npc == null && session.story != null) mc.setScreen(new StoryScreen(null, session, mc.options.languageCode));
+        else if (npc == null) HomeScreen.open(session);
         else mc.setScreen(new BrowserScreen(session, npc));
     }
 }

@@ -9,6 +9,9 @@ import java.util.Map;
 final class ErrandPieces {
     private ErrandPieces() {}
 
+    /** Both begin with a thing that is shown in the world. */
+    static final String FETCH = "errand_fetch", TAKE = "errand_take";
+
     /** With those of the hands: both are what characters do. */
     static final List<Piece> ACTIONS = java.util.stream.Stream.of(
                     HandPieces.ACTIONS, // not Pieces.join: it would wait for these here
@@ -16,6 +19,9 @@ final class ErrandPieces {
                     List.of(
                             p("apart", "{'type':'together','how':'apart'}"),
                             p("errand", "{'type':'errand','npc':'@npc','steps':[{'how':'player'}]}"),
+                            p(FETCH, "{'type':'errand','npc':'@npc','steps':[{'how':'take','pos':[0,0,0]},{'how':'give'}]}"),
+                            p(TAKE, "{'type':'errand','npc':'@npc','steps':[{'how':'take','pos':[0,0,0]}]}"),
+                            p("errand_give", "{'type':'errand','npc':'@npc','steps':[{'how':'give'}]}"),
                             p("errand_off", "{'type':'errand','npc':'@npc','on':false}")))
             .flatMap(List::stream)
             .toList();
@@ -24,6 +30,8 @@ final class ErrandPieces {
             p("step_player", "{'how':'player'}"),
             p("step_say", "{'how':'go','say':'@text','seconds':2}"),
             p("step_anim", "{'how':'go','anim':'mce:look_around','seconds':4}"),
+            p("step_take", "{'how':'take','pos':[0,0,0]}"),
+            p("step_give", "{'how':'give'}"),
             p("step", "{'how':'go','pos':[0,0,0]}"));
 
     static final Piece HOW = p("how", "'auto'");

@@ -149,6 +149,11 @@ public class PlayerContext implements EvalContext {
     }
 
     @Override
+    public boolean who(dev.mce.data.expr.Expr.Who w) {
+        return online().filter(p -> Around.who(p, w)).isPresent();
+    }
+
+    @Override
     public boolean there(dev.mce.data.expr.Expr.There t) {
         return online().filter(p -> Around.there(p, t)).isPresent();
     }

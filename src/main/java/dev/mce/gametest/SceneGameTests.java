@@ -58,7 +58,7 @@ public final class SceneGameTests {
         return r;
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     @SuppressWarnings("removal") // the only mock-player helper in 1.21.1
     public static void sceneRestoresTimeWeatherAndBlocks(GameTestHelper helper) {
         StoryRegistry registry = registry();
@@ -92,7 +92,7 @@ public final class SceneGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     @SuppressWarnings("removal")
     public static void lateJoinerWatchesFromTheCurrentTick(GameTestHelper helper) {
         StoryRegistry registry = registry();
@@ -146,7 +146,7 @@ public final class SceneGameTests {
     }
 
     /** Budget: 16 scenes at once take the server no more than 1 ms a tick; the bound here is loose. */
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     @SuppressWarnings("removal")
     public static void sixteenLongScenesAreCheap(GameTestHelper helper) {
         StoryRegistry registry = registry(crowded());

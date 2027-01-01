@@ -1,6 +1,5 @@
 package dev.mce.editor;
 
-import dev.mce.client.play.ByHand;
 import dev.mce.client.ui.Ui;
 import dev.mce.client.ui.UiField;
 import java.util.HashMap;
@@ -11,8 +10,9 @@ import java.util.function.Consumer;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.FormattedText;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * The form of a document in a part of a screen (D53): values are changed in their own line, ids are
@@ -22,28 +22,31 @@ final class FormView {
     static final int ROW = 14, LINE = 10, WORDS = 7;
 
     final Font font;
-    private final EditorSession session;
+    final EditorSession session;
     final DocTree tree;
     final FormValues values;
-    private final FormEdit edits;
-    private final Consumer<Suggest.Link> follow;
-    private final FormPaint paint = new FormPaint(this);
+    final FormEdit edits;
+    final Consumer<Suggest.Link> follow;
+    final FormPaint paint = new FormPaint(this);
     final SuggestBox box = new SuggestBox();
 
     /** Which part of the document is shown, "" for all of it. */
     String root = "";
+    /** Of the whole document only these fields, null for all. */
+    java.util.Set<String> only;
 
     int left, top, right, bottom;
-    private int scroll, height;
-    private List<Form.Line> lines = List.of();
+    int scroll, height;
+    List<Form.Line> lines = List.of();
     private int middle = 70; // where the values begin; names deep inside get more room, up to a half
 
     private final Map<String, Integer> places = new HashMap<>(); // where each line begins
-    private AbstractWidget field;
-    private Form.Line typing;
-    private String original = "";
+    AbstractWidget field;
+    Form.Line typing;
+    String original = "";
     private String wanted; // a line to come to
     private boolean write;
+    private int pointerX, pointerY;
     /** The line under the mouse. */
     DocTree.Row hot;
     /** Opens a part in a window of its own; null in such a window. */
@@ -52,6 +55,8 @@ final class FormView {
     final FormShow shows;
     final SpotEdit spots;
     final FormIcons icons = new FormIcons(this);
+    private final FormKeys keys = new FormKeys(this);
+    private final FormHand hand = new FormHand(this);
 
     FormView(Font font, EditorSession session, DocTree tree, Consumer<Suggest.Link> follow, Consumer<String> open) {
         this.open = open;
@@ -101,11 +106,11 @@ final class FormView {
         return ROW + (Math.clamp(n, 1, WORDS) - 1) * LINE;
     }
 
-    private void layout() {
+    void layout() {
         String now = typing == null ? null : typing.row().path();
-        lines = Form.of(tree, root);
+        lines = Form.of(tree, root, only);
         int wide = right - left;
-        middle = Math.clamp(wide * 2 / 5, 70, 170);
+        middle = lines.size() == 1 ? 30 + font.width(lines.get(0).label()) : Math.clamp(wide * 2 / 5, 70, 170); // a page of a note needs the room
         for (Form.Line l : lines)
             if (l.sort() == Form.Sort.FIELD && l.depth() > 2)
                 middle = Math.max(middle, Math.min(wide / 2, 22 + l.depth() * 10 + font.width(l.label())));
@@ -124,7 +129,7 @@ final class FormView {
         scroll = Math.clamp(scroll, 0, Math.max(0, height - room()));
     }
 
-    private int room() {
+    int room() {
         return bottom - top - 8;
     }
 
@@ -141,6 +146,8 @@ final class FormView {
         wanted = null;
         Form.Line at = null;
         for (Form.Line l : lines) if (at == null && l.row().path().equals(path)) at = l;
+        // the settings of one card show only what is in it, without a line for itself
+        for (Form.Line l : lines) if (at == null && l.sort() == Form.Sort.FIELD && !Form.flag(l) && l.row().path().startsWith(path + ".")) at = l;
         if (at == null) return;
         int y = places.get(id(at));
         if (y < scroll || y + 4 * ROW > scroll + room()) scroll = Math.max(0, y - room() / 3);
@@ -149,15 +156,32 @@ final class FormView {
         // the first thing of a new part that waits for the author
         if (at.sort() != Form.Sort.FIELD) {
             for (Form.Line l : lines.reversed())
-                if (l.row().path().startsWith(path + ".") && l.sort() == Form.Sort.FIELD && !Form.flag(l)) at = l;
+                if ((l.row().path().startsWith(path + ".") || l.row().path().equals(path + "[0]")) && l.sort() == Form.Sort.FIELD && !Form.flag(l)) at = l;
         }
-        if (at.sort() == Form.Sort.FIELD && !Form.flag(at)) change(at, middle() + 4, y(at) + ROW);
+        if (at.sort() == Form.Sort.FIELD && !Form.flag(at)) hand.change(at, middle() + 4, y(at) + ROW);
         if (field instanceof WordsBox w) w.whole();
+    }
+
+    /** The value of the line with this name, for {@link dev.mce.client.selftest.Told}; the list is turned to it. */
+    Optional<ScreenRectangle> told(String words) {
+        for (Form.Line l : lines) {
+            if (!l.label().equalsIgnoreCase(words)) continue;
+            int at = places.get(id(l));
+            if (at < scroll || at + tall(l) > scroll + room()) scroll = Math.clamp(at - room() / 3, 0, Math.max(0, height - room()));
+            return Optional.of(new ScreenRectangle(middle() + 4, y(l), 20, tall(l) - 1));
+        }
+        return Optional.empty();
     }
 
     private Form.Line at(double my) {
         for (Form.Line l : lines) if (my >= y(l) - 1 && my < y(l) - 1 + tall(l)) return l;
         return null;
+    }
+
+    /** A character that stands nowhere is put into the world right away, another one is asked about. */
+    void stand(int x, int y) {
+        box.near(x, y);
+        spots.stand(box);
     }
 
     // --- the mouse ---
@@ -177,7 +201,7 @@ final class FormView {
         if (l == null) return true;
         FormIcons.Does does = icons.at(l, mx);
         if (does == null) {
-            act(l, mx, my);
+            hand.act(l, mx, my);
             return true;
         }
         switch (does) {
@@ -186,6 +210,7 @@ final class FormView {
             case UP -> tree.moveUp(l.row());
             case OPEN -> OwnCopy.follow(session, tree, link(l), follow, id -> edits.choose(l.row(), id));
             case SHOW -> shown(l).ifPresent(spots::show);
+            case COPY -> copy(l);
             case REMOVE -> {
                 if (l.sort() == Form.Sort.SPOT) spots.clear(l.row());
                 else edits.remove(l.row());
@@ -204,77 +229,6 @@ final class FormView {
         return l.sort() == Form.Sort.FIELD ? Suggest.link(tree, l.row()) : null;
     }
 
-    private void act(Form.Line l, double mx, double my) {
-        DocTree.Row r = l.row();
-        box.near(mx, my);
-        Consumer<String> then = path -> reveal(path, true);
-        switch (l.sort()) {
-            case HEAD, PIECE, IF -> fold(r);
-            case FIELD -> {
-                if (Form.flag(l)) tree.toggle(r);
-                else change(l, mx, my);
-            }
-            case KIND -> edits.kind(box, r);
-            case SPOT -> {
-                if (mx >= middle()) spots.ask(box, r);
-                else fold(r);
-            }
-            case STANDS -> spots.stands(box);
-            case OFFER ->
-                edits.offer(r, now -> change(new Form.Line(Form.Sort.FIELD, now, l.label(), 0, false), mx, my), then);
-            case MORE -> edits.more(session, box, r, then);
-            case ADD -> edits.add(session, box, r, then);
-            case NOT, ANY, AND, SWAP -> edits.condition(l.sort(), session, box, r, then);
-        }
-    }
-
-    private void fold(DocTree.Row r) {
-        if (!tree.collapsed.remove(r.path())) tree.collapsed.add(r.path());
-    }
-
-    /** Opens a list for what is picked, a field for what is written. */
-    private void change(Form.Line l, double mx, double my) {
-        DocTree.Row r = l.row();
-        List<Suggest.Option> all = shows.fit(r, edits.values(session, r));
-        boolean window = ByHand.open(r.key(), a -> edits.make(r, a))
-                || PickWindow.open(tree, r, values.typed(r), v -> edits.choose(r, v));
-        if (window || shows.ask(r, all, edits, session, follow)) return;
-        box.near(mx, my);
-        if (Suggest.source(tree, r).equals("sound")) {
-            session.known.sound(box, all, id -> edits.choose(r, id));
-            return;
-        }
-        if (!all.isEmpty() && !DocTree.numbers(r.value())) {
-            box.open(EditorText.named(r.key(), all), o -> edits.chosen(session, r, o, follow));
-            box.free(Suggest.free(tree, r));
-            if (Suggest.source(tree, r).equals("variable")) NewVariable.offer(box, tree.ns);
-            return;
-        }
-        if (!edits.placed(session, box, r, all, () -> write(l, all))) write(l, all);
-    }
-
-    private void write(Form.Line l, List<Suggest.Option> all) {
-        DocTree.Row r = l.row();
-        typing = l;
-        original = values.typed(r);
-        if (original.equals("...")) original = ""; // nothing written yet
-        int room = right - 34 - middle();
-        if (Form.wordy(l)) {
-            WordsBox w = new WordsBox(font, 0, 0, room, ROW).slots(() -> SlotPick.of(session.known, tree.ns));
-            w.setValue(original);
-            field = w;
-        } else {
-            UiField f = new UiField(font, 0, 0, room, 16);
-            f.setMaxLength(2000);
-            f.setValue(original);
-            f.moveCursorToEnd(false);
-            f.setHighlightPos(0); // typing replaces, arrows keep it
-            field = f;
-        }
-        field.setFocused(true);
-        if (!all.isEmpty()) box.open(all); // places under the hand
-    }
-
     /** The same document in another window. */
     FormView beside() {
         return new FormView(font, session, tree, follow, null);
@@ -284,6 +238,43 @@ final class FormView {
     void one(String list, double mx, double my, Consumer<String> then) {
         box.near(mx, my);
         edits.add(session, box, Form.row(tree, list), then);
+    }
+
+    /** The same as a click on the value of a line. */
+    void press(String path, double mx, double my) {
+        layout();
+        for (Form.Line l : lines)
+            if (l.row().path().equals(path)) {
+                hand.act(l, Math.max(mx, middle() + 1), my);
+                return;
+            }
+    }
+
+    /** One more of a list that may not be there yet: nothing is written until it is chosen which. */
+    void more(String list, double mx, double my, Consumer<String> then) {
+        box.near(mx, my);
+        if (Form.row(tree, list) != null) {
+            edits.add(session, box, Form.row(tree, list), then);
+            return;
+        }
+        var all = Pieces.elements(tree, list);
+        if (all.size() == 1) put(list, all.get(0), then);
+        else box.open(FormEdit.asked(all), o -> all.stream()
+                .filter(p -> p.label().equals(o.value()))
+                .findFirst()
+                .ifPresent(p -> put(list, p, then)));
+    }
+
+    /** The same as the line "More settings" and as one of the main things that is not set. */
+    void put(String list, Piece p, Consumer<String> then) {
+        if (Form.row(tree, list) == null) tree.put(tree.root(), list, new com.google.gson.JsonArray());
+        edits.element(Form.row(tree, list), p, then);
+    }
+
+    /** What is being written now for this key of a text, or null. */
+    String written(String key) {
+        boolean now = typing != null && field != null && typing.row().value().isJsonPrimitive() && typing.row().value().getAsString().equals(key);
+        return now ? typed() : null;
     }
 
     /** Takes a part away. */
@@ -299,11 +290,30 @@ final class FormView {
     boolean scroll(double mx, double my, double by) {
         if (box.scroll(mx, my, -(int) Math.signum(by) * 3)) return true;
         if (!over(mx, my)) return false;
+        if (field == null && Screen.hasShiftDown() && nudged(my, (int) Math.signum(by))) return true;
         scroll -= (int) Math.signum(by) * 3 * ROW;
         return true;
     }
 
+    void find() {
+        keys.find();
+    }
+
+    void copy(Form.Line l) {
+        String path = tree.duplicate(l.row());
+        if (path != null) reveal(path, false);
+    }
+
+    private boolean nudged(double my, int dir) {
+        layout();
+        return FormKeys.nudge(tree, at(my), dir);
+    }
+
     // --- the keyboard ---
+
+    boolean key(int code, int scan, int mods) {
+        return keys.key(code, scan, mods);
+    }
 
     private String typed() {
         return field instanceof WordsBox w ? w.getValue() : ((UiField) field).getValue();
@@ -316,7 +326,7 @@ final class FormView {
         stop();
     }
 
-    private void stop() {
+    void stop() {
         field = null;
         typing = null;
         box.close();
@@ -326,32 +336,17 @@ final class FormView {
         return field != null ? field.charTyped(c, mods) : box.type(c);
     }
 
-    boolean key(int code, int scan, int mods) {
-        if (field == null) return box.visible() && box.key(code);
-        boolean ctrl = (mods & GLFW.GLFW_MOD_CONTROL) != 0, shift = (mods & GLFW.GLFW_MOD_SHIFT) != 0;
-        boolean enter = code == GLFW.GLFW_KEY_ENTER || code == GLFW.GLFW_KEY_KP_ENTER;
-        if (code == GLFW.GLFW_KEY_ESCAPE) {
-            stop();
-        } else if (code == GLFW.GLFW_KEY_TAB || enter && !shift) {
-            String from = typing.row().path();
-            enter();
-            if (!enter) next(from);
-        } else if (ctrl && code == GLFW.GLFW_KEY_S) {
-            enter();
-            return false; // the screen saves
-        } else if (ctrl && code == GLFW.GLFW_KEY_Z) {
-            stop(); // first the typing goes back
-        } else {
-            field.keyPressed(code, scan, mods);
-        }
-        return true;
+    /** The line the mouse is on now, or null. */
+    Form.Line under() {
+        if (!over(pointerX, pointerY)) return null;
+        layout();
+        return at(pointerY);
     }
 
-    /** Tab goes on to the next line that is written, not picked. */
-    private void next(String from) {
+    boolean scrollBy(int by) {
         layout();
-        String to = Form.after(lines, from, r -> edits.values(session, r).isEmpty());
-        if (to != null) reveal(to, true);
+        scroll = Math.clamp(scroll + by, 0, Math.max(0, height - room()));
+        return true;
     }
 
     // --- the picture ---
@@ -363,6 +358,8 @@ final class FormView {
     }
 
     void render(GuiGraphics g, int mx, int my, float partial) {
+        pointerX = mx;
+        pointerY = my;
         layout();
         Ui.panel(g, left, top, right, bottom);
         Form.Line hot = over(mx, my) && !box.inside(mx, my) ? at(my) : null;

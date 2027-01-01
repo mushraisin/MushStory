@@ -336,7 +336,9 @@ public final class Enums {
         /** Writes one of these words in the chat (D178). */
         SAYS("says"),
         /** The story gives a signal, see {@link Journey.Signal}. */
-        SIGNAL("signal");
+        SIGNAL("signal"),
+        /** Presses the key {@code of} (D236). */
+        KEY("key");
 
         /** Those that happen at a place. */
         public boolean placed() {

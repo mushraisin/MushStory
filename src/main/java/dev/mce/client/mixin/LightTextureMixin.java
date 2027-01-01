@@ -40,17 +40,30 @@ abstract class LightTextureMixin {
             ClientLevel level,
             float partial,
             float darken,
+            float flicker,
             float sky,
-            float block,
             int x,
             int y,
             Vector3f out,
             Operation<Void> usual) {
-        usual.call(effects, level, partial, darken, sky, block, x, y, out);
+        usual.call(effects, level, partial, darken, flicker, sky, x, y, out);
         if (mce$sky == null || x == 0 && y == 0) mce$sky = NeoForge.EVENT_BUS.post(new SkyEvent.Light());
+        if (mce$sky.soft > 0 && x < 15) mce$softer(level, LightTexture.getBrightness(level.dimensionType(), x) * flicker, out); // 15: what shines itself stays bright
         if (mce$sky.much <= 0) return;
         Vector3f tinted = new Vector3f(out).mul(mce$sky.color);
         out.lerp(tinted, mce$sky.much * (0.35f + 0.65f * y / 15f) * (1 - 0.75f * x / 15f));
+    }
+
+    /** Takes away a part of what the game has added for the light of blocks, but a little is left where the light of the lamps comes back from the walls. */
+    @Unique
+    private void mce$softer(ClientLevel level, float block, Vector3f out) {
+        float green = block * ((block * 0.6f + 0.4f) * 0.6f + 0.4f), blue = block * (block * block * 0.6f + 0.4f);
+        float k = mce$sky.soft * (level.effects().forceBrightLightmap() ? 0.25f : 0.96f); // so much of it is left in the mix of the game
+        float least = 0.04f + 0.09f * block; // what comes back from the walls, it knows the way round them
+        out.set(
+                Math.max(out.x - block * k, Math.min(out.x, least)),
+                Math.max(out.y - green * k, Math.min(out.y, least * 0.85f)),
+                Math.max(out.z - blue * k, Math.min(out.z, least * 0.75f)));
     }
 
     @WrapOperation(

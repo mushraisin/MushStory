@@ -175,7 +175,7 @@ final class ThemeWords extends ThemeScreen {
     // --- window ---
 
     private int at(double mx, double my) {
-        if (mx < LEFT + 5 || mx >= width - RIGHT - 5 || my < TOP + 5 || my >= height - FOOT - 4) return -1;
+        if (mx < edge() + 5 || mx >= width - RIGHT - 5 || my < TOP + 5 || my >= height - FOOT - 4) return -1;
         int i = first + (int) Math.floor((my - TOP - 5) / ROW);
         return i < shown().size() ? i : -1;
     }

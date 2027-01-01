@@ -1,0 +1,42 @@
+# A gate into another world (D231): how it looks, what the author sets, and the way through it
+size 1920 1009
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd time set 12800
+cmd weather clear
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 100 385 415 112 415 minecraft:air
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd setblock 400 100 400 mce:gate[facing=south,half=lower]
+cmd setblock 400 101 400 mce:gate[facing=south,half=upper]
+cmd tp @s 400.5 100 404.5 180 0
+wait 20
+settle
+wait 60
+shot 01_empty
+press key.use
+wait 30
+shot 02_window
+click 520 211
+wait 10
+shot 03_places
+type незер
+wait 5
+shot 04_found
+key enter
+wait 10
+shot 05_chosen
+button mce.editor.save
+wait 30
+shot 06_water
+cmd tp @s 403.5 101 405.5 145 -5
+wait 20
+shot 07_side
+cmd tp @s 400.5 100 403.5 180 0
+wait 5
+hold w 40
+wait 160
+state
+shot 08_there

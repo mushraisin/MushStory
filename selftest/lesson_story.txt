@@ -12,7 +12,7 @@ shot l0_home
 button mce.editor.home.map
 wait 25
 shot l1_event
-click 540 56
+button mce.editor.home.new.trigger
 wait 10
 shot l2_when
 click 100 65
@@ -37,12 +37,12 @@ type Млин
 button mce.editor.home.make
 wait 110
 shot l4_talk
-click 540 88
+button mce.editor.home.new.dialogue
 wait 6
 button mce.editor.home.make
 wait 110
 shot l5_quest
-click 540 101
+button mce.editor.home.new.quest
 wait 6
 button mce.editor.home.make
 wait 110

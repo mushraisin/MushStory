@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 /** Beside the map of the story: what the picked part is, what is around it and what can come next (D137). */
 final class StoryPanel {
     static final int LINE = 13;
-    private static final List<String> ALONE = List.of("trigger", "npc", "dialogue", "quest", "scene", "note");
+    private static final List<String> ALONE = List.of("trigger", "npc", "dialogue", "quest", "scene", "realm", "panel", "note");
 
     /** A line that can be clicked. */
     private record Row(int y, String kind, Runnable does) {}
@@ -32,7 +32,11 @@ final class StoryPanel {
 
     /** Where the line that makes this kind of thing is, or -1; a lesson points at it. */
     int where(String kind) {
-        String words = I18n.get("mce.editor.home.new." + kind);
+        return line(I18n.get("mce.editor.home.new." + kind));
+    }
+
+    /** Where the line with these words is, or -1. */
+    int line(String words) {
         return rows.stream()
                 .filter(r -> r.kind.equals(words))
                 .mapToInt(Row::y)
@@ -104,6 +108,12 @@ final class StoryPanel {
             if (Chain.after(b.kind()).isEmpty()) y += 6;
             else {
                 y = makes(g, Chain.after(b.kind()), "next", y + 6, mx, my, out);
+                if (Chain.after(b.kind()).contains("scene")) {
+                    y = line(g, Icon.PLANET, I18n.get("mce.editor.map.there"), StoryGraph.color("scene"), y, mx, my, () -> screen.there(false), out);
+                    y = line(g, Icon.TELEPORT, I18n.get("mce.editor.map.travel"), StoryGraph.color("scene"), y, mx, my, () -> screen.there(true), out);
+                }
+                if (b.kind().equals("scene"))
+                    y = line(g, Icon.REACH, I18n.get("mce.editor.map.move"), Ui.soft(), y, mx, my, screen::move, out);
                 y = line(g, Icon.LINK, I18n.get("mce.editor.map.tie"), Ui.soft(), y, mx, my, screen::tie, out);
             }
             y = links(g, "before", graph.before(picked), x, y + 6, mx, my, out);

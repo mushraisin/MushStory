@@ -14,7 +14,8 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** A note laid out on sheets of one size (D42): long pages go on over the next sheet. */
 public final class Sheet {
-    private static final int PAD = 16, LINE = 10, HEAD = 26, FOOT = 18;
+    public static final int HEAD = 26;
+    private static final int PAD = 16, LINE = 10, FOOT = 18;
 
     /** What it is written on: the surface from top to bottom, its edge, the letters, the lines. */
     private record Surface(String part, int top, int bottom, int edge, int ink, int pale) {
@@ -32,6 +33,8 @@ public final class Sheet {
     private final List<String> texts;
     private final String from;
     private List<List<FormattedCharSequence>> sheets = List.of(List.of());
+    /** Which page of the note each sheet belongs to. */
+    private final List<Integer> whose = new ArrayList<>();
 
     public Sheet(KitPayloads.Note note, UnaryOperator<String> text) {
         look = Surface.of(note.look());
@@ -44,7 +47,7 @@ public final class Sheet {
         return title;
     }
 
-    int pages() {
+    public int pages() {
         return sheets.size();
     }
 
@@ -52,6 +55,7 @@ public final class Sheet {
     public void fit(Font font, int width, int height) {
         int rows = Math.max(3, (height - HEAD - FOOT - PAD) / LINE);
         List<List<FormattedCharSequence>> out = new ArrayList<>();
+        whose.clear();
         for (int i = 0; i < texts.size(); i++) {
             List<FormattedCharSequence> all =
                     new ArrayList<>(font.split(Component.literal(texts.get(i)), width - 2 * PAD));
@@ -59,10 +63,28 @@ public final class Sheet {
                 all.add(FormattedCharSequence.EMPTY);
                 all.add(null); // the signature, on the right
             }
-            for (int at = 0; at < Math.max(1, all.size()); at += rows)
+            for (int at = 0; at < Math.max(1, all.size()); at += rows) {
                 out.add(all.subList(at, Math.min(all.size(), at + rows)));
+                whose.add(i);
+            }
         }
         sheets = out;
+    }
+
+    /** The page of the note this sheet belongs to. */
+    public int page(int sheet) {
+        return sheet < whose.size() ? whose.get(sheet) : 0;
+    }
+
+    /** The sheet a page of the note begins on. */
+    public int first(int page) {
+        return Math.max(0, whose.indexOf(page));
+    }
+
+    /** Whether the signature is at this height of a sheet. */
+    public boolean signed(int sheet, double y) {
+        int row = sheet < sheets.size() ? sheets.get(sheet).indexOf(null) : -1;
+        return row >= 0 && y >= HEAD + 4 + row * LINE && y < HEAD + 4 + (row + 1) * LINE;
     }
 
     /** The height the longest sheet needs, so a short letter is a small piece of paper. */

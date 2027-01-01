@@ -22,10 +22,10 @@ import net.minecraft.resources.ResourceLocation;
  * @param pos a place instead of somebody, counted from {@code anchor}, else from where they stand
  * @param head only the head turns, the body stays
  * @param anim the pose, the movement, or for one who goes: how they go
- * @param seconds how long it is silent, or how long they sit or work there
+ * @param seconds how long it is silent, or how long they sit or work there; what comes next waits for that too
  * @param speed of going
  * @param how what is done at a block
- * @param meanwhile between lines: what comes next does not wait until this is done
+ * @param meanwhile what comes next, words too, does not wait until this is done
  */
 public record Cue(
         int at,
@@ -72,6 +72,7 @@ public record Cue(
         FOLLOW("follow"),
         /** Does its own things again: works, patrols, stands where it wants. */
         FREE("free"),
+        /** Silence; with {@code who}: until this one has done all they were sent for. */
         WAIT("wait"),
         VIEW("view"),
         /** Anything a story can do. */
@@ -114,8 +115,17 @@ public record Cue(
         return cues.stream().sorted(Comparator.comparingInt(Cue::at)).toList();
     }
 
+    /** What comes next, words too, waits until it is done. */
+    public boolean holds() {
+        return switch (act) {
+            case GO, USE, LEAVE, GIVE, TAKE -> !meanwhile;
+            case WAIT -> who.isPresent();
+            default -> false;
+        };
+    }
+
     /** How many ticks nobody goes on speaking. */
     public int pause() {
-        return act == Act.WAIT ? (int) Math.round(seconds.orElse(PAUSE) * 20) : 0;
+        return act == Act.WAIT && who.isEmpty() ? (int) Math.round(seconds.orElse(PAUSE) * 20) : 0;
     }
 }

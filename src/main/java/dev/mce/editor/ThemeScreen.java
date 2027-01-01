@@ -17,8 +17,8 @@ import net.minecraft.network.chat.Component;
  * Pictures, words and sounds of every mechanic, each of which can be another one (D197). On the left the mechanics, in the
  * middle what belongs to one of them, on the right what can be done with it.
  */
-abstract class ThemeScreen extends Screen {
-    static final int TOP = 28, LEFT = 124, RIGHT = 156, ROW = 14, FOOT = 28;
+abstract class ThemeScreen extends Screen implements Side.On, TopBar.On {
+    static final int TOP = 44, RIGHT = 156, ROW = 14, FOOT = 28;
     /** Something was changed that is only seen after everything is read again. */
     private static boolean stale;
 
@@ -28,13 +28,16 @@ abstract class ThemeScreen extends Screen {
 
     String group = "", picked = "", message = "";
     private int scrolled;
+    private static EditorSession session;
+    private TopBar bar;
 
     ThemeScreen(Screen back) {
         super(Component.translatable("mce.editor.theme.title"));
         this.back = back;
     }
 
-    static void open(Screen back) {
+    static void open(Screen back, EditorSession in) {
+        session = in;
         net.minecraft.client.Minecraft.getInstance().setScreen(new ThemePictures(back));
     }
 
@@ -44,16 +47,15 @@ abstract class ThemeScreen extends Screen {
 
     @Override
     protected void init() {
-        int x = 120;
+        bar = new TopBar(this, left(), this::addRenderableWidget).back(this::onClose);
+        int x = left() + 6;
         x = tab(x, "pictures", Icon.SKY, this instanceof ThemePictures, () -> new ThemePictures(back));
         x = tab(x, "colors", Icon.STAR, this instanceof ThemeColors, () -> new ThemeColors(back));
         x = tab(x, "words", Icon.TEXT, this instanceof ThemeWords, () -> new ThemeWords(back));
         tab(x, "sounds", Icon.SOUND, this instanceof ThemeSounds, () -> new ThemeSounds(back));
-        addRenderableWidget(new UiButton(Component.translatable("gui.back"), width - 84, height - 23, 76, 18, this::onClose)
-                .icon(Icon.BACK));
         UiButton scenes = new UiButton(
                         Component.translatable(Arrange.on ? "mce.editor.arrange.on" : "mce.editor.arrange.off"),
-                        width - 264,
+                        width - 184,
                         height - 23,
                         176,
                         18,
@@ -72,12 +74,33 @@ abstract class ThemeScreen extends Screen {
     private int tab(int x, String id, Icon icon, boolean on, java.util.function.Supplier<Screen> to) {
         String words = I18n.get("mce.editor.theme." + id);
         int w = font.width(words) + 28;
-        addRenderableWidget(new UiButton(Component.translatable("mce.editor.theme." + id), x, 5, w, 18, () -> {
+        addRenderableWidget(new UiButton(Component.translatable("mce.editor.theme." + id), x, 22, w, 18, () -> {
                     if (!on) minecraft.setScreen(to.get());
                 })
                 .icon(icon)
                 .picked(on));
         return x + w + 4;
+    }
+
+    private int left() {
+        return session.side.left(width);
+    }
+
+    /** Where the list of groups ends. */
+    final int edge() {
+        return left() + 124;
+    }
+
+    @Override
+    public void go(Runnable then) {
+        if (stale) minecraft.reloadResourcePacks();
+        stale = false;
+        then.run();
+    }
+
+    @Override
+    public String here() {
+        return "theme";
     }
 
     /** Buttons for what is picked. */
@@ -121,32 +144,32 @@ abstract class ThemeScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g, mx, my, partial);
-        Deco.title(g, font, title.getString(), 10, 9);
+        bar.render(g, Icon.SKY, title.getString(), false);
         int foot = height - FOOT;
-        Ui.panel(g, 8, TOP, LEFT, foot);
-        Ui.panel(g, LEFT + 4, TOP, width - RIGHT - 4, foot);
+        Ui.panel(g, left() + 6, TOP, edge(), foot);
+        Ui.panel(g, edge() + 4, TOP, width - RIGHT - 4, foot);
         Ui.panel(g, width - RIGHT, TOP, width - 8, foot);
-        g.enableScissor(9, TOP + 2, LEFT - 1, foot - 2);
+        g.enableScissor(left() + 7, TOP + 2, edge() - 1, foot - 2);
         int i = 0;
         for (var e : groups.entrySet()) {
             int y = TOP + 5 + i++ * ROW - scrolled;
             boolean on = e.getKey().equals(group), over = i - 1 == at(mx, my);
-            if (on) g.fill(10, y - 2, LEFT - 2, y + ROW - 3, Ui.picked());
-            else if (over) g.fill(10, y - 2, LEFT - 2, y + ROW - 3, Ui.HOVER);
+            if (on) g.fill(left() + 8, y - 2, edge() - 2, y + ROW - 3, Ui.picked());
+            else if (over) g.fill(left() + 8, y - 2, edge() - 2, y + ROW - 3, Ui.HOVER);
             boolean own = e.getValue().stream().anyMatch(this::own);
-            if (own) Deco.diamond(g, 15, y + 4, 2.5f, Ui.gold());
-            g.drawString(font, Ui.fit(font, name(e.getKey()), LEFT - 28), 21, y, on ? Ui.gold() : Ui.text());
+            if (own) Deco.diamond(g, left() + 13, y + 4, 2.5f, Ui.gold());
+            g.drawString(font, Ui.fit(font, name(e.getKey()), edge() - left() - 26), left() + 19, y, on ? Ui.gold() : Ui.text());
         }
         g.disableScissor();
-        middle(g, LEFT + 6, TOP + 3, width - RIGHT - 6, foot - 3, mx, my);
+        middle(g, edge() + 6, TOP + 3, width - RIGHT - 6, foot - 3, mx, my);
         beside(g, width - RIGHT + 8, TOP + 6, width - 16, foot - 6, mx, my);
         for (var r : renderables) r.render(g, mx, my, partial);
         String told = message.isEmpty() ? I18n.get("mce.editor.theme.hint") : message;
-        g.drawString(font, Ui.fit(font, told, width - 280), 10, height - 18, message.startsWith("!") ? Ui.red() : Ui.soft());
+        g.drawString(font, Ui.fit(font, told, width - left() - 200), left() + 8, height - 18, message.startsWith("!") ? Ui.red() : Ui.soft());
     }
 
     private int at(double mx, double my) {
-        if (mx < 8 || mx >= LEFT || my < TOP + 3 || my >= height - FOOT) return -1;
+        if (mx < left() + 6 || mx >= edge() || my < TOP + 3 || my >= height - FOOT) return -1;
         int i = (int) Math.floor((my - TOP - 3 + scrolled) / ROW);
         return i < groups.size() ? i : -1;
     }
@@ -165,15 +188,13 @@ abstract class ThemeScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
-        if (mx >= LEFT) return false;
+        if (mx >= edge()) return false;
         scrolled = Math.clamp(scrolled - (int) (dy * ROW * 2), 0, Math.max(0, groups.size() * ROW - (height - FOOT - TOP - 10)));
         return true;
     }
 
     @Override
     public void onClose() {
-        if (stale) minecraft.reloadResourcePacks();
-        stale = false;
-        minecraft.setScreen(back);
+        go(() -> minecraft.setScreen(back));
     }
 }

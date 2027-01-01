@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "name": "mce.story.gallery.realm.embers",
+ "about": "mce.story.gallery.realm.embers.about",
+ "anchor": "world_the_nether",
+ "color": "#ff7a4d",
+ "item": "minecraft:netherrack",
+ "first": [
+  {
+   "type": "message",
+   "text": "mce.story.gallery.realm.embers.first"
+  }
+ ]
+}

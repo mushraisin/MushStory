@@ -14,6 +14,7 @@ record FormIcons(FormView form) {
         UP,
         OPEN,
         SHOW,
+        COPY,
         REMOVE;
 
         Component words() {
@@ -36,33 +37,37 @@ record FormIcons(FormView form) {
             case UP -> moves(l);
             case OPEN -> form.link(l) != null;
             case SHOW -> form.shown(l).filter(Spots.Spot::seen).isPresent();
+            case COPY -> piece;
             case REMOVE -> l.extra();
         };
     }
 
-    /** From the right edge of the form. */
-    private static int from(Does d) {
-        return switch (d) {
-            case WINDOW -> 4 * WIDE + 4;
-            case LOOK -> 3 * WIDE + 4;
-            case UP, OPEN, SHOW -> 2 * WIDE + 4;
-            case REMOVE -> WIDE + 4;
-        };
+    /** How many icons stand between this one and the right edge. */
+    private int after(Form.Line l, Does d) {
+        int n = 0;
+        for (Does other : Does.values()) if (other.ordinal() > d.ordinal() && has(l, other)) n++;
+        return n;
+    }
+
+    /** Where an icon starts: the shown ones stand close to the right edge, one after another. */
+    private int x(Form.Line l, Does d) {
+        return form.right - 4 - WIDE * (after(l, d) + 1);
     }
 
     /** What a click there would do, or null. */
     Does at(Form.Line l, double mx) {
         for (Does d : Does.values()) {
-            int x = form.right - from(d);
-            if (mx >= x && mx < (d == Does.REMOVE ? form.right : x + WIDE) && has(l, d)) return d;
+            int x = x(l, d);
+            if (has(l, d) && mx >= x && mx < x + WIDE) return d;
         }
         return null;
     }
 
     /** Where the words of a line have to end. */
     int edge(Form.Line l) {
-        Does left = has(l, Does.WINDOW) ? Does.WINDOW : has(l, Does.LOOK) ? Does.LOOK : Does.UP;
-        return form.right - from(left) - 8;
+        int n = 0;
+        for (Does d : Does.values()) if (has(l, d)) n++;
+        return form.right - 4 - WIDE * n - 8;
     }
 
     void draw(GuiGraphics g, Form.Line l, int y, boolean hot, int mx) {
@@ -75,10 +80,11 @@ record FormIcons(FormView form) {
                 case UP -> Icon.UP;
                 case OPEN -> Icon.LINK;
                 case SHOW -> Icon.EYE;
+                case COPY -> Icon.COPY;
                 case REMOVE -> Icon.CROSS;
             };
             int ink = over == d ? (d == Does.REMOVE ? Ui.red() : Ui.green()) : hot ? Ui.soft() : Ui.off();
-            icon.draw(g, form.right - from(d) + 3, y, ink);
+            icon.draw(g, x(l, d) + 3, y, ink);
         }
     }
 }

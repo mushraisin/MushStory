@@ -20,8 +20,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /** Locations (D214): empty worlds beside the usual one, to build what a cutscene needs. */
-final class StagesScreen extends Screen {
-    private static final int TOP = 44, ROW = 46;
+final class StagesScreen extends Screen implements Side.On, TopBar.On {
+    private static final int TOP = 40, ROW = 46;
     /** What a new one begins with; the names are those of the server. */
     private static final List<String> GROUNDS =
             List.of("COPY", "EMPTY", "FLAT", "PLAIN", "FOREST", "DESERT", "SNOW", "MOUNTAIN", "SHORE");
@@ -34,6 +34,7 @@ final class StagesScreen extends Screen {
     private NameCard naming;
     private String message = "", sure = "";
     private int first;
+    private TopBar bar;
 
     StagesScreen(Screen back, EditorSession session) {
         super(Component.translatable("mce.editor.home.stages"));
@@ -59,14 +60,34 @@ final class StagesScreen extends Screen {
         return I18n.get("mce.editor.stage." + of + "." + ground.toLowerCase(java.util.Locale.ROOT));
     }
 
+    private int left() {
+        return session.side.left(width);
+    }
+
+    @Override
+    public void go(Runnable then) {
+        then.run();
+    }
+
+    @Override
+    public String here() {
+        return "stages";
+    }
+
+    @Override
+    public boolean busy() {
+        return naming != null;
+    }
+
     private int split() {
-        return Math.clamp(width / 2 - 20, 150, 250);
+        return left() + Math.clamp((width - left()) / 2 - 20, 150, 250);
     }
 
     @Override
     protected void init() {
         session.listen(l -> rebuildWidgets(), d -> {}, r -> message = EditorText.result(r));
-        list.begin(split() + 14, TOP, width - 4, height - 34);
+        bar = new TopBar(this, left(), this::addRenderableWidget).back(this::onClose);
+        list.begin(split() + 14, TOP, width - 4, height - 20);
         for (String g : GROUNDS) {
             UiCard c = new UiCard(Icon.PLANET, Component.translatable("mce.editor.stage.ground." + g.toLowerCase(java.util.Locale.ROOT)), word(g, "about"), 0, 0, list.wide, CardList.BIG, () -> make(g));
             list.add(c.thing(new ItemStack(item(g))));
@@ -77,11 +98,10 @@ final class StagesScreen extends Screen {
         first = Math.clamp(first, 0, Math.max(0, all.size() - fits()));
         for (int i = first; i < all.size() && i < first + fits(); i++) row(all.get(i), y(i));
         if (away()) {
-            int w = Math.min(split() - 12, 200);
-            addRenderableWidget(new UiButton(Component.translatable("mce.editor.stage.back"), 12, height - 26, w, 18, () -> session.travel("", null))
+            int w = Math.min(split() - left() - 12, 200);
+            addRenderableWidget(new UiButton(Component.translatable("mce.editor.stage.back"), left() + 12, height - 38, w, 18, () -> session.travel("", null))
                     .icon(Icon.BACK));
         }
-        addRenderableWidget(new UiButton(Component.translatable("gui.done"), width - 80, height - 26, 70, 18, this::onClose));
         if (naming == null) return;
         for (var w : children()) if (w instanceof net.minecraft.client.gui.components.AbstractWidget b) b.active = false;
         naming.put(this::addRenderableWidget, font, width, height);
@@ -92,7 +112,7 @@ final class StagesScreen extends Screen {
     }
 
     private int fits() {
-        return Math.max(1, (height - 34 - TOP - 14) / ROW);
+        return Math.max(1, (height - 40 - TOP - 14) / ROW);
     }
 
     private int y(int i) {
@@ -120,7 +140,7 @@ final class StagesScreen extends Screen {
         UiButton clock = new UiButton(Component.literal(clock(hour)), right -= 40, y + 24, 38, 18, () -> session.request("stage", "hour", id + " " + next(hour)));
         clock.setTooltip(Tooltip.create(Component.translatable("mce.editor.stage.hour")));
         addRenderableWidget(clock);
-        addRenderableWidget(new UiButton(Component.translatable("mce.editor.stage.go"), 14, y + 24, right - 16, 18, () -> session.travel(id, null))
+        addRenderableWidget(new UiButton(Component.translatable("mce.editor.stage.go"), left() + 14, y + 24, right - left() - 16, 18, () -> session.travel(id, null))
                 .icon(Icon.TELEPORT));
     }
 
@@ -174,23 +194,23 @@ final class StagesScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g, mx, my, partial);
-        g.drawString(font, title, 12, 12, Ui.gold());
-        g.drawString(font, Ui.fit(font, I18n.get("mce.editor.stage.help"), width - 24), 12, 25, Ui.muted());
-        g.drawString(font, I18n.get("mce.editor.stage.mine"), 12, TOP, Ui.soft());
-        g.fill(split() + 4, TOP, split() + 5, height - 34, Ui.line());
+        bar.render(g, Icon.PLANET, title.getString(), false);
+        g.drawString(font, Ui.fit(font, I18n.get("mce.editor.stage.help"), width - left() - 24), left() + 12, 26, Ui.muted());
+        g.drawString(font, I18n.get("mce.editor.stage.mine"), left() + 12, TOP, Ui.soft());
+        g.fill(split() + 4, TOP, split() + 5, height - 20, Ui.line());
         List<JsonObject> all = session.known.stages();
         if (all.isEmpty()) {
             int y = TOP + 16;
-            for (var l : font.split(Component.translatable("mce.editor.stage.empty"), split() - 20)) {
-                g.drawString(font, l, 12, y, Ui.muted());
+            for (var l : font.split(Component.translatable("mce.editor.stage.empty"), split() - left() - 20)) {
+                g.drawString(font, l, left() + 12, y, Ui.muted());
                 y += 10;
             }
         }
         for (int i = first; i < all.size() && i < first + fits(); i++) about(g, all.get(i), y(i));
         list.render(g, font, naming == null ? mx : -1, naming == null ? my : -1, partial);
         if (!message.isEmpty()) {
-            int from = away() ? Math.min(split() - 12, 200) + 20 : 12;
-            g.drawString(font, Ui.fit(font, message, width - 90 - from), from, height - 21, message.startsWith("!") ? Ui.red() : Ui.gold());
+            int from = left() + 12;
+            g.drawString(font, Ui.fit(font, message, width - 12 - from), from, height - 14, message.startsWith("!") ? Ui.red() : Ui.gold());
         }
         g.pose().pushPose();
         g.pose().translate(0, 0, naming == null ? 0 : 200);
@@ -200,15 +220,15 @@ final class StagesScreen extends Screen {
     }
 
     private void about(GuiGraphics g, JsonObject o, int y) {
-        g.renderItem(new ItemStack(item(o.get("ground").getAsString())), 14, y + 3);
-        int room = split() - 44;
-        g.drawString(font, Ui.fit(font, o.get("label").getAsString(), room), 36, y + 2, Ui.text());
+        g.renderItem(new ItemStack(item(o.get("ground").getAsString())), left() + 14, y + 3);
+        int room = split() - left() - 44;
+        g.drawString(font, Ui.fit(font, o.get("label").getAsString(), room), left() + 36, y + 2, Ui.text());
         String used = StreamSupport.stream(o.getAsJsonArray("scenes").spliterator(), false)
                 .map(JsonElement::getAsString)
                 .map(s -> session.known.called("scene", s))
                 .collect(Collectors.joining(", "));
         used = used.isEmpty() ? I18n.get("mce.editor.stage.unused") : I18n.get("mce.editor.stage.used", used);
-        g.drawString(font, Ui.fit(font, used, room), 36, y + 13, Ui.muted());
+        g.drawString(font, Ui.fit(font, used, room), left() + 36, y + 13, Ui.muted());
     }
 
     @Override

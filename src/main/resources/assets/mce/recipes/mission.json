@@ -483,7 +483,8 @@
       "acts": [
        {
         "act": "go",
-        "to": "player"
+        "to": "player",
+        "meanwhile": true
        },
        {
         "at": 1,

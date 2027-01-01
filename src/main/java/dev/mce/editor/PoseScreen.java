@@ -75,6 +75,7 @@ final class PoseScreen extends StageScreen implements RigBoard.Host {
                 .add("remove", Icon.TRASH, () -> board.sheet.remove(time))
                 .add("who", Icon.NPC, () -> wearer.choose(eases))
                 .add("save", Icon.SAVE, this::save)
+                .add("next", Icon.NEXT, () -> UsedIn.offer(this, session, saver, tree, eases))
                 .add("back", Icon.BACK, this::onClose)
                 .put(8, height - 22, width - 14, this::addRenderableWidget);
         play = made.get(0).primary();
@@ -83,6 +84,7 @@ final class PoseScreen extends StageScreen implements RigBoard.Host {
         hold = made.get(3);
         tools = new RigTools(rig, LEFT + 3, TOP + 3, width - LEFT - RIGHT - 6, this::addRenderableWidget);
         rest.button(LEFT + 3, RigBoard.sheetTop(height) - 7, this::addRenderableWidget);
+        list(8, 5);
         changed();
     }
 
@@ -294,9 +296,9 @@ final class PoseScreen extends StageScreen implements RigBoard.Host {
     private void panels(GuiGraphics g, int mx, int my, float partial) {
         tools.show();
         for (var w : renderables) w.render(g, mx, my, partial);
-        dev.mce.client.ui.Deco.title(g, font, title.getString() + (tree.dirty ? " *" : ""), 10, 9);
-        int room = width - 50 - font.width(title) - Help.room(font) - Veil.room(font);
-        Ui.note(g, font, message, 26 + font.width(title), 9, room);
+        dev.mce.client.ui.Deco.title(g, font, title.getString() + (tree.dirty ? " *" : ""), 32, 9);
+        int room = width - 72 - font.width(title) - Help.room(font) - Veil.room(font);
+        Ui.note(g, font, message, 48 + font.width(title), 9, room);
         int now = PoseKeys.at(tree.doc, time);
         board.render(
                 g,

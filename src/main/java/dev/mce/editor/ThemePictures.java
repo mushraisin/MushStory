@@ -276,11 +276,11 @@ final class ThemePictures extends ThemeScreen {
     }
 
     private int columns() {
-        return Math.max(1, (width - RIGHT - LEFT - 16) / STEP);
+        return Math.max(1, (width - RIGHT - edge() - 16) / STEP);
     }
 
     private int at(double mx, double my) {
-        int x = (int) Math.floor((mx - LEFT - 10) / STEP), y = (int) Math.floor((my - TOP - 7) / (STEP + 9));
+        int x = (int) Math.floor((mx - edge() - 10) / STEP), y = (int) Math.floor((my - TOP - 7) / (STEP + 9));
         if (x < 0 || x >= columns() || y < 0 || mx >= width - RIGHT - 4 || my >= height - FOOT) return -1;
         int i = (y + first) * columns() + x;
         return i < groups.getOrDefault(group, List.of()).size() ? i : -1;
@@ -296,7 +296,7 @@ final class ThemePictures extends ThemeScreen {
         int over = at(mx, my);
         g.enableScissor(x0, y0, x1, y1);
         for (int i = first * columns(); i < all.size(); i++) {
-            int k = i - first * columns(), x = LEFT + 10 + k % columns() * STEP, y = TOP + 7 + k / columns() * (STEP + 9);
+            int k = i - first * columns(), x = edge() + 10 + k % columns() * STEP, y = TOP + 7 + k / columns() * (STEP + 9);
             if (y > y1) break;
             String s = all.get(i);
             picture(g, id(s), x, y, CELL);

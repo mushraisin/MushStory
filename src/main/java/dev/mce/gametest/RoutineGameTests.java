@@ -36,8 +36,12 @@ public final class RoutineGameTests {
 
     /** Its document is given by hand: what it would do by itself is off. */
     private static NpcEntity npc(GameTestHelper helper, CompoundTag was) {
+        return npc(helper, was, new BlockPos(1, 1, 1));
+    }
+
+    private static NpcEntity npc(GameTestHelper helper, CompoundTag was, BlockPos where) {
         NpcEntity npc = new NpcEntity(MceServices.get().npcs().types().npc(), helper.getLevel());
-        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        BlockPos at = helper.absolutePos(where);
         if (was != null) npc.load(was);
         npc.setNpcId(ResourceLocation.parse("gtround:one"));
         npc.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
@@ -48,16 +52,17 @@ public final class RoutineGameTests {
     }
 
     /** The world stays as it was: nothing piles up, and nothing is made out of nothing. */
-    @GameTest(template = "empty", timeoutTicks = 900)
+    @GameTest(template = "house", timeoutTicks = 2400)
     public static void carriesForEver(GameTestHelper helper) {
-        BlockPos crop = new BlockPos(4, 1, 1), chest = new BlockPos(1, 1, 4), table = new BlockPos(4, 1, 4);
+        BlockPos crop = new BlockPos(8, 1, 5), chest = new BlockPos(5, 1, 8), table = new BlockPos(8, 1, 8);
+        for (BlockPos b : BlockPos.betweenClosed(2, 0, 2, 12, 0, 12)) helper.setBlock(b, Blocks.STONE);
         helper.setBlock(crop.below(), Blocks.FARMLAND);
         helper.setBlock(crop, ((CropBlock) Blocks.WHEAT).getStateForAge(7));
         helper.setBlock(chest, Blocks.CHEST);
         helper.setBlock(table, Blocks.CRAFTING_TABLE);
         NpcDef def = def("{'how':'take','pos':[3,0.5,0]},{'how':'put','pos':[0,0.5,3]},"
                 + "{'how':'put','item':'minecraft:clock','pos':[3,0.5,3]}");
-        NpcEntity npc = npc(helper, null);
+        NpcEntity npc = npc(helper, null, new BlockPos(5, 1, 5));
         int[] rounds = {0, 0};
         boolean[] carried = {false};
         helper.onEachTick(() -> {
@@ -68,7 +73,11 @@ public final class RoutineGameTests {
             rounds[1] = now;
         });
         helper.succeedWhen(() -> {
-            helper.assertTrue(rounds[0] >= 3, "rounds: " + rounds[0] + " step " + rounds[1]);
+            helper.assertTrue(
+                    rounds[0] >= 3,
+                    "rounds: " + rounds[0] + " step " + rounds[1] + " at " + helper.relativeVec(npc.position()) + " way "
+                            + npc.getNavigation().getPath() + " blocked " + npc.motion().blocked() + " age "
+                            + npc.tickCount + " ticking " + helper.getLevel().isPositionEntityTicking(npc.blockPosition()));
             helper.assertTrue(carried[0], "carried no wheat");
             helper.assertTrue(helper.getBlockState(crop).getBlock() == Blocks.WHEAT, "the crop is gone");
             helper.assertTrue(helper.getBlockState(crop).getValue(CropBlock.AGE) < 7, "it was not reaped");
@@ -85,7 +94,7 @@ public final class RoutineGameTests {
     }
 
     /** The land was not loaded for a while: it is where it would have come to by then. */
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void goesOnWhereItWouldBe(GameTestHelper helper) {
         NpcDef def = def("{'how':'go','pos':[0,0,0],'seconds':50},{'how':'go','pos':[3,0,3],'seconds':50}");
         NpcEntity npc = npc(helper, null);

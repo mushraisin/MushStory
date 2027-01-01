@@ -1,0 +1,40 @@
+# Armour and a block on the head stay on the body in every movement (D249)
+size 1280 720
+quiet
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 200 121 120 0 15
+settle
+wait 60
+cmd fill 190 119 110 212 119 135 minecraft:smooth_stone
+cmd fill 190 120 110 212 125 135 minecraft:air
+cmd tp @s 200.5 120 120.5 0 8
+cmd execute positioned 198.5 120 123.5 run mce npc spawn gallery:steve
+cmd execute positioned 200.5 120 123.5 run mce npc spawn gallery:alex
+cmd execute positioned 202.5 120 123.5 run mce npc spawn gallery:brute
+wait 30
+cmd item replace entity @e[type=mce:npc] armor.head with minecraft:iron_helmet
+cmd item replace entity @e[type=mce:npc] armor.chest with minecraft:iron_chestplate
+cmd item replace entity @e[type=mce:npc] armor.legs with minecraft:golden_leggings
+cmd item replace entity @e[type=mce:npc] armor.feet with minecraft:iron_boots
+cmd tp @s 200.5 120 119.5 0 10
+wait 60
+shot 1_stand
+cmd mce anim play @e[type=mce:npc] mce:sit
+wait 30
+shot 2_sit
+cmd mce anim play @e[type=mce:npc] mce:walk
+wait 12
+shot 3_walk
+cmd mce anim play @e[type=mce:npc] mce:cry
+wait 30
+shot 4_cry
+cmd mce anim play @e[type=mce:npc] mce:kneel
+wait 30
+shot 5_kneel
+cmd item replace entity @e[type=mce:npc] armor.head with minecraft:carved_pumpkin
+wait 10
+shot 6_block
+quit

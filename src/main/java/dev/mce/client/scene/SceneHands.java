@@ -2,6 +2,7 @@ package dev.mce.client.scene;
 
 import dev.mce.client.NpcLookEvent;
 import dev.mce.runtime.npc.NpcEntity;
+import dev.mce.runtime.npc.Worn;
 import dev.mce.runtime.timeline.SceneTimeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -20,11 +21,11 @@ final class SceneHands {
                 .orElse(ItemStack.EMPTY);
     }
 
-    /** The stand-in of the viewer keeps what they really hold when the scene gives nothing. */
-    static void hold(SceneTimeline line, StandIn who, int now) {
+    /** @param real the stand-in keeps what the player really holds when the scene gives nothing; else its hands are empty */
+    static void hold(SceneTimeline line, StandIn who, int now, boolean real) {
         for (EquipmentSlot slot : HANDS) {
             ItemStack own = held(line, SceneTimeline.PLAYER, slot, now);
-            if (own.isEmpty()) who.props.remove(slot);
+            if (real && line.held(SceneTimeline.PLAYER, slot == EquipmentSlot.OFFHAND, now).isEmpty()) who.props.remove(slot);
             else if (!who.props.containsKey(slot) || !who.props.get(slot).is(own.getItem())) who.props.put(slot, own);
         }
     }
@@ -43,5 +44,9 @@ final class SceneHands {
                         .orElse(ItemStack.EMPTY);
             if (!ItemStack.matches(who.getItemBySlot(slot), own)) who.setItemSlot(slot, own);
         }
+        if (look == null || who.level().getEntity(who.getId()) == who) return; // what one in the world has on, it knows itself
+        Worn.of(look.held().wears()).forEach((slot, s) -> {
+            if (!ItemStack.matches(who.getItemBySlot(slot), s)) who.setItemSlot(slot, s);
+        });
     }
 }

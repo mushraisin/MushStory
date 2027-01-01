@@ -72,6 +72,7 @@ public sealed interface Action {
     sealed interface Kit extends Action
             permits Action.Note,
                     Action.Title,
+                    Action.Words,
                     Action.Code,
                     Action.Door,
                     Action.Block,
@@ -111,6 +112,13 @@ public sealed interface Action {
     record Title(String text, Optional<String> sub, int ticks, Optional<TitleLook> look) implements Kit {
         public String type() {
             return "title";
+        }
+    }
+
+    /** Words anywhere on the screen while the game goes on; several at once. */
+    record Words(String text, int ticks, ScreenText look) implements Kit {
+        public String type() {
+            return "screen_text";
         }
     }
 
@@ -217,13 +225,14 @@ public sealed interface Action {
      * @param gait one cycle of two steps
      * @param idle how the player stands
      * @param speed a part of the usual one
+     * @param perspective without it an own gait is seen from behind, and who goes as usual keeps the view they have
      * @param blend how long the camera flies
      */
     record Move(
             Optional<ResourceLocation> gait,
             Optional<ResourceLocation> idle,
             double speed,
-            Enums.Perspective perspective,
+            Optional<Enums.Perspective> perspective,
             int blend,
             boolean run,
             boolean jump,
@@ -233,6 +242,20 @@ public sealed interface Action {
             implements Kit {
         public String type() {
             return "move";
+        }
+
+        /** The camera stays as the player has it. */
+        public boolean plain() {
+            return perspective.isEmpty() && gait.isEmpty() && idle.isEmpty();
+        }
+
+        /** Only a place to come to: they run and jump as always. */
+        public boolean free() {
+            return plain() && speed == 1;
+        }
+
+        public boolean third() {
+            return perspective.map(p -> p == Enums.Perspective.THIRD).orElse(!plain());
         }
 
         Optional<V3> pos() {

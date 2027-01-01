@@ -184,6 +184,13 @@ public final class ClientDialogue {
         vote = VoteSign.next(vote, p);
     }
 
+    /** Somebody has done what the line waited for. */
+    public void onGoOn(DialoguePayloads.GoOn p) {
+        speakers.goOn(p.mark());
+        hud.goOn(p);
+        if (Minecraft.getInstance().screen instanceof DialogueScreen s) s.goOn(p);
+    }
+
     public void onClose(DialoguePayloads.Close p) {
         vote = null;
         head.clear();

@@ -1,0 +1,67 @@
+# The author's job from an empty document: a character, a place for it, a talk with a choice
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd kill @e[type=mce:npc]
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd fill 192 120 129 208 123 129 minecraft:oak_planks
+cmd tp @s 200.5 120 120.5 0 25
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.npc
+wait 8
+type Степан
+key enter
+wait 40
+button mce.person.make
+wait 20
+shot a1_made
+button mce.editor.stands.into
+wait 15
+shot a2_where
+press key.attack
+wait 30
+shot a3_put
+click 330 72
+wait 10
+shot a5_talk
+key enter
+wait 60
+shot a6_open
+type Принесеш дров на зиму?
+button mce.editor.talk.choice
+wait 6
+type Так, зараз
+key enter
+wait 5
+type Дякую!
+wait 3
+shot b1_choice
+button mce.editor.save
+wait 25
+shot b2_saved
+button mce.editor.next
+wait 40
+shot b3_next
+close
+wait 20
+cmd gamemode survival
+cmd tp @s 200.5 120 120.5 0 8
+wait 30
+shot c1_world
+press key.use
+wait 50
+shot c2_says
+wait 60
+shot c3_choice
+quit

@@ -11,6 +11,8 @@ public abstract class SkyEvent extends Event {
     public static final class Light extends SkyEvent {
         public final Vector3f color = new Vector3f(1);
         public float much;
+        /** How much of the flat light around torches and the like goes away: lamps with shadows stand in for it (D235). */
+        public float soft;
     }
 
     /** Skies are painted now, on what is bound; {@code view} says how the world is seen. */

@@ -222,7 +222,7 @@ final class DialogueGraph {
         String end = "";
         for (int i = 0; i < nodes().size(); i++) if (text(node(i), "type").equals("end")) end = text(node(i), "id");
         for (Port p : ports(node)) if (index(p.target()) < 0 && !end.isEmpty()) connect(p, end);
-        DocTree.tidy(node);
+        DocOrder.tidy(node);
         nodes().add(node);
         place(text(node, "id"), x, y);
         return nodes().size() - 1;

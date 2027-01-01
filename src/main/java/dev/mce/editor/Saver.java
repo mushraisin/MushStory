@@ -84,6 +84,20 @@ final class Saver {
         session.tell(save());
     }
 
+    /** A document that was opened from another one is there now, so the other one, which names it, can be saved too. */
+    private void arrived() {
+        Runnable then = tree.arrived;
+        tree.arrived = () -> {};
+        then.run();
+    }
+
+    /** Saves it while the author is already in another document. */
+    void aside() {
+        if (!tree.dirty) return;
+        sent = tree.doc.deepCopy();
+        session.aside(tree, words = tree.textPayload(locale), this::result);
+    }
+
     /** The server answered a save. */
     String result(JsonObject r) {
         if (r.has("told")) return r.get("told").getAsString(); // about something else than the document
@@ -100,6 +114,7 @@ final class Saver {
             tree.newKeys.addAll(fresh);
         }
         sent = words = null;
+        if (saved) arrived();
         String from = testing;
         testing = null;
         Runnable go = leaving;
@@ -107,6 +122,7 @@ final class Saver {
         session.request("list", "", ""); // suggestions learn the new ids, scenes the new places
         if (saved && from != null) test(from);
         if (saved && go != null) go.run();
+        else if (saved && !later && from == null) session.leave.saved();
         return EditorText.result(r);
     }
 }

@@ -15,7 +15,7 @@ final class PickWindow {
         else if (Suggest.source(tree, r).equals("style")) StyleScreen.ask(now, take);
         else {
             switch (Suggest.source(tree, r)) {
-                case "item" -> ThingScreen.id(List.of(ThingShelf.Tab.ITEM), now, take);
+                case "item" -> ThingScreen.id(worn(r) ? List.of(ThingShelf.Tab.WEAR, ThingShelf.Tab.ITEM) : List.of(ThingShelf.Tab.ITEM), now, take);
                 case "item_or_tag" -> ThingScreen.id(List.of(ThingShelf.Tab.ITEM, ThingShelf.Tab.GROUP), now, take);
                 case "block" -> ThingScreen.id(List.of(ThingShelf.Tab.BLOCK), now, take);
                 default -> {
@@ -24,5 +24,9 @@ final class PickWindow {
             }
         }
         return true;
+    }
+
+    private static boolean worn(DocTree.Row r) {
+        return r.path().matches(".*wears\\[\\d+]");
     }
 }

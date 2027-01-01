@@ -91,7 +91,7 @@ final class NpcDay {
             if (left < best - 0.25) {
                 best = left;
                 stuck = 0;
-            } else if (++stuck > STUCK) {
+            } else if (++stuck > STUCK && unseen(level, to)) { // nobody sees it put there
                 npc.teleportTo(to.x, to.y, to.z);
                 broken();
                 return true;

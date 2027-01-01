@@ -82,9 +82,18 @@ final class HudDialogue {
         choice = null;
     }
 
+    /** Nothing is said yet: somebody has to do something first. */
+    private boolean waits() {
+        return line != null && choice == null && typing.holds() && typing.letters(ticks) == 0;
+    }
+
+    void goOn(DialoguePayloads.GoOn p) {
+        if (line != null && line.token() == p.token()) typing.goOn(p.mark(), ticks);
+    }
+
     /** Client tick (before vanilla key handling, so number keys can be taken from the hotbar). */
     void tick() {
-        alpha = Mth.clamp(alpha + (active() ? 0.25f : -0.2f), 0f, 1f);
+        alpha = Mth.clamp(alpha + (active() && !waits() ? 0.25f : -0.2f), 0f, 1f);
         last.tick();
         if (!active()) return;
         ticks++;
@@ -100,7 +109,8 @@ final class HudDialogue {
             return;
         }
         while (continueKey.consumeClick()) {
-            if (!complete) complete = true;
+            if (!complete && typing.holds()) ticks = Math.max(ticks, (int) Math.ceil(typing.stops()));
+            else if (!complete) complete = true;
             else advance();
         }
         if (line == null) return; // a line said in passing goes away with the key
@@ -252,8 +262,9 @@ final class HudDialogue {
     }
 
     private void renderHint(GuiGraphics g, Font font, int right, int y) {
+        if (choice == null && !complete && ticks >= typing.stops()) return; // nothing to hurry: somebody is on the way
         String words = choice != null
-                ? I18n.get("mce.dialogue.hud.choose", choice.options().size())
+                ? I18n.get(choice.options().size() == 1 ? "mce.dialogue.hud.only" : "mce.dialogue.hud.choose", choice.options().size())
                 : I18n.get("mce.dialogue.hud.next");
         int cap = choice != null ? 0 : Keys.width(font, continueKey) + 5, x = right - font.width(words) - cap;
         g.fill(x - 4, y - 2, right + 4, y + Ui.INK + 3, Ui.text(0xFF05070C, alpha * 0.45f)); // over a bright hand too

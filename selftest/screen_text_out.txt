@@ -1,0 +1,21 @@
+# The same free words outside of a cutscene (D238): from an event, and made in the editor of events
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd tp @s 200 121 120 0 5
+settle
+wait 40
+cmd mce signal words @s
+wait 14
+shot a1
+wait 40
+shot a2
+wait 60
+shot a3_gone
+press key.mce.editor
+wait 12
+open trigger gallery:words_out
+wait 40
+shot b1_editor
+quit

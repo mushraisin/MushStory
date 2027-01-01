@@ -16,14 +16,30 @@ final class Offers {
     static final String STANDS = "@stands";
 
     private static final Map<String, List<String>> MAIN = Map.of(
-            "doc:npc", List.of(STANDS, "dialogue", "talks", "day", "routine", "mainhand", "looks", "idle"),
+            "doc:npc", List.of(STANDS, "dialogue", "talks", "day", "routine", "mainhand", "wears", "looks", "idle", "speed"),
             "model", List.of("skin"),
             "doc:quest", List.of("giver", "rewards", "next"),
             "doc:trigger", List.of("require"),
+            "doc:realm", List.of("about", "anchor", "state", "require", "shut"),
+            "doc:panel", List.of("key", "require"),
             "doc:project",
                     List.of(
-                            "start", "autoStart", "style", "wounds", "hunger", "bag", "focus", "map", "growth", "fragments",
-                            "trade", "sky", "belt", "fine", "moves", "face"));
+                            "start",
+                            "autoStart",
+                            "style",
+                            "wounds",
+                            "hunger",
+                            "bag",
+                            "focus",
+                            "map",
+                            "growth",
+                            "fragments",
+                            "trade",
+                            "sky",
+                            "belt",
+                            "fine",
+                            "moves",
+                            "face"));
 
     private Offers() {}
 
@@ -37,6 +53,7 @@ final class Offers {
     /** What stands in the line: how it is now. */
     static String words(DocTree tree, DocTree.Row r) {
         String key = "mce.editor.offer." + tree.kind + "." + r.key();
+        if (tree.kind.equals("project") && !dev.mce.core.Ready.here() && r.key().matches("sky|moves|face")) return I18n.get("mce.editor.offer.as_game");
         return I18n.get(I18n.exists(key) ? key : "mce.editor.offer");
     }
 
@@ -46,7 +63,9 @@ final class Offers {
      */
     static boolean chosen(Piece p) {
         JsonElement v = com.google.gson.JsonParser.parseString(p.json());
-        return v.isJsonPrimitive() && v.getAsJsonPrimitive().isString() && !v.getAsString().startsWith("@text");
+        return v.isJsonPrimitive()
+                && v.getAsJsonPrimitive().isString()
+                && !v.getAsString().startsWith("@text");
     }
 
     /** What is made out of another document knows where it comes from: who speaks, and a name to find it by. */

@@ -1,7 +1,7 @@
 {
   "vertex": "mce:light",
   "fragment": "mce:light",
-  "samplers": [{ "name": "Depth" }, { "name": "Grid" }, { "name": "Shapes" }, { "name": "Stain" }],
+  "samplers": [{ "name": "Depth" }, { "name": "Faces" }, { "name": "Grid" }, { "name": "Shapes" }, { "name": "Stain" }],
   "uniforms": [
     { "name": "Back", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },
     { "name": "Fwd", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0] },

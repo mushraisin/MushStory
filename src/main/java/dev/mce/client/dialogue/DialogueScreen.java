@@ -25,7 +25,7 @@ import org.lwjgl.glfw.GLFW;
  */
 public class DialogueScreen extends Screen {
     private static final int MARGIN = 12, WIDEST = 440;
-    private static final int PAD = 15, SIDE = 19;
+    static final int PAD = 15, SIDE = 19;
     private static final int PORTRAIT = 48;
     private static final int OPTION_H = 18;
     private static final int GAP = 6, LINE = 11;
@@ -92,6 +92,15 @@ public class DialogueScreen extends Screen {
         return (float) client.config().textScale();
     }
 
+    void goOn(DialoguePayloads.GoOn p) {
+        if (line != null && line.token() == p.token()) typing.goOn(p.mark(), ticks);
+    }
+
+    /** Nothing is said yet: somebody has to do something first. */
+    protected boolean waits() {
+        return line != null && choice == null && typing.holds() && typing.letters(ticks) == 0;
+    }
+
     protected int visibleChars(float partial) {
         if (complete || line == null) return fullText.length();
         if (ticks + partial >= typing.end()) complete = true;
@@ -131,7 +140,8 @@ public class DialogueScreen extends Screen {
 
     protected void primary() {
         if (choice != null || line == null) return;
-        if (!complete) complete = true;
+        if (!complete && typing.holds()) ticks = Math.max(ticks, (int) Math.ceil(typing.stops()));
+        else if (!complete) complete = true;
         else advance();
     }
 
@@ -296,6 +306,10 @@ public class DialogueScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+        if (waits() && !history) {
+            age = 0; // it comes up when there is something to read
+            return;
+        }
         float s = scale();
         g.pose().pushPose();
         g.pose().scale(s, s, 1f);
@@ -374,27 +388,6 @@ public class DialogueScreen extends Screen {
     }
 
     private void renderHistory(GuiGraphics g, int w) {
-        List<ClientDialogue.Entry> entries = client.history();
-        int bottom = boxTop() - 18, left = left() + SIDE;
-        Game.panel(g, left(), MARGIN, right(), bottom);
-        Game.words(g, font, title(), left, MARGIN + PAD, Game.gold());
-        Game.rule(g, left, left + w / 2, MARGIN + PAD + 10, Game.line(), 1);
-        int y = bottom - PAD;
-        for (int i = entries.size() - 1; i >= 0; i--) {
-            ClientDialogue.Entry e = entries.get(i);
-            String prefix = e.speaker().isEmpty() ? "" : e.speaker() + ": ";
-            List<FormattedCharSequence> rows = font.split(Component.literal(prefix + e.text()), w);
-            y -= rows.size() * (font.lineHeight + 1) + 3;
-            if (y < MARGIN + PAD + 14) break;
-            int ry = y;
-            for (FormattedCharSequence row : rows) {
-                Game.words(g, font, row, left, ry, Game.text());
-                ry += font.lineHeight + 1;
-            }
-        }
-    }
-
-    private static Component title() {
-        return Component.translatable("mce.dialogue.history");
+        TalkPast.draw(g, font, client.history(), left(), right(), MARGIN, boxTop() - 18, w);
     }
 }

@@ -1,21 +1,20 @@
 package dev.mce.editor;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mce.data.model.Cue;
 import dev.mce.editor.TalkFlow.Laid;
 import java.util.List;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
-import org.lwjgl.glfw.GLFW;
 
 /** What is picked and written on the page of a talk, and what the author does with it (D150). */
 final class TalkHand {
     private final DocTree tree;
-    private final DialogueGraph graph;
+    final DialogueGraph graph;
     private final EditorSession session;
-    private final TalkWrite write;
-    private final TalkFlow flow;
+    final TalkWrite write;
+    final TalkFlow flow;
     private final SuggestBox box;
     private final TalkScreen on;
 
@@ -24,6 +23,7 @@ final class TalkHand {
     int act = -1;
     /** What is being written, null when nothing is. */
     TalkInk ink;
+    private JsonObject sample; // the first step of a new piece of the game, till another one is chosen
 
     private boolean typing;
 
@@ -51,7 +51,7 @@ final class TalkHand {
         if (l != null && l.said()) tree.collapsed.add(root(l) + ".acts"); // they are seen on the page
         int acts = l == null ? 0 : DialogueGraph.list(l.node(), "acts").size();
         this.act = act < acts ? act : -1;
-        on.picked(l == null ? "-" : root(l), l != null && l.acts());
+        on.picked(l == null ? on.tree.doc.has("settings") ? "settings" : "-" : root(l), l != null && l.acts());
     }
 
     private String root(Laid l) {
@@ -92,9 +92,27 @@ final class TalkHand {
         pick(row, -1);
         Laid l = row == null ? null : flow.of(row);
         if (l == null || l.key() == null) return;
+        if (on.cards()) { // the words of a card are written beside it
+            String path = on.words(l);
+            if (path != null) on.ask(path);
+            on.see(l);
+            return;
+        }
         String s = write.words(l.key());
         ink = new TalkInk(s, at < 0 ? s.length() : at);
         on.see(l);
+    }
+
+    /** The first line; in a new talk one writes over the sample at once. */
+    void begin(boolean anew) {
+        TalkPage.Row first = flow.rows.get(0).row();
+        if (anew) write(first, -1);
+        else pick(first, -1);
+        if (ink != null) ink.mark = 0;
+        JsonObject node = graph.node(first.node());
+        if (!anew || !DialogueGraph.text(node, "type").equals("do")) return;
+        sample = node.deepCopy(); // a piece of the game: what does the player do first?
+        step();
     }
 
     // --- changes ---
@@ -125,8 +143,15 @@ final class TalkHand {
 
     private void add(Piece piece, TalkPage.Row below) {
         int[] made = {-1};
+        Laid was = below == null || below == TalkPage.TOP ? null : flow.of(below);
+        String blank = was != null && (write.blank(was.node()) || was.node().equals(sample)) ? DialogueGraph.text(was.node(), "id") : null;
         change(() -> {
             made[0] = write.insert(piece, open(below));
+            if (blank != null) { // what comes takes the place of a line nobody has written
+                String id = DialogueGraph.text(graph.node(made[0]), "id");
+                graph.remove(graph.index(blank));
+                made[0] = graph.index(id);
+            }
             if (piece.name().startsWith(AddGroups.DO) && AddGroups.waits(piece)) graph.node(made[0]).addProperty("wait", true);
         });
         TalkPage.Row row = row(made[0]);
@@ -136,8 +161,12 @@ final class TalkHand {
         write(row, -1);
         if (n.has("acts")) pick(row, 0);
         on.see(flow.of(row));
-        String asks = AddGroups.asks(piece);
-        if (asks != null && n.has(asks)) on.ask("nodes[" + made[0] + "]." + asks);
+        String asks = AddGroups.asks(piece), at = "nodes[" + made[0] + "].";
+        List<JsonElement> does = DialogueGraph.list(n, "do");
+        JsonObject first = does.isEmpty() ? new JsonObject() : does.get(0).getAsJsonObject();
+        if (asks != null && n.has(asks)) on.ask(at + asks);
+        else if (asks != null && first.has(asks)) on.ask(at + "do[0]." + asks);
+        else if (first.has("pos")) on.ask(at + "do[0].pos");
     }
 
     /** The cutscene or the quest of the picked row, a document of its own. */
@@ -153,12 +182,12 @@ final class TalkHand {
         on.open();
     }
 
-    /** Everything that can come after a row. */
     /** Something the player has to get through. */
     void step() {
         on.menu.open(AddGroups.steps(), p -> add(p, picked));
     }
 
+    /** Everything that can come after a row. */
     void offer(TalkPage.Row below) {
         on.menu.open(AddGroups.talk(), p -> add(p, below));
     }
@@ -276,7 +305,13 @@ final class TalkHand {
             change(() -> l.node().getAsJsonArray("says").add(tree.newKey("text", "...")));
             TalkPage.Row r = picked;
             write(new TalkPage.Row(r.kind(), r.node(), null, l.node().getAsJsonArray("says").size() - 1, r.depth(), r.after(), ""), -1);
-        } else add(NodePieces.ALL.get(0), l.row());
+        } else if (write.blank(l.node())) ink = null; // one empty line is enough
+        else add(NodePieces.ALL.get(0), l.row());
+    }
+
+    /** Lines that were begun and never written go before the talk is saved. */
+    void tidy() {
+        new TalkTidy(this).run();
     }
 
     /** The next one of them speaks, or is spoken to. */
@@ -322,29 +357,6 @@ final class TalkHand {
     private void join(String who) {
         if (!tree.doc.has("participants")) tree.doc.add("participants", new JsonArray());
         tree.doc.getAsJsonArray("participants").add(who);
-    }
-
-    boolean inkKey(int key, boolean ctrl, boolean shift) {
-        if (ctrl && key == GLFW.GLFW_KEY_A) {
-            ink.mark = 0;
-            ink.put(ink.text.length(), true);
-        } else if (ctrl && (key == GLFW.GLFW_KEY_C || key == GLFW.GLFW_KEY_X)) {
-            if (!ink.marked().isEmpty()) Minecraft.getInstance().keyboardHandler.setClipboard(ink.marked());
-            if (key == GLFW.GLFW_KEY_X && !ink.marked().isEmpty()) typed(() -> ink.type(""));
-        } else if (ctrl && key == GLFW.GLFW_KEY_V) paste(Minecraft.getInstance().keyboardHandler.getClipboard());
-        else if (key == GLFW.GLFW_KEY_LEFT || key == GLFW.GLFW_KEY_RIGHT)
-            ink.go(key == GLFW.GLFW_KEY_LEFT ? -1 : 1, ctrl, shift);
-        else if (key == GLFW.GLFW_KEY_HOME || key == GLFW.GLFW_KEY_END)
-            ink.put(key == GLFW.GLFW_KEY_HOME ? 0 : ink.text.length(), shift);
-        else if (key == GLFW.GLFW_KEY_BACKSPACE && ink.text.isEmpty()) {
-            int i = flow.rows.indexOf(flow.of(picked));
-            remove();
-            if (i > 0) write(flow.rows.get(Math.min(i, flow.rows.size()) - 1).row(), -1);
-        } else if (key == GLFW.GLFW_KEY_BACKSPACE || key == GLFW.GLFW_KEY_DELETE && !ink.text.isEmpty() && act < 0)
-            typed(() -> ink.erase(key == GLFW.GLFW_KEY_BACKSPACE ? -1 : 1, ctrl));
-        else if (key == GLFW.GLFW_KEY_ESCAPE) ink = null;
-        else return false;
-        return true;
     }
 
     /** Several lines become lines of the talk, one is written where the caret is. */

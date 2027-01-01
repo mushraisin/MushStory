@@ -1,9 +1,12 @@
 package dev.mce.editor;
 
+import dev.mce.client.selftest.Told;
 import dev.mce.client.ui.Icon;
 import dev.mce.client.ui.Ui;
 import dev.mce.client.ui.UiButton;
+import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
@@ -12,7 +15,7 @@ import org.lwjgl.glfw.GLFW;
  * One story document as a form (D53). Ctrl+S saves; the server checks the whole story and marks the
  * lines with problems in red.
  */
-final class DocumentScreen extends Screen {
+final class DocumentScreen extends Screen implements Side.On, TopBar.On, Told {
     private final Screen back;
     private final EditorSession session;
     final DocTree tree;
@@ -24,6 +27,11 @@ final class DocumentScreen extends Screen {
     private UiButton skin, face, move;
     private String wanted;
     private String message = "";
+    private TopBar bar;
+    /** A character has a place in a world, as the button says. */
+    private boolean stood;
+    /** Whether there is a second row of buttons, for what only this kind has. */
+    private boolean more;
 
     DocumentScreen(Screen back, EditorSession session, DocTree tree, String locale) {
         super(Kinds.title(tree, session.known));
@@ -42,80 +50,128 @@ final class DocumentScreen extends Screen {
     @Override
     protected void init() {
         session.listen(
-                l -> form.values.forget(),
+                l -> {
+                    form.values.forget();
+                    if (tree.kind.equals("npc") && stood != form.spots.stood() && !form.busy()) rebuildWidgets();
+                },
                 d -> Opened.show(this, session, d),
                 r -> message = r.has("skin") || r.has("model") ? look.arrived(r) : saver.result(r));
         if (form == null) form = new FormView(font, session, tree, this::follow, this::part);
         form.spots.saves = this::save;
         form.values.forget(); // back from a document that may have got a name
         form.shows.file = () -> look.ask(told -> message = told);
-        skin = button("mce.person.open", width - 8 - NpcLook.WIDTH, height - 71, NpcLook.WIDTH, 16, () -> {
+        skin = button("mce.person.open", width - 8 - NpcLook.WIDTH, height - 50, NpcLook.WIDTH, 16, () -> {
             form.enter();
             PersonScreen.ask(session, tree, false, () -> {});
         });
         skin.icon(Icon.NPC);
-        face = button("mce.editor.face.open", width - 8 - NpcLook.WIDTH, height - 53, NpcLook.WIDTH, 16, () -> {
+        face = button("mce.editor.face.open", width - 8 - NpcLook.WIDTH, height - 32, NpcLook.WIDTH, 16, () -> {
             form.enter();
             minecraft.setScreen(new FaceScreen(this, session, tree, locale));
         });
-        move = button("mce.editor.face.open", width - 8 - NpcLook.WIDTH, height - 53, NpcLook.WIDTH, 16, look::next);
+        move = button("mce.editor.face.open", width - 8 - NpcLook.WIDTH, height - 32, NpcLook.WIDTH, 16, look::next);
         move.icon(Icon.PLAY);
         arrange();
         if (wanted != null) form.reveal(wanted, false);
         else if (tree.begun != null) form.reveal(tree.begun, true);
         tree.begun = null;
         wanted = null;
-        int right = width - 10;
-        button("mce.editor.save", right - 204, height - 24, 66, 18, this::save).icon(Icon.SAVE);
-        button("mce.editor.test", right - 136, height - 24, 66, 18, () -> {
+        bar = new TopBar(this, left(), this::addRenderableWidget).back(this::leave);
+        bar.usual(
+                this::save,
+                () -> {
                     form.enter();
                     message = saver.test();
-                })
-                .icon(Icon.PLAY);
-        button("gui.back", right - 68, height - 24, 66, 18, this::leave).icon(Icon.BACK);
-        if (tree.doc.has("anchor") && !tree.kind.equals("trigger")) { // an event is put on its block in the form
-            button("mce.editor.anchor_here", right - 324, height - 24, 116, 18, () -> {
-                        form.enter();
-                        session.request(
-                                "anchor", tree.kind, tree.doc.get("anchor").getAsString());
-                    })
-                    .icon(Icon.REACH);
-        }
+                },
+                Chain.after(tree.kind).isEmpty()
+                        ? null
+                        : () -> {
+                            form.enter();
+                            WhatNext.show(this, session, saver, tree, locale);
+                        },
+                tree,
+                () -> form.values.forget());
+        own();
+    }
+
+    private int left() {
+        return session.side.left(width);
+    }
+
+    /** What only this kind of documents has. */
+    private void own() {
+        int x = left() + 6;
+        more = false;
         boolean scene = tree.kind.equals("scene"), talk = tree.kind.equals("dialogue");
         boolean effect = tree.kind.equals("effect");
-        if (scene && !Standing.is(tree))
-            button("mce.editor.standing", 124, 22, 150, 14, () -> {
-                        form.enter();
-                        String place = Standing.make(tree);
-                        // a scene that has a place already stays there
-                        if (!session.known.has("anchor", place)) session.request("anchor", tree.kind, place);
-                        form = null;
-                        rebuildWidgets();
-                    })
-                    .icon(Icon.REACH);
-        if (!Chain.after(tree.kind).isEmpty())
-            button("mce.editor.next", right - 290, height - 24, 82, 18, () -> {
-                        form.enter();
-                        WhatNext.show(this, session, saver, tree, locale);
-                    })
-                    .icon(Icon.REACH);
         if (scene || talk || effect || tree.kind.equals("animation")) {
             String name = scene
                     ? "mce.editor.timeline"
                     : talk ? "mce.editor.talk" : effect ? "mce.editor.effects" : "mce.editor.poses";
-            button(name, 10, 22, 110, 14, () -> {
-                        form.enter();
-                        minecraft.setScreen(
-                                scene
-                                        ? new TimelineScreen(this, session, tree, locale)
-                                        : talk
-                                                ? new TalkScreen(this, session, tree, locale, false)
-                                                : effect
-                                                        ? new EffectScreen(this, session, tree, locale)
-                                                        : new PoseScreen(this, session, tree, locale));
-                    })
-                    .icon(scene ? Icon.SCENE : talk ? Icon.TALK : effect ? Icon.EFFECT : Icon.ANIMATION);
+            x = row(name, x, scene ? Icon.SCENE : talk ? Icon.TALK : effect ? Icon.EFFECT : Icon.ANIMATION, () ->
+                    minecraft.setScreen(
+                            scene
+                                    ? new TimelineScreen(this, session, tree, locale)
+                                    : talk
+                                            ? new TalkScreen(this, session, tree, locale, false)
+                                            : effect
+                                                    ? new EffectScreen(this, session, tree, locale)
+                                                    : new PoseScreen(this, session, tree, locale)));
         }
+        if (tree.kind.equals("npc")) {
+            int at = x;
+            stood = form.spots.stood();
+            x = row(form.spots.stood() ? "mce.editor.stands.where" : "mce.editor.stands.into", x, Icon.WORLD, () -> form.stand(at, TopBar.TALL + 20));
+        }
+        if (Plan.has(tree.kind))
+            x = row("mce.editor.studio", x, Icon.REACH, () -> minecraft.setScreen(new StudioScreen(this, session, tree, locale, null)));
+        if (scene && !Standing.is(tree))
+            x = row("mce.editor.standing", x, Icon.REACH, () -> {
+                String place = Standing.make(tree);
+                // a scene that has a place already stays there
+                if (!session.known.has("anchor", place)) session.request("anchor", tree.kind, place);
+                form = null;
+                rebuildWidgets();
+            });
+        if (tree.doc.has("anchor") && !tree.kind.equals("trigger")) // an event is put on its block in the form
+            row("mce.editor.anchor_here", x, Icon.REACH, () ->
+                    session.request("anchor", tree.kind, tree.doc.get("anchor").getAsString()));
+    }
+
+    private int row(String name, int x, Icon icon, Runnable does) {
+        more = true;
+        int w = font.width(Component.translatable(name)) + Icon.SIZE + 13;
+        button(name, x, TopBar.TALL + 3, w, 15, () -> {
+                    form.enter();
+                    does.run();
+                })
+                .icon(icon);
+        return x + w + 3;
+    }
+
+    // --- the list at the side ---
+
+    @Override
+    public void go(Runnable then) {
+        form.enter();
+        saver.leave(this, () -> {
+            closed();
+            then.run();
+        });
+    }
+
+    @Override
+    public Optional<ScreenRectangle> told(String words) {
+        return form.told(words);
+    }
+
+    void closed() {
+        session.request("close", "", tree.ns);
+    }
+
+    @Override
+    public String here() {
+        return tree.kind.equals("project") ? "rules" : tree.kind + " " + tree.id;
     }
 
     private UiButton button(String text, int x, int y, int w, int h, Runnable does) {
@@ -128,14 +184,18 @@ final class DocumentScreen extends Screen {
         face.visible = shown && look.person();
         move.visible = shown && !look.person();
         if (move.visible) move.setMessage(Component.literal(look.playing()));
-        form.place(8, 40, width - 8 - (shown ? NpcLook.WIDTH + 4 : 0), height - 37);
-        look.layout(width - 8 - NpcLook.WIDTH, 40, width - 8, bottom());
-        moves.layout(width - 8 - NpcLook.WIDTH, height - 90, NpcLook.WIDTH);
+        form.place(left() + 6, top(), width - 8 - (shown ? NpcLook.WIDTH + 4 : 0), height - 16);
+        look.layout(width - 8 - NpcLook.WIDTH, top(), width - 8, bottom());
+        moves.layout(width - 8 - NpcLook.WIDTH, height - 69, NpcLook.WIDTH);
+    }
+
+    private int top() {
+        return more ? TopBar.TALL + 22 : TopBar.TALL + 4;
     }
 
     /** Where the figure ends: a person has the switches of the face below. */
     private int bottom() {
-        return height - (face.visible ? 94 : 75);
+        return height - (face.visible ? 73 : 54);
     }
 
     /** A picture or a model pulled into the window becomes the look of this character. */
@@ -166,7 +226,11 @@ final class DocumentScreen extends Screen {
             return;
         }
         if (session.known.has(to.kind(), to.id())) session.request("open", to.kind(), to.id());
-        else Opened.show(net.minecraft.client.Minecraft.getInstance().screen, session, Offers.begun(tree, to), locale);
+        else {
+            DocTree made = Offers.begun(tree, to);
+            made.arrived = saver::aside;
+            Opened.show(net.minecraft.client.Minecraft.getInstance().screen, session, made, locale);
+        }
     }
 
     private void save() {
@@ -176,6 +240,10 @@ final class DocumentScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (key == GLFW.GLFW_KEY_F && (mods & GLFW.GLFW_MOD_CONTROL) != 0) {
+            form.find();
+            return true;
+        }
         if (form.key(key, scan, mods)) return true;
         if (key == GLFW.GLFW_KEY_S && (mods & GLFW.GLFW_MOD_CONTROL) != 0) {
             save();
@@ -219,18 +287,19 @@ final class DocumentScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         arrange();
-        super.render(g, mx, my, partial);
+        renderBackground(g, mx, my, partial);
+        bar.render(g, Kinds.icon(tree.kind), Kinds.title(tree, session.known).getString(), tree.dirty);
+        for (var r : renderables) r.render(g, mx, my, partial);
         if (skin.visible) look.render(g, font, width - 8 - NpcLook.WIDTH, bottom(), form.hot);
         if (face.visible) moves.render(g, font, mx, my);
-        dev.mce.client.ui.Deco.title(g, font, Kinds.title(tree, session.known).getString() + (tree.dirty ? " *" : ""), 10, 9);
         form.render(g, mx, my, partial);
         String error = form.trouble(mx, my), told = error != null ? "! " + error : message;
-        int room = width - (tree.doc.has("anchor") && !tree.kind.equals("trigger") ? 350 : 230);
-        int y = height - 18;
-        for (var row : Ui.rows(font, told, room).stream().limit(2).toList()) {
-            g.drawString(font, row, 10, y, told.startsWith("!") ? Ui.red() : Ui.gold());
-            y += 9;
-        }
+        g.drawString(
+                font,
+                Ui.fit(font, told, width - left() - 16),
+                left() + 8,
+                height - 12,
+                told.startsWith("!") ? Ui.red() : Ui.gold());
         form.renderBox(g, mx, my);
     }
 

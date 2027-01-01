@@ -25,7 +25,7 @@ final class Pieces {
     /** Ready conditions; {@link Conditions} says them in words. */
     static final List<Piece> CONDITIONS = condition("if");
 
-    private static List<Piece> condition(String field) {
+    static List<Piece> condition(String field) {
         return ConditionPieces.of(field);
     }
 
@@ -34,6 +34,7 @@ final class Pieces {
             Map.entry("instead", List.of(NodePieces.OTHER)),
             Map.entry("names", CampPieces.TIES),
             Map.entry("forget", List.of(p("value", "'@variable'"))),
+            Map.entry("wears", List.of(p("wear_item", "'minecraft:iron_helmet'"))),
             Map.entry("pages", List.of(p("page", "'@text'"))),
             Map.entry("options", NodePieces.OPTIONS),
             Map.entry("cases", condition("if").stream()
@@ -102,6 +103,7 @@ final class Pieces {
                                     p("reach", "scene_reach", "160"),
                                     p("perspective", "'first'"),
                                     p("others", "'hide'"),
+                                    p("ownHands", "true"),
                                     p("restoreWorld", "false"),
                                     p("next", "'@scene'"),
                                     p("always", "true")),
@@ -119,6 +121,10 @@ final class Pieces {
 
     /** New elements for the list at {@code path}; empty if the list has no ready pieces. */
     static List<Piece> elements(DocTree tree, String path) {
+        return known(tree, path).stream().filter(p -> dev.mce.core.Ready.plays(p.json())).toList();
+    }
+
+    private static List<Piece> known(DocTree tree, String path) {
         String list = path.substring(path.lastIndexOf('.') + 1);
         if (path.matches("nodes\\[\\d+]\\.says")) return NodePieces.WORDS;
         if (list.equals("keys") && tree.kind.equals("animation")) return ELEMENTS.get("poses");
@@ -162,6 +168,7 @@ final class Pieces {
                 ReactPieces.FIELDS,
                 ChatPieces.FIELDS,
                 RealmPieces.FIELDS,
+                PanelPieces.FIELDS,
                 InnerPieces.FIELDS,
                 MovePieces.FIELDS,
                 CuePieces.FIELDS,
@@ -178,7 +185,7 @@ final class Pieces {
     static List<Piece> fields(DocTree tree, DocTree.Row r) {
         JsonObject o = r.value().getAsJsonObject();
         return all(context(tree, r.path(), o)).stream()
-                .filter(x -> !o.has(x.name()))
+                .filter(x -> !o.has(x.name()) && (!tree.kind.equals("project") || !r.path().isEmpty() || dev.mce.core.Ready.rule(x.name())))
                 .filter(x -> ControlPieces.fits(o, x.name()) && CuePieces.open(o, x.name()))
                 .filter(x -> !x.name().equals("values") || o.has("values"))
                 .filter(x -> !x.name().equals("min") && !x.name().equals("max") || isNumber(o))
@@ -203,7 +210,7 @@ final class Pieces {
 
     /** Lists of what happens. */
     private static final Set<String> ACTS = Set.of(
-            ("actions do right wrong then else found solved won lost again full healed empty hungry slept missed can caught onComplete onFail consequences taken refused other last heard noticed fine")
+            ("actions do right wrong then else found solved won lost again full healed empty hungry slept missed can caught first enter onComplete onFail consequences taken refused other last heard noticed fine")
                     .split(" "));
 
     /** What kind of object lives at a path: doc:npc, node:line, option, objective, ... */
@@ -247,6 +254,8 @@ final class Pieces {
             case "kinds" -> "memory_kind";
             case "words" -> "comic_words";
             case "day" -> "hour";
+            case "changes" -> "realm_change";
+            case "parts" -> "drawn:" + PanelPieces.kind(o);
             case "talks" -> "npc_talk";
             case "looks" -> "npc_look";
             case "night" -> "night";
@@ -322,6 +331,7 @@ final class Pieces {
             case "checkpoint" -> checkpoint(tree);
             case "newid" -> freeId(siblings, tree.ns + ":" + base + "_");
             case String s2 when s2.equals("npc") && tree.kind.equals(s2) -> tree.id;
+            case "npc" -> known.near().orElseGet(() -> reference("npc", tree.ns, known));
             default -> reference(marker, tree.ns, known);
         };
         return new JsonPrimitive(s.substring(0, at) + value);

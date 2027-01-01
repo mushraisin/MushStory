@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "mce.story.w.shop",
+  "window": true,
+  "key": "inventory",
+  "dim": 0.7,
+  "parts": [
+    {
+      "kind": "button",
+      "look": "button",
+      "text": "mce.story.w.shop.buy",
+      "actions": [
+        {
+          "type": "message",
+          "text": "mce.story.w.shop.bought"
+        }
+      ]
+    }
+  ]
+}

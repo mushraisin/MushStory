@@ -1,0 +1,90 @@
+# The author's job from an empty document: an own hotbar and an own inventory, with the mouse only (D236)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 10
+cmd clear @s
+cmd gamemode survival
+cmd give @s minecraft:iron_sword
+cmd give @s minecraft:bread 12
+cmd give @s minecraft:torch 40
+cmd give @s minecraft:apple 5
+cmd effect give @s minecraft:instant_health 1 9 true
+wait 20
+shot a0_before
+press key.mce.editor
+wait 12
+button mce.editor.home.new.panel
+wait 8
+shot a1_name
+type Мій хотбар
+key enter
+wait 60
+shot a2_made
+button mce.editor.studio.panel.ready
+wait 8
+click 420 135
+wait 12
+shot b1_hotbar
+button mce.editor.studio.panel.ready
+wait 8
+click 420 146
+wait 12
+shot b2_life
+drag 130 205 110 60
+wait 6
+shot b3_moved
+button mce.editor.save
+wait 25
+key escape
+wait 10
+key escape
+wait 30
+shot c1_game
+key 3
+wait 8
+shot c2_chosen
+press key.mce.editor
+wait 12
+button mce.editor.map.new
+wait 12
+shot c3_home
+button mce.editor.home.new.panel
+wait 8
+shot c4_name
+type Мій інвентар
+key enter
+wait 60
+button mce.editor.studio.panel.ready
+wait 8
+click 420 156
+wait 12
+shot d1_bag
+button mce.editor.save
+wait 25
+key escape
+wait 10
+key escape
+wait 20
+cmd gamemode survival
+wait 10
+press key.inventory
+wait 15
+shot e1_inventory
+mouse 290 150
+wait 5
+shot e2_hover
+key escape
+wait 10
+shot e3_closed
+quit

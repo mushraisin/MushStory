@@ -198,6 +198,7 @@ public final class Uses {
             case LIE -> "mce:lie";
             case WORK -> "mce:" + Works.of(level.getBlockState(b)).anim();
             case LEAN -> "mce:idle_lean";
+            case GIVE -> "mce:give";
             case TAKE, PUT -> low ? "mce:pick_up" : "mce:reach";
             case OPEN, USE, LIGHT, OUT -> low && how != How.OPEN ? "mce:reach_low" : "mce:reach";
             default -> "";

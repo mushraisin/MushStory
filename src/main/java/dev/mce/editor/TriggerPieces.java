@@ -16,7 +16,7 @@ final class TriggerPieces {
     private TriggerPieces() {}
 
     static final String WHEN =
-            "join enter exit inside look use does has says hour fact signal"; // as an author thinks of them, not as they were made
+            "join enter exit inside look use does has says hour key fact signal"; // as an author thinks of them, not as they were made
 
     /** The usual ones first; without the moth, which only skills know. */
     static final String DOES = "sleep eat get craft mine build kill "
@@ -70,7 +70,9 @@ final class TriggerPieces {
             if (!o.has("of")) o.addProperty("of", "minecraft:diamond");
         } else if (now == TriggerWhen.SAYS) o.addProperty("of", I18n.get("mce.editor.when.says.word"));
         else if (now == TriggerWhen.SIGNAL) o.addProperty("of", "my_signal");
-        else if (now != TriggerWhen.DOES || of(o).isEmpty()) o.remove("of");
+        else if (now == TriggerWhen.KEY) {
+            if (!PanelPieces.KEYS.contains(Suggest.text(o, "of")) || Suggest.text(o, "of").isEmpty()) o.addProperty("of", "r");
+        } else if (now != TriggerWhen.DOES || of(o).isEmpty()) o.remove("of");
         if (now == TriggerWhen.FACT && !o.has("require"))
             o.add("require", JsonParser.parseString(ConditionPieces.named("if_hour").json()));
         if (now != TriggerWhen.HAS && now != TriggerWhen.DOES) o.remove("count");

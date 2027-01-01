@@ -273,13 +273,18 @@ public final class KitPayloads {
         }
     }
 
-    /** A player goes in another way, or as usual again when {@code on} is false (D69). */
+    /**
+     * A player goes in another way, or as usual again when {@code on} is false (D69).
+     *
+     * @param plain the camera stays as they have it
+     */
     public record Move(
             int entity,
             boolean on,
             Optional<String> gait,
             Optional<String> idle,
             boolean third,
+            boolean plain,
             int blend,
             boolean run,
             boolean jump,
@@ -294,6 +299,7 @@ public final class KitPayloads {
                     MAYBE.encode(b, m.gait);
                     MAYBE.encode(b, m.idle);
                     b.writeBoolean(m.third);
+                    b.writeBoolean(m.plain);
                     b.writeVarInt(m.blend);
                     b.writeBoolean(m.run);
                     b.writeBoolean(m.jump);
@@ -305,6 +311,7 @@ public final class KitPayloads {
                         b.readBoolean(),
                         MAYBE.decode(b),
                         MAYBE.decode(b),
+                        b.readBoolean(),
                         b.readBoolean(),
                         b.readVarInt(),
                         b.readBoolean(),

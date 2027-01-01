@@ -33,17 +33,19 @@ import org.junit.jupiter.api.Test;
 /** Everything the editor offers must be accepted by the data format. */
 class PiecesTest {
     private static final Suggest.Known NOTHING = what -> List.of();
-    static final Map<String, Codec<?>> CODECS = Map.of(
-            "note", NoteDef.CODEC,
-            "effect", dev.mce.data.model.EffectDef.CODEC,
-            "dialogue", DialogueDef.CODEC,
-            "npc", NpcDef.CODEC,
-            "animation", AnimDef.CODEC,
-            "quest", QuestDef.CODEC,
-            "scene", SceneDef.CODEC,
-            "trigger", TriggerDef.CODEC,
-            "variables", VariableDecl.File.CODEC,
-            "project", dev.mce.data.model.ProjectDef.CODEC);
+    static final Map<String, Codec<?>> CODECS = Map.ofEntries(
+            Map.entry("panel", dev.mce.data.model.PanelDef.CODEC),
+            Map.entry("realm", dev.mce.data.model.RealmDef.CODEC),
+            Map.entry("note", NoteDef.CODEC),
+            Map.entry("effect", dev.mce.data.model.EffectDef.CODEC),
+            Map.entry("dialogue", DialogueDef.CODEC),
+            Map.entry("npc", NpcDef.CODEC),
+            Map.entry("animation", AnimDef.CODEC),
+            Map.entry("quest", QuestDef.CODEC),
+            Map.entry("scene", SceneDef.CODEC),
+            Map.entry("trigger", TriggerDef.CODEC),
+            Map.entry("variables", VariableDecl.File.CODEC),
+            Map.entry("project", dev.mce.data.model.ProjectDef.CODEC));
 
     private int checked;
     /** All documents that were made; {@link CoverageTest} looks into each. */
@@ -135,8 +137,9 @@ class PiecesTest {
             if (one.doc.has("actors")) checkElements(one, "actors");
         }
 
+        Piece event = ScenePieces.TRACKS.stream().filter(p -> p.name().equals("event")).findFirst().orElseThrow();
         DocTree played = Templates.fresh("scene", "demo:a");
-        played.add(row(played, "tracks"), Pieces.make(ScenePieces.TRACKS.get(8), played, NOTHING, null));
+        played.add(row(played, "tracks"), Pieces.make(event, played, NOTHING, null));
         SceneKeys.keys(played.doc, 1).remove(0);
         for (Piece p : ControlPieces.KEYS) {
             DocTree one = copy(played);

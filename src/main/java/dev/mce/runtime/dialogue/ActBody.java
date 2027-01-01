@@ -7,6 +7,7 @@ import dev.mce.data.model.Cue;
 import dev.mce.data.model.Enums.Mood;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.V3;
+import dev.mce.runtime.npc.Deed;
 import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.PlayPayloads;
 import dev.mce.runtime.npc.Directed;
@@ -154,6 +155,11 @@ final class ActBody implements Directed {
     void keep(ItemStack s) {
         own = s.copy();
         hand(s);
+    }
+
+    /** What it took somewhere stays in the hand after the talk too, what it put down does not come back. */
+    void after(Deed d) {
+        if (own != null) own = d.holds(own).copy();
     }
 
     private void hand(ItemStack s) {

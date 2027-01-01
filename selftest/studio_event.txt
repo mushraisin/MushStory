@@ -1,0 +1,39 @@
+# The editor of events (D232)
+size 1920 1009
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 100 385 415 112 415 minecraft:air
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd tp @s 400.5 100 404.5 180 0
+wait 20
+cmd mce anchor set bell_camp
+cmd mce anchor set bell_wait
+settle
+press key.mce.editor
+wait 20
+open trigger bell:camp
+wait 40
+shot 01_event
+click 60 440
+wait 15
+shot 02_when
+click 300 260
+wait 15
+shot 03_zone
+click 836 87
+wait 15
+shot 04_item
+key escape
+wait 5
+click 760 58
+wait 15
+shot 05_ask
+key escape
+wait 5
+click 910 117
+wait 10
+shot 06_more

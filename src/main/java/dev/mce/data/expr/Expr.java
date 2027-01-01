@@ -106,7 +106,9 @@ public sealed interface Expr {
                 Map.entry("happened", "event"),
                 Map.entry("dead", "npc"),
                 Map.entry("heard", "dialogue"),
-                Map.entry("chose", "answer"));
+                Map.entry("chose", "answer"),
+                Map.entry("realm_open", "realm"),
+                Map.entry("realm_seen", "realm"));
 
         /** Where only some words are possible. */
         public static final Map<String, String> WORDS = Map.of(
@@ -114,6 +116,17 @@ public sealed interface Expr {
                 "moon", "full waning new growing",
                 "spot", "outside roof underground dark bright water deep",
                 "doing", "sneaks runs swims climbs glides rides sleeps burns shield");
+    }
+
+    /**
+     * A character does something at this moment or has something in its hands (D245).
+     *
+     * @param of one of {@link #KEYS}
+     * @param what a word of {@link #WORDS}, else an item or #tag
+     */
+    record Who(String of, ResourceLocation npc, String what) implements Fn {
+        public static final Map<String, String> KEYS = Map.of("npc_does", "is", "npc_holds", "item");
+        public static final String WORDS = "walks stuck stands talks errand fights follows leads";
     }
 
     /**

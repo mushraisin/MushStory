@@ -92,6 +92,8 @@ final class FunctionParser {
             }
             case String now
             when Expr.Now.KEYS.containsKey(now) -> now(o, now, path);
+            case String who
+            when Expr.Who.KEYS.containsKey(who) -> who(o, who, path);
             case String at
             when Expr.There.KEYS.containsKey(at) -> there(o, at, path);
             case "growth" ->
@@ -205,6 +207,11 @@ final class FunctionParser {
                 o.addProperty("fn", n.of());
                 o.addProperty(Expr.Now.KEYS.get(n.of()), n.what());
             }
+            case Expr.Who w -> {
+                o.addProperty("fn", w.of());
+                o.addProperty("npc", w.npc().toString());
+                o.addProperty(Expr.Who.KEYS.get(w.of()), w.what());
+            }
             case Expr.There t -> {
                 o.addProperty("fn", t.of());
                 t.anchor().ifPresent(a -> o.addProperty("anchor", a));
@@ -241,6 +248,17 @@ final class FunctionParser {
                 .flatMap(what -> words == null || List.of(words.split(" ")).contains(what)
                         ? DataResult.success((Expr) new Expr.Now(of, what))
                         : ExprCodec.err(ExprCodec.join(path, key), "expected one of: " + words));
+    }
+
+    private static DataResult<Expr> who(JsonObject o, String of, String path) {
+        String key = Expr.Who.KEYS.get(of);
+        boolean closed = key.equals("is");
+        return ExprCodec.only(o, path, "fn", "npc", key)
+                .flatMap(x -> ExprCodec.id(o, "npc", path))
+                .flatMap(npc -> stringArg(o, key, path)
+                        .flatMap(what -> !closed || List.of(Expr.Who.WORDS.split(" ")).contains(what)
+                                ? DataResult.success((Expr) new Expr.Who(of, npc, what))
+                                : ExprCodec.err(ExprCodec.join(path, key), "expected one of: " + Expr.Who.WORDS)));
     }
 
     private static DataResult<Expr> there(JsonObject o, String of, String path) {

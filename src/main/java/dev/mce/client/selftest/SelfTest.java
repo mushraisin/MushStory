@@ -129,11 +129,12 @@ public final class SelfTest {
             until = null;
         }
         if (settle.waits(mc)) return;
+        if (Pointer.hauls(mc.screen)) return;
         if (wait > 0) {
             wait--;
             return;
         }
-        while (line < lines.size() && wait == 0 && !settle.on() && until == null && barrier == null && !done) {
+        while (line < lines.size() && wait == 0 && !settle.on() && until == null && barrier == null && !done && !Pointer.hauling()) {
             String raw = lines.get(line++).strip();
             if (raw.isEmpty() || raw.startsWith("#")) continue;
             report.println("> " + raw);
@@ -178,6 +179,8 @@ public final class SelfTest {
                 edges.wrong().forEach(w -> report.println("  ! " + arg + ": " + w));
             }
             case "quiet" -> quiet = true; // no answers of commands and no news of the game in the pictures
+            case "open" -> // kind and id of a document, while the editor is open
+                net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new dev.mce.client.SideEvent(arg));
             case "press" -> press(mc, arg);
             case "key" -> key(mc, arg);
             case "hold" -> hold(mc, arg.split(" "));
@@ -197,7 +200,7 @@ public final class SelfTest {
                 if (mc.screen != null) mc.screen.mouseReleased(Double.parseDouble(xy[0]), Double.parseDouble(xy[1]), 0);
             }
             case "button" -> { // by its translation key, wherever it stands
-                if (mc.screen != null && !Pointer.found(mc.screen, arg)) report.println("  no button " + arg);
+                if (mc.screen != null && !Pointer.found(mc.screen, arg) && !Pointer.page(arg)) report.println("  no button " + arg);
             }
             case "mouse" -> { // the cursor goes there
                 String[] xy = arg.split(" ");
@@ -216,6 +219,7 @@ public final class SelfTest {
             }
             case "fly", "lift", "right" -> Pointer.more(mc.screen, op, arg);
             case "drag" -> drag(mc, arg);
+            case "haul" -> Pointer.haul(mc.screen, arg); // from x y, to x y, in so many ticks; held until "up"
             case "draw" -> Pointer.draw(mc, arg);
             case "scroll" -> { // x y notches
                 String[] v = held(arg).split(" ");

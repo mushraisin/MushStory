@@ -250,7 +250,7 @@ abstract class BlockScene {
         RenderSystem.depthMask(true);
     }
 
-    private Matrix4f see(RenderLevelStageEvent e) {
+    protected Matrix4f see(RenderLevelStageEvent e) {
         Vec3 o = middle.subtract(e.getCamera().getPosition());
         return new Matrix4f(e.getModelViewMatrix()).translate((float) o.x, (float) o.y, (float) o.z);
     }

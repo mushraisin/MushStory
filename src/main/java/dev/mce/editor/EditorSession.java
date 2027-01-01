@@ -44,12 +44,15 @@ final class EditorSession {
     final EditorKnown known = new EditorKnown(this);
 
     final StoryNames names = new StoryNames();
-    final Lessons lessons = new Lessons();
     final Leave leave = new Leave();
     final Erase erase = new Erase(this);
+    final Side side = new Side(this);
+    final Lessons lessons = new Lessons(side);
     final WayWalk way = new WayWalk();
     final PointOut point = new PointOut();
     final PlaceBox box = new PlaceBox(this);
+    /** The world picture of the open quest, event or character. */
+    StudioStage studio;
     /** Where something is, seen and chosen in the world. */
     SpotPick spot;
 
@@ -73,6 +76,9 @@ final class EditorSession {
     private net.minecraft.world.level.Level left;
 
     /** To the place with this name, wherever it is (D214). @param back opens again there, or null */
+    /** A scene just put into another world: whoever opens it wants to be there. */
+    String fresh = "";
+
     void travel(String place, net.minecraft.client.gui.screens.Screen back) {
         again = back;
         left = Minecraft.getInstance().level;
@@ -125,7 +131,7 @@ final class EditorSession {
     }
 
     /** Answers to what was saved without the author asking for it. */
-    private int unasked;
+    private final java.util.ArrayDeque<Consumer<JsonObject>> aside = new java.util.ArrayDeque<>();
     /** A talk was tried: those who came for it go when the editor is opened again. */
     boolean tried;
 
@@ -143,6 +149,12 @@ final class EditorSession {
         put(kind, id, doc, text);
     }
 
+    /** Saves something that is not in front of the author now; only {@code then} gets the answer. */
+    void aside(DocTree tree, JsonObject words, Consumer<JsonObject> then) {
+        save(tree.kind, tree.id, tree.doc, words); // it may save somebody else before
+        aside.add(then);
+    }
+
     /** A story without characters gets its first one as soon as a document needs one. */
     private void somebody(String ns, String kind, JsonObject doc) {
         String who = ns + ":my_npc";
@@ -157,14 +169,14 @@ final class EditorSession {
         JsonObject text = made.textPayload(language);
         names.put(made.ns, language, text);
         known.add(made.kind, made.id, name);
-        unasked++;
+        aside.add(r -> {});
         put(made.kind, made.id, made.doc, text);
         request("list", "", "");
     }
 
     /** One that was made so has been changed since. */
     void again(DocTree made) {
-        unasked++;
+        aside.add(r -> {});
         put(made.kind, made.id, made.doc, made.textPayload(Minecraft.getInstance().getLanguageManager().getSelected()));
     }
 
@@ -249,6 +261,7 @@ final class EditorSession {
                 names.update(body);
                 DocWords.fill(body);
                 known.update(body);
+                Called.update(body);
                 onList.accept(body);
             }
             case "doc" -> onDoc.accept(body);
@@ -260,13 +273,17 @@ final class EditorSession {
             case "land" -> onLand.accept(body);
             case "state" -> onState.accept(body);
             case "packs" -> onPacks.accept(body);
+            case "gate" -> Minecraft.getInstance().setScreen(new GateScreen(this, body));
+            case "light" -> Minecraft.getInstance().setScreen(new LightScreen(this, body));
             case "uses" -> erase.uses(body);
             case "result" -> {
-                if (unasked > 0) {
-                    unasked--;
+                if (!aside.isEmpty()) {
+                    aside.poll().accept(body);
                     return;
                 }
                 if (erase.result(body)) return;
+                if (body.has("message") && body.get("message").getAsString().startsWith("mce.editor.saved:"))
+                    request("list", "", ""); // the list at the side shows new names
                 if (trial != null && trial.answer(body)) return;
                 if (body.has("sound")) {
                     request("list", "", "");

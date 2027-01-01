@@ -79,7 +79,7 @@ final class Veil {
         Component what = Component.translatable("mce.editor.veil." + state);
         int cap = Ui.capWidth(font, KEY), w = cap + 4 + font.width(what);
         if (state == ALL && brief) {
-            x1 = width - Ui.capWidth(font, "F1") - 18;
+            x1 = width - Ui.capWidth(font, "F1") - 34; // the bin stands between them
             x0 = x1 - cap;
             boolean hot = mx >= x0 && mx < x1 && my >= y - 3 && my < y + 12;
             Ui.chip(g, font, KEY, x0, y, hot ? Ui.text() : Ui.gold(), 1);

@@ -157,6 +157,14 @@ public final class TrackKeyCodecs {
                     .apply(i, Subtitle::new)))
             .<TrackKey>xmap(k -> k, k -> (Subtitle) k);
 
+    public static final Codec<TrackKey> TEXT = StrictCodec.of(RecordCodecBuilder.<TrackKey.Text>mapCodec(i -> i.group(
+                            T.forGetter(TrackKey.Text::t),
+                            req("text", Primitives.TEXT_KEY).forGetter(TrackKey.Text::text),
+                            req("ticks", Primitives.intRange(1, 72000)).forGetter(TrackKey.Text::ticks),
+                            ScreenText.MAP.forGetter(TrackKey.Text::look))
+                    .apply(i, TrackKey.Text::new)))
+            .<TrackKey>xmap(k -> k, k -> (TrackKey.Text) k);
+
     private static final Codec<Event> EVENT_DISPATCH = SceneEventCodecs.add(
                     DispatchCodec.<Event>builder("action", Event::action))
             .add(

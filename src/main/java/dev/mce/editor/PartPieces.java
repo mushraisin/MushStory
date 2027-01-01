@@ -29,13 +29,13 @@ final class PartPieces {
             List.of(p("value", "'@id'")),
             "objectives",
             List.of(
-                    p("custom", "{'id':'@id','kind':'custom','text':'@text','event':'@newid'}"),
                     p("talk", "{'id':'@id','kind':'talk','text':'@text','npc':'@npc'}"),
                     p("collect", "{'id':'@id','kind':'collect','text':'@text','item':'#minecraft:logs','count':4}"),
                     p("give", "{'id':'@id','kind':'give','text':'@text','npc':'@npc','item':'#minecraft:logs','count':4}"),
                     p("kill", "{'id':'@id','kind':'kill','text':'@text','entity':'minecraft:zombie','count':3}"),
                     p("reach", "{'id':'@id','kind':'reach','text':'@text','pos':[0,0,0],'anchor':'@anchor'}"),
-                    p("flag", "{'id':'@id','kind':'flag','text':'@text','when':{'fn':'flag','id':'@variable'}}")),
+                    p("flag", "{'id':'@id','kind':'flag','text':'@text','when':{'fn':'flag','id':'@variable'}}"),
+                    p("custom", "{'id':'@id','kind':'custom','text':'@text','event':'@newid'}")),
             "rewards",
             List.of(
                     p("item", "{'item':'mce:fragment','count':1}"),

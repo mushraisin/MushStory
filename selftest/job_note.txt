@@ -1,0 +1,69 @@
+# The author's job from an empty document: a note a player finds and reads, put into the world at once
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd tp @s 200.5 120 120.5 0 40
+cmd clear @s
+settle
+wait 20
+cmd fill 196 119 116 204 119 126 minecraft:spruce_planks
+cmd fill 196 120 116 204 124 126 minecraft:air
+cmd setblock 200 120 122 minecraft:barrel
+cmd tp @s 200.5 120 120.5 0 40
+wait 30
+press key.mce.editor
+wait 12
+button mce.editor.home.new.note
+wait 8
+shot 01_name
+key ctrl+a
+type Лист від мельника
+key enter
+wait 50
+shot 02_new
+click 214 150
+wait 5
+type Зерно лежить у підвалі. Ключ я сховав під каменем біля колодязя.
+wait 8
+shot 03_typing
+key enter
+wait 5
+button mce.editor.studio.note.from
+wait 5
+type Мельник
+key enter
+wait 5
+shot 04_signed
+button mce.editor.studio.note.more
+wait 5
+type Не кажи нікому.
+key enter
+wait 5
+shot 05_second
+click 640 200
+button mce.editor.studio.note.where
+wait 60
+shot 06_world
+press key.attack
+wait 40
+shot 07_event
+button mce.editor.save
+wait 40
+shot 08_saved
+key escape
+wait 15
+shot 09_back
+key escape
+wait 10
+key escape
+wait 10
+until window none
+wait 20
+shot 10_world
+press key.use
+wait 30
+shot 11_read
+quit

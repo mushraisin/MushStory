@@ -63,6 +63,12 @@ final class Templates {
             case "effect" -> """
                     {"ticks":60,"layers":[{"shape":"star","color":"#ffe9a8","colorEnd":"#8fd0ff","size":0.25,"sizeEnd":0.05,
                       "glow":true,"count":24,"life":30,"area":[1,0.4,1],"way":[0,1,0]}]}""";
+            case "realm" -> """
+                    { "name": "%s", "color": "#6fb4ff" }
+                    """.formatted(key.make("name", first("realm", "New world")));
+            case "panel" -> """
+                    { "window": false, "always": true, "hides": [], "parts": [] }
+                    """;
             case "note" -> """
                     { "title": "%s", "pages": [ "%s" ] }
                     """.formatted(key.make("title", first("letter", "A letter")), key.make("text", "..."));
@@ -96,6 +102,8 @@ final class Templates {
         document(kind, tree.ns, id.substring(id.indexOf(':') + 1), tree::newKey)
                 .entrySet()
                 .forEach(e -> tree.doc.add(e.getKey(), e.getValue()));
+        if (kind.equals("trigger")) tree.begins("actions");
+        if (kind.equals("quest")) tree.begins("objectives");
         tree.dirty = true;
         return tree;
     }

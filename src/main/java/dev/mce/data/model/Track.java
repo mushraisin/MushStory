@@ -28,6 +28,7 @@ public record Track(Type type, Optional<String> target, boolean muted, List<Trac
         POSE("pose", true, TrackKeyCodecs.POSE),
         AUDIO("audio", false, TrackKeyCodecs.AUDIO),
         SUBTITLE("subtitle", false, TrackKeyCodecs.SUBTITLE),
+        TEXT("text", false, TrackKeyCodecs.TEXT),
         EVENT("event", false, TrackKeyCodecs.EVENT),
         WORLD("world", false, TrackKeyCodecs.WORLD),
         SKY("sky", false, TrackKeyCodecs.SKY),

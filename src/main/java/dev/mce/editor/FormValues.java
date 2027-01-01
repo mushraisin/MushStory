@@ -43,6 +43,9 @@ final class FormValues {
         "scene",
         "dialogue",
         "note",
+        "realm",
+        "panel",
+        "of",
         "var",
         "set",
         "sound",
@@ -64,7 +67,7 @@ final class FormValues {
     }
 
     private static final java.util.Set<String> DOCS =
-            java.util.Set.of("npc", "dialogue", "scene", "quest", "trigger", "note", "effect");
+            java.util.Set.of("npc", "dialogue", "scene", "quest", "trigger", "note", "effect", "realm", "panel");
 
     /** It names a document that is not there any more. */
     boolean gone(DocTree.Row r) {
@@ -160,7 +163,10 @@ final class FormValues {
         if (DocTree.numbers(v)) {
             List<String> all = new ArrayList<>();
             v.getAsJsonArray().forEach(n -> all.add(number(n.getAsDouble())));
-            return String.join(", ", all);
+            boolean ahead = "pos".equals(r.key()) && !tree.kind.equals("scene") && all.size() == 3
+                    && all.get(0).equals("0") && all.get(1).equals("0") && !all.get(2).startsWith("-") && !all.get(2).equals("0")
+                    && !r.parent().getAsJsonObject().has("anchor");
+            return ahead ? I18n.get("mce.editor.ahead", all.get(2)) : String.join(", ", all);
         }
         if (!v.isJsonPrimitive()) return v.toString();
         if (seconds(r)) return number(v.getAsDouble() / 20) + " " + I18n.get("mce.editor.key.seconds");
@@ -168,9 +174,10 @@ final class FormValues {
         if (v.getAsJsonPrimitive().isNumber()) return tie(r, number(v.getAsDouble()));
         String s = v.getAsString(), source = Suggest.source(tree, r);
         if (source.equals("node")) return node(s);
+        if (tree.kind.equals("panel") && "of".equals(r.key()) && s.contains(":")) return name("variable", s);
         if (Cast.mine(tree, r) && s.contains(":")) return name("npc", s);
         if (GrowPieces.mine(r) && r.key().equals("kind")) return GrowPieces.word(tree, s);
-        return source.isEmpty() ? EditorText.value(r.key(), s) : name(source, s);
+        return source.isEmpty() ? EditorText.value(EditorText.field(tree, r), s) : name(source, s);
     }
 
     /** How close somebody has to be: the number with the name of its step (D176). */

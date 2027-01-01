@@ -5,6 +5,8 @@ uniform sampler2D Sampler1;
 uniform float Clock;
 uniform float Cells;
 uniform float Tall;
+// where in the world the corner lies, in cells: mist and waves stay in place when another part of the land comes
+uniform vec2 Shift;
 uniform vec3 Middle;
 uniform vec3 Eye;
 uniform vec3 Sun;
@@ -79,7 +81,7 @@ void main() {
     float glow = Shine / (1.0 + near * near * 3.0 + near * 0.6) * smoothstep(4.2, 1.6, near);
 
     // the mist over what is not known
-    vec2 cp = floor(place.xz * 2.0) / 2.0 + 0.25;
+    vec2 cp = floor(place.xz * 2.0) / 2.0 + 0.25 + Shift;
     float c = cloud(cp);
     float out1 = length((place - Middle).xz) / Middle.x;
     vec3 mist = mix(vec3(0.020, 0.030, 0.058), vec3(0.150, 0.205, 0.320), smoothstep(0.28, 0.80, c));
@@ -127,7 +129,7 @@ void main() {
     lit = lit * 1.18 / (1.0 + 0.32 * lit);
 
     if (water && top) {
-        vec2 q = floor(place.xz * 2.0) / 2.0;
+        vec2 q = floor(place.xz * 2.0) / 2.0 + Shift;
         float a = Clock * 1.1;
         vec2 wave = vec2(sin(q.x * 0.9 + q.y * 0.5 + a) + sin(q.y * 1.7 - a * 1.3), sin(q.y * 0.8 - q.x * 0.6 + a * 1.2) + sin(q.x * 1.5 + a)) * 0.03;
         vec3 wn = normalize(vec3(wave.x, 1.0, wave.y));

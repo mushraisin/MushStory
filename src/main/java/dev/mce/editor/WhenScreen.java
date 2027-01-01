@@ -141,7 +141,7 @@ final class WhenScreen extends Screen {
             tree.doc.add("require", Pieces.make(WhenFacts.piece(does), tree, known, null));
         else if (!does.isEmpty()) tree.doc.addProperty("does", does);
         TriggerPieces.fit(tree);
-        if (when.equals("hour") || when.equals("inside")) return;
+        if (when.matches("hour|inside|key")) return;
         tree.doc.remove("repeat"); // once for each player
     }
 

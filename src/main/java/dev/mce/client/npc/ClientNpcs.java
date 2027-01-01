@@ -292,7 +292,7 @@ public final class ClientNpcs {
         if (NeoForge.EVENT_BUS.post(new SightEvent.Seen(npc)).hidden
                 || NeoForge.EVENT_BUS.post(new SightEvent.Prompt(npc)).hidden) return;
         Optional<NpcPayloads.Entry> e = entry(npc);
-        if (e.isEmpty()) return;
+        if (e.isEmpty() || npc.getId() == fighting) return; // nobody talks in the middle of a fight
         double r = e.get().promptRange();
         if (npc.distanceToSqr(mc.player) > r * r) return;
         var held = mc.player.getMainHandItem();

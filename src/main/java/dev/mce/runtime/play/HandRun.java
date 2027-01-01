@@ -80,7 +80,7 @@ abstract class HandRun<A extends Own> extends BodyRun<A> {
         npc.getLookControl().setLookAt(p, 30, 30);
         if (far > COMES + 0.8 && far < 32) {
             plays("");
-            if (npc.tickCount % 10 == 0) npc.getNavigation().moveTo(p, 1);
+            npc.motion().walkTo(p.position(), 1);
             return false;
         }
         if (far < COMES) npc.getNavigation().stop();

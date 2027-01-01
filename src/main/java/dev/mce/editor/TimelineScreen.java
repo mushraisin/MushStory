@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * The editor of a scene (D21, D184): the picture of the scene, under it the scale of time with shots, characters and
  * all they do, and beside it what is picked. The document is the one open in the {@link DocumentScreen} behind it.
  */
-final class TimelineScreen extends StageScreen {
+final class TimelineScreen extends StageScreen implements dev.mce.client.selftest.Told {
     static final int NONE = -1;
 
     final SuggestBox box = new SuggestBox();
@@ -47,6 +47,11 @@ final class TimelineScreen extends StageScreen {
     SceneDef scene;
     private SceneTimeline line;
     CutWords words;
+
+    @Override
+    public java.util.Optional<net.minecraft.client.gui.navigation.ScreenRectangle> told(String words) {
+        return java.util.Optional.ofNullable(picture.where(words));
+    }
 
     TimelineScreen(DocumentScreen doc, EditorSession session, DocTree tree, String locale) {
         super(doc, session, tree, locale);
@@ -110,7 +115,8 @@ final class TimelineScreen extends StageScreen {
     }
 
     /** A list lies over the window. */
-    boolean busy() {
+    @Override
+    public boolean busy() {
         return menu.visible() || box.visible() || right.visible();
     }
 
@@ -209,8 +215,13 @@ final class TimelineScreen extends StageScreen {
     }
 
     @Override
-    public void onClose() {
+    protected void onClose(boolean back) {
         view.pictures.close();
+    }
+
+    @Override
+    public void onClose() {
+        onClose(true);
         super.onClose();
     }
 

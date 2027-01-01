@@ -33,6 +33,18 @@ public final class PlaceFiles {
         return "mce.editor.anchor_set:" + name;
     }
 
+    /** A place of its own where another one is, in whatever world that lies. */
+    static String anchor(ServerPlayer p, String name, String like) {
+        if (like.isEmpty() || !like.startsWith("=")) return anchor(p, name);
+        AnchorStore all = AnchorStore.get(p.server);
+        return all.find(like.substring(1))
+                .map(a -> {
+                    all.put(name, a);
+                    return "mce.editor.anchor_set:" + name;
+                })
+                .orElse("mce.editor.stage.none");
+    }
+
     /** Puts the author before a block, looking at it (D142). */
     static void go(ServerPlayer p, String text) {
         String[] t = text.split(" ");

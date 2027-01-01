@@ -202,6 +202,16 @@ final class TalkWrite {
         return s.equals("...") ? "" : s;
     }
 
+    /** A line without a word in which nothing happens. */
+    boolean blank(JsonObject node) {
+        return DialogueGraph.text(node, "type").equals("line")
+                && words(DialogueGraph.text(node, "text")).isBlank()
+                && !node.has("acts")
+                && !node.has("instead")
+                && !node.has("voice")
+                && !node.has("effects");
+    }
+
     /** Other words of a line; what happens in it stays at the words it was put to. */
     void write(JsonObject node, String key, String now) {
         String was = words(key);

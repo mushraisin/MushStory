@@ -17,10 +17,10 @@ import java.util.Set;
  */
 public final class StoryMap {
     /** The kinds a story is made of; the rest (animations, variables) is only used by them. */
-    public static final List<String> KINDS = List.of("project", "trigger", "npc", "dialogue", "scene", "quest", "note");
+    public static final List<String> KINDS = List.of("project", "trigger", "npc", "dialogue", "scene", "quest", "note", "realm", "panel");
 
     /** Fields that name a document of the kind they are called like. */
-    private static final Set<String> REFS = Set.of("dialogue", "scene", "quest", "note");
+    private static final Set<String> REFS = Set.of("dialogue", "scene", "quest", "note", "realm", "panel");
 
     private static final Set<String> NODES = Set.of("next", "else", "timeoutNext"); // inside a dialogue
 
@@ -75,6 +75,7 @@ public final class StoryMap {
     private void root(String kind, String me, JsonElement doc) {
         if (!doc.isJsonObject()) return;
         JsonObject o = doc.getAsJsonObject();
+        if (kind.equals("scene") && o.has("next")) link(me, node("scene", text(o, "next")), false, "");
         if (kind.equals("quest")) {
             if (o.has("next")) link(me, node("quest", text(o, "next")), false, "");
             if (o.has("objectives"))
@@ -125,6 +126,7 @@ public final class StoryMap {
             case "quest_state" -> link(node("quest", text(fn, "id")), me, true, "");
             case "objective_done" -> link(node("quest", text(fn, "quest")), me, true, text(fn, "objective"));
             case "has_note" -> link(node("note", text(fn, "note")), me, true, "");
+            case "realm_open", "realm_seen" -> link(node("realm", text(fn, "realm")), me, true, "");
             default -> {}
         }
     }

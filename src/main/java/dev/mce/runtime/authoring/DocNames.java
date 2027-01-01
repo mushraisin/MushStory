@@ -45,6 +45,8 @@ final class DocNames {
             case QuestDef q -> text.apply(q.title());
             case ProjectDef x -> text.apply(x.title());
             case NoteDef n -> text.apply(n.title());
+            case dev.mce.data.model.RealmDef r -> text.apply(r.name());
+            case dev.mce.data.model.PanelDef r -> r.name().map(text).orElse("");
             default -> text.apply(key(kind.label, id));
         };
         if (!own.isBlank()) to.addProperty("label", own);

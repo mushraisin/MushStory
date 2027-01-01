@@ -1,0 +1,64 @@
+# From the map: after a cutscene the next one plays in another world, and the player stays there (D231)
+size 1920 1009
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd time set 6000
+cmd tp @s 200 100 120 0 10
+settle
+cmd fill 190 99 110 215 99 140 minecraft:grass_block
+cmd fill 190 100 110 215 108 140 minecraft:air
+cmd tp @s 200 100 120 0 10
+settle
+press key.mce.editor
+wait 40
+button mce.editor.home.new.scene
+wait 6
+button mce.editor.home.make
+wait 40
+shot 01_scene
+button mce.editor.next
+wait 160
+shot 02_map
+click 860 174
+wait 10
+shot 03_places
+type незер
+wait 4
+key enter
+wait 10
+shot 04_name
+button mce.editor.home.make
+wait 200
+shot 05_made
+button mce.editor.map.open
+wait 60
+wait 60
+shot 06_scene2
+key escape
+wait 10
+key escape
+wait 10
+key escape
+wait 10
+key escape
+wait 10
+key escape
+wait 10
+until window none
+cmd execute at @s run say before
+cmd data get entity @s Pos
+cmd mce scene play bell:moya_katstsena @s
+wait 200
+state
+shot 07_there
+wait 3
+shot 07b
+wait 3
+shot 07c
+wait 6
+shot 07d
+cmd data get entity @s Pos
+wait 100
+cmd data get entity @s Pos
+shot 08_later

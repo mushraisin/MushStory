@@ -2,6 +2,7 @@ package dev.mce.editor;
 
 import com.google.gson.JsonObject;
 import dev.mce.MceMod;
+import dev.mce.runtime.npc.Worn;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -18,6 +19,8 @@ import net.neoforged.fml.ModList;
 final class ThingShelf {
     enum Tab {
         ITEM,
+        /** What is put on: armour, heads, a pumpkin; any other item is among the rest (D249). */
+        WEAR,
         /** Any of a kind: logs, swords, food (D146). */
         GROUP,
         BLOCK,
@@ -57,6 +60,7 @@ final class ThingShelf {
                                 i.getDescription().getString(),
                                 new ItemStack(i)));
                 });
+            case WEAR -> all(Tab.ITEM).stream().filter(t -> worn(t.icon) != null).sorted(java.util.Comparator.comparing(t -> worn(t.icon))).forEach(out::add);
             case BLOCK ->
                 BuiltInRegistries.BLOCK.forEach(b -> {
                     boolean nothing = b.defaultBlockState().isAir() || b == Blocks.MOVING_PISTON;
@@ -80,6 +84,13 @@ final class ThingShelf {
             case GROUP -> groups(out);
         }
         return out;
+    }
+
+    /** Where it is put on, or null; the head comes first. */
+    private static Integer worn(ItemStack s) {
+        var e = net.minecraft.world.item.Equipable.get(s);
+        int at = e == null ? -1 : Worn.PLACES.indexOf(e.getEquipmentSlot());
+        return at < 0 ? null : at;
     }
 
     /** Those the author may think of come first, the inner ones of the game not at all. */

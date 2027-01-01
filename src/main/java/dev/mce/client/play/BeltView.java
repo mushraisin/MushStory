@@ -96,7 +96,7 @@ final class BeltView extends PlayView {
     /** The belt is there instead of what the game has. */
     private boolean on() {
         LocalPlayer p = Minecraft.getInstance().player;
-        return what != null && what.look() != Show.Kind.GAME && wanted.getAsBoolean() && p != null && !p.isSpectator();
+        return what != null && what.look() != Show.Kind.GAME && any(less.apply(what)) && wanted.getAsBoolean() && p != null && !p.isSpectator();
     }
 
     private boolean glass() {
@@ -105,6 +105,13 @@ final class BeltView extends PlayView {
 
     /** Something else fills the screen: neither this nor the signs beside it are drawn. */
     java.util.function.BooleanSupplier away = () -> false;
+
+    /** What a panel of the author stands in for is not drawn here (D236). */
+    java.util.function.UnaryOperator<Show.Belt> less = b -> b;
+
+    private static boolean any(Show.Belt b) {
+        return b.health() || b.food() || b.items() || b.level();
+    }
 
     /** The author wants pockets on a rail instead of the case. */
     boolean rail() {
@@ -195,7 +202,7 @@ final class BeltView extends PlayView {
 
     @Override
     void render(GuiGraphics g, float partial) {
-        if (glass() && !inBag.getAsBoolean()) draw(g, what, partial);
+        if (glass() && !inBag.getAsBoolean()) draw(g, less.apply(what), partial);
     }
 
     /**

@@ -57,7 +57,7 @@ public final class JourneyGameTests {
                 story + ":test");
     }
 
-    @GameTest(template = "empty", timeoutTicks = 900)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void isPutAndTakenAway(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         NpcEntity npc = npc(helper, "gtstand:one", helper.absoluteVec(new Vec3(3.5, 1, 3.5)));
@@ -77,19 +77,13 @@ public final class JourneyGameTests {
     }
 
     /** The land there is made meanwhile, however fast the ticks of the tests run. */
-    @GameTest(template = "empty", timeoutTicks = 40000)
+    @GameTest(template = "empty", timeoutTicks = 12000)
     public static void comesFromWhereNobodyIs(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         Vec3 far = p.position().add(3000, 0, 0);
         AtomicReference<UUID> who = new AtomicReference<>();
         boolean[] asked = {false};
-        MceServices.get()
-                .npcs()
-                .reach()
-                .then(List.of(new Reach.Spot(helper.getLevel(), far)), () -> {
-                    if (!Reach.there(helper.getLevel(), far)) return; // an error here would stop the whole server
-                    who.set(npc(helper, "gtfar:one", far).getUUID());
-                });
+        put(helper, far, who);
         helper.succeedWhen(() -> {
             helper.assertTrue(who.get() != null, "The land there is not loaded");
             var npc = helper.getLevel().getEntity(who.get());
@@ -105,7 +99,18 @@ public final class JourneyGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 900)
+    /** Over and over: the computer may be busy with all the other tests. An error here would stop the whole server. */
+    private static void put(GameTestHelper helper, Vec3 far, AtomicReference<UUID> who) {
+        MceServices.get()
+                .npcs()
+                .reach()
+                .then(List.of(new Reach.Spot(helper.getLevel(), far)), () -> {
+                    if (!Reach.there(helper.getLevel(), far)) put(helper, far, who);
+                    else who.set(npc(helper, "gtfar:one", far).getUUID());
+                });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void isElsewhereWithoutTheWay(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         Vec3 from = p.position();

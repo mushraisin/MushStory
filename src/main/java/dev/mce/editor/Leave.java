@@ -18,6 +18,7 @@ final class Leave {
     private static final int W = 210, LINE = 22;
 
     private Screen at;
+    private Runnable goes = () -> {};
     private List<UiButton> buttons = List.of();
 
     /** Leaves at once when all is saved. */
@@ -27,6 +28,7 @@ final class Leave {
             return;
         }
         at = from;
+        goes = go;
         int x = (from.width - W) / 2 + 10, y = top(from) + 22;
         buttons = List.of(
                 button("save", x, y, Icon.SAVE, () -> saver.leave(go)).primary(),
@@ -46,7 +48,14 @@ final class Leave {
                 .icon(icon);
     }
 
-    private boolean open(Screen s) {
+    /** What was on its way has arrived while it was asked: there is nothing to decide any more. */
+    void saved() {
+        if (at == null || at != Minecraft.getInstance().screen) return;
+        at = null;
+        goes.run();
+    }
+
+    boolean open(Screen s) {
         if (at != s) at = null;
         return at != null;
     }

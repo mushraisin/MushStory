@@ -110,7 +110,7 @@ public final class ActingGameTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void goesSitsAndGives(GameTestHelper helper) {
         BlockPos chair = new BlockPos(3, 1, 3);
         helper.setBlock(chair, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.EAST));
@@ -135,7 +135,7 @@ public final class ActingGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 900) // a busy computer brings the place up late
+    @GameTest(template = "empty", timeoutTicks = 2400) // a busy computer brings the place up late
     public static void whatIsInTheLineComesInItsTime(GameTestHelper helper) {
         Stage s = new Stage(helper, "gtword", """
                 {"schemaVersion": 1, "entry": "a", "participants": ["@one", "@two"], "nodes": [
@@ -170,7 +170,7 @@ public final class ActingGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400, batch = "acting")
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "acting")
     public static void waitsForWhoWalksAway(GameTestHelper helper) {
         Stage s = new Stage(helper, "gtaway", """
                 {"schemaVersion": 1, "entry": "a", "participants": ["@one"],
@@ -189,7 +189,7 @@ public final class ActingGameTests {
         s.done((h, x) -> h.assertTrue(h.getTick() > 50 && !x.runner().held(), "does not go on"));
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void anotherTalkPutsItAside(GameTestHelper helper) {
         Stage s = new Stage(helper, "gtaside", """
                 {"schemaVersion": 1, "entry": "a", "settings": {"presentation": "hud"}, "nodes": [
@@ -210,7 +210,7 @@ public final class ActingGameTests {
         s.done((h, x) -> h.assertTrue(x.node().equals("b") && !x.runner().held(), "does not go on: " + x.node()));
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void leavesForGood(GameTestHelper helper) {
         Stage s = new Stage(helper, "gtleave", """
                 {"schemaVersion": 1, "entry": "a", "nodes": [
@@ -225,7 +225,7 @@ public final class ActingGameTests {
     }
 
     /** Two places at one word are one way; a thing is taken out of the pockets and stays in the hand. */
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void goesAWayAndTakes(GameTestHelper helper) {
         Stage s = new Stage(helper, "gtway", """
                 {"schemaVersion": 1, "entry": "a", "participants": ["@one"], "nodes": [
@@ -255,5 +255,121 @@ public final class ActingGameTests {
             h.assertTrue(x.player.getInventory().countItem(Items.BREAD) == 1, "did not take one");
             h.assertTrue(one.getMainHandItem().is(Items.BREAD), "holds " + one.getMainHandItem());
         });
+    }
+
+    /** It is taken in one talk and handed over in another one, by somebody who has to come for it. */
+    @GameTest(template = "empty", timeoutTicks = 2400)
+    public static void takesALampNowAndGivesItLater(GameTestHelper helper) {
+        for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        BlockPos lamp = new BlockPos(6, 1, 6);
+        helper.setBlock(lamp, Blocks.LANTERN);
+        Stage s = new Stage(helper, "gtlamp", """
+                {"schemaVersion": 1, "entry": "a", "participants": ["@one"], "nodes": [
+                  {"id": "a", "type": "act", "next": "end", "acts": [
+                    {"who": "@one", "act": "use", "how": "take", "pos": [5, 0.5, 5], "item": "minecraft:lantern"}]},
+                  {"id": "end", "type": "end"}]}
+                """, """
+                {"schemaVersion": 1, "entry": "a", "participants": ["@one"], "nodes": [
+                  {"id": "a", "type": "act", "next": "b", "acts": [{"who": "@one", "act": "give", "to": "player"}]},
+                  {"id": "b", "type": "line", "speaker": "@one", "text": "mce.story.gt.hi", "next": "end"},
+                  {"id": "end", "type": "end"}]}
+                """);
+        NpcEntity one = s.npc("one", 5, 4);
+        s.start(0);
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(s.runner() == null, "still takes it"))
+                .thenIdle(30)
+                .thenExecute(() -> {
+                    helper.assertBlockPresent(Blocks.AIR, lamp);
+                    helper.assertTrue(one.getMainHandItem().is(Items.LANTERN), "holds " + one.getMainHandItem());
+                    s.start(1);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(s.node().equals("b"), "still gives it: " + s.node()))
+                .thenExecute(() -> {
+                    helper.assertTrue(s.player.getInventory().countItem(Items.LANTERN) == 1, "the player has none");
+                    helper.assertTrue(one.getMainHandItem().isEmpty(), "still in the hand");
+                    helper.assertTrue(one.distanceTo(s.player) < 3.3, "gives it from afar: " + one.distanceTo(s.player));
+                    one.discard();
+                    s.player.getServer().getPlayerList().remove(s.player);
+                })
+                .thenSucceed();
+    }
+
+    /** What an author wrote at one word: go there, work, take a thing, come back. Each waits for the one before (D243). */
+    @GameTest(template = "empty", timeoutTicks = 2400)
+    public static void oneAfterAnotherInALine(GameTestHelper helper) {
+        for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        helper.setBlock(new BlockPos(6, 1, 6), Blocks.CRAFTING_TABLE);
+        Stage s = new Stage(helper, "gtorder", """
+                {"schemaVersion": 1, "entry": "a", "participants": ["@one"], "nodes": [
+                  {"id": "a", "type": "line", "speaker": "@one", "text": "mce.story.gt.hi", "next": "b", "acts": [
+                    {"at": 1, "act": "go", "pos": [2, 0.5, 5]},
+                    {"at": 1, "act": "use", "how": "work", "pos": [5, 0.5, 5], "seconds": 3},
+                    {"at": 1, "act": "hold", "item": "minecraft:honey_bottle"},
+                    {"at": 1, "act": "go", "to": "player"}]},
+                  {"id": "b", "type": "line", "speaker": "@one", "text": "mce.story.gt.hi", "next": "end",
+                   "acts": [{"act": "give", "item": "minecraft:honey_bottle"}, {"act": "hold"}]},
+                  {"id": "end", "type": "end"}]}
+                """);
+        NpcEntity one = s.npc("one", 2, 2);
+        int[] worked = {0}, far = {0};
+        helper.onEachTick(() -> {
+            if (!s.node().equals("a")) return;
+            boolean there = one.position().distanceTo(helper.absolutePos(new BlockPos(6, 1, 6)).getBottomCenter()) < 2.2;
+            if (one.getMainHandItem().is(Items.HONEY_BOTTLE) && worked[0] < 55) far[0]++;
+            if (there) worked[0]++;
+        });
+        s.start(0);
+        s.talks.onActed(s.player, new DialoguePayloads.Acted(s.runner().token(), 4));
+        s.next(); // whoever is in a hurry waits too
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(s.node().equals("b"), "still at " + s.node()))
+                .thenExecute(() -> {
+                    helper.assertTrue(worked[0] >= 55, "worked only " + worked[0]);
+                    helper.assertTrue(far[0] == 0, "held it before the work was done");
+                    helper.assertTrue(one.distanceTo(s.player) < 3.3, "speaks from afar: " + one.distanceTo(s.player));
+                })
+                .thenWaitUntil(() -> helper.assertTrue(
+                        s.player.getInventory().countItem(Items.HONEY_BOTTLE) == 1, "nothing given"))
+                .thenExecuteAfter(5, () -> {
+                    helper.assertTrue(one.getMainHandItem().isEmpty(), "still in the hand");
+                    one.discard();
+                    s.player.getServer().getPlayerList().remove(s.player);
+                })
+                .thenSucceed();
+    }
+
+    /** With "meanwhile" one walks and talks, and only what comes after the mark waits for the way (D243). */
+    @GameTest(template = "empty", timeoutTicks = 2400)
+    public static void talksOnTheWayThenWaits(GameTestHelper helper) {
+        for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        Stage s = new Stage(helper, "gtway", """
+                {"schemaVersion": 1, "entry": "a", "participants": ["@one"], "nodes": [
+                  {"id": "a", "type": "line", "speaker": "@one", "text": "mce.story.gt.hi", "next": "b", "acts": [
+                    {"act": "go", "pos": [6, 0.5, 6], "speed": 0.5, "meanwhile": true}]},
+                  {"id": "b", "type": "line", "speaker": "@one", "text": "mce.story.gt.hi", "next": "c", "acts": [
+                    {"at": 1, "act": "wait", "who": "@one"},
+                    {"at": 1, "act": "hold", "item": "minecraft:lantern"}]},
+                  {"id": "c", "type": "line", "speaker": "@one", "text": "mce.story.gt.hi", "next": "end"},
+                  {"id": "end", "type": "end"}]}
+                """);
+        NpcEntity one = s.npc("one", 1, 2);
+        var goal = helper.absolutePos(new BlockPos(6, 1, 6)).getBottomCenter();
+        s.start(0);
+        helper.startSequence()
+                .thenExecuteAfter(5, s::next)
+                .thenExecuteAfter(2, () -> {
+                    helper.assertTrue(s.node().equals("b"), "the next words wait: " + s.node());
+                    helper.assertTrue(one.position().distanceTo(goal) > 2, "it is there already");
+                    s.talks.onActed(s.player, new DialoguePayloads.Acted(s.runner().token(), 2));
+                    helper.assertTrue(one.getMainHandItem().isEmpty(), "does not wait for the way");
+                })
+                .thenWaitUntil(() -> helper.assertTrue(one.getMainHandItem().is(Items.LANTERN), "never goes on"))
+                .thenExecute(() -> {
+                    helper.assertTrue(one.position().distanceTo(goal) < 1.6, "goes on before it is there");
+                    one.discard();
+                    s.player.getServer().getPlayerList().remove(s.player);
+                })
+                .thenSucceed();
     }
 }

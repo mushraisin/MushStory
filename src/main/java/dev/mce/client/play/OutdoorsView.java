@@ -34,6 +34,7 @@ final class OutdoorsView extends PlayView {
         bus.addListener(RenderLevelStageEvent.class, e -> lamps.render(e, lights));
         bus.addListener(EventPriority.HIGH, ViewportEvent.ComputeFogColor.class, sky::fogColor);
         bus.addListener(EventPriority.LOW, SkyEvent.Light.class, sky::light);
+        bus.addListener(SkyEvent.Light.class, e -> e.soft = lamps.soft());
         bus.addListener(SkyEvent.Clouds.class, e -> e.hidden |= sky.instead());
         bus.addListener(EventPriority.HIGHEST, WorldDrawnEvent.class, e -> hues.draw()); // a scene lays its filters over it
         bus.addListener(ClientTickEvent.Post.class, e -> tick());
@@ -44,7 +45,7 @@ final class OutdoorsView extends PlayView {
         boolean on = o != null && o.on();
         sky.wish(on && skyToo.getAsBoolean() ? new DaySky.Wish(o.sky(), o.clouds(), o.shadows(), o.glare(), o.water()) : null);
         hues.wish(on && skyToo.getAsBoolean() ? o.hue() : null);
-        lamps.much(on && lampsToo.getAsBoolean() && !SkyStage.packed() ? o.lamps() : 0);
+        lamps.much(on && lampsToo.getAsBoolean() && !SkyStage.packed() ? o.lamps() : 0, on ? o.soft() : 0);
         sky.tick();
         lamps.tick();
     }

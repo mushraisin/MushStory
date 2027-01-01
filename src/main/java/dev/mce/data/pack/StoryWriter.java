@@ -15,6 +15,7 @@ import dev.mce.data.model.NoteDef;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.ProjectDef;
 import dev.mce.data.model.QuestDef;
+import dev.mce.data.model.RealmDef;
 import dev.mce.data.model.SceneDef;
 import dev.mce.data.model.TriggerDef;
 import dev.mce.data.model.VariableDecl;
@@ -56,6 +57,8 @@ public final class StoryWriter {
         each(out, base, "animations/", ns, r.animations(), FileKind.ANIMATION, AnimDef.CODEC);
         each(out, base, "effects/", ns, r.effects(), FileKind.EFFECT, EffectDef.CODEC);
         each(out, base, "notes/", ns, r.notes(), FileKind.NOTE, NoteDef.CODEC);
+        each(out, base, "realms/", ns, r.realms(), FileKind.REALM, RealmDef.CODEC);
+        each(out, base, "panels/", ns, r.panels(), FileKind.PANEL, dev.mce.data.model.PanelDef.CODEC);
         String prefix = "mce.story." + ns + ".";
         r.lang().forEach((locale, table) -> {
             JsonObject o = new JsonObject();

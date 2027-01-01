@@ -17,8 +17,10 @@ button mce.editor.save
 wait 20
 key escape
 wait 10
+shot 00_home
 button mce.editor.home.map
 wait 30
+shot 01_map
 click 227 53
 wait 10
 shot 02_after

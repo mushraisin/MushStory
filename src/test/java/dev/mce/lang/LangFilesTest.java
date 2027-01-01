@@ -3,6 +3,7 @@ package dev.mce.lang;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -47,8 +48,8 @@ class LangFilesTest {
     @Test
     void noEmptyValues() throws IOException {
         for (String locale : new String[] {"en_us", "uk_ua", "ru_ru"}) {
-            for (Map.Entry<String, ?> e : load(locale).entrySet()) {
-                assertFalse(load(locale).get(e.getKey()).getAsString().isBlank(), locale + ": " + e.getKey());
+            for (Map.Entry<String, JsonElement> e : load(locale).entrySet()) {
+                assertFalse(e.getValue().getAsString().isBlank(), locale + ": " + e.getKey());
             }
         }
     }

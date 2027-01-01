@@ -31,6 +31,7 @@ record ConditionRefs(StoryRegistry reg, IssueSink.FileScope f) {
                 String field = Expr.Level.ABOUT.get(l.of());
                 if (field != null) named(path, field, l.what());
             }
+            case Expr.Who w -> named(path, "npc", "npc", reg.npcs(), w.npc());
             case Expr.Now n -> named(path, Expr.Now.KEYS.get(n.of()), n.what());
             case Expr.There t -> {
                 if (t.of().equals("npc_at")) named(path, "npc", t.what());
@@ -48,6 +49,7 @@ record ConditionRefs(StoryRegistry reg, IssueSink.FileScope f) {
                 switch (field) {
                     case "npc" -> reg.npcs();
                     case "event" -> reg.triggers();
+                    case "realm" -> reg.realms();
                     case "dialogue" -> reg.dialogues();
                     default -> null;
                 };

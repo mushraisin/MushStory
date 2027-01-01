@@ -26,7 +26,9 @@ final class TalkWords {
 
     static Icon icon(JsonObject cue) {
         return switch (CuePieces.act(cue)) {
-            case "wait" -> Icon.PAUSE;
+            case "wait" -> CuePieces.until(cue) ? Icon.WAIT : Icon.PAUSE;
+            case "until" -> Icon.WAIT;
+            case "wear" -> Icon.NPC;
             case "look" -> Icon.EYE;
             case "pose" -> Icon.NPC;
             case "move" -> Icon.WAVE;
@@ -46,7 +48,7 @@ final class TalkWords {
 
     /** Whether somebody does it, not the camera or the story. */
     static boolean body(JsonObject cue) {
-        return CuePieces.fits(cue, "who");
+        return CuePieces.fits(cue, "who") && !CuePieces.pause(cue);
     }
 
     static String seconds(JsonObject cue) {
@@ -57,7 +59,7 @@ final class TalkWords {
     String cue(JsonObject c, String path) {
         String act = CuePieces.act(c), key = "mce.editor.cue." + act, whom = whom(c, path);
         return switch (act) {
-            case "wait" -> I18n.get(key, seconds(c));
+            case "wait" -> CuePieces.until(c) ? I18n.get("mce.editor.cue.until", person(DialogueGraph.text(c, "who"))) : I18n.get(key, seconds(c));
             case "look" ->
                 switch (DialogueGraph.text(c, "to")) {
                     case Cue.AWAY -> I18n.get(key + ".away");
@@ -67,7 +69,10 @@ final class TalkWords {
             case "pose", "move" -> c.has("anim") ? I18n.get(key, value(c, path, "anim")) : I18n.get(key + ".back");
             case "face" -> c.has("mood") ? I18n.get(key, value(c, path, "mood")) : I18n.get(key + ".back");
             case "hold" -> c.has("item") ? I18n.get(key, value(c, path, "item")) : I18n.get(key + ".back");
-            case "give", "take" -> I18n.get(key, whom.isEmpty() ? person(Cue.PLAYER) : whom, value(c, path, "item"));
+            case "give", "take" -> {
+                String to = whom.isEmpty() ? person(Cue.PLAYER) : whom;
+                yield c.has("item") ? I18n.get(key, to, value(c, path, "item")) : I18n.get(key + ".held", to);
+            }
             case "use" -> whom.isEmpty() ? value(c, path, "how") : I18n.get(key, value(c, path, "how"), whom);
             case "view" -> I18n.get(key, value(c, path, "view"));
             case "do" -> {
@@ -101,6 +106,7 @@ final class TalkWords {
         String type = NodeWords.type(n), about = nodes.about(n);
         if (DialogueGraph.text(n, "type").equals("choice")) return I18n.get("mce.editor.talk.answers");
         if (DialogueGraph.text(n, "type").equals("until")) about = nodes.condition("when", n);
+        if (DialogueGraph.text(n, "type").equals("do") && !about.isEmpty()) return DocWords.large(about);
         return about.isEmpty() ? type : type + ": " + about;
     }
 }

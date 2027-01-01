@@ -86,6 +86,7 @@ final class Script {
         return switch (type) {
             case "camera" -> say(key.has("cut") ? "camera_cut" : "camera", shot(key));
             case "subtitle" -> say("subtitle", told(tree, key));
+            case "text" -> say("text", told(tree, key));
             case "audio" -> say("audio", Called.brief("sound", text(key, "sound")));
             case "sky" -> say("sky", EditorText.value("look", key.has("look") ? text(key, "look") : "usual"));
             case "planet" -> say(key.has("hidden") ? "planet_hidden" : before == null ? "planet" : "planet_goes");

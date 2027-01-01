@@ -29,16 +29,19 @@ import org.junit.jupiter.api.TestFactory;
  * comparison shorthand), so this also pins the exporter rule.
  */
 class GoldenRoundTripTest {
-    private static final Map<FileKind, Codec<?>> CODECS = Map.of(
-            FileKind.PROJECT, ProjectDef.CODEC,
-            FileKind.VARIABLES, VariableDecl.File.CODEC,
-            FileKind.DIALOGUE, DialogueDef.CODEC,
-            FileKind.SCENE, SceneDef.CODEC,
-            FileKind.NPC, NpcDef.CODEC,
-            FileKind.QUEST, QuestDef.CODEC,
-            FileKind.ANIMATION, AnimDef.CODEC,
-            FileKind.TRIGGER, TriggerDef.CODEC,
-            FileKind.EFFECT, dev.mce.data.model.EffectDef.CODEC);
+    private static final Map<FileKind, Codec<?>> CODECS = Map.ofEntries(
+            Map.entry(FileKind.REALM, dev.mce.data.model.RealmDef.CODEC),
+            Map.entry(FileKind.PANEL, dev.mce.data.model.PanelDef.CODEC),
+            Map.entry(FileKind.NOTE, dev.mce.data.model.NoteDef.CODEC),
+            Map.entry(FileKind.PROJECT, ProjectDef.CODEC),
+            Map.entry(FileKind.VARIABLES, VariableDecl.File.CODEC),
+            Map.entry(FileKind.DIALOGUE, DialogueDef.CODEC),
+            Map.entry(FileKind.SCENE, SceneDef.CODEC),
+            Map.entry(FileKind.NPC, NpcDef.CODEC),
+            Map.entry(FileKind.QUEST, QuestDef.CODEC),
+            Map.entry(FileKind.ANIMATION, AnimDef.CODEC),
+            Map.entry(FileKind.TRIGGER, TriggerDef.CODEC),
+            Map.entry(FileKind.EFFECT, dev.mce.data.model.EffectDef.CODEC));
 
     @TestFactory
     Stream<DynamicTest> everyDemoFileRoundTrips() {
@@ -46,10 +49,16 @@ class GoldenRoundTripTest {
                 .filter(f -> f.kind() != FileKind.LANG)
                 .toList();
         assertEquals(
-                CODECS.keySet().size(),
+                CODECS.keySet().size() - 3, // these are in the other pack
                 files.stream().map(RawFile::kind).distinct().count(),
                 "every kind covered");
         return files.stream().map(f -> DynamicTest.dynamicTest(f.display(), () -> roundTrip(f)));
+    }
+
+    /** Worlds to choose, panels and notes; what is usual is not written down. */
+    @TestFactory
+    Stream<DynamicTest> everyFileOfTheWorldsRoundTrips() {
+        return TestPacks.files("worlds").stream().map(f -> DynamicTest.dynamicTest(f.display(), () -> roundTrip(f)));
     }
 
     private static void roundTrip(RawFile f) {

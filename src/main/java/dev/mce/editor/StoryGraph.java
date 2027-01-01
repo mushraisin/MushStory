@@ -16,10 +16,10 @@ import net.minecraft.network.chat.Component;
 /** One story from the server's map (D44): boxes in their places and the links between them. */
 final class StoryGraph {
     static final int WIDTH = 124, HEIGHT = 27;
-    static final List<String> KINDS = List.of("project", "trigger", "npc", "dialogue", "scene", "quest", "note");
+    static final List<String> KINDS = List.of("project", "trigger", "npc", "dialogue", "scene", "quest", "note", "realm", "panel");
     private static final int COLUMN = WIDTH + 14, ROW = HEIGHT + 18;
     /** What has to be started by something; characters and places are just there. */
-    private static final List<String> STARTED = List.of("dialogue", "scene", "quest", "note");
+    private static final List<String> STARTED = List.of("dialogue", "scene", "quest", "note", "realm", "panel");
 
     /** {@code lost}: nothing leads here. */
     record Box(String node, String kind, String id, String label, long errors, boolean lost, int x, int y) {
@@ -71,7 +71,7 @@ final class StoryGraph {
             String kind = n.get("kind").getAsString(), id = n.get("id").getAsString();
             String label = n.has("label") ? n.get("label").getAsString() : "";
             if (label.isBlank()) label = DocWords.of(n);
-            boolean lost = STARTED.contains(kind) && !led.contains(name);
+            boolean lost = STARTED.contains(kind) && !led.contains(name) && !(n.has("alone") && n.get("alone").getAsBoolean());
             long errors = n.has("errors") ? n.get("errors").getAsLong() : 0;
             boxes.put(name, new Box(name, kind, id, label, errors, lost, at.row[i] * COLUMN, at.column[i] * ROW));
         });
@@ -108,6 +108,8 @@ final class StoryGraph {
             case "play" -> Ui.red();
             case "npc" -> Ui.green();
             case "quest" -> Ui.gold();
+            case "realm" -> 0xFF8FB8FF;
+            case "panel" -> 0xFFE0A0C8;
             case "note" -> 0xFFC9A3F0;
             case "scene" -> 0xFF7FD3D0;
             case "trigger" -> 0xFFFF9D7A;

@@ -31,7 +31,7 @@ import org.lwjgl.glfw.GLFW;
  * talk plays here with a button, and what somebody shall do is shown with the mouse right in the picture.
  */
 final class TalkStage {
-    /** Beside the page, over it, or not at all. */
+    /** Beside the page, large over the cards of the talk (D232), or not at all. */
     enum Size {
         SIDE,
         LARGE,
@@ -105,23 +105,23 @@ final class TalkStage {
         on.resized();
     }
 
-    void show() {
-        size(Size.SIDE);
+    /** Between the cards below the world and the page of the script. */
+    void turn() {
+        size(large() ? Size.SIDE : Size.LARGE);
     }
 
     /** As high as the picture is at this width, but not higher than {@code most}. */
     void place(int width, int height, int left, int top, int right, int most) {
-        int h = Math.min(most, (right - left) * height / width);
+        int h = large() ? most : Math.min(most, (right - left) * height / width);
         port.fit(width, height, left, top, right, top + h);
-        int x = (int) port.right() - 2 - 4 * TILE, y = (int) port.top() + 2;
+        int x = (int) port.right() - 2 - (large() ? 2 : 4) * TILE, y = (int) port.top() + 2;
         List<Tile> out = new ArrayList<>();
         out.add(new Tile(running ? Icon.PAUSE : Icon.PLAY, running ? "stop" : "play", x, y, this::play));
         out.add(new Tile(Icon.FIT, "fit", x + TILE, y, () -> fit(true)));
-        out.add(
-                large()
-                        ? new Tile(Icon.SHRINK, "small", x + 2 * TILE, y, () -> size(Size.SIDE))
-                        : new Tile(Icon.GROW, "large", x + 2 * TILE, y, () -> size(Size.LARGE)));
-        out.add(new Tile(Icon.CROSS, "off", x + 3 * TILE, y, () -> size(Size.OFF)));
+        if (!large()) {
+            out.add(new Tile(Icon.GROW, "large", x + 2 * TILE, y, this::turn));
+            out.add(new Tile(Icon.CROSS, "off", x + 3 * TILE, y, () -> size(Size.OFF)));
+        }
         tiles = out;
     }
 

@@ -116,6 +116,21 @@ class SceneTimelineTest {
     }
 
     @Test
+    void freeWordsMayBeSeenTogether() {
+        SceneTimeline line = parse("""
+                { "schemaVersion": 1, "duration": 100, "tracks": [ { "type": "text", "keys": [
+                  { "t": 10, "text": "mce.story.t.a", "ticks": 40 },
+                  { "t": 30, "text": "mce.story.t.b", "ticks": 40, "at": [0.1, 0.8], "size": 6, "align": "left",
+                    "comes": "letters", "color": "#FFD479", "fadeIn": 0, "gap": 2 } ] } ] }
+                """);
+        assertEquals(0, line.texts(9).size());
+        assertEquals(1, line.texts(10).size());
+        assertEquals(2, line.texts(30).size());
+        assertEquals("mce.story.t.b", line.texts(50).getFirst().text(), "the first is gone after 40 ticks");
+        assertEquals(List.of(0.5, 0.5), line.texts(10).getFirst().look().at(), "in the middle of the screen by itself");
+    }
+
+    @Test
     void easingsHitTheirEnds() {
         for (Easing.Kind k : Easing.Kind.values()) {
             Easing e = new Easing(k, k == Easing.Kind.CUSTOM ? "snap" : "");

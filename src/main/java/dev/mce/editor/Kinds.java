@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 /** The kinds of documents, in the order of the tabs. */
 final class Kinds {
     static final String[] ALL = {
-        "project", "dialogue", "npc", "quest", "note", "scene", "animation", "effect", "trigger", "variables"
+        "project", "dialogue", "npc", "quest", "realm", "panel", "note", "scene", "animation", "effect", "trigger", "variables"
     };
 
     private Kinds() {}
@@ -22,14 +22,25 @@ final class Kinds {
     /** The picture of a kind of documents. */
     static Icon icon(String kind) {
         if (kind.equals("project")) return Icon.START;
+        if (kind.equals("realm")) return Icon.WORLD;
+        if (kind.equals("panel")) return Icon.FIELD;
         return kind.equals("dialogue") ? Icon.TALK : Icon.of(kind, Icon.GOAL);
     }
 
     /** What an open document is called: its kind and its name. */
     static Component title(DocTree tree, EditorKnown known) {
         String own = tree.text.getOrDefault(tree.called(), "");
-        return Component.translatable("mce.editor.one." + tree.kind)
+        return Component.translatable("mce.editor.one." + (plays(tree) ? "play" : tree.kind))
                 .append(": " + (own.isBlank() ? known.called(tree.kind, tree.id) : own));
+    }
+
+    /** A dialogue that begins with what the player does is a piece of the game. */
+    private static boolean plays(DocTree tree) {
+        if (!tree.kind.equals("dialogue") || !tree.doc.has("nodes")) return false;
+        String entry = DialogueGraph.text(tree.doc, "entry");
+        for (var n : DialogueGraph.list(tree.doc, "nodes"))
+            if (DialogueGraph.text(n.getAsJsonObject(), "id").equals(entry)) return DialogueGraph.text(n.getAsJsonObject(), "type").equals("do");
+        return false;
     }
 
     /** What a document is called in plain words, or nothing. */

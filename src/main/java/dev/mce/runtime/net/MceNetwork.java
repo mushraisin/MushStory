@@ -75,6 +75,10 @@ public final class MceNetwork {
                 DialoguePayloads.Close.CODEC,
                 (p, c) -> client.get().ifPresent(b -> b.onClose(p)));
         r.playToClient(
+                DialoguePayloads.GoOn.TYPE,
+                DialoguePayloads.GoOn.CODEC,
+                (p, c) -> client.get().ifPresent(b -> b.onGoOn(p)));
+        r.playToClient(
                 DialoguePayloads.Shot.TYPE,
                 DialoguePayloads.Shot.CODEC,
                 (p, c) -> client.get().ifPresent(b -> b.onShot(p)));
@@ -232,6 +236,7 @@ public final class MceNetwork {
                 (p, c) -> server(c).filter(limiter::allow).ifPresent(sp -> {
                     var part = MceServices.get().progress().own(p.part());
                     if (part != null) part.onDone(sp, p.json());
+                    else if (p.part().equals(dev.mce.runtime.play.Panels.KEYS)) dev.mce.runtime.play.Panels.pressed(sp, p.json());
                 }));
         r.playToClient(
                 DuelPayloads.State.TYPE,

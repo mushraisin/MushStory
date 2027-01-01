@@ -44,6 +44,8 @@ data/<ns>/mce/npcs/<path>.json
 data/<ns>/mce/quests/<path>.json
 data/<ns>/mce/notes/<path>.json
 data/<ns>/mce/triggers/<path>.json
+data/<ns>/mce/realms/<path>.json        (D233: worlds to choose at a gate)
+data/<ns>/mce/panels/<path>.json        (D236: what an author draws on the screen)
 data/<ns>/mce/sounds/<name>.ogg|.wav    (D64: own sounds, id <ns>:mce/sounds/<name>.ogg)
 data/<ns>/mce/lang/<locale>.json        (D2: source of truth for mce.story.*)
 data/<ns>/structure/<name>.nbt          (D1: optional scene set)
@@ -188,6 +190,8 @@ Operators: `== != > >= < <=` (any comparable, same type), `and or not` (bool),
 | `block_at` | `pos`, `anchor?`, `block: id` or `#tag` stands there | bool |
 | `powered`, `open_at`, `lit_at` | `pos`, `anchor?`: has power, is open, burns | bool |
 | `chest_has`, `lies` | `pos`, `anchor?`, `item`, `count`: in a chest; on the ground within `range` | bool |
+| `npc_does` | `npc`, `is: walks\|stuck\|stands\|talks\|errand\|fights\|follows\|leads`: what the nearest such character does now; `stuck`: no way leads there (D245) | bool |
+| `npc_holds` | `npc`, `item: id` or `#tag` in one of its hands (D245) | bool |
 | `npc_at`, `player_at`, `all_at` | `pos`, `anchor?`, `range`; `npc` for the first; `all_at`: every player of the world | bool |
 | `growth` | `id: skill`, `kind?`; how many memories are in the skill (D109) | int |
 | `objective_done` | `quest: id`, `objective: string` | bool |
@@ -258,18 +262,20 @@ Cue (D147), what happens before word `at [0]` of a line, or in turn in an `act`:
 | `move` | `anim: id` once |
 | `face` | `mood` |
 | `hold` | `item: id?` in the hand; without it the hand is empty |
-| `go` | to `pos` + `anchor?` or `to` somebody, `speed [0.8]`, `anim: id?` how they go |
+| `go` | to `pos` + `anchor?` or `to` somebody, `speed [0.8]`, `anim: id?` how they go; waits for somebody who is not there yet or is in another world (D228) |
 | `use` | `pos` + `anchor?`, `how` as in `errand` (sit, open, work, out ...), `item?`, `anim?`, `seconds?` |
 | `follow` | goes along with `to` |
-| `give` | `item` to `to` |
+| `give` | `item` to `to` (the player without it); without `item` what they hold. Who is too far goes there first (D242) |
 | `take` | `item` from `to` (the player without it) into the own hand; from a character without `item`: what they hold (D220) |
 | `come` / `leave` | is there from now on / goes to `pos` and is gone |
 | `free` | does its own things again |
-| `wait` | `seconds [0.7]` of silence |
+| `wait` | `seconds [0.7]` of silence; with `who`: until this character has done everything they were sent for (D243) |
 | `view` | `view` of the camera, not with `hud` |
 | `do` | `do: Action[]` |
 
-`who` is who does it, without it who speaks. `meanwhile: true`: what comes next does not wait for it.
+`who` is who does it, without it who speaks. Inside a line, as between lines, everything after `go`, `use`, `leave`, `give` and `take`
+waits until it is done: the words stop at that word, the next deeds come one after another. `meanwhile: true`: nothing waits for it, one
+walks and talks; `wait` with `who` at a later word or line is the place from which it is waited for after all.
 
 A `line` may have `instead: [{ "if": Expr, "text": key, "mood"?, "anim"?, "voice"?, "acts"? }]`, up to 12 other words: the first that fits is said (D176).
 
@@ -314,6 +320,7 @@ missing keys/assets, duplicate ids.
 | `letterbox` | float 0..0.25 | O [`0`] | fraction of screen height per bar |
 | `perspective` | `first\|third` | O [`third`] | default for camera keys |
 | `others` | `ghost\|show\|hide\|nobody` | O [`ghost`] | players who take no part in the scene: blue glass, as they are, not seen (D151); `nobody`: not even the one who watches, when they have no part. In a location `ghost` means `nobody` (D214) |
+| `ownHands` | bool | O [false] | the hero keeps in the hands what the player really holds. Else the hands are empty until a `hold` key gives something; while the player takes part (§7.6) and in a live scene it is always their own (D239) |
 | `actors` | list of ActorBinding | O | `{ "id": "lyra", "npc": "demo:lyra", "spawn": vec?, "despawnAtEnd": true }` |
 | `props` | list of Prop | O | things the scene moves, see §7.8 |
 | `next` | id | O | queued scene (no nesting) |
@@ -343,6 +350,7 @@ this key to the next**.
 | `sky` | - | see §7.10 | state |
 | `planet` | any name | see §7.10 | state |
 | `subtitle` | - | `text: key`, `speaker: id?`, `ticks: int`, `mood: Mood?` | state (visible window) |
+| `text` | - | `text: key`, `ticks: int`, look of §7.12 | state (visible window), several at once |
 | `event` | - | `action: shake\|fade\|flash\|particle\|effect\|hold\|touch\|do\|set\|dialogue\|checkpoint\|control\|look\|jump\|speed\|filter\|blur`, action params | one-shot (`hold`, `touch`, `set`, `checkpoint` are state) |
 | `world` | - | `action: time\|weather\|block`, params (`time: int`, `weather: clear\|rain\|thunder`, `pos`, `block: state string`) | state |
 
@@ -591,6 +599,24 @@ shakes are shown around the players; `do` in the track `event` happens to every 
 it is now; who watches a scene of their own or talks comes back into it. It has no camera and no controls. A second start while
 it goes on does nothing, so any player may set it off. `next` begins another one after it: that is how an event gets stages.
 
+### 7.12 Free words on the screen (D238)
+
+Words anywhere on the screen, also over a black one: names, dates, titles, the last word of a trailer. Track `text`, key:
+
+| Field | Type | | |
+|---|---|---|---|
+| `text` | key | R | `\n` begins a new line |
+| `ticks` | int 1..72000 | R | how long they are there, with coming and going |
+| `at` | [x, y], 0..1, or a name | O [0.5, 0.5] | place on the screen, from the left and from the top; the middle of the height of the words. Names: `middle higher lower top bottom top_left top_right bottom_left bottom_right` |
+| `size` | 0.5..16 | O [2] | 1 is a letter of the game on a screen 270 points high; the same share of every screen, always whole points |
+| `color` | #RRGGBB | O [#FFFFFF] | |
+| `align` | `left\|middle\|right` | O [`middle`] | which part of the words stands at `at` |
+| `comes` | `fade\|letters\|rise\|grow` | O [`fade`] | |
+| `fadeIn`, `fadeOut` | int | O [10] | ticks |
+| `gap` | 0..20 | O [0] | more space between letters |
+| `wide` | 0.1..1 | O [0.9] | longest line, a share of the screen |
+| `bold`, `shade` | bool | O [false], O [true] | |
+
 ## 8. NPC - `npcs/<path>.json`
 
 | Field | Type | R/O | Notes |
@@ -611,11 +637,13 @@ it goes on does nothing, so any player may set it off. `next` begins another one
 | `interaction` | `{ "prompt": key, "range": 3.0, "require": Expr? }` | O | |
 | `barks` | list `{ "text": key, "voice": id?, "cooldown": int, "require": Expr?, "range": 8.0 }` | O | |
 | `patrol` | `{ "points": [vec], "loop": true, "speed": 0.6, "wait": 40 }` | O | points are offsets from the NPC home |
+| `speed` | number 0.25 to 3 | O [`1`] | how fast the character walks, a multiplier of every way it goes: patrol, day, routine, leading, chasing and holding a hand (D224). Less is slower, more is faster |
 | `day` | `[{ "at": 7.5, "pos": vec, "anchor"?, "turn"?, "anim"?, "dialogue"?, "speed"?, "how"? }]` | O | where the NPC is and what it does from this hour on; goes before `patrol` (D88). `how`: what is done with the block at `pos`, as in `errand` (D118) |
 | `routine` | `{ "steps": Step[], "anchor"?, "speed": 0.6, "begins"?, "ends"? }` | O | done over and over (D221), steps as in `errand`; between the hours `begins` and `ends`, else always; goes before `day` and `patrol` |
 | `mainhand`, `offhand` | id | O | what it holds from the beginning (D220) |
+| `wears` | id[] | O | what it has on: armour goes where it belongs, any other item or block on the head (D249) |
 | `reacts` | `[{ "to", "item"?, "near"?, "seconds"?, "says": key[], "mood"?, "anim"?, "moves"?, "again": 6, "require"?, "do": Action[], "last": Action[] }]` | O | what the NPC does about the player (D119). `to`: `weapon aim holds wears wound stare light sneak near` (while it lasts), `bump hit steals breaks kills` (once). `item` (or `#tag`): what counts as a weapon, is held or worn. `seconds`: how long it has to last first. `says`: each time the next words, `again` seconds apart. `moves`: `stay back flee come`. `last`: once, with the last words. What is left out is the usual for `to` |
-| `invulnerable` | bool | O [`true`] | |
+| `invulnerable` | bool | O [`true`] | takes no harm from attacks, except those that bypass invulnerability; a fight or companion keeps its own health instead (D227) |
 | `persistent` | bool | O [`true`] | not despawned by vanilla |
 | `idle` | animation id | O | how it stands when nothing else happens; without it, it breathes |
 | `walk`, `run` | animation id | O | how it goes and runs (D144), usual: `mce:walk` and `mce:walk_brisk` by the speed, `mce:run` |
@@ -758,6 +786,7 @@ Used by quests, triggers, dialogue options, senses and scene controls.
 | `scene`, `dialogue`, `reveal` | `scene` / `dialogue` / `npc`: id |
 | `message` | `text: key` - one line as a banner |
 | `note` | `note: id`, `open: bool [true]` - gives a note (§9a); `false` only tells that it was found |
+| `screen_text` | `text: key`, `ticks: int [80]`, look of §7.12 - words anywhere on the screen while the game goes on; new words at the same place take the place of the old ones |
 | `title` | `text: key`, `sub: key?`, `ticks: int [90]`, `look: TitleLook?` - large words in the middle of the screen. TitleLook: `as: light\|wall\|carved\|world\|band` (light: a light in the dark, D134; the others D107), `wall: block?`, `letters: block?` (D107) |
 | `chapter` | `chapter: <story>:<id>` - shows its title, then begins its `entry` |
 | `ending` | `ending: <story>:<id>` - shows its title and marks it as found |
@@ -804,7 +833,7 @@ Used by quests, triggers, dialogue options, senses and scene controls.
 | `offer` | a character gives a thing (D117): `npc`, `item`, `count: 1`, `title?` own name, `text?` words about it, `must: bool` cannot be refused, `looks: bool` (true) the player looks at it before it goes into the bag, `seconds` how long they wait (0: for ever), `taken: Action[]`, `refused: Action[]`, `on: bool` (true) |
 | `ask` | a character asks for a thing (D117): `npc`, `wants: [{item, count: 1, keep: bool, mood, do: Action[]}]` (`item` or `#tag`; `keep`: only shown), `all: bool` asks until all of it is given, `takes: bool` takes other things too, `roll: night/leather/cloth`, `seconds`, `other: Action[]` when it is something else, `refused: Action[]`, `then: Action[]` at the end, `on: bool` (true) |
 | `chat` | characters talk among themselves (D122): `id?` name, `speech: [{npc, say?, mood?, anim?, item?, quiet?, seconds?, do: Action[]}]` (`item` goes to the hand of the other, `quiet` a whisper, `do` when the line was understood), `moves`: `come` together, `walk` along `path` (from `anchor?`), `stay`; `speed: 0.6`, `hear: 14` blocks (2-64), `notice: 0` blocks, `trace`: `dust`, `bars`, `wave`, `pause: 0.6` seconds, `again: bool`, `heard`, `noticed`, `then: Action[]`, `on: bool` (true) |
-| `errand` | a character does things in the world (D118): `npc`, `anchor?`, `steps: [{how, pos?, item?, anim?, turn?, seconds?, say?, do: Action[]}]`, `speed: 0.8`, `again: bool` over and over, `then: Action[]` at the end, `on: bool` (true). `how`: `auto` what the block is for, `go`, `player` up to the player, `sit`, `lie`, `open`, `light`, `out`, `use`, `work`, `take`, `put` (needs `item`), `look`, `lean` on it. `pos` is the block; `seconds` how long; the last `sit`, `lie`, `work`, `lean` without it goes on |
+| `errand` | a character does things in the world (D118): `npc`, `anchor?`, `steps: [{how, pos?, item?, anim?, turn?, seconds?, say?, do: Action[]}]`, `speed: 0.8`, `again: bool` over and over, `then: Action[]` at the end, `on: bool` (true). `how`: `auto` what the block is for, `go`, `player` up to the player, `sit`, `lie`, `open`, `light`, `out`, `use`, `work`, `take`, `put` (needs `item`), `look`, `lean` on it, `give` up to the player with `item` or with what they hold (D242). `take` with an `item` that stands there as a block takes that very block; what was taken stays in the hand after the errand. `pos` is the block; `seconds` how long; the last `sit`, `lie`, `work`, `lean` without it goes on |
 | `lens` | a thing to look through (D115); those of the mod work without it too: `item` any item (`mce:camcorder`, `mce:spirit_glass`, `mce:scanner`), `on: bool` (true; false: it does not work), `shows: night/spirits/living`, `body: camcorder/spirit/scanner/none` the frame around the picture, `color`, `minutes` (0: for ever), `fuel?` item id, `reach` blocks, `hidden: Hidden[]` seen only through it, `empty: Action[]` each time it has run down. A Hidden: `npc?` or `text?` on the wall ahead, `anchor?`, `pos` (a character with a place comes there by itself), `size: 0.5` how high a letter is, `color?`, `do: Action[]` when first seen. What is left out is as usual for the thing |
 | `noise` | whoever looks for the player goes there (D110): `anchor?`, `pos?` (neither: at the player), `loud: 12` blocks, `sound?` |
 | `scare` | somebody rushes at the player and is gone: `npc?` (else a dark double), `anim?` (`mce:scare`), `sound?`, `power: 0.8`, `then: Action[]` (D95) |
@@ -817,6 +846,7 @@ Used by quests, triggers, dialogue options, senses and scene controls.
 | `once` | `do: Action[]` only the first time for each player, `often: once\|day\|always` (once), `else: Action[]` the other times (D176) |
 | `zone` | rules of a place (D181): `on: bool` (true; false without `name` ends all), `name?`, `shape` as in §10, `anchor?`, `break build use fight harm monsters enter leave: bool` (true: allowed), `text?` said instead of the usual words, `require?` only while it is so. Not in creative mode |
 | `revive` | the player comes back here after a death: `on: bool` (true), `anchor?`, `pos?` (neither: where they are), `then: Action[]` each time (D181) |
+| `wear` | `npc`, `wears: id[]` ([]) - the character has these things on from now on and nothing else, until the story begins anew (D249) |
 | `signal` | `name` - events with `when: signal` happen, `all: false` for every player (D178) |
 | `word` | the player writes something: `text: key` the question, `into: id` a text variable, `longest: 1..32` (16), `then: Action[]` (D179) |
 | `map` | the player has a map (key M, item `mce:map`): `on: bool` (true), `map: id` ("map"; several maps have several names), `look: mist\|table\|paper\|night` (mist: the land in mist; table: a small copy on a table), `places: Place[]` (up to 64: `id`, `name` text, `about?` text, `anchor?`, `pos?` from it, `icon?` a block or an item, `known: bool` (false) seen at once, `travel: bool` (true), `near: 24` found on foot within so many blocks, `require?` condition, `found: Action[]`, `then: Action[]` after coming by the map), `from: anywhere\|places\|never` (anywhere) from where one can go, `size: 0` width in blocks (0: opens as wide as its places need, and all land the player has seen can be looked at), `open: bool` (false) all the land is seen, `time: bool` (true) time passes on the way when the player is alone in the world, `show: bool` (false) opens at once (D106) |
@@ -835,7 +865,10 @@ Used by quests, triggers, dialogue options, senses and scene controls.
 | `potion` | an effect as a potion gives it, also of another mod: `potion: id`, `seconds: 30` (0: until taken away), `power: 1..100` (1), `quiet: false` without bubbles and icon; `on: false` takes it away, without `potion` all of them (D201) |
 | `summon` | beings of the game or a mod: `entity: id`, `count: 1..32` (1), `anchor?` (else the player), `radius: 0..48` (6), `angry: true` they attack at once, `then: Action[]` when all are beaten, `name?`; `on: false` takes them away. A being of a mod that is gone counts as beaten (D201) |
 | `command` | `run: string` any command of the game or a mod where the player stands, with the rights of a function (D201) |
-| `outdoors` | sky, clouds and light of the world for this player, instead of `sky` in `project.json` (D198): `on` (true), `sky: bool` (true) its colours by the hour and the weather, and from 0 to 1 `clouds` (0.42), `shadows` of the sun (0, off; 0.65 is a good one), `glare` (0.6), `lamps` (0.5) the coloured light of torches, lanterns, lava. `water` (0, off; 0.7 is a good one): waves and reflections. `tone` (`film`; or `warm cold rich soft dark old game`): the colours of the picture, and from -1 to 1 how far from it: `bright`, `contrast`, `colour`, `warm` (D213). A scene with a sky of its own and a shader pack go before it |
+| `outdoors` | sky, clouds and light of the world for this player, instead of `sky` in `project.json` (D198): `on` (true), `sky: bool` (true) its colours by the hour and the weather, and from 0 to 1 `clouds` (0.42), `shadows` of the sun (0, off; 0.65 is a good one), `glare` (0.6), `lamps` (1) the coloured light of torches, lanterns, lava and all blocks of other mods that shine, with shadows; `soft` (1) how far the flat light the game gives around such blocks goes away, so that theirs stands in for it (D235); both 0: as in the game. `water` (0, off; 0.7 is a good one): waves and reflections. `tone` (`film`; or `warm cold rich soft dark old game`): the colours of the picture, and from -1 to 1 how far from it: `bright`, `contrast`, `colour`, `warm` (D213). A scene with a sky of its own and a shader pack go before it |
+| `realm` | a world of the story becomes another one for the player: `realm: id`, `be: open\|lock\|hide\|usual\|go` (open; `usual`: as its document says, `go`: the player goes there, open or not), `all: bool` (false) for all who play now (D233, §9f) |
+| `realms` | the window where a world is chosen: `only: id[]` (empty: all), `title?` (D233) |
+| `panel` | shows a panel of the author or takes it away: `panel: id`, `on: bool` (true) (D236, §9e) |
 | `device` | a radio, a phone or a mirror the player has: `on: bool` (true), `by: radio\|phone\|mirror` (radio), `look?` radio `field handset cabinet`, phone `slate glass flip`, mirror `moth hand shard` or a file `assets/mce/far/<look>.json` of a resource pack, `contacts: Contact[]` (up to 12: `npc?` or `name?`, `talk?` a dialogue, `at?` frequency 88-108 of a radio, `anchor?` / `pos?` where the signal comes from, `far: 60` blocks it is heard, `require?` a condition). `gives: bool` (true) the player gets the item. One of each kind; a new one takes the place of the old one. Used with `mce:radio`, `mce:phone` or `mce:mirror` in the hand and the right button (D105, D126) |
 | `call` | somebody calls: `by` (phone), `look?`, `npc?` or `name?`, `talk` a dialogue, `at?` frequency, `seconds: 20` it rings (0: until it is answered), `missed: Action[]`, `then: Action[]` after the talk. The player needs no `device` for it: the item is given, and answered with it in the hand (D105, D126) |
 | `dream` | the player falls asleep and is elsewhere: `on: bool` (true; false wakes them), `kind: dream\|memory\|nightmare` (dream), `anchor?` / `pos?` the place, neither: where they are, `far: 30` blocks one sees, `gravity?`, `speed?` parts of the usual ones, `look?` a filter, `floating?: bool` blocks drift around, `seconds: 0` until they wake, 0: by an action, `back: true` they wake where they fell asleep, `then: Action[]` (D97) |
@@ -991,6 +1024,45 @@ A sprite without a namespace is `assets/mce/textures/gui/sprites/game/<name>.png
 `tools/make_frames.py` from `tools/styles/*.py`; a copy of one of their files under a new name is the shortest way to a new
 style.
 
+### 9e. Panel - `panels/<path>.json` (D236)
+
+What an author draws on the screen: an own hotbar, inventory, bars, a window with buttons. In the editor: "Panel on the screen".
+
+| Field | Type | R/O | Notes |
+|---|---|---|---|
+| `name` | key | O | |
+| `window` | bool | O [`false`] | takes the mouse and is closed with Esc; else it is there while one plays |
+| `always` | bool | O [`false`] | there by itself, without an action |
+| `key` | name of a key | O | opens and closes it; `inventory`: in place of the inventory of the game |
+| `require` | Expr | O | seen only while this is so |
+| `hides` | list of `hotbar health food armor air xp crosshair effects` | O | what of the game, or of the ready mechanics, is not drawn meanwhile |
+| `dim` | 0-1 | O [0.5] | how dark the world behind a window is |
+| `parts` | list | R | up to 128, drawn in this order |
+
+A part has `kind` (`text bar row picture item slot button box`), `side` of the screen it keeps to (`middle`, `top_left`, ...),
+`at: [x, y]` from there and `size: [w, h]` in points of the interface, `look` (`none window panel inset button plate`, from the
+style of the pack), `color`, `back`, `require?`, and as its kind needs: `text`; `of` whose number it shows (`health food armor air
+xp level items chosen purse fear hour day` or a variable) and `most`; `way` a bar fills; `picture`; `item`; `slot` of the
+inventory (0-8 at hand, 9-35 bag, 36-39 armour from the boots, 40 other hand, -1 what is in the hand); `actions` of a click
+in a window. Things are moved between slots as in the game, and the server decides.
+
+### 9f. World to choose - `realms/<path>.json` (D233)
+
+| Field | Type | R/O | Notes |
+|---|---|---|---|
+| `name` | key | R | |
+| `about` | key | O | |
+| `anchor` | id | O | where one arrives; without it nobody can go there yet |
+| `item` | id | O | stands for it where there is no picture |
+| `color` | `#rrggbb` | O | |
+| `state` | `open\|locked\|hidden` | O [`open`] | until the story says otherwise (action `realm`) |
+| `require` | Expr | O | locked while this is not so |
+| `shut` | key | O | what is read when it is locked |
+| `changes` | list | O | `require` and any of the fields above that become other then; the last one that fits counts |
+| `first`, `enter` | Action[] | O | at the first arrival, at every arrival |
+
+The block `mce:gate` opens the window; the action `realms` does it anywhere.
+
 ## 10. Trigger - `triggers/<path>.json`
 
 Something happens and the story goes on. The editor calls them events.
@@ -1022,6 +1094,7 @@ Something happens and the story goes on. The editor calls them events.
 | `hour` | that hour of the day comes, also in a night that is slept through |
 | `fact` | `require` becomes true |
 | `says` | the player writes one of the words `of` in the chat (D178) |
+| `key` | the player presses the key `of` while no window is open: `r`, `f6`, `left.alt` (D236) |
 | `signal` | the action `signal` with the name `of` (D178), or the command `/mce signal <of> [players]` of a data pack, a command block or another mod (D202) |
 
 While a scene is on, all of them wait; those that start a talk also wait for the end of another one.

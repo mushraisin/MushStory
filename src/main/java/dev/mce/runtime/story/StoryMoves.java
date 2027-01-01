@@ -6,7 +6,6 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import dev.mce.MceServices;
 import dev.mce.data.model.Action;
-import dev.mce.data.model.Enums;
 import dev.mce.runtime.net.KitPayloads;
 import dev.mce.runtime.net.MceNetwork;
 import java.util.HashMap;
@@ -115,17 +114,18 @@ public final class StoryMoves {
                 true,
                 m.gait().map(ResourceLocation::toString),
                 m.idle().map(ResourceLocation::toString),
-                m.perspective() == Enums.Perspective.THIRD,
+                m.third(),
+                m.plain(),
                 m.blend(),
-                m.run(),
-                m.jump(),
+                m.run() || m.free(),
+                m.jump() || m.free(),
                 here ? Optional.of(i.to) : Optional.empty(),
                 m.text());
     }
 
     private static KitPayloads.Move off(ServerPlayer p, int blend) {
         Optional<String> no = Optional.empty();
-        return new KitPayloads.Move(p.getId(), false, no, no, false, blend, true, true, Optional.empty(), no);
+        return new KitPayloads.Move(p.getId(), false, no, no, false, false, blend, true, true, Optional.empty(), no);
     }
 
     private static void everyone(ServerPlayer p, KitPayloads.Move m) {

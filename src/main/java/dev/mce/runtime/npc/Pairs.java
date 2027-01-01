@@ -128,7 +128,12 @@ public final class Pairs {
     }
 
     private static void handOver(Pair p, ServerPlayer player) {
-        if (p.what.item().isEmpty()) return;
+        if (p.what.item().isEmpty()) {
+            if (p.what.how() != Together.GIVE || p.before.isEmpty()) return;
+            Inventories.hand(player, p.before); // what they hold
+            p.npc.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            return;
+        }
         ResourceLocation item = p.what.item().get();
         if (p.what.how() == Together.GIVE) {
             Inventories.give(player, item, p.what.count(), false);

@@ -80,7 +80,7 @@ public enum Tint {
     SKY_RAIN_HIGH("sky", "rain_high", 0x5A6675),
     SKY_RAIN_CLOUD("sky", "rain_cloud", 0x8D97A5),
     SKY_RAIN_SHADE("sky", "rain_shade", 0x5B6573),
-    LAMPS_FIRE("lamps", "fire", 0xFFB060),
+    LAMPS_FIRE("lamps", "fire", 0xFFC07C),
     LAMPS_LAVA("lamps", "lava", 0xFF7428),
     LAMPS_SOUL("lamps", "soul", 0x5FD6F2),
     LAMPS_RED("lamps", "red", 0xFF4A34),

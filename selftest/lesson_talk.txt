@@ -40,7 +40,7 @@ wait 4
 type Оля Коваль: Спить іще половина села.
 wait 4
 shot l5_second
-click 172 28
+click 130 28
 wait 30
 key enter
 wait 10
@@ -56,8 +56,15 @@ wait 3
 click 230 223
 wait 8
 shot l8_pose
-button mce.editor.deed.pose
+button mce.editor.studio.more
+wait 6
+type позу
+wait 3
+shot l8b_more
+key enter
 wait 10
+key enter
+wait 6
 shot l9_act
 button mce.editor.talk.act
 wait 4
@@ -67,8 +74,12 @@ wait 4
 click 230 236
 wait 8
 shot l10_until
-button mce.editor.talk.until
-wait 8
+button mce.editor.talk.step
+wait 6
+type щось ста
+wait 3
+key enter
+wait 10
 shot l11_save
 button mce.editor.save
 wait 30

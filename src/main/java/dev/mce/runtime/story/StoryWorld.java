@@ -190,6 +190,7 @@ public final class StoryWorld {
         npcs.remove(npc.getUUID());
         npc.motion().cancelLead();
         npc.stopAnimation();
+        npc.returns();
         npc.setHome(s.at);
         npc.teleportTo(s.at.x, s.at.y, s.at.z);
         dirty = true;

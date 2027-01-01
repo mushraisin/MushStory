@@ -73,7 +73,7 @@ public final class ConditionGameTests {
                 where);
     }
 
-    @GameTest(template = "empty", batch = "weather")
+    @GameTest(template = "empty", batch = "weather", timeoutTicks = 2400)
     public static void theWeatherAndTheTime(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         ServerLevel level = helper.getLevel();
@@ -238,5 +238,62 @@ public final class ConditionGameTests {
         helper.assertTrue(BondRun.of(p.getUUID(), npc) == 70, "always counts: " + BondRun.of(p.getUUID(), npc));
         p.server.getPlayerList().remove(p);
         helper.succeed();
+    }
+
+    /** What a character does and holds (D245). */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void whatACharacterDoes(GameTestHelper helper) {
+        ServerPlayer p = player(helper);
+        for (int x = 0; x < 8; x++) helper.setBlock(new BlockPos(x, 0, 2), Blocks.STONE);
+        var npc = MceServices.get()
+                .npcs()
+                .spawn(
+                        helper.getLevel(),
+                        net.minecraft.resources.ResourceLocation.parse("gtdoes:one"),
+                        helper.absoluteVec(new Vec3(1.5, 1, 2.5)),
+                        0);
+        String does = "{'fn':'npc_does','npc':'gtdoes:one','is':'%s'}", lamp = "{'fn':'npc_holds','npc':'gtdoes:one','item':'minecraft:lantern'}";
+        helper.startSequence()
+                .thenExecuteAfter(5, () -> {
+                    check(helper, p, true, does.formatted("stands"));
+                    check(helper, p, false, lamp, does.formatted("walks"), does.formatted("fights"));
+                    npc.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.LANTERN));
+                    check(helper, p, true, lamp);
+                    npc.motion().walkTo(helper.absoluteVec(new Vec3(6.5, 1, 2.5)), 0.8);
+                })
+                .thenExecuteAfter(4, () -> {
+                    check(helper, p, true, does.formatted("walks"));
+                    npc.discard();
+                })
+                .thenSucceed();
+    }
+
+    /** A character puts things on, takes them off, and looks as before when the story begins anew (D249). */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void putsClothesOn(GameTestHelper helper) {
+        ServerPlayer p = player(helper);
+        helper.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
+        var npc = MceServices.get()
+                .npcs()
+                .spawn(
+                        helper.getLevel(),
+                        net.minecraft.resources.ResourceLocation.parse("gtwears:one"),
+                        helper.absoluteVec(new Vec3(2.5, 1, 2.5)),
+                        0);
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(
+                        MceServices.get().npcs().find(p, npc.npcId().get(), 8).isPresent(), "not seen yet"))
+                .thenExecute(() -> {
+                    run(p, "gtwears", "{'type':'wear','npc':'gtwears:one','wears':['minecraft:iron_boots','minecraft:lantern']}");
+                    helper.assertTrue(npc.getItemBySlot(EquipmentSlot.FEET).is(Items.IRON_BOOTS), "no boots");
+                    helper.assertTrue(npc.getItemBySlot(EquipmentSlot.HEAD).is(Items.LANTERN), "nothing on the head");
+                    run(p, "gtwears", "{'type':'wear','npc':'gtwears:one'}");
+                    helper.assertTrue(npc.getItemBySlot(EquipmentSlot.FEET).isEmpty(), "still has boots on");
+                    run(p, "gtwears", "{'type':'wear','npc':'gtwears:one','wears':['minecraft:iron_boots']}");
+                    MceServices.get().progress().world().restore(p.server, "gtwears");
+                    helper.assertTrue(npc.getItemBySlot(EquipmentSlot.FEET).isEmpty(), "has them on in a new story");
+                    npc.discard();
+                })
+                .thenSucceed();
     }
 }

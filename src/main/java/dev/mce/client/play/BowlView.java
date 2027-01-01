@@ -20,12 +20,12 @@ import org.joml.Vector3f;
 
 /** The moth over a still bowl (D177), and how it looks in the water. It turns to whoever comes. */
 final class BowlView implements BlockEntityRenderer<StillBowl.Still> {
-    private static final Lamp LIGHT = Moth.lamp(0x9CC8FF, 0.85, 6, 0), GLOW = Moth.lamp(0x3F8CFF, 0.5, 2.6, 1.0);
+    private static final Lamp LIGHT = Moth.lamp(0x9CC8FF, 0.7, 6, 0), GLOW = Moth.lamp(0x3F8CFF, 0.45, 2.8, 1.0);
     /** Where the water is, and how high over it the moth hangs. */
-    private static final double WATER = 8.2 / 16, OVER = 0.98;
+    private static final double WATER = 11.4 / 16, OVER = 1.3;
 
     private static final double SEEN = 40, FEELS = 5;
-    private static final float SIZE = 0.52f, LEAN = 34 * Mth.DEG_TO_RAD;
+    private static final float SIZE = 0.62f, LEAN = 34 * Mth.DEG_TO_RAD;
     /** So far its side is turned to who has come: the wings are seen, not their edges. */
     private static final float ASIDE = 55;
 

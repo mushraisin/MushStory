@@ -20,7 +20,7 @@ shot 02_scene
 button mce.editor.next
 wait 160
 shot 03_next
-click 513 102
+click 513 95
 wait 8
 shot 04_name
 button mce.editor.home.make
@@ -38,7 +38,7 @@ button mce.editor.save
 wait 20
 button gui.back
 wait 6
-button mce.editor.map.back
+button gui.back
 wait 6
 shot 08_back
 key escape

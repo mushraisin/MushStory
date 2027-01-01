@@ -98,6 +98,7 @@ final class ChaseRun {
 
     /** The way is known once the player is there: without an anchor it begins where they stand. */
     private boolean begin(ServerPlayer p) {
+        if (what.npc().isPresent() && !Guests.may(p)) return false;
         List<Vec3> points = new ArrayList<>();
         for (V3 v : what.path()) {
             Optional<Travel.Spot> s = Travel.spot(p, v, what.anchor());

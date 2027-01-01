@@ -1,0 +1,17 @@
+modLoader = "lowcodefml"
+loaderVersion = "[1,)"
+license = "${mod_license}"
+
+[[mods]]
+modId = "mce_mechanics"
+version = "${mod_version}"
+displayName = "MushStory: Mechanics"
+authors = "${mod_authors}"
+description = '''Ready mechanics for MushStory: wounds, hunger, bag, hotbar, map, skills, fragments.'''
+
+[[dependencies.mce_mechanics]]
+modId = "mce"
+type = "required"
+versionRange = "[${mod_version},)"
+ordering = "AFTER"
+side = "BOTH"

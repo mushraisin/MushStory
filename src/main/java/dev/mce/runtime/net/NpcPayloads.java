@@ -86,7 +86,7 @@ public final class NpcPayloads {
                     buf.readBoolean(),
                     buf.readEnum(Figure.class),
                     buf.readFloat(),
-                    new Routine.Held(maybe(buf), maybe(buf)));
+                    new Routine.Held(maybe(buf), maybe(buf), buf.readList(FriendlyByteBuf::readResourceLocation)));
         }
 
         void write(FriendlyByteBuf buf) {
@@ -134,6 +134,7 @@ public final class NpcPayloads {
             buf.writeFloat(grown);
             maybe(buf, held.hand());
             maybe(buf, held.offhand());
+            buf.writeCollection(held.wears(), FriendlyByteBuf::writeResourceLocation);
         }
 
         private static void color(FriendlyByteBuf buf, Optional<Integer> rgb) {

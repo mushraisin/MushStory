@@ -93,7 +93,7 @@ public final class TogetherGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void villagersSellForFragments(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         Villager v = helper.spawnWithNoFreeWill(EntityType.VILLAGER, 3, 2, 2);

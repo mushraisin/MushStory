@@ -37,7 +37,7 @@ public final class RemovalGameTests {
     private RemovalGameTests() {}
 
     /** A small story in the workspace: a character, its talk that starts a quest, and the quest. */
-    private record Story(GameTestHelper helper, String ns, ServerPlayer p) {
+    record Story(GameTestHelper helper, String ns, ServerPlayer p) {
         ResourceLocation id(String path) {
             return ResourceLocation.fromNamespaceAndPath(ns, path);
         }
@@ -94,7 +94,7 @@ public final class RemovalGameTests {
     }
 
     @SuppressWarnings("removal") // the only mock-player helper in 1.21.1
-    private static Story story(GameTestHelper helper, String ns) throws IOException {
+    static Story story(GameTestHelper helper, String ns) throws IOException {
         ServerPlayer p = helper.makeMockServerPlayerInLevel();
         p.setGameMode(GameType.SURVIVAL);
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));

@@ -22,13 +22,15 @@ final class ChartScreen extends Screen implements Aside, Covers {
     final ChartView view;
     final ChartView.Chart chart;
     final ChartStage stage;
+    final ChartHand hand;
     final ChartRoam roam = new ChartRoam(this);
     private final ChartCard card = new ChartCard(this);
+    private final ChartStands stands = new ChartStands(this);
     /** Which place it opened at. */
     private String first;
 
     ChartView.Place picked;
-    private ChartView.Place over;
+    ChartView.Place over;
     private int age;
     private long last;
     /** Why the player cannot go, for a while. */
@@ -52,6 +54,7 @@ final class ChartScreen extends Screen implements Aside, Covers {
         this.chart = chart;
         first = at;
         stage = new ChartStage(view.tools, chart.look);
+        hand = new ChartHand(stage);
         roam.open();
         ChartView.ask(chart, "who", "");
     }
@@ -61,6 +64,12 @@ final class ChartScreen extends Screen implements Aside, Covers {
     /** The land is there: from where it is looked at first. */
     void begin(boolean me) {
         for (ChartView.Place p : chart.places) if (p.id().equals(first)) pick(p);
+        look(me);
+        hand.rest();
+        hand.level();
+    }
+
+    private void look(boolean me) {
         if (me) {
             stage.focus = here();
             stage.away = land() * 0.95f;
@@ -86,6 +95,7 @@ final class ChartScreen extends Screen implements Aside, Covers {
     }
 
     void trip(String id, int ticks, long time) {
+        hand.rest();
         to = id;
         trip = ticks;
         tripAge = 0;
@@ -115,7 +125,7 @@ final class ChartScreen extends Screen implements Aside, Covers {
         return at;
     }
 
-    private Vec3 spot(ChartView.Place p) {
+    Vec3 spot(ChartView.Place p) {
         return chart.land.spot(p.at().x, p.at().z);
     }
 
@@ -174,12 +184,12 @@ final class ChartScreen extends Screen implements Aside, Covers {
         if (to != null && tripAge < trip && tripAge % 7 == 3) MceSounds.play(SoundEvents.WOOD_STEP, 1.5f, 0.35f);
     }
 
-    private double way(float partial) {
+    double way(float partial) {
         double u = Mth.clamp((tripAge + partial) / trip, 0, 1);
         return u * u * (3 - 2 * u);
     }
 
-    private ChartView.Place goal() {
+    ChartView.Place goal() {
         return to == null
                 ? null
                 : chart.places.stream()
@@ -198,13 +208,10 @@ final class ChartScreen extends Screen implements Aside, Covers {
         g.fill(0, 0, width, height, 0xFF010102);
         roam.step();
         if (stage.land == null) return;
-        if (!moves) roam.hold();
         float shift = picked != null && to == null ? ChartCard.WIDE / (float) width : 0;
         stage.aside += (shift - stage.aside) * (1 - (float) Math.exp(-dt * 7));
         stage.rise = age >= 90 ? 1000 : (age + partial) * 4.2f;
-        double low = stage.ground(stage.focus.x, stage.focus.z).y - stage.focus.y;
-        stage.focus = stage.focus.add(0, low * (1 - Math.exp(-dt * 5)), 0);
-        stage.aim(width, height);
+        hand.step(width, height, dt, roam::hold);
         over = to == null && lifted == null && !moves && !turns ? at(mx, my) : over;
         ChartView.Place goal = goal();
         Vec3 me = here(), feet = me;
@@ -237,11 +244,12 @@ final class ChartScreen extends Screen implements Aside, Covers {
         double time = minecraft.level.getDayTime() + (goal != null ? tripTime * way(partial) : 0);
         stage.draw(
                 g,
-                pieces(partial),
+                stands.pieces(partial),
                 chart.edges == null || chart.land.has(minecraft.player.position()) ? feet : null,
                 facing,
-                dashes(me, partial),
+                stands.dashes(me, partial),
                 Math.floorMod((long) time, 24000L));
+        card.passed = dt;
         card.sides(g, t);
         stage.moth(g, t, names(g, t));
         if (picked != null && to == null) card.draw(g, t, mx, my);
@@ -270,51 +278,16 @@ final class ChartScreen extends Screen implements Aside, Covers {
         return lead.map(v -> chart.land.near(v).add(0, 6 * k, 0)).orElseGet(() -> me.add(0, 8.5 * k, 0));
     }
 
-    private List<ChartStage.Piece> pieces(float partial) {
-        List<ChartStage.Piece> out = new ArrayList<>();
-        for (ChartView.Place p : chart.places) {
-            if (!chart.land.has(p.at())) continue;
-            Vec3 at = spot(p);
-            float come = Mth.clamp((stage.rise - (float) Math.min(240, at.distanceTo(here())) - 14) / 20, 0, 1);
-            if (come <= 0) continue;
-            boolean on = p == over || p == picked;
-            float up = on ? (float) Math.abs(Math.sin(HeroFigure.ticks() / 7)) * 0.7f * stage.scale() : 0;
-            float size = 5.6f * (on ? 1.18f : 1) * Ui.settle(come);
-            out.add(new ChartStage.Piece(at, ChartStage.item(p.icon()), size, up, 20 - stage.turn));
-        }
-        for (ChartView.Other o : chart.others)
-            if (chart.land.has(o.at()))
-                out.add(new ChartStage.Piece(
-                        chart.land.spot(o.at().x, o.at().z), ChartCard.head(o), 5, 0, 180 - stage.turn));
-        return out;
-    }
-
-    /** The way over the land to the place the player looks at. */
-    private List<Vec3> dashes(Vec3 me, float partial) {
-        ChartView.Place p = goal() != null ? goal() : over != null ? over : picked;
-        List<Vec3> out = new ArrayList<>();
-        if (p == null || !p.travel() || !inWorld()) return out;
-        Vec3 end = spot(p);
-        double all = me.subtract(end).horizontalDistance(), step = 2.1 * stage.scale();
-        double from = to == null ? 0 : way(partial) * all, run = HeroFigure.ticks() / 14 % 1 * step;
-        for (double d = 3 * stage.scale() + run; d < all - 2.5 * stage.scale(); d += step) {
-            if (d < from) continue;
-            Vec3 at = me.lerp(end, d / all);
-            out.add(stage.ground(at.x, at.z).add(0, 0.5 * stage.scale(), 0));
-        }
-        return out;
-    }
-
     /** Names above the places; one that would cover another is left out. */
     private List<int[]> names(GuiGraphics g, float alpha) {
         List<int[]> taken = new ArrayList<>();
         List<ChartView.Place> order = new ArrayList<>(chart.places);
-        order.sort(java.util.Comparator.comparingInt(p -> p == over ? 0 : p == picked ? 1 : 2));
+        order.sort(java.util.Comparator.comparingInt(p -> p == over ? 0 : p == picked ? 1 : card.shown(p.id()) ? 2 : 3));
         order.removeIf(p -> !chart.land.has(p.at()));
-        for (ChartView.Place p : order) card.name(g, p.name(), spot(p), p == over || p == picked, alpha, taken);
+        for (ChartView.Place p : order) card.name(g, p.id(), p.name(), spot(p), p == over || p == picked, alpha, taken);
         for (ChartView.Other o : chart.others)
             if (chart.land.has(o.at()))
-                card.name(g, o.name(), chart.land.spot(o.at().x, o.at().z), false, alpha, taken);
+                card.name(g, o.id(), o.name(), chart.land.spot(o.at().x, o.at().z), false, alpha, taken);
         return taken;
     }
 
@@ -335,7 +308,10 @@ final class ChartScreen extends Screen implements Aside, Covers {
         if (inWorld() && at(mx, my) == null && Math.hypot(me.x - mx, me.y - my) < 16) {
             lifted = here();
             MceSounds.play(SoundEvents.ITEM_PICKUP, 0.8f, 0.4f);
-        } else moves = true;
+        } else {
+            moves = true;
+            hand.take(mx, my);
+        }
         return true;
     }
 
@@ -345,7 +321,7 @@ final class ChartScreen extends Screen implements Aside, Covers {
         if (turns && button == 1) {
             stage.turned(dx, dy);
         } else if (moves && button == 0) {
-            stage.moved(mx, my, dx, dy);
+            hand.to(mx, my);
         }
         return true;
     }
@@ -359,6 +335,7 @@ final class ChartScreen extends Screen implements Aside, Covers {
             if (p != null && !click) go(p);
             else MceSounds.play(SoundEvents.WOOD_PLACE, 1.4f, 0.4f);
         } else if (button == 0 && moves && click) pick(at(mx, my));
+        if (moves) hand.let();
         moves = turns = false;
         return true;
     }
@@ -366,7 +343,7 @@ final class ChartScreen extends Screen implements Aside, Covers {
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
         if (to != null || stage.land == null) return true;
-        stage.zoomed(sy);
+        hand.zoomed(sy);
         return true;
     }
 

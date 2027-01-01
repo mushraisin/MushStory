@@ -34,6 +34,9 @@ class AddGroupsTest {
                 .getAsJsonObject();
         List<String> all = new java.util.ArrayList<>(Expr.Now.KEYS.keySet());
         all.addAll(Expr.There.KEYS.keySet());
+        all.add("npc_holds");
+        for (String w : Expr.Who.WORDS.split(" "))
+            assertEquals(true, words.has("mce.editor.if.npc_does." + w), w);
         all.addAll(Expr.Level.PLAIN);
         all.addAll(Expr.Level.ABOUT.keySet());
         for (String fn : all) {

@@ -1,0 +1,43 @@
+# A step "come to the place" leaves the view as the player has it; an own gait is seen from behind
+size 1280 720
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 140
+cmd tp @s 200 121 120 0 5
+settle
+wait 40
+cmd fill 190 119 110 210 119 150 minecraft:stone
+cmd fill 190 120 110 210 126 150 minecraft:air
+cmd tp @s 200.5 120 115 0 5
+settle
+view first
+cmd mce dialogue start gallery:steps_play @s
+wait 6
+shot 01_first_a
+wait 12
+shot 01_first_b
+cmd execute as @s at @s run tp @s ~ ~ ~8
+wait 8
+shot 02_come_a
+wait 10
+shot 02_come_b
+wait 20
+view third
+cmd execute as @s at @s run tp @s ~ ~ ~8
+wait 8
+shot 03_third_a
+wait 14
+shot 03_third_b
+cmd mce dialogue stop @s
+wait 20
+view first
+cmd tp @s 200.5 120 115 0 5
+cmd mce dialogue start gallery:z_wounded @s
+wait 60
+shot 04_wounded
+quit

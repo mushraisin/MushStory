@@ -23,9 +23,12 @@ public abstract class NpcFrame extends PathfinderMob {
     private static final EntityDataAccessor<Float> BODY =
             SynchedEntityData.defineId(NpcFrame.class, EntityDataSerializers.FLOAT);
 
+    private static final float DOOR = 1.95f;
+
     protected NpcFrame(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
         lookControl = new NpcGaze(this);
+        moveControl = new NpcSteps(this);
     }
 
     @Override
@@ -52,8 +55,15 @@ public abstract class NpcFrame extends PathfinderMob {
 
     @Override
     protected EntityDimensions getDefaultDimensions(Pose pose) {
-        float tall = entityData.get(TALL);
-        return EntityDimensions.scalable(entityData.get(WIDE), tall).withEyeHeight(tall * 0.9f);
+        float tall = entityData.get(TALL), wide = entityData.get(WIDE);
+        // a tall person bows under a door instead of standing before it
+        float box = wide < 0.8f && tall < 2.6f ? Math.min(tall, DOOR) : tall;
+        return EntityDimensions.scalable(wide, box).withEyeHeight(tall * 0.9f);
+    }
+
+    /** How tall it looks; the box that bumps into things may be lower. */
+    public float tall() {
+        return entityData.get(TALL);
     }
 
     // --- turning ---

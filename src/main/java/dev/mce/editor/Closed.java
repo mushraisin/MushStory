@@ -72,8 +72,9 @@ final class Closed {
             case "weak" -> "nothing contact wind";
             case "lamp" -> "dark always";
             case "gender" -> "male female";
+            case "doors" -> "usual all none";
             case "bust" -> "none small medium large";
-            case "side" -> r.path().startsWith("rest.") ? "back right left front table" : "front back left right top bottom";
+            case "side" -> tree.kind.equals("panel") ? "top_left top top_right left middle right bottom_left bottom bottom_right" : r.path().startsWith("rest.") ? "back right left front table" : "front back left right top bottom";
             case "view" -> "face shoulder both wide me eyes";
             case "presentation" -> "screen hud";
             case "hands" -> "quiet calm lively";
@@ -81,9 +82,11 @@ final class Closed {
             case "meanwhile" -> r.path().equals("settings.meanwhile") ? "own stay follow" : "";
             case "away" -> r.path().equals("settings.away") ? "wait go_on end" : "";
             case "act" ->
-                CuePieces.ALL.stream().map(Piece::name).collect(Collectors.joining(" "));
+                CuePieces.ALL.stream().map(Piece::name).filter(n -> !n.matches("until|wear")).collect(Collectors.joining(" "));
             case "mode" -> text(owner, "action").equals("control") ? "choose hold mash" : "global per_player live";
             case "open" -> text(owner, "type").equals("heroes") ? "once always never" : "";
+            case "be" -> "open lock hide usual go";
+            case "state" -> tree.kind.equals("realm") ? "open locked hidden" : "";
             case "how" ->
                 JourneyPieces.how(r, text(owner, "type")) != null
                         ? JourneyPieces.how(r, text(owner, "type"))
@@ -98,9 +101,10 @@ final class Closed {
             case "tie" -> r.path().endsWith(".vote.tie") ? "random first asked" : "";
             case "often" -> "once day always";
             case "mood" -> "neutral happy sad angry afraid surprised sly tired asking lively";
-            case "key" -> tree.kind.equals("scene") ? CONTROL_KEYS : "";
+            case "key" -> tree.kind.equals("scene") ? CONTROL_KEYS : tree.kind.equals("panel") ? PanelPieces.KEYS : "";
+            case "of" -> tree.kind.equals("trigger") && text(owner, "when").equals("key") ? PanelPieces.KEYS : "";
             case "tone" -> text(owner, "type").equals("outdoors") ? "film warm cold rich soft dark old game" : "";
-            case "look" -> looks(tree, r, text(owner, "type"));
+            case "look" -> tree.kind.equals("panel") && r.path().startsWith("parts[") ? dev.mce.data.model.PanelDef.LOOKS : looks(tree, r, text(owner, "type"));
             case "shape" ->
                 text(owner, "type").equals("handlight")
                         ? "beam round"
@@ -117,16 +121,19 @@ final class Closed {
             case "wounds", "bag", "hunger", "focus", "map", "growth", "fragments", "sky", "belt", "trade", "stall" -> PartPieces.rule(tree.kind, r.key());
             case "figure", "where" ->
                 !text(owner, "type").equals("growth") ? "" : r.key().equals("figure") ? "facing away" : "place fire story";
-            case "way" -> r.path().contains("cures[") ? "hold wind turn rub stitch drink" : "";
+            case "way" -> tree.kind.equals("panel") ? "right left up down" : r.path().contains("cures[") ? "hold wind turn rub stitch drink" : "";
             case "part" -> owner.has("fn") || r.path().matches(".*(cures|harms)\\[.*") ? BODY : "all upper lower face";
             case "hand" -> "right left both";
             case "at" ->
+                text(owner, "type").equals("screen_text") ? "middle higher lower top bottom top_left top_right bottom_left bottom_right" :
                 "right_hand left_hand right_shoulder left_shoulder right_cheek left_cheek head chest back waist";
             case "perspective" -> "first third";
             case "others" -> "ghost hide nobody show";
             case "category" -> "music ambient voice sfx";
+            case "align" -> tree.kind.equals("scene") || text(owner, "type").equals("screen_text") ? "left middle right" : "";
+            case "comes" -> tree.kind.equals("scene") || text(owner, "type").equals("screen_text") ? "fade letters rise grow" : "";
             case "ease" -> "linear step easeIn easeOut easeInOut smooth";
-            case "is" -> Expr.Now.WORDS.getOrDefault(text(owner, "fn"), "");
+            case "is" -> text(owner, "fn").equals("npc_does") ? Expr.Who.WORDS : Expr.Now.WORDS.getOrDefault(text(owner, "fn"), "");
             case "weather" -> "clear rain thunder";
             default -> "";
         };

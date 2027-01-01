@@ -1,0 +1,78 @@
+# The light of torches and lanterns with shadows in place of the flat one, and the light an author puts into the air (D235)
+size 1920 1009
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 18000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 280 100 340 160
+cmd tp @s 300 121 120 0 15
+settle
+wait 40
+cmd fill 280 119 100 330 119 150 minecraft:grass_block
+cmd fill 280 120 100 330 128 150 minecraft:air
+cmd fill 294 119 128 306 119 138 minecraft:oak_planks
+cmd fill 294 120 128 306 124 138 minecraft:spruce_planks hollow
+cmd fill 295 120 128 305 123 128 minecraft:air
+cmd setblock 297 120 134 minecraft:oak_fence
+cmd setblock 297 121 134 minecraft:lantern
+cmd setblock 303 122 137 minecraft:wall_torch[facing=north]
+cmd setblock 300 120 135 minecraft:oak_stairs
+cmd setblock 302 120 133 minecraft:barrel
+cmd setblock 290 120 124 minecraft:campfire
+cmd setblock 312 120 128 minecraft:soul_lantern
+cmd setblock 285 120 140 minecraft:torch
+cmd setblock 325 120 145 minecraft:torch
+cmd setblock 318 120 140 minecraft:glowstone
+cmd tp @s 300.5 120 117 0 5
+wait 60
+hud off
+shot 01_soft
+cmd tp @s 300.5 120 129.5 0 12
+wait 60
+shot 02_room
+cmd mce dialogue start gallery:light_add
+wait 60
+shot 02_room_was
+cmd mce dialogue start gallery:light_game
+wait 60
+shot 03_room_game
+cmd tp @s 300.5 120 117 0 5
+wait 60
+shot 04_game
+cmd time set 6000
+cmd mce dialogue start gallery:light_soft
+wait 60
+shot 05_day
+cmd tp @s 300.5 120 129.5 0 12
+wait 60
+shot 06_day_room
+cmd time set 18000
+size 1280 720
+cmd tp @s 316 120 118 0 20
+wait 20
+press key.mce.editor
+wait 15
+button block.mce.light
+wait 10
+hud on
+press key.use
+wait 30
+shot 07_window
+button mce.editor.light.kind.magic
+wait 10
+shot 08_magic
+button mce.editor.light.kind.spot
+wait 10
+shot 09_spot
+button mce.editor.light.down
+wait 8
+button mce.editor.save
+wait 30
+shot 10_saved
+cmd clear @s
+wait 20
+shot 11_unseen
+quit

@@ -59,10 +59,12 @@ public final class SceneHud {
             g.fill(0, 0, w, bar, 0xFF000000);
             g.fill(0, h - bar, w, h, 0xFF000000);
         }
+        boolean free = false;
         if (s.closing < 0) {
             // an open dialogue box covers this spot; two texts on top of each other are unreadable
             boolean talking = net.minecraft.client.Minecraft.getInstance().screen
                     instanceof dev.mce.client.dialogue.DialogueScreen;
+            free = !talking;
             if (!talking) s.timeline.subtitle(time).ifPresent(sub -> subtitle(g, s, sub, time, w, h, bar));
             // a still picture in the editor counts as paused
             if ((!s.paused || s.instance < 0) && !talking) controls.render(g, s, partial, bar);
@@ -70,7 +72,17 @@ public final class SceneHud {
         }
         if (s.held && s.timeline.overlay(time) >>> 24 > 0) g.fill(0, 0, w, h, s.timeline.overlay(time));
         if (s.closing < 0) scenes.wind.render(g, s, bar, time);
-        if (s.held) return;
+        if (!s.held) dark(g, s, time, w, h);
+        if (free)
+            for (TrackKey.Text x : s.timeline.texts(time)) // also on a black screen
+{
+                // the author sees all of it while the picture is still
+                double least = s.paused && s.instance < 0 ? 1200 : 0;
+                SceneText.draw(g, locale.text(x.text()), x.look(), Math.max(least, time - x.t()), Math.max(least, x.t() + x.ticks() - time), w, h);
+            }
+    }
+
+    private static void dark(GuiGraphics g, ScenePlayback s, double time, int w, int h) {
         int overlay = s.timeline.overlay(time);
         if (s.paused && s.instance < 0) overlay = Ui.fade(overlay, 0.35f); // the author has to see what is in the dark
         if (overlay >>> 24 > 0) g.fill(0, 0, w, h, overlay);

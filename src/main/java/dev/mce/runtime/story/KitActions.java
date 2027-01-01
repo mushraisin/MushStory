@@ -103,7 +103,14 @@ final class KitActions {
                 });
             case Journey.Stand s -> Stands.run(p, s, where);
             case Journey.Word w -> MceServices.get().locks().ask(p, w, where);
+            case Journey.Wear w ->
+                MceServices.get()
+                        .npcs()
+                        .find(p, w.npc(), 128)
+                        .ifPresentOrElse(
+                                n -> n.wears(w.wears()), () -> LOGGER.warn("Nobody like {} is near in {}", w.npc(), where));
             case Journey.Signal s -> MceServices.get().triggers().signal(p, s);
+            case Action.Words w -> Titles.words(p, w);
             case Action.Title t -> Titles.show(p, t.text(), t.sub(), t.ticks(), t.look());
             case Action.Effect e -> effect(p, e, where);
             case Action.Music m -> MceServices.get().progress().music(p, m);

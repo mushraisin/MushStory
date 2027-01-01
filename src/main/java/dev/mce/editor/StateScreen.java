@@ -1,6 +1,5 @@
 package dev.mce.editor;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mce.client.SceneTrialEvent;
@@ -21,10 +20,10 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 
 /** How far the story is for the author: what it remembers can be seen and changed, to try any part of it (D180). */
-final class StateScreen extends Screen {
-    private static final String[] GROUPS = {"back", "var", "bond", "quest", "event"};
-    private static final Icon[] ICONS = {Icon.LOOP, Icon.PENCIL, Icon.FACE, Icon.STAR, Icon.BRANCH};
-    private static final int TOP = 34, ROW = 20;
+final class StateScreen extends Screen implements Side.On, TopBar.On {
+    private static final String[] GROUPS = {"back", "people", "var", "bond", "quest", "event"};
+    private static final Icon[] ICONS = {Icon.LOOP, Icon.NPC, Icon.PENCIL, Icon.FACE, Icon.STAR, Icon.BRANCH};
+    private static final int TOP = 27, ROW = 20;
     /** So often it is asked for what has changed meanwhile, in ticks. */
     private static final int AGAIN = 20;
 
@@ -43,11 +42,28 @@ final class StateScreen extends Screen {
 
     private UiField field;
     private boolean sure;
+    private TopBar bar;
 
     StateScreen(Screen back, EditorSession session) {
         super(Component.translatable("mce.editor.state"));
         this.back = back;
         this.session = session;
+    }
+
+    private int left() {
+        return session.side.left(width);
+    }
+
+    @Override
+    public void go(Runnable then) {
+        written();
+        session.onState = j -> {};
+        then.run();
+    }
+
+    @Override
+    public String here() {
+        return "state";
     }
 
     private String story() {
@@ -58,16 +74,8 @@ final class StateScreen extends Screen {
     protected void init() {
         session.onState = this::told;
         if (state == null) session.request("state", "", story());
-        int left = 16 + font.width(title);
-        addRenderableWidget(new UiButton(
-                        Component.translatable("mce.editor.state.story", session.names.words(story())),
-                        left,
-                        7,
-                        Math.min(200, width - left - 180),
-                        18,
-                        this::stories)
-                .icon(Icon.FOLDER));
-        UiField find = new UiField(font, width - 172, 8, 160, 16);
+        bar = new TopBar(this, left(), this::addRenderableWidget).back(this::onClose);
+        UiField find = new UiField(font, width - 200, 2, 160, 15);
         find.setHint(Component.translatable("mce.editor.find").withStyle(ChatFormatting.DARK_GRAY));
         find.setValue(wanted);
         find.setResponder(v -> {
@@ -80,15 +88,14 @@ final class StateScreen extends Screen {
         if (find.getValue().length() > 0 && field == null) setInitialFocus(find);
         String zero = sure ? "mce.editor.state.sure" : "mce.editor.state.zero";
         addRenderableWidget(
-                new UiButton(Component.translatable(zero), 10, height - 26, 170, 18, this::zero).icon(Icon.PLAY));
+                new UiButton(Component.translatable(zero), left() + 10, height - 26, 170, 18, this::zero).icon(Icon.PLAY));
         boolean winds = NeoForge.EVENT_BUS.post(SceneTrialEvent.Always.ask()).on();
-        UiButton wind = new UiButton(Component.translatable("mce.editor.state.wind"), 186, height - 26, Math.min(170, width - 272), 18, () -> {
+        UiButton wind = new UiButton(Component.translatable("mce.editor.state.wind"), left() + 186, height - 26, Math.min(170, width - left() - 196), 18, () -> {
             NeoForge.EVENT_BUS.post(SceneTrialEvent.Always.set(!winds));
             again();
         });
         wind.setTooltip(Tooltip.create(Component.translatable("mce.editor.state.wind.tip")));
         addRenderableWidget(wind.icon(Icon.UNDO)).picked(winds);
-        addRenderableWidget(new UiButton(Component.translatable("gui.done"), width - 80, height - 26, 70, 18, this::onClose));
         rows();
         for (int i = first; i < rows.size() && y(i) + ROW <= height - 34; i++)
             if (rows.get(i).o != null) controls(rows.get(i), y(i));
@@ -128,7 +135,7 @@ final class StateScreen extends Screen {
             return session.known.called(
                     switch (r.group) {
                         case "back" -> r.o.get("kind").getAsString();
-                        case "bond" -> "npc";
+                        case "bond", "people" -> "npc";
                         case "event" -> "trigger";
                         default -> r.group;
                     },
@@ -168,6 +175,11 @@ final class StateScreen extends Screen {
                 });
                 return;
             }
+            case "people" -> {
+                put(Component.translatable("mce.editor.state.people.here"), right - 56, y, 56, () -> meet(r, "here"));
+                put(Component.translatable("mce.editor.state.people.to"), right - 116, y, 56, () -> meet(r, "to")).active = r.o.has("far");
+                return;
+            }
             case "bond" -> {
                 number(r, y, right, 0, 100, 5);
                 return;
@@ -200,6 +212,12 @@ final class StateScreen extends Screen {
             choice(r, y, right, "", all);
         } else if (type.equals("string")) words(r, y, right - 160, 160);
         else number(r, y, right, -1e9, 1e9, 1);
+    }
+
+    /** It is seen in the world. */
+    private void meet(Row r, String how) {
+        session.request("state", "people", id(r) + "=" + how);
+        minecraft.setScreen(null);
     }
 
     private UiButton put(Component text, int x, int y, int w, Runnable does) {
@@ -257,19 +275,6 @@ final class StateScreen extends Screen {
 
     private void to(Row r, String next) {
         session.request("state", r.group, id(r) + "=" + next);
-    }
-
-    private void stories() {
-        List<Suggest.Option> all = session.known.stories().stream()
-                .map(ns -> new Suggest.Option(ns + ":", session.names.words(ns)))
-                .toList();
-        box.near(16 + font.width(title), 27);
-        box.open(all, o -> {
-            session.story = o.value().substring(0, o.value().length() - 1);
-            state = null;
-            first = 0;
-            again();
-        });
     }
 
     /** All of it is forgotten, so it takes two clicks. */
@@ -354,27 +359,39 @@ final class StateScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g, mx, my, partial);
-        g.drawString(font, title, 12, 12, Ui.gold());
-        Ui.panel(g, 8, TOP - 4, width - 8, height - 32);
+        bar.render(g, Icon.CHECK, title.getString() + ": " + session.names.words(story()), false);
+        Ui.panel(g, left() + 6, TOP - 4, width - 8, height - 32);
         if (rows.isEmpty()) {
             String none = state == null ? "mce.editor.loading" : wanted.isBlank() ? "mce.editor.state.none" : "mce.editor.find.none";
-            g.drawString(font, Component.translatable(none), 16, TOP + 4, Ui.muted());
+            g.drawString(font, Component.translatable(none), left() + 16, TOP + 4, Ui.muted());
         }
         for (int i = first; i < rows.size() && y(i) + ROW <= height - 34; i++) {
             Row r = rows.get(i);
             int y = y(i);
             if (r.o == null) {
-                ICONS[List.of(GROUPS).indexOf(r.group)].draw(g, 15, y + 4, Ui.gold());
-                g.drawString(font, Component.translatable("mce.editor.state.of." + r.group), 30, y + 6, Ui.gold());
-                g.fill(14, y + ROW - 2, width - 14, y + ROW - 1, Ui.line());
+                ICONS[List.of(GROUPS).indexOf(r.group)].draw(g, left() + 15, y + 4, Ui.gold());
+                g.drawString(font, Component.translatable("mce.editor.state.of." + r.group), left() + 30, y + 6, Ui.gold());
+                g.fill(left() + 14, y + ROW - 2, width - 14, y + ROW - 1, Ui.line());
                 continue;
             }
-            if (my >= y - 1 && my < y + ROW - 1 && mx > 10 && mx < width - 10 && !box.visible())
-                g.fill(10, y - 1, width - 10, y + ROW - 2, Ui.HOVER);
-            g.drawString(font, Ui.fit(font, name(r), width / 2 - 40), 30, y + 5, Ui.text());
-            if (!r.group.equals("bond") && !r.group.equals("back")) continue;
-            String step = r.group.equals("bond") ? step(r) : before(r);
-            g.drawString(font, step, width - 126 - font.width(step), y + 5, Ui.muted());
+            if (my >= y - 1 && my < y + ROW - 1 && mx > left() + 10 && mx < width - 10 && !box.visible())
+                g.fill(left() + 10, y - 1, width - 10, y + ROW - 2, Ui.HOVER);
+            g.drawString(font, Ui.fit(font, name(r), (width - left()) / 2 - 40), left() + 30, y + 5, Ui.text());
+            String step = switch (r.group) {
+                case "bond" -> step(r);
+                case "back" -> before(r);
+                case "people" -> StateWords.does(r.o, now(r));
+                case "event" -> StateWords.waits(r.o, session);
+                default -> "";
+            };
+            boolean wrong = r.group.equals("people") && (r.o.has("stuck") || now(r).matches("nowhere|dead|hidden"));
+            int end = width - (r.group.equals("people") ? 142 : r.group.equals("event") ? 204 : 126);
+            int room = end - left() - 40 - Math.min(font.width(name(r)), (width - left()) / 2 - 40);
+            boolean cut = font.width(step) > room;
+            if (cut && my >= y - 1 && my < y + ROW - 1 && mx > end - room && mx < end && !box.visible())
+                setTooltipForNextRenderPass(Component.literal(step));
+            if (cut) step = Ui.fit(font, step, room);
+            g.drawString(font, step, end - font.width(step), y + 5, wrong ? Ui.gold() : Ui.muted());
         }
         int n = (height - 34 - TOP) / ROW;
         if (rows.size() > n) {

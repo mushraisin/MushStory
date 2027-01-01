@@ -155,10 +155,10 @@ final class AddMenu {
         side = 34;
         for (String n : names) side = Math.max(side, 34 + font.width(I18n.get("mce.editor.add." + n)));
         w = side + LIST;
-        h = Math.min(g.guiHeight() - 12, TOP + 10 + ROW * Math.max(names.size(), most));
+        h = Math.min(g.guiHeight() - 30, TOP + 10 + ROW * Math.max(names.size(), most));
         tall = Math.min(ROW, (h - TOP - 6) / names.size());
         x = Math.max(0, g.guiWidth() - w - 6); // what a lesson says stays in sight
-        y = (g.guiHeight() - h) / 2;
+        y = Math.max(22, (g.guiHeight() - h) / 2); // below the line at the top
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
         g.fill(0, 0, g.guiWidth(), g.guiHeight(), Ui.deep(0x70));

@@ -9,6 +9,7 @@ import dev.mce.data.model.SceneDef;
 import dev.mce.runtime.net.EditorPayloads;
 import dev.mce.runtime.timeline.AnchorFrame;
 import dev.mce.runtime.timeline.ScenePlaces;
+import dev.mce.runtime.npc.NpcEntity;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -31,6 +32,9 @@ final class EditorKnown implements Suggest.Known {
     static final String SKINS = "minecraft:textures/entity/player/";
     /** Those the mod brings along (D217). */
     static final String OURS = "mce:textures/entity/player/";
+
+    /** Whoever stands further away is not meant without a word. */
+    private static final double NEAR = 24;
 
     private final Map<String, List<Suggest.Option>> game = new HashMap<>();
     private JsonObject list = new JsonObject();
@@ -139,7 +143,8 @@ final class EditorKnown implements Suggest.Known {
                         .sorted()
                         .map(l -> new Suggest.Option(l, Called.of(what, l).orElse("")))
                         .toList();
-            case "answer", "signal", "variable", "anchor", "chapter", "ending" -> options(list.getAsJsonArray(what + "s"));
+            case "anchor" -> Places.all(options(list.getAsJsonArray("anchors")));
+            case "answer", "signal", "variable", "chapter", "ending" -> options(list.getAsJsonArray(what + "s"));
             default -> options(list.has("kinds") ? list.getAsJsonObject("kinds").getAsJsonArray(what) : null);
         };
     }
@@ -239,6 +244,19 @@ final class EditorKnown implements Suggest.Known {
         return Optional.empty();
     }
 
+    @Override
+    public Optional<String> near() {
+        var p = Minecraft.getInstance().player;
+        if (p == null) return Optional.empty();
+        List<String> all = of("npc").stream().map(Suggest.Option::value).toList();
+        return p.level().getEntitiesOfClass(NpcEntity.class, p.getBoundingBox().inflate(NEAR)).stream()
+                .sorted(java.util.Comparator.comparingDouble(n -> n.distanceToSqr(p)))
+                .flatMap(n -> n.npcId().stream())
+                .map(Object::toString)
+                .filter(all::contains)
+                .findFirst();
+    }
+
     /** Where a character stands in this dimension, the nearest first; {@code elsewhere}: only in others. */
     List<Vec3> stands(String npc, boolean elsewhere) {
         var p = Minecraft.getInstance().player;
@@ -267,7 +285,30 @@ final class EditorKnown implements Suggest.Known {
                 .filter(o -> o.value().equals(id) && !o.label().isBlank())
                 .map(Suggest.Option::label)
                 .findFirst()
-                .orElseGet(() -> DocWords.plain(id));
+                .orElseGet(() -> kind.equals("anchor") ? world(id) : DocWords.plain(id));
+    }
+
+    /** A name nothing of this kind has yet: "Scene", "Scene 2", ... */
+    String fresh(String kind, String name) {
+        java.util.Set<String> all = new java.util.HashSet<>();
+        of(kind).forEach(o -> all.add(o.label()));
+        String out = name;
+        for (int n = 2; all.contains(out); n++) out = name + " " + n;
+        return out;
+    }
+
+    /** A place with no name of its own in another world is called by that world. */
+    private String world(String anchor) {
+        JsonArray all = list.getAsJsonArray("anchors");
+        String here = Minecraft.getInstance().level.dimension().location().toString();
+        if (all != null)
+            for (JsonElement e : all) {
+                JsonObject o = e.getAsJsonObject();
+                if (!o.get("id").getAsString().equals(anchor)) continue;
+                String in = o.get("in").getAsString();
+                if (!in.equals(here)) return Places.name(net.minecraft.resources.ResourceLocation.parse(in));
+            }
+        return DocWords.plain(anchor);
     }
 
     /** The short ids of all stories of this world. */

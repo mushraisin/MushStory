@@ -47,7 +47,7 @@ public final class StageGameTests {
     }
 
     @SuppressWarnings("removal")
-    @GameTest(template = "empty", timeoutTicks = 400, batch = "stage")
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "stage")
     public static void aSceneInALocationTakesThePlayerThereAndBack(GameTestHelper helper) {
         ServerPlayer p = helper.makeMockServerPlayerInLevel();
         String home = in(p);

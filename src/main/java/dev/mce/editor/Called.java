@@ -1,7 +1,10 @@
 package dev.mce.editor;
 
+import com.google.gson.JsonObject;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
@@ -22,7 +25,21 @@ final class Called {
                 .toList();
     }
 
+    private static final Map<String, String> OWN = new HashMap<>();
+
     private Called() {}
+
+    /** What the author has called their own effects, movements and the rest. */
+    static void update(JsonObject list) {
+        OWN.clear();
+        if (!(list.get("kinds") instanceof JsonObject kinds)) return;
+        for (var k : kinds.entrySet())
+            for (var d : k.getValue().getAsJsonArray()) {
+                JsonObject o = d.getAsJsonObject();
+                String label = Suggest.text(o, "label");
+                if (!label.isBlank()) OWN.put(k.getKey() + " " + o.get("id").getAsString(), label);
+            }
+    }
 
     /** The name, or nothing when there is only the id. */
     static Optional<String> of(String source, String id) {
@@ -33,6 +50,8 @@ final class Called {
                     return Optional.of(I18n.get(key));
             }
         }
+        String own = OWN.get(source + " " + id);
+        if (own != null) return Optional.of(own);
         if (id.startsWith("#") && source.matches("item_or_tag|biome"))
             return Optional.ofNullable(ResourceLocation.tryParse(id.substring(1))).flatMap(Called::group);
         ResourceLocation at = ResourceLocation.tryParse(id.replaceAll("\\[.*", ""));

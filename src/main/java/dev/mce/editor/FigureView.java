@@ -1,5 +1,6 @@
 package dev.mce.editor;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import dev.mce.client.anim.FaceLayer;
 import dev.mce.client.anim.Mannequin;
 import dev.mce.client.ui.Ui;
@@ -213,9 +214,17 @@ final class FigureView implements Sight {
         inside(g, () -> {
             g.drawManaged(() -> floor(g));
             behind.run();
+            deep(g);
             if (somebody) body(g, pose);
             beside.accept(g);
+            deep(g);
         });
+    }
+
+    /** Forgets how deep all before was: seen from below, the head is further than the ground of the window and was hidden. */
+    private static void deep(GuiGraphics g) {
+        g.flush();
+        RenderSystem.clear(256, net.minecraft.client.Minecraft.ON_OSX); // only inside of the picture, as it is cut there
     }
 
     private void body(GuiGraphics g, BodyPose pose) {

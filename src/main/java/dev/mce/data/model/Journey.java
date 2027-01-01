@@ -18,7 +18,7 @@ public final class Journey {
     private Journey() {}
 
     /** What is done at once. */
-    public sealed interface Step extends Action.Kit permits Stand, Signal, Word {}
+    public sealed interface Step extends Action.Kit permits Stand, Signal, Word, Wear {}
 
     /**
      * It gets dark, and when it is light again some time has gone by.
@@ -183,6 +183,19 @@ public final class Journey {
         }
     }
 
+    /** A character puts on other clothes: these items and nothing else, each where it belongs (D249). */
+    public record Wear(ResourceLocation npc, List<ResourceLocation> wears) implements Step {
+        static final MapCodec<Wear> MAP = RecordCodecBuilder.mapCodec(i -> i.group(
+                        req("npc", Primitives.ID).forGetter(Wear::npc),
+                        opt("wears", IndexedListCodec.of(Primitives.ID), List.<ResourceLocation>of())
+                                .forGetter(Wear::wears))
+                .apply(i, Wear::new));
+
+        public String type() {
+            return "wear";
+        }
+    }
+
     /**
      * The player writes a word of their own, and the story keeps it (D179).
      *
@@ -207,6 +220,7 @@ public final class Journey {
         return b.add("stand", Stand.MAP)
                 .add("signal", Signal.MAP)
                 .add("word", Word.MAP)
+                .add("wear", Wear.MAP)
                 .add(
                         "skip",
                         RecordCodecBuilder.<Skip>mapCodec(i -> i.group(

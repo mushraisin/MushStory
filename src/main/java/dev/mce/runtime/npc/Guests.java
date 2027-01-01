@@ -44,6 +44,11 @@ public final class Guests {
         return null;
     }
 
+    /** Whether one may come by itself: where the land is still loading, the one who stands there is not seen yet. */
+    public static boolean may(ServerPlayer p) {
+        return Reach.there(p.serverLevel(), p.position());
+    }
+
     public static NpcEntity at(ServerLevel level, ResourceLocation id, Vec3 pos, float yaw) {
         NpcEntity npc = MceServices.get().npcs().spawn(level, id, pos, yaw);
         npc.addTag(TAG);

@@ -1,5 +1,6 @@
 package dev.mce.runtime.play;
 
+import dev.mce.core.Ready;
 import dev.mce.data.model.Bag;
 import dev.mce.data.model.Hunger;
 import dev.mce.data.model.Money;
@@ -50,8 +51,8 @@ public final class Always {
             return new Kept(
                     part,
                     rule(rule),
-                    s -> s == null
-                            ? rules.apply(usual)
+                    s -> s == null || !Ready.here() && s.rules().fine().stream().noneMatch(a -> a.type().equals(part)) && of.apply(s.rules()).isEmpty()
+                            ? Ready.here() ? rules.apply(usual) : null
                             : s.rules().fine().stream()
                                     .filter(a -> a.type().equals(part))
                                     .findFirst()
@@ -94,6 +95,7 @@ public final class Always {
             if (run != null && !run.goesOn()) progress.own(k.part).stop(p, run.what.name());
             return;
         }
+        if (!Ready.action(k.part)) return;
         Own want = k.rule == null || p.serverLevel().getGameRules().getBoolean(k.rule)
                 ? k.usual.apply(progress.plays(p.getUUID()).orElse(null))
                 : null;

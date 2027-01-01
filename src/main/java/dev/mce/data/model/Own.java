@@ -42,6 +42,8 @@ public sealed interface Own extends Play
                 Force,
                 Money,
                 Journey.Skip,
+                Crossing,
+                Paneled,
                 Show {
     /** False ends it. */
     default boolean on() {

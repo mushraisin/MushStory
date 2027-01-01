@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "always": true,
+  "hides": [
+    "hotbar",
+    "health"
+  ],
+  "parts": [
+    {
+      "kind": "slot",
+      "side": "bottom",
+      "at": [
+        -84,
+        -4
+      ],
+      "size": [
+        20,
+        20
+      ],
+      "look": "inset",
+      "slot": 3
+    },
+    {
+      "kind": "bar",
+      "side": "bottom",
+      "at": [
+        0,
+        -30
+      ],
+      "size": [
+        90,
+        5
+      ],
+      "of": "health",
+      "most": 20.0,
+      "color": "#ff5555",
+      "way": "left"
+    }
+  ]
+}

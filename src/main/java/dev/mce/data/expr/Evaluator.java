@@ -40,6 +40,7 @@ public final class Evaluator {
             case Expr.Plays h -> Value.of(ctx.hero().equals(h.hero()));
             case Expr.Looped l -> Value.of(ctx.loops() >= l.times());
             case Expr.Level l -> new Value.Int(ctx.level(l.of(), l.what()));
+            case Expr.Who w -> Value.of(ctx.who(w));
             case Expr.Now n -> Value.of(ctx.now(n.of(), n.what()));
             case Expr.There t -> Value.of(ctx.there(t));
             case Expr.HasClue c -> Value.of(ctx.hasClue(c.clue()));

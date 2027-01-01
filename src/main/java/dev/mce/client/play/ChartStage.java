@@ -144,16 +144,24 @@ public final class ChartStage {
         tilt = Mth.clamp(tilt + (float) dy * 0.4f, 24, 88);
     }
 
-    /** The land goes with the mouse. */
-    public void moved(double mx, double my, double dx, double dy) {
-        Vec3 by = under(mx - dx, my - dy).subtract(under(mx, my));
-        if (by.length() > 30) return;
-        focus = new Vec3(Mth.clamp(focus.x + by.x, 0, land.cells), focus.y, Mth.clamp(focus.z + by.z, 0, land.cells));
-        aim(width, height);
+    /** So far away the eye may be. */
+    double zoom(double far) {
+        return Mth.clamp(far, land.cells * 0.22, land.cells * 1.9);
     }
 
-    public void zoomed(double by) {
-        away = Mth.clamp(away * (float) Math.pow(0.88, by), land.cells * 0.22f, land.cells * 1.9f);
+    /** Where the eye is itself. */
+    Vec3 eye() {
+        Vector4f v = new Matrix4f(view).invert().transform(new Vector4f(0, 0, 0, 1));
+        return new Vec3(v.x, v.y, v.z);
+    }
+
+    /** From the eye through this point of the window; one long. */
+    Vec3 way(double mx, double my) {
+        float x = (float) (mx / width * 2 - 1), y = (float) (1 - my / height * 2);
+        Vector4f v = new Matrix4f(lens).invert().transform(new Vector4f(x, y, 1, 1));
+        Vector3f w = new Vector3f(v.x / v.w, v.y / v.w, v.z / v.w).normalize();
+        new Matrix4f(view).invert().transformDirection(w);
+        return new Vec3(w.x, w.y, w.z);
     }
 
     // --- the picture ---
@@ -262,6 +270,8 @@ public final class ChartStage {
         set(s, "Eye", focus.x, focus.y, focus.z);
         s.safeGetUniform("Cells").set((float) land.cells);
         s.safeGetUniform("Tall").set(tall);
+        s.safeGetUniform("Shift")
+                .set((float) Math.floorMod(land.x0 / land.step, 4096), (float) Math.floorMod(land.z0 / land.step, 4096));
         RenderSystem.setShaderTexture(1, heights);
     }
 

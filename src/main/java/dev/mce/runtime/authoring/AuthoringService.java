@@ -270,6 +270,8 @@ public final class AuthoringService {
             case NPC -> base + "npcs/" + id.getPath() + ".json";
             case QUEST -> base + "quests/" + id.getPath() + ".json";
             case NOTE -> base + "notes/" + id.getPath() + ".json";
+            case REALM -> base + "realms/" + id.getPath() + ".json";
+            case PANEL -> base + "panels/" + id.getPath() + ".json";
             case EFFECT -> base + "effects/" + id.getPath() + ".json";
             case TRIGGER -> base + "triggers/" + id.getPath() + ".json";
             case ANIMATION -> base + "animations/" + id.getPath() + ".json";

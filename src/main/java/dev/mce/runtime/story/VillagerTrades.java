@@ -50,6 +50,7 @@ public final class VillagerTrades {
     public static boolean opens(ServerPlayer p, AbstractVillager who) {
         Rules rules = MceServices.get().progress().plays(p.getUUID()).map(ProjectDef::rules).orElse(null);
         Rules.Trade how = Optional.ofNullable(rules).flatMap(Rules::trade).orElse(Rules.Trade.FRAGMENTS);
+        if (!dev.mce.core.Ready.here()) return false;
         if (how == Rules.Trade.OFF || !Always.trades(p)) return false;
         ShopLook look = Optional.ofNullable(rules).flatMap(Rules::stall).orElseGet(() -> look(who));
         VillagerTrades all = MceServices.get().progress().shops().villagers();

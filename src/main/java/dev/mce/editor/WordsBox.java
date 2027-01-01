@@ -34,6 +34,13 @@ final class WordsBox extends MultiLineEditBox {
         return made;
     }
 
+    /** It grows with the words: what was turned away before there was room comes back. */
+    @Override
+    public void setHeight(int h) {
+        super.setHeight(h);
+        setScrollAmount(scrollAmount());
+    }
+
     /** What can be put in where the caret is; null: nothing is offered. */
     private Supplier<List<Suggest.Option>> slots;
 

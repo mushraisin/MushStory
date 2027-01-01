@@ -2,6 +2,8 @@ package dev.mce.editor;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import java.util.Comparator;
+import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
@@ -28,6 +30,14 @@ final class DocWords {
     static String of(JsonObject d) {
         String label = Kinds.label(d);
         return label.isBlank() ? plain(d.get("id").getAsString()) : large(label);
+    }
+
+    /** Those of the story that is written now come first; one without a name is called by its id in plain words. */
+    static List<Suggest.Option> near(String story, List<Suggest.Option> all) {
+        return all.stream()
+                .map(o -> o.label().isBlank() ? new Suggest.Option(o.value(), plain(o.value())) : o)
+                .sorted(Comparator.comparing(o -> !o.value().startsWith(story + ":")))
+                .toList();
     }
 
     static String plain(String id) {

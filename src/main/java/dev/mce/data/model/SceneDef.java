@@ -21,6 +21,7 @@ import net.minecraft.util.ExtraCodecs;
  * A cutscene timeline (DATA_FORMAT §7). All positions are anchor-local (D1).
  *
  * @param editor what steps it was made of (D121), only for the editor
+ * @param players how the players look in it
  * @param site where it plays, and whether the players stay there (D214)
  * @param reach how far around a live scene is seen (D200)
  * @param always it goes on by itself at its anchor, over and over, while {@code when} holds (D76)
@@ -32,8 +33,7 @@ public record SceneDef(
         boolean skippable,
         boolean restoreWorld,
         float letterbox,
-        Enums.Perspective perspective,
-        Enums.Others others,
+        Players players,
         List<ActorBinding> actors,
         Optional<ResourceLocation> next,
         List<Track> tracks,
@@ -49,6 +49,23 @@ public record SceneDef(
                         opt("anchor", Primitives.LOCAL).forGetter(Site::anchor),
                         opt("stays", Codec.BOOL, false).forGetter(Site::stays))
                 .apply(i, Site::new));
+    }
+
+    /** @param ownHands the hero keeps in the hands what the player really holds, when the scene gives nothing */
+    public record Players(Enums.Perspective perspective, Enums.Others others, boolean ownHands) {
+        static final MapCodec<Players> MAP = RecordCodecBuilder.mapCodec(i -> i.group(
+                        opt("perspective", Enums.Perspective.CODEC, Enums.Perspective.THIRD).forGetter(Players::perspective),
+                        opt("others", Enums.Others.CODEC, Enums.Others.GHOST).forGetter(Players::others),
+                        opt("ownHands", Codec.BOOL, false).forGetter(Players::ownHands))
+                .apply(i, Players::new));
+    }
+
+    public Enums.Perspective perspective() {
+        return players.perspective();
+    }
+
+    public Enums.Others others() {
+        return players.others();
     }
 
     public Optional<String> anchor() {
@@ -72,9 +89,7 @@ public record SceneDef(
                     opt("skippable", Codec.BOOL, true).forGetter(SceneDef::skippable),
                     opt("restoreWorld", Codec.BOOL, true).forGetter(SceneDef::restoreWorld),
                     opt("letterbox", Primitives.floatRange(0f, 0.25f), 0f).forGetter(SceneDef::letterbox),
-                    opt("perspective", Enums.Perspective.CODEC, Enums.Perspective.THIRD)
-                            .forGetter(SceneDef::perspective),
-                    opt("others", Enums.Others.CODEC, Enums.Others.GHOST).forGetter(SceneDef::others),
+                    Players.MAP.forGetter(SceneDef::players),
                     opt("actors", IndexedListCodec.of(ActorBinding.CODEC), List.<ActorBinding>of())
                             .forGetter(SceneDef::actors),
                     opt("next", Primitives.ID).forGetter(SceneDef::next),

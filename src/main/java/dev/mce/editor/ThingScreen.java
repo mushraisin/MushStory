@@ -121,7 +121,13 @@ final class ThingScreen extends Screen {
     private void done(JsonObject prop, String message) {
         minecraft.setScreen(back);
         if (id == null) then.accept(prop, message);
-        else for (ThingShelf.Tab t : tabs) if (prop.has(t.id())) id.accept(prop.get(t.id()).getAsString());
+        else
+            for (ThingShelf.Tab t : tabs) {
+                String key = t == ThingShelf.Tab.WEAR ? ThingShelf.Tab.ITEM.id() : t.id(); // clothes are items too
+                if (!prop.has(key)) continue;
+                id.accept(prop.get(key).getAsString());
+                return;
+            }
     }
 
     private void open(ThingShelf.Tab t) {

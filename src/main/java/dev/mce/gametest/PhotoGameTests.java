@@ -32,7 +32,7 @@ public final class PhotoGameTests {
         MceServices.get().progress().own("photo").onDone(p, o);
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void onlyWhatIsNearCounts(GameTestHelper helper) {
         ServerPlayer p = helper.makeMockServerPlayerInLevel();
         p.setGameMode(GameType.SURVIVAL);

@@ -27,6 +27,16 @@ public final class Inventories {
         return true;
     }
 
+    /** This very thing, with its name and all that is set in it. */
+    public static void hand(ServerPlayer player, ItemStack s) {
+        if (s.is(Fragments.item())) {
+            Fragments.gain(player, s.getCount(), List.of());
+            return;
+        }
+        ItemStack now = s.copy();
+        if (!player.getInventory().add(now)) player.drop(now, false);
+    }
+
     /** Into the pockets, whatever it is. */
     public static void things(ServerPlayer player, ResourceLocation itemId, int count) {
         Optional<Item> item = BuiltInRegistries.ITEM.getOptional(itemId);

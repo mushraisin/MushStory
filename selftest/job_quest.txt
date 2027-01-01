@@ -1,0 +1,59 @@
+# The author's job from an empty document: a quest, step by step, with the mouse only
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 25
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.quest
+wait 8
+shot a1_name
+type Дрова на зиму
+key enter
+wait 60
+shot a2_made
+button mce.editor.studio.more
+wait 8
+shot a3_more
+click 170 293
+wait 10
+shot a4_who
+key escape
+wait 6
+click 393 293
+wait 10
+shot a5_goal
+key escape
+wait 6
+click 489 293
+wait 10
+shot a6_reward
+key escape
+wait 6
+click 593 293
+wait 10
+shot a7_after
+key escape
+wait 6
+shot a8
+button mce.editor.save
+wait 2
+shot a9
+wait 25
+shot b1_saved
+button mce.editor.next
+wait 40
+shot b2_next
+quit

@@ -1,5 +1,6 @@
 package dev.mce.client.light;
 
+import dev.mce.MceServices;
 import dev.mce.client.look.Tint;
 import dev.mce.data.model.Lamp;
 import java.util.ArrayList;
@@ -24,17 +25,27 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
  * the lamps of the mod do (D198). Only the nearest ones: many together count as one.
  */
 public final class WorldLamps {
-    private static final int FAR = 28, HIGH = 14, MOST = 12, LEAST = 7, CELL = 4;
+    private static final int FAR = 64, HIGH = 32, MOST = 64, LEAST = 3;
+    /** Up to here every four blocks have a lamp of their own, farther away every eight. */
+    private static final int NEAR = 26;
+
+    /** A shining block of the world, not a lamp of a story that stands on one. */
+    record Of(BlockPos at) {}
 
     private static final class One {
         final BlockPos at;
+        final Of key;
         final int color;
-        final double power, flicker;
+        final double power, range, flicker;
+        /** How many stand together there. */
+        int many = 1;
         float there;
         boolean wanted = true;
 
-        One(BlockPos at, int color, double power, double flicker) {
+        One(BlockPos at, int color, double power, double range, double flicker) {
+            this.range = range;
             this.at = at;
+            key = new Of(at);
             this.color = color;
             this.power = power;
             this.flicker = flicker;
@@ -42,19 +53,26 @@ public final class WorldLamps {
     }
 
     private final Map<BlockPos, One> all = new HashMap<>();
-    private double much;
+    private double much, soft, now;
     private ClientLevel level;
     private long last;
 
     /** @param much how strong they are, 0: as the game has them */
-    public void much(double much) {
+    public void much(double much, double soft) {
         this.much = much;
+        this.soft = much > 0 ? soft : 0;
+    }
+
+    /** How much of the flat light of the game is gone at this moment. */
+    public float soft() {
+        return (float) now;
     }
 
     public void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (level != mc.level) all.clear();
         level = mc.level;
+        now += Math.clamp(soft - now, -0.05, 0.05);
         if (level == null || level.getGameTime() % 8 != 3) return;
         all.values().forEach(o -> o.wanted = false);
         if (much > 0) look(mc.gameRenderer.getMainCamera().getPosition());
@@ -62,6 +80,7 @@ public final class WorldLamps {
 
     private void look(Vec3 eye) {
         BlockPos from = BlockPos.containing(eye.x - FAR, eye.y - HIGH, eye.z - FAR), to = BlockPos.containing(eye.x + FAR, eye.y + HIGH, eye.z + FAR);
+        Map<BlockPos, Integer> many = new HashMap<>();
         Map<BlockPos, BlockPos> cells = new HashMap<>(); // of many that stand together the nearest one shines for all
         for (int cx = SectionPos.blockToSectionCoord(from.getX()); cx <= SectionPos.blockToSectionCoord(to.getX()); cx++)
             for (int cz = SectionPos.blockToSectionCoord(from.getZ()); cz <= SectionPos.blockToSectionCoord(to.getZ()); cz++) {
@@ -71,30 +90,39 @@ public final class WorldLamps {
                         sy <= Math.min(level.getMaxSection() - 1, SectionPos.blockToSectionCoord(to.getY()));
                         sy++) {
                     LevelChunkSection s = c.getSection(level.getSectionIndexFromSectionY(sy));
-                    if (s.hasOnlyAir() || !s.maybeHas(b -> b.getLightEmission() >= LEAST)) continue;
-                    section(s, cx << 4, sy << 4, cz << 4, eye, cells);
+                    if (s.hasOnlyAir() || !s.maybeHas(b -> b.getLightEmission() >= LEAST || b.hasDynamicLightEmission())) continue;
+                    section(s, cx << 4, sy << 4, cz << 4, eye, cells, many);
                 }
             }
+        Map<BlockPos, Integer> count = new HashMap<>();
+        cells.forEach((c, p) -> count.put(p, many.get(c)));
         List<BlockPos> near = new ArrayList<>(cells.values());
         near.sort(java.util.Comparator.comparingDouble(p -> p.distToCenterSqr(eye)));
         for (BlockPos p : near.subList(0, Math.min(MOST, near.size()))) {
             BlockState b = level.getBlockState(p);
-            One o = all.computeIfAbsent(p, k -> one(k, b));
+            One o = all.computeIfAbsent(p, k -> one(k, b, b.getLightEmission(level, k)));
             o.wanted = true;
+            o.many = count.get(p);
         }
     }
 
-    private void section(LevelChunkSection s, int x0, int y0, int z0, Vec3 eye, Map<BlockPos, BlockPos> cells) {
+    private void section(LevelChunkSection s, int x0, int y0, int z0, Vec3 eye, Map<BlockPos, BlockPos> cells, Map<BlockPos, Integer> many) {
         for (int i = 0; i < 4096; i++) {
             int x = i & 15, y = i >> 8, z = i >> 4 & 15;
-            if (s.getBlockState(x, y, z).getLightEmission() < LEAST) continue;
+            BlockState b = s.getBlockState(x, y, z);
+            boolean own = b.hasDynamicLightEmission(); // a block of another mod says itself how bright it is at this place
+            if (!own && b.getLightEmission() < LEAST) continue;
             BlockPos p = new BlockPos(x0 + x, y0 + y, z0 + z);
+            if (own && b.getLightEmission(level, p) < LEAST) continue;
             if (Math.abs(p.getX() - eye.x) > FAR || Math.abs(p.getZ() - eye.z) > FAR || Math.abs(p.getY() - eye.y) > HIGH) continue;
-            if (hidden(p)) continue;
+            if (hidden(p) || MceServices.lamps().dark(level, p)) continue;
+            int part = p.distToCenterSqr(eye) < NEAR * NEAR ? 2 : 3;
+            BlockPos cell = new BlockPos((p.getX() >> part) * 2 + part - 2, p.getY() >> part, p.getZ() >> part);
+            many.merge(cell, 1, Integer::sum);
             cells.merge(
-                    new BlockPos(p.getX() >> 2, p.getY() >> 2, p.getZ() >> 2),
+                    cell,
                     p,
-                    (a, b) -> all.containsKey(a) || !all.containsKey(b) && a.distToCenterSqr(eye) <= b.distToCenterSqr(eye) ? a : b);
+                    (q, r) -> all.containsKey(q) || !all.containsKey(r) && q.distToCenterSqr(eye) <= r.distToCenterSqr(eye) ? q : r);
         }
     }
 
@@ -108,7 +136,7 @@ public final class WorldLamps {
         return true;
     }
 
-    private static One one(BlockPos at, BlockState b) {
+    private static One one(BlockPos at, BlockState b, int shines) {
         String id = BuiltInRegistries.BLOCK.getKey(b.getBlock()).getPath();
         boolean fire = id.matches(".*(torch|fire|lantern|candle|lamp|jack).*") && !id.contains("sea_") && !id.contains("redstone");
         Tint t = id.contains("soul")
@@ -120,7 +148,8 @@ public final class WorldLamps {
                                 : id.matches(".*(sea_|conduit|beacon|end_|verdant|warped).*")
                                         ? Tint.LAMPS_COLD
                                         : id.matches(".*(amethyst|portal|pearlescent|crying|chorus).*") ? Tint.LAMPS_MAGIC : Tint.LAMPS_FIRE;
-        return new One(at, t.now() & 0xFFFFFF, 0.35 + 0.65 * b.getLightEmission() / 15.0, fire ? 0.10 : 0);
+        double much = shines / 15.0;
+        return new One(at, t.now() & 0xFFFFFF, 0.25 + 0.75 * much, 5 + 13 * much, fire ? 0.10 : 0);
     }
 
     /** Before the lights are laid over the world. */
@@ -134,8 +163,10 @@ public final class WorldLamps {
             o.there = Mth.clamp(o.there + (o.wanted ? dt : -dt) * 2.5f, 0, 1);
             if (o.there <= 0) return !o.wanted;
             Vec3 at = Vec3.atCenterOf(o.at).subtract(eye);
-            var lamp = new Lamp(o.color, o.power * much * o.there, 11, Optional.empty(), 0.2, 0.35, true, o.flicker);
-            lights.add(o.at, at.toVector3f(), new org.joml.Vector3f(0, 1, 0), lamp);
+            // in place of the light of the game they have to light a room alone
+            double alone = 1 + 2.4 * this.now;
+            var lamp = new Lamp(o.color, alone * o.power * much * o.there * Math.min(2, 1 + 0.2 * Math.log(o.many)), o.range, Optional.empty(), 0.2, 0.35, true, o.flicker);
+            lights.add(o.key, at.toVector3f(), new org.joml.Vector3f(0, 1, 0), lamp);
             return false;
         });
     }

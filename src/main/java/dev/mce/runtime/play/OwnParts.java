@@ -79,6 +79,9 @@ public final class OwnParts {
         m.put("summon", new OwnPart<>(SummonRun::new));
         m.put("revive", new OwnPart<>(ReviveRun::new));
         m.put("style", new OwnPart<>(StyleRun::new));
+        m.put("realm", new OwnPart<>(RealmRun::new));
+        m.put("panel", new OwnPart<>(PanelRun::new));
+        m.put("realms", new OwnPart<>(RealmsRun::new));
         return m;
     }
 }

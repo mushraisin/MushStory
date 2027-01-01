@@ -114,7 +114,7 @@ public final class TriggerService {
                     case INSIDE, DOES -> now_in;
                     // what was so before the player came is no news, unless the story waits for it once
                     case HAS, FACT -> now_in && !was && (!first || once(def));
-                    case USE, HOUR, SAYS, SIGNAL -> false; // a click, see BlockUse
+                    case USE, HOUR, SAYS, SIGNAL, KEY -> false; // a click, see BlockUse
                 };
                 if (fire && tryFire(p, id, def, now)) fired.uncount(p.getUUID(), id);
             }
@@ -226,10 +226,30 @@ public final class TriggerService {
         });
     }
 
+    /** A key that a story waits for; it happens at once or not at all. */
+    public void key(ServerPlayer p, String key) {
+        long now = p.server.overworld().getGameTime();
+        for (var e : registry.get().triggers().entrySet()) {
+            TriggerDef def = e.getValue();
+            if (def.when() != Enums.TriggerWhen.KEY || !def.of().orElse("").equals(key) || mustWait(p, def)) continue;
+            if (def.shape().isPresent()) {
+                var at = place(AnchorStore.get(p.server), e.getKey(), def);
+                if (at.isEmpty() || !here(p, def, at)) continue;
+            }
+            tryFire(p, e.getKey(), def, now);
+        }
+    }
+
     /** For how many seconds a player has not left the spot. */
     public int still(ServerPlayer p) {
         Stood s = stood.get(p.getUUID());
         return s == null ? 0 : (int) (p.server.overworld().getGameTime() - s.since) / 20;
+    }
+
+    /** What it still waits for. */
+    public com.google.gson.JsonObject why(ServerPlayer p, ResourceLocation id) {
+        TriggerDef def = registry.get().triggers().get(id);
+        return TriggerWhy.of(p, def, fired.open(p.getUUID(), id, def, p.server.overworld().getGameTime()), mustWait(p, def), fired.count(p.getUUID(), id));
     }
 
     public boolean happened(ServerPlayer p, ResourceLocation id) {

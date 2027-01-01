@@ -61,10 +61,12 @@ final class EffectScreen extends StageScreen implements EffectPanel.Host {
                 .add("fit", Icon.EYE, this::fit)
                 .add("test", Icon.WORLD, () -> message = saver.test())
                 .add("save", Icon.SAVE, this::save)
+                .add("next", Icon.NEXT, () -> UsedIn.offer(this, session, saver, tree, box))
                 .add("back", Icon.BACK, this::onClose)
                 .put(8, height - 22, width - 14, this::addRenderableWidget);
         play = made.get(0).primary();
         where = made.get(2);
+        list(8, 5);
         words();
         changed();
     }
@@ -106,7 +108,7 @@ final class EffectScreen extends StageScreen implements EffectPanel.Host {
         return tree.doc.has("ticks") ? tree.doc.get("ticks").getAsInt() : 40;
     }
 
-    private double whole() {
+    private double full() {
         return effect == null ? ticks() : effect.over(ticks());
     }
 
@@ -238,7 +240,7 @@ final class EffectScreen extends StageScreen implements EffectPanel.Host {
 
     @Override
     public void tick() {
-        if (running && ++time > whole() + 6) time = 0;
+        if (running && ++time > full() + 6) time = 0;
     }
 
     private int stripLeft() {
@@ -279,10 +281,10 @@ final class EffectScreen extends StageScreen implements EffectPanel.Host {
 
     private void panels(GuiGraphics g, int mx, int my, float partial) {
         for (var w : renderables) w.render(g, mx, my, partial);
-        dev.mce.client.ui.Deco.title(g, font, title.getString() + (tree.dirty ? " *" : ""), 10, 9);
+        dev.mce.client.ui.Deco.title(g, font, title.getString() + (tree.dirty ? " *" : ""), 32, 9);
         layers.render(g, font, tree, 8, TOP, mx, my, height);
         panel.layout(width - EffectPanel.WIDTH - 8, TOP);
-        strip.layout(stripLeft(), stripRight(), stripTop(), ticks(), whole());
+        strip.layout(stripLeft(), stripRight(), stripTop(), ticks(), full());
         strip.render(g, font, time, hand == Hand.LENGTH || hand == Hand.NONE && strip.onEnd(mx, my));
         if (!message.isEmpty()) StageScreen.told(g, font, message, stripLeft(), stripTop() - 20);
         box.render(g, font, mx, my, width / 2 + 60, height - 26);
@@ -378,7 +380,7 @@ final class EffectScreen extends StageScreen implements EffectPanel.Host {
         switch (code) {
             case GLFW.GLFW_KEY_SPACE -> togglePlay();
             case GLFW.GLFW_KEY_LEFT -> time = Math.max(0, time - 1);
-            case GLFW.GLFW_KEY_RIGHT -> time = Math.min(whole(), time + 1);
+            case GLFW.GLFW_KEY_RIGHT -> time = Math.min(full(), time + 1);
             case GLFW.GLFW_KEY_HOME -> fit();
             case GLFW.GLFW_KEY_DELETE -> layer(LayerList.Did.REMOVE);
             case GLFW.GLFW_KEY_S -> {

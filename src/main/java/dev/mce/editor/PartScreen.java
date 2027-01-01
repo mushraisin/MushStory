@@ -125,9 +125,8 @@ final class PartScreen extends Screen {
     private String name(int i) {
         if (i < 0) return I18n.get("mce.editor.part.all");
         JsonObject o = Form.row(tree, list + "[" + i + "]").value().getAsJsonObject();
-        for (String key : glass != null
-                ? new String[] {"name"}
-                : new String[] {"kind", "hero", "npc", "item", "name", "text"})
+        for (String key :
+                glass != null ? new String[] {"name"} : new String[] {"kind", "hero", "npc", "item", "name", "text"})
             if (o.get(key) instanceof JsonPrimitive) {
                 String s = form.values.text(Form.row(tree, list + "[" + i + "]." + key));
                 if (!s.isBlank()) return s;
@@ -349,6 +348,10 @@ final class PartScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (key == GLFW.GLFW_KEY_F && (mods & GLFW.GLFW_MOD_CONTROL) != 0) {
+            form.find();
+            return true;
+        }
         if (form.key(key, scan, mods)) return true;
         if (key == GLFW.GLFW_KEY_S && (mods & GLFW.GLFW_MOD_CONTROL) != 0) {
             save();

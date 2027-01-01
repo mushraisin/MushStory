@@ -79,10 +79,18 @@ final class TalkWhere {
         next(act);
     }
 
+    /** One of the deeds as a part of its own between the lines. */
+    void part(String act) {
+        begin(true);
+        next(act);
+    }
+
     private void next(String act) {
         switch (act) {
             case "go", "use", "follow", "come", "leave" -> somebody(this::go, false);
             case "look" -> somebody(this::look, false);
+            case "until" -> somebody(this::until, false);
+            case "wear" -> somebody(this::dress, false);
             case "give", "take", "hold" -> somebody(this::things, true);
             default -> does(act, c -> {});
         }
@@ -139,6 +147,17 @@ final class TalkWhere {
         open(out);
     }
 
+    /** Whose work the talk waits for. */
+    private void until() {
+        List<String> all = people(false);
+        if (all.size() < 2) until(all.get(0));
+        else open(all.stream().map(p -> new Line(Icon.NPC, say("until", name(p)), "", () -> until(p))).toList());
+    }
+
+    private void until(String whom) {
+        does("until", c -> c.addProperty("who", whom));
+    }
+
     private void look() {
         List<Line> out = new ArrayList<>();
         for (String p : people(true)) {
@@ -162,6 +181,10 @@ final class TalkWhere {
         }
         for (String p : people(true)) {
             if (p.equals(who)) continue;
+            if (!me) out.add(new Line(Icon.GIVE, say("give_held", name(p)), "", () -> does("give", c -> {
+                c.addProperty("to", p);
+                c.remove("item");
+            })));
             out.add(new Line(Icon.GIVE, say("give", name(p)), "", () -> thing("give", c -> c.addProperty("to", p))));
         }
         for (String p : people(true)) {
@@ -170,7 +193,8 @@ final class TalkWhere {
         }
         if (!me) {
             out.add(Line.GAP);
-            out.add(new Line(Icon.COLLECT, say("pick"), "", () -> thing("use", How.TAKE)));
+            out.add(new Line(Icon.COLLECT, say("pick"), "", this::pick));
+            out.add(new Line(Icon.COLLECT, say("pick_other"), "", () -> thing("use", How.TAKE)));
             out.add(new Line(Icon.THING, say("put"), "", () -> thing("use", How.PUT)));
         }
         other(out, this::things, true);
@@ -203,6 +227,47 @@ final class TalkWhere {
             does(act, c -> {
                 c.addProperty("item", item);
                 more.accept(c);
+            });
+        });
+    }
+
+    private void dress() {
+        List<Line> out = new ArrayList<>();
+        out.add(new Line(Icon.NPC, say("wear"), "", this::clothes));
+        out.add(new Line(Icon.NPC, say("bare"), "", () -> wears(null)));
+        other(out, this::dress, false);
+        open(out);
+    }
+
+    private void clothes() {
+        TalkInk was = hand.ink;
+        ThingScreen.id(List.of(ThingShelf.Tab.WEAR), "", item -> {
+            hand.ink = was;
+            wears(item);
+        });
+    }
+
+    /** Stays on after the talk, so it is something that happens in the story; null: takes everything off. */
+    private void wears(String item) {
+        JsonObject wear = new JsonObject();
+        wear.addProperty("type", "wear");
+        wear.addProperty("npc", who);
+        JsonArray all = new JsonArray(), deeds = new JsonArray();
+        if (item != null) all.add(item);
+        if (item != null) wear.add("wears", all);
+        deeds.add(wear);
+        does("wear", c -> c.add("do", deeds));
+    }
+
+    /** The block or the thing itself, shown in the world. */
+    private void pick() {
+        TalkInk was = hand.ink;
+        point(false, false, marks -> {
+            hand.ink = was;
+            does("use", c -> {
+                c.remove("item");
+                aim(c, marks.get(0).block().getCenter());
+                c.addProperty("how", How.TAKE.id);
             });
         });
     }

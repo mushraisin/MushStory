@@ -57,7 +57,7 @@ final class CutFilm {
         JsonObject d = s.tree.doc.deepCopy();
         JsonArray tracks = SceneKeys.tracks(d);
         for (int t = tracks.size() - 1; t >= 0; t--) {
-            if (SceneKeys.track(d, t).get("type").getAsString().matches("subtitle|audio")) {
+            if (SceneKeys.track(d, t).get("type").getAsString().matches("subtitle|text|audio")) {
                 tracks.remove(t);
                 continue;
             }

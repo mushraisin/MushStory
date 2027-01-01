@@ -45,6 +45,8 @@ public record Errand(
         TAKE("take"),
         PUT("put"),
         LOOK("look"),
+        /** Goes up to the player and hands over what is in the hand, or {@code item}. */
+        GIVE("give"),
         /** With the back, a shoulder or the hands on it. */
         LEAN("lean");
 

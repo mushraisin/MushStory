@@ -35,7 +35,7 @@ public final class MedicineItems {
         List<Supplier<Item>> all = Medicines.KIT.stream()
                 .<Supplier<Item>>map(c -> items.register(c.item().getPath(), () -> new Medicine(c)))
                 .toList();
-        tabs.register(
+        if (dev.mce.core.Ready.here()) tabs.register(
                 "medicines",
                 () -> CreativeModeTab.builder()
                         .title(Component.translatable("itemGroup.mce.medicines"))

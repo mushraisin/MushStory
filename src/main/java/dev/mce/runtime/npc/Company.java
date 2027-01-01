@@ -31,6 +31,11 @@ public final class Company {
         return next;
     }
 
+    /** Nobody may see how they are put somewhere. */
+    private static boolean unseen(NpcEntity n) {
+        return n.level().getNearestPlayer(n, 24) == null;
+    }
+
     private NpcEntity first() {
         return all.get(0);
     }
@@ -47,7 +52,7 @@ public final class Company {
             }
             there = false;
             Vec3 at = first().position().add(aside(n, i).scale(NEAR));
-            if (late > STUCK) n.teleportTo(at.x, at.y, at.z);
+            if (late > STUCK && unseen(n)) n.teleportTo(at.x, at.y, at.z);
             else n.motion().walkTo(at, speed);
         }
         late = there ? 0 : late + 1;
@@ -89,7 +94,7 @@ public final class Company {
         }
         if (waits) lead.getNavigation().stop();
         else lead.motion().walkTo(to, speed);
-        if (++late > STUCK * 3) {
+        if (++late > STUCK * 3 && all.stream().allMatch(Company::unseen)) {
             for (NpcEntity n : all) n.teleportTo(to.x, to.y, to.z);
             late = 0;
         }

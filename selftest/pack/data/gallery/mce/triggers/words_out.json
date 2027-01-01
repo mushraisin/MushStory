@@ -1,0 +1,10 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "words",
+ "repeat": "always",
+ "actions": [
+  { "type": "screen_text", "text": "mce.story.gallery.waiting.signal", "at": "lower", "size": 3, "color": "#ffd479" },
+  { "type": "screen_text", "text": "mce.story.gallery.bread.three", "at": "top_right", "size": 1.5, "align": "right", "comes": "letters", "fadeIn": 30, "ticks": 120 }
+ ]
+}

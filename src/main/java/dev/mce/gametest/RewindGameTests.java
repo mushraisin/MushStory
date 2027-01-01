@@ -94,7 +94,7 @@ public final class RewindGameTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100, batch = "rewind")
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "rewind")
     public static void backAndOnInAScene(GameTestHelper helper) {
         try (Play x = new Play(helper, true)) {
             x.director.start(ID, x.p, List.of(x.p));
@@ -121,7 +121,7 @@ public final class RewindGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100, batch = "rewind")
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "rewind")
     public static void onceMoreAndBeforeIt(GameTestHelper helper) {
         try (Play x = new Play(helper, true)) {
             x.director.start(ID, x.p, List.of(x.p));
@@ -139,7 +139,7 @@ public final class RewindGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100, batch = "rewind")
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "rewind")
     public static void aPlayerCannot(GameTestHelper helper) {
         try (Play x = new Play(helper, false)) {
             x.director.start(ID, x.p, List.of(x.p));

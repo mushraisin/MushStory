@@ -1,0 +1,56 @@
+# From the empty document: an own effect, then it is seen in the game
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd kill @e[type=mce:npc]
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd fill 192 120 129 208 123 129 minecraft:oak_planks
+cmd tp @s 200.5 120 120.5 0 25
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.effect
+wait 8
+shot e1_name
+type Іскри
+key enter
+wait 40
+shot e2_empty
+click 556 34
+wait 6
+shot e3_heart
+key ctrl+s
+wait 20
+button mce.editor.effect.test
+wait 30
+shot e4_world
+key escape
+wait 20
+shot e5_back
+press key.mce.editor
+wait 20
+shot e5b_again
+button mce.editor.effect.next
+wait 6
+shot e5c_next
+key enter
+wait 40
+shot e5d_scene
+key space
+wait 15
+shot e5e_plays
+key ctrl+s
+wait 20
+key escape
+wait 20
+shot e6_home
+quit

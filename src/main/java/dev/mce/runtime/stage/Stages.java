@@ -113,7 +113,7 @@ public final class Stages extends SavedData {
     /** What the author called it; empty for a place that is no location. */
     public static String label(MinecraftServer server, String anchor) {
         Stage s = get(server).all.get(anchor);
-        return s == null ? "" : s.label;
+        return s == null ? Gates.label(server, anchor) : s.label;
     }
 
     private String make(ServerPlayer p, Ground ground, String wanted, String label) {

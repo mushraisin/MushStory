@@ -1,6 +1,9 @@
 package dev.mce.runtime.story;
 
 import com.google.gson.JsonObject;
+import dev.mce.data.model.ScreenText;
+import dev.mce.data.model.Action;
+import com.mojang.serialization.JsonOps;
 import dev.mce.MceServices;
 import dev.mce.data.model.ProjectDef;
 import dev.mce.data.model.Reel;
@@ -52,6 +55,13 @@ public final class Titles {
         var what = new Reel.Previously(
                 Optional.empty(), story.shows().last(), story.shows().look(), List.of());
         MceServices.get().progress().own(p, what, story.id().toString());
+    }
+
+    static void words(ServerPlayer p, Action.Words w) {
+        JsonObject o = ScreenText.MAP.codec().encodeStart(JsonOps.INSTANCE, w.look()).getOrThrow().getAsJsonObject();
+        o.addProperty("text", w.text());
+        o.addProperty("ticks", w.ticks());
+        MceNetwork.send(p, new PlayPayloads.Told("words", true, o.toString()));
     }
 
     /** @return whether nothing of the world is seen meanwhile */

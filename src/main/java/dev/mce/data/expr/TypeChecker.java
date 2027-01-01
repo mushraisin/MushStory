@@ -60,6 +60,7 @@ public final class TypeChecker {
             case Expr.Plays h -> Optional.of(ExprType.BOOL);
             case Expr.Looped l -> Optional.of(ExprType.BOOL);
             case Expr.Level l -> Optional.of(ExprType.INT);
+            case Expr.Who w -> Optional.of(ExprType.BOOL);
             case Expr.Now n -> Optional.of(ExprType.BOOL);
             case Expr.There t -> Optional.of(ExprType.BOOL);
             case Expr.HasClue c -> Optional.of(ExprType.BOOL);

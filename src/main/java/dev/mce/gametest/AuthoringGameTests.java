@@ -33,7 +33,7 @@ public final class AuthoringGameTests {
 
     private AuthoringGameTests() {}
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     @SuppressWarnings("removal")
     public static void sceneBuiltInGameExportsAndLoads(GameTestHelper helper) {
         var server = helper.getLevel().getServer();

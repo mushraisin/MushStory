@@ -114,6 +114,7 @@ final class InnerPieces {
                             p("shadows", "outdoors_shadows", "0.7"),
                             p("glare", "outdoors_glare", "0.3"),
                             p("lamps", "outdoors_lamps", "0.8"),
+                            p("soft", "outdoors_soft", "0.8"),
                             p("on", "false"))),
             Map.entry(
                     "action:belt",

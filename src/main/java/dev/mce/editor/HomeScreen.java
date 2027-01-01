@@ -23,14 +23,15 @@ import net.minecraft.network.chat.Component;
  * What the editor key opens (D77): what to make, in plain words. On the left what is there already, on the
  * right an empty beginning of each kind and ready things to take and change.
  */
-final class HomeScreen extends Screen {
+final class HomeScreen extends Screen implements Side.On, TopBar.On {
     /** The kinds a beginner makes, in this order. */
-    private static final List<String> BLANK = List.of("scene", "play", "npc", "dialogue", "quest", "trigger", "note");
+    private static final List<String> BLANK = List.of(
+            "scene", "play", "npc", "dialogue", "quest", "trigger", "realm", "panel", "note", "effect", "animation");
 
     /** What to begin with; they stand first. */
     private static final List<String> FIRST = List.of("beginning", "story", "wounded");
 
-    private static final int LEFT = 146, TOP = 30, LAST = 6;
+    private static final int TOP = 26;
 
     private final EditorSession session;
     private JsonObject all;
@@ -39,6 +40,7 @@ final class HomeScreen extends Screen {
     private String message = "";
     private UiField find;
     private String wanted = "";
+    private TopBar bar;
     private NameCard naming;
     private RecipeMaker maker;
 
@@ -62,7 +64,7 @@ final class HomeScreen extends Screen {
                 d -> Opened.show(this, session, d),
                 this::result);
         if (all == null) session.request("list", "", "");
-        left();
+        bar = new TopBar(this, left(), this::addRenderableWidget).back(this::onClose);
         search();
         place();
         if (naming != null) naming.put(this::addRenderableWidget, font, width, height);
@@ -82,7 +84,7 @@ final class HomeScreen extends Screen {
 
     /** All that has the word stays. */
     private void search() {
-        find = new UiField(font, width - 174, 7, 160, 16);
+        find = new UiField(font, width - 220, 2, 160, 15);
         find.setHint(Component.translatable("mce.editor.home.find").withStyle(ChatFormatting.DARK_GRAY));
         find.setValue(wanted);
         find.active = naming == null;
@@ -101,78 +103,15 @@ final class HomeScreen extends Screen {
         return true;
     }
 
-    // --- the left side: what is there already ---
-
-    private void left() {
-        int y = TOP + 12;
-        for (String[] doc : last()) {
-            String id = doc[1], name = session.known.called(doc[0], id);
-            boolean own = own(doc[0], id);
-            int wide = LEFT - 6 - (own ? 20 : 0);
-            UiButton b = new UiButton(
-                            Component.literal(Ui.fit(font, name, wide - 20)),
-                            10,
-                            y,
-                            wide,
-                            18,
-                            () -> session.request("open", doc[0], id))
-                    .icon(Kinds.icon(doc[0]));
-            b.active = naming == null;
-            addRenderableWidget(b);
-            if (own) {
-                Component away = Component.translatable("mce.editor.delete");
-                UiButton bin = new UiButton(away, LEFT - 14, y, 18, 18, () -> session.erase.ask(this, doc[0], id));
-                bin.setTooltip(Tooltip.create(away));
-                bin.active = naming == null;
-                addRenderableWidget(bin.icon(Icon.TRASH));
-            }
-            y += 20;
-        }
-        y = height - 172;
-        side("stages", Icon.PLANET, y, () -> minecraft.setScreen(new StagesScreen(this, session)));
-        y += 20;
-        side("rules", Icon.STAR, y, this::rules);
-        side("all", Icon.FOLDER, y + 20, () -> minecraft.setScreen(new BrowserScreen(session, null)));
-        side("map", Icon.CHOICE, y + 40, () -> minecraft.setScreen(new StoryScreen(this, session, locale)));
-        side("state", Icon.CHECK, y + 60, () -> minecraft.setScreen(new StateScreen(this, session)));
-        side("theme", Icon.SKY, y + 80, () -> ThemeScreen.open(this));
-        side("menu", Icon.PENCIL, y + 100, () -> minecraft.setScreen(new MenuEditor(this)));
-        side("packs", Icon.FOLDER, y + 120, () -> minecraft.setScreen(new PacksScreen(this, session, story())));
-    }
-
     /** What holds for the whole story: how it begins, and wounds, hunger, the bag, the map... (D146) */
-    private void rules() {
+    void rules() {
         String story = story();
-        for (JsonObject d : docs("project")) {
-            String id = d.get("id").getAsString();
-            if (!id.startsWith(story + ":")) continue;
-            session.request("open", "project", id);
+        for (Suggest.Option o : session.known.of("project")) {
+            if (!o.value().startsWith(story + ":")) continue;
+            session.request("open", "project", o.value());
             return;
         }
         Opened.show(this, session, Templates.fresh("project", story + ":main"), locale);
-    }
-
-    private void side(String name, Icon icon, int y, Runnable does) {
-        UiButton b = new UiButton(Component.translatable("mce.editor.home." + name), 10, y, LEFT - 6, 18, does);
-        b.active = naming == null;
-        addRenderableWidget(b.icon(icon));
-    }
-
-    private boolean own(String kind, String id) {
-        return docs(kind).stream().anyMatch(d -> d.get("id").getAsString().equals(id) && EditorKnown.own(d));
-    }
-
-    /** What the author worked on last, or what their stories have. */
-    private List<String[]> last() {
-        List<String[]> out = new ArrayList<>(session.recent);
-        for (String kind : BLANK)
-            for (JsonObject d : docs(kind)) {
-                String id = d.get("id").getAsString();
-                boolean there = out.stream().anyMatch(o -> o[0].equals(kind) && o[1].equals(id));
-                if (!there && EditorKnown.own(d)) out.add(new String[] {kind, id});
-            }
-        out.removeIf(o -> all != null && !session.known.has(o[0], o[1]));
-        return out.subList(0, Math.clamp((height - TOP - 170) / 20, 0, Math.min(LAST, out.size())));
     }
 
     private List<JsonObject> docs(String kind) {
@@ -194,19 +133,44 @@ final class HomeScreen extends Screen {
         return "mystory";
     }
 
-    // --- the right side: what to make ---
+    private int left() {
+        return session.side.left(width);
+    }
+
+    @Override
+    public void go(Runnable then) {
+        then.run();
+    }
+
+    @Override
+    public String here() {
+        return "learn";
+    }
+
+    @Override
+    public boolean busy() {
+        return naming != null || maker != null;
+    }
+
+    // --- what to make ---
 
     private void place() {
         list.cards.forEach(this::removeWidget);
-        list.begin(LEFT + 20, TOP, width, height - 22);
+        list.begin(left() + 8, TOP, width, height - 18);
         List<Recipe> ready = Recipe.ALL.stream().map(Recipe::load).toList();
-        for (String name : FIRST) recipe(Recipe.load(name));
+        for (String name : FIRST) if (dev.mce.core.Ready.here() || !name.equals("wounded")) recipe(Recipe.load(name));
         list.head(I18n.get("mce.editor.home.start"));
         for (String kind : BLANK) {
             Component name = Component.translatable("mce.editor.home.new." + kind);
             if (fits(name.getString())) small(Kinds.icon(kind), name, () -> blank(kind));
         }
         list.head(I18n.get("mce.editor.home.blank"));
+        for (var thing : List.of(dev.mce.runtime.stage.GateBlock.block().asItem(), dev.mce.runtime.stage.LightBlock.item(), dev.mce.runtime.play.StillBowl.item())) {
+            if (thing == dev.mce.runtime.play.StillBowl.item() && !dev.mce.core.Ready.here()) continue;
+            Component name = thing.getDescription();
+            if (fits(name.getString(), I18n.get("mce.editor.home.things"))) small(Icon.WORLD, name, () -> hand(thing));
+        }
+        list.head(I18n.get("mce.editor.home.things"));
         for (Lesson l : Lesson.ALL) {
             Component name = Component.translatable("mce.editor.lesson." + l.name());
             if (fits(name.getString(), I18n.get("mce.editor.home.learn")))
@@ -214,11 +178,25 @@ final class HomeScreen extends Screen {
         }
         list.head(I18n.get("mce.editor.home.learn"));
         for (String group : List.of("film", "talk", "play", "world")) {
-            for (Recipe r : ready) if (r.group().equals(group) && !FIRST.contains(r.name())) recipe(r);
+            for (Recipe r : ready) if (r.group().equals(group) && !FIRST.contains(r.name()) && dev.mce.core.Ready.plays(r.body().toString())) recipe(r);
             list.head(I18n.get("mce.editor.home.group." + group));
         }
         list.show(this::addWidget, I18n.get("mce.editor.home.nothing"));
         scroll(0);
+    }
+
+    /** It is in the hand and the author stands in the world. */
+    private void hand(net.minecraft.world.item.Item thing) {
+        var p = minecraft.player;
+        if (!p.isCreative()) {
+            message = I18n.get("mce.editor.home.creative");
+            return;
+        }
+        p.getInventory().setPickedItem(thing.getDefaultInstance());
+        int slot = p.getInventory().selected;
+        minecraft.gameMode.handleCreativeModeItemAdd(p.getInventory().getItem(slot), 36 + slot);
+        minecraft.setScreen(null);
+        p.displayClientMessage(Component.translatable("mce.editor.home.put"), true);
     }
 
     private void small(Icon icon, Component name, Runnable does) {
@@ -244,10 +222,10 @@ final class HomeScreen extends Screen {
         rebuildWidgets();
     }
 
-    private void blank(String kind) {
+    void blank(String kind) {
         if (kind.equals("trigger"))
             minecraft.setScreen(new WhenScreen(this, (when, does, name) -> blank(kind, name, when, does)));
-        else blank(kind, I18n.get("mce.editor.home.name." + kind), "", "");
+        else blank(kind, session.known.fresh(kind, I18n.get("mce.editor.home.name." + kind)), "", "");
     }
 
     private void blank(String kind, String called, String when, String does) {
@@ -314,19 +292,14 @@ final class HomeScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g, mx, my, partial);
-        g.drawString(font, title, 12, 10, Ui.gold());
-        g.drawString(font, Component.translatable("mce.editor.home.last"), 12, TOP, Ui.soft());
-        if (all != null && last().isEmpty())
-            for (int i = 0; i < 3 && I18n.exists("mce.editor.home.none." + i); i++)
-                g.drawString(font, I18n.get("mce.editor.home.none." + i), 12, TOP + 16 + i * 10, Ui.muted());
-        g.fill(LEFT + 12, TOP, LEFT + 13, height - 24, Ui.line());
+        bar.render(g, Icon.PLUS, title.getString(), false);
         list.render(g, font, mx, my, partial);
         String told = message.isEmpty() ? I18n.get("mce.editor.home.hint") : message;
         g.drawString(
                 font,
-                Ui.fit(font, told, width - LEFT - 34),
-                LEFT + 20,
-                height - 15,
+                Ui.fit(font, told, width - left() - 20),
+                left() + 8,
+                height - 12,
                 message.startsWith("!") ? Ui.red() : message.isEmpty() ? Ui.muted() : Ui.gold());
         g.pose().pushPose();
         g.pose().translate(0, 0, naming == null ? 0 : 200); // the words of the cards stay under it

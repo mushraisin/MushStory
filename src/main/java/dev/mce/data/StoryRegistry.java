@@ -7,6 +7,7 @@ import dev.mce.data.model.NoteDef;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.ProjectDef;
 import dev.mce.data.model.QuestDef;
+import dev.mce.data.model.RealmDef;
 import dev.mce.data.model.SceneDef;
 import dev.mce.data.model.TriggerDef;
 import dev.mce.data.model.VariableDecl;
@@ -33,12 +34,16 @@ public record StoryRegistry(
         Map<ResourceLocation, TriggerDef> triggers,
         Map<ResourceLocation, AnimDef> animations,
         Map<ResourceLocation, NoteDef> notes,
+        Map<ResourceLocation, RealmDef> realms,
+        Map<ResourceLocation, dev.mce.data.model.PanelDef> panels,
         Map<ResourceLocation, EffectDef> effects,
         Map<String, Map<String, String>> lang,
         ValidationReport report,
         int revision) {
 
     public static final StoryRegistry EMPTY = new StoryRegistry(
+            Map.of(),
+            Map.of(),
             Map.of(),
             Map.of(),
             Map.of(),
@@ -63,6 +68,8 @@ public record StoryRegistry(
         triggers = Map.copyOf(triggers);
         animations = Map.copyOf(animations);
         notes = Map.copyOf(notes);
+        realms = Map.copyOf(realms);
+        panels = Map.copyOf(panels);
         effects = Map.copyOf(effects);
         // Deep copy: the loader builds per-locale tables in mutable maps.
         lang = lang.entrySet().stream()
@@ -90,6 +97,8 @@ public record StoryRegistry(
                 + triggers.size()
                 + animations.size()
                 + notes.size()
+                + realms.size()
+                + panels.size()
                 + effects.size();
     }
 }

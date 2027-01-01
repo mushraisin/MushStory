@@ -77,7 +77,7 @@ final class NoticeMarks {
             if (alpha < 0.05f) return;
             boolean sure = m.level == NpcPayloads.Notice.SPOTTED;
             var feet = npc.getPosition(partial);
-            var spot = screen.of(g, feet.add(0, npc.getBbHeight() + 0.3 + m.above, 0));
+            var spot = screen.of(g, feet.add(0, npc.tall() + 0.3 + m.above, 0));
             float out = Projection.outside(g, spot);
             if (out < 1) sign(g, mc, npc, m, spot, sure, full, alpha * (1 - out) * (m.hidden ? 0.45f : 1), partial);
             if (out > 0) {

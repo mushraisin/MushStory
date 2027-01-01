@@ -40,6 +40,8 @@ sourceSets {
         compileClasspath += sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.runtimeClasspath
     }
+    // The ready mechanics (D237): a mod of its own, that only says they are wanted and brings their recipes and loot.
+    mechanics {}
     fromJar {
         runtimeClasspath = configurations.runtimeClasspath
     }
@@ -58,7 +60,7 @@ neoForge {
         // MCE_NICK=<name>:<uuid> plays under this name, so the game shows its skin; it says who plays, nothing more
         def nick = (System.getenv('MCE_NICK') ?: '').split(':')
         // the finished file of the mod, for "Pack the game" in the editor (D208)
-        def made = file("${System.getenv('MCE_RELEASE') ?: 'release'}").listFiles()?.findAll { it.name ==~ /mushstory-.*\.jar/ }?.max { it.lastModified() }
+        def made = file("${System.getenv('MCE_RELEASE') ?: 'release'}").listFiles()?.findAll { it.name ==~ /mushstory-\d.*\.jar/ }?.max { it.lastModified() }
         client {
             client()
             if (nick.length == 2) {
@@ -137,7 +139,9 @@ neoForge {
         }
         gameTestServer {
             type = 'gameTestServer'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // -Ponly=Errand.takesItBack:20 runs only that one, so many times
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.hasProperty('only') ? 'mcechosen' : project.mod_id
+            if (project.hasProperty('only')) systemProperty 'mce.only', project.property('only')
         }
         configureEach {
             // Windows: the default temp folder breaks NIO loopback pipes ("Unable to establish
@@ -159,9 +163,14 @@ neoForge {
         gizmos {
             sourceSet(sourceSets.gizmos)
         }
+        mce_mechanics {
+            sourceSet(sourceSets.mechanics)
+        }
     }
     runs.configureEach { run ->
-        run.loadedMods = run.name.toLowerCase().contains('selftest') ? [mods."${mod_id}", mods.gizmos] : [mods."${mod_id}"]
+        // MCE_BARE=1: the engine alone, as other authors get it
+        def own = System.getenv('MCE_BARE') ? [mods."${mod_id}"] : [mods."${mod_id}", mods.mce_mechanics]
+        run.loadedMods = run.name.toLowerCase().contains('selftest') ? own + [mods.gizmos] : own
     }
     // FROM_JAR=1: the self-tests play with the jar that lies in the folder "mods", not with the classes of the project
     if (System.getenv('FROM_JAR')) {
@@ -204,6 +213,19 @@ tasks.named('processResources', ProcessResources) {
         expand(metadataProps)
     }
 }
+
+tasks.named('processMechanicsResources', ProcessResources) {
+    inputs.properties(metadataProps)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(metadataProps)
+    }
+}
+
+tasks.register('mechanicsJar', Jar) {
+    archiveBaseName = 'mushstory-mechanics'
+    from sourceSets.mechanics.output
+}
+tasks.named('assemble') { dependsOn 'mechanicsJar' }
 
 tasks.named('test', Test) {
     useJUnitPlatform()

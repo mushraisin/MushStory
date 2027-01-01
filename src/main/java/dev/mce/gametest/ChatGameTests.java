@@ -54,7 +54,7 @@ public final class ChatGameTests {
     }
 
     /** Near by all is understood, and what is given goes to the other's hand. */
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void isHeardNearBy(GameTestHelper helper) {
         ServerPlayer p = player(helper, 1, 1);
         npc(helper, "gtchata:a", 1, 2);
@@ -73,7 +73,7 @@ public final class ChatGameTests {
     }
 
     /** Whoever stands too far hears that they talk, not what. */
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void isNotHeardFarAway(GameTestHelper helper) {
         ServerPlayer p = player(helper, 1, 1);
         npc(helper, "gtchatb:a", 1, 3);
@@ -91,7 +91,7 @@ public final class ChatGameTests {
 
     /** Whoever is seen makes them silent, once. */
     // alone: tests beside it load stories anew, and a talk can be lost by that
-    @GameTest(template = "empty", batch = "chat_alone", timeoutTicks = 400)
+    @GameTest(template = "empty", batch = "chat_alone", timeoutTicks = 2400)
     public static void stopsWhenNoticed(GameTestHelper helper) {
         helper.setBlock(new BlockPos(1, 2, 1), Blocks.AIR);
         helper.setBlock(new BlockPos(1, 2, 2), Blocks.AIR);

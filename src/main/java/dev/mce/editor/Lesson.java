@@ -20,7 +20,7 @@ record Lesson(String name, List<Step> steps) {
             new Lesson(
                     "story",
                     List.of(
-                            new Step("map", "mce.editor.home.map", s -> s instanceof StoryScreen),
+                            new Step("map", "@map", s -> s instanceof StoryScreen),
                             new Step("event", "+trigger", s -> s instanceof WhenScreen),
                             new Step("when", "?join", s -> s instanceof StoryScreen m && m.naming()),
                             new Step("name", "", made("", "trigger")),
@@ -45,11 +45,11 @@ record Lesson(String name, List<Step> steps) {
                             new Step("name", "mce.editor.home.make", s -> s instanceof TalkScreen),
                             new Step("words", "", talk(d -> said(d) >= 1 && !Cast.of(d.doc).isEmpty())),
                             new Step("next", "", talk(d -> said(d) >= 2 && Cast.of(d.doc).size() >= 2)),
-                            new Step("pause", "mce.editor.deed.wait", holds("\"act\":\"wait\"")),
+                            new Step("pause", "mce.editor.deed.wait", holds("\"act\":\"wait\"").or(holds("\"type\":\"wait\""))),
                             new Step("look", "mce.editor.deed.look", holds("\"act\":\"look\"")),
-                            new Step("pose", "mce.editor.deed.pose", holds("\"act\":\"pose\"")),
+                            new Step("pose", "mce.editor.studio.more", holds("\"act\":\"pose\"")),
                             new Step("go", "mce.editor.talk.act", holds("\"type\":\"act\"")),
-                            new Step("until", "mce.editor.talk.until", holds("\"type\":\"until\"")),
+                            new Step("until", "mce.editor.talk.step", holds("\"type\":\"until\"")),
                             new Step("save", "mce.editor.save", talk(d -> !d.dirty)),
                             new Step("test", "mce.editor.test", s -> s == null))),
             new Lesson(

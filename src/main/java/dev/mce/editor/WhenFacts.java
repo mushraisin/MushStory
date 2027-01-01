@@ -64,6 +64,8 @@ final class WhenFacts {
                 List.of(
                         new Fact("npc_near", "player_head", "if_npc_near"),
                         new Fact("npc_at", "oak_door", "if_npc_at"),
+                        new Fact("npc_does", "leather_boots", "if_npc_does"),
+                        new Fact("npc_holds", "lantern", "if_npc_holds"),
                         new Fact("dead", "skeleton_skull", "if_dead"),
                         new Fact("bond", "poppy", "if_bond"),
                         new Fact("heard", "bell", "if_heard"),

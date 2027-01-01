@@ -22,15 +22,15 @@ shot 02_fly
 drag 260 100 230 105
 wait 25
 shot 03_body
-click 547 30
+button mce.editor.cut.put.body
 wait 8
 key enter
 wait 25
 shot 04_place
-click 170 86
+click 177 92
 wait 5
 shot 05_say
-click 550 75
+button mce.editor.cut.do.say
 wait 10
 shot 06_steps
 type Нарешті.

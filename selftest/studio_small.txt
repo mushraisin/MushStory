@@ -1,0 +1,46 @@
+# The same editors in a small window (D232)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 100 385 415 112 415 minecraft:air
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd tp @s 400.5 100 404.5 180 0
+wait 20
+cmd mce anchor set bell_camp
+cmd mce anchor set bell_wait
+settle
+press key.mce.editor
+wait 20
+open dialogue bell:orest
+wait 60
+shot 01_talk
+wait 20
+shot 02_card
+wait 20
+shot 03_line
+wait 5
+key enter
+wait 10
+shot 04_written
+key enter
+wait 15
+shot 05_next
+key escape
+wait 5
+wait 20
+shot 06_choice
+key escape
+wait 5
+open npc bell:orest
+wait 40
+shot 08_npc
+open trigger bell:camp
+wait 40
+shot 09_event
+open quest bell:tongue
+wait 40
+shot 10_quest

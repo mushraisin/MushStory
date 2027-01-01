@@ -9,6 +9,7 @@ import dev.mce.data.model.Camp;
 import dev.mce.data.model.Enums;
 import dev.mce.data.model.VariableDecl;
 import dev.mce.runtime.command.ResetCommand;
+import dev.mce.runtime.npc.NpcNow;
 import dev.mce.runtime.play.BondRun;
 import dev.mce.runtime.story.Actions;
 import java.util.List;
@@ -23,7 +24,7 @@ import net.minecraft.server.level.ServerPlayer;
 public final class StoryState {
     private StoryState() {}
 
-    /** @param how empty to look only, else what is changed: {@code var}, {@code bond}, {@code quest}, {@code event}, {@code reset}, {@code back} to a moment */
+    /** @param how empty to look only, else what is changed: {@code var}, {@code bond}, {@code quest}, {@code event}, {@code people}, {@code reset}, {@code back} to a moment */
     public static JsonObject answer(ServerPlayer p, String how, String what) {
         int at = what.indexOf('=');
         String id = at < 0 ? what : what.substring(0, at);
@@ -54,6 +55,7 @@ public final class StoryState {
                 if (to.equals("completed")) mce.quests().apply(p, id, Enums.QuestOp.COMPLETE, Optional.empty());
                 if (to.equals("failed")) mce.quests().apply(p, id, Enums.QuestOp.FAIL, Optional.empty());
             }
+            case "people" -> NpcNow.meet(p, id, to.equals("here"));
             case "event" -> mce.triggers().mark(p, id, Boolean.parseBoolean(to));
             default -> {}
         }
@@ -91,13 +93,19 @@ public final class StoryState {
             if (!all.isEmpty()) o.add("all", all);
             vars.add(o);
         }
+        JsonArray people = new JsonArray();
+        for (ResourceLocation id : own(r.npcs().keySet(), story)) people.add(NpcNow.of(p, id));
         for (ResourceLocation id : own(r.npcs().keySet(), story))
             bonds.add(row(id, Long.toString(Math.round(BondRun.of(who, id)))));
         for (ResourceLocation id : own(r.quests().keySet(), story))
             quests.add(row(id, mce.quests().state(who, id)));
-        for (ResourceLocation id : own(r.triggers().keySet(), story))
-            events.add(row(id, Boolean.toString(mce.triggers().happened(p, id))));
+        for (ResourceLocation id : own(r.triggers().keySet(), story)) {
+            JsonObject o = row(id, Boolean.toString(mce.triggers().happened(p, id)));
+            mce.triggers().why(p, id).entrySet().forEach(e -> o.add(e.getKey(), e.getValue()));
+            events.add(o);
+        }
         out.add("back", back(mce.scenes().rewind.list(p), story));
+        out.add("people", people);
         out.add("var", vars);
         out.add("bond", bonds);
         out.add("quest", quests);

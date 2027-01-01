@@ -13,4 +13,5 @@
       { "t": 200, "action": "fade", "color": "#101010", "in": 10, "hold": 20, "out": 10 },
       { "t": 220, "action": "dialogue", "dialogue": "demo:lyra_intro" },
       { "t": 250, "action": "checkpoint", "name": "crash_seen" } ] },
+    { "type": "text", "keys": [ { "t": 10, "text": "mce.story.demo.prologue.crash.1", "ticks": 40, "at": [0.1, 0.8], "size": 4.0, "align": "left", "comes": "letters", "gap": 2.0 } ] },
     { "type": "subtitle", "keys": [ { "t": 130, "text": "mce.story.demo.prologue.crash.1", "speaker": "demo:lyra", "ticks": 60 } ] } ] }

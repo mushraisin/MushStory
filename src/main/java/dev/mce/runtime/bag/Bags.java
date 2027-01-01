@@ -66,7 +66,7 @@ public final class Bags {
         all.add(belt("leather_belt", 1, 1, 0, 0));
         all.add(belt("traveller_belt", 1, 1, 1, 1));
         all.add(belt("strap", 0, 0, 0, 0));
-        TABS.register(
+        if (dev.mce.core.Ready.here()) TABS.register(
                 "bags",
                 () -> CreativeModeTab.builder()
                         .title(Component.translatable("itemGroup.mce.bags"))

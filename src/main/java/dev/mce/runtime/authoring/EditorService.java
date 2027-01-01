@@ -27,13 +27,11 @@ import dev.mce.runtime.play.LandLook;
 import dev.mce.runtime.stage.Stages;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.TreeSet;
 import java.util.UUID;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,6 +49,8 @@ public final class EditorService {
             FileKind.NPC,
             FileKind.QUEST,
             FileKind.NOTE,
+            FileKind.REALM,
+            FileKind.PANEL,
             FileKind.SCENE,
             FileKind.ANIMATION,
             FileKind.EFFECT,
@@ -60,11 +60,14 @@ public final class EditorService {
     private final AuthoringService authoring;
     private final Map<UUID, Parts> uploads = new HashMap<>();
     private final Map<UUID, LandLook> lands = new HashMap<>();
+
     private record Parts(int token, byte[][] data) {}
 
-    public EditorService(AuthoringService authoring) { this.authoring = authoring; }
+    public EditorService(AuthoringService authoring) {
+        this.authoring = authoring;
+    }
 
-    private static StoryRegistry registry() {
+    static StoryRegistry registry() {
         return MceServices.get().stories().current();
     }
 
@@ -72,10 +75,10 @@ public final class EditorService {
         if (!p.hasPermissions(2)) return;
         try {
             switch (r.action()) {
-                case "list" -> reply(p, "list", list(p));
+                case "list" -> reply(p, "list", EditorLists.list(p));
                 case "open" ->
                     kind(r.kind()).ifPresent(k -> reply(p, "doc", open(p, k, ResourceLocation.parse(r.id()))));
-                case "map" -> reply(p, "map", map(p));
+                case "map" -> reply(p, "map", EditorLists.map(p));
                 case "uses" -> {
                     String locale = p.clientInformation().language();
                     reply(p, "uses", Removal.uses(p, r.kind(), r.id(), key -> textOf(registry(), locale, key)));
@@ -83,7 +86,7 @@ public final class EditorService {
                 case "delete", "undelete" -> {
                     var other = lease(p, r.id().split(":")[0]);
                     result(p, other.isPresent() ? other.get() : Removal.answer(p, r), List.of());
-                    reply(p, "list", list(p));
+                    reply(p, "list", EditorLists.list(p));
                 }
                 case "play" -> kind(r.kind()).ifPresent(k -> result(p, play(p, k, r.id()), List.of()));
                 case "declare" -> { // the kind is the type of the variable
@@ -93,23 +96,28 @@ public final class EditorService {
                             ? other.get()
                             : SingleFiles.declare(authoring, p.server, registry(), id, r.kind());
                     result(p, said, List.of());
-                    reply(p, "list", list(p));
+                    reply(p, "list", EditorLists.list(p));
                 }
                 case "state" -> reply(p, "state", StoryState.answer(p, r.kind(), r.id()));
                 case "untry" -> TryOut.end(p);
                 case "packs" -> reply(p, "packs", PackFiles.answer(authoring, p, r.kind(), r.id()));
                 case "close" -> authoring.leases().release(r.id(), p.getUUID());
                 case "land" -> reply(p, "land", LandLook.answer(lands, p, r.id()));
-                case "anchor" -> result(p, PlaceFiles.anchor(p, r.id()), List.of());
+                case "anchor" -> result(p, PlaceFiles.anchor(p, r.id(), r.kind()), List.of());
                 case "go" -> PlaceFiles.go(p, r.id());
                 case "stage" -> {
                     result(p, Stages.answer(p, r.kind(), r.id()), List.of());
-                    reply(p, "list", list(p));
+                    reply(p, "list", EditorLists.list(p));
                 }
+                case "gate" -> {
+                    result(p, dev.mce.runtime.stage.GateEntity.answer(p, r.kind(), r.id()), List.of());
+                    reply(p, "list", EditorLists.list(p));
+                }
+                case "light" -> result(p, dev.mce.runtime.stage.LightEntity.answer(p, r.kind(), r.id()), List.of());
                 case "stand" -> { // the kind says how and where
                     String[] how = (r.kind() + " ").split(" ", 2);
                     result(p, NpcPlaces.put(p, ResourceLocation.parse(r.id()), how[0], how[1].strip()), List.of());
-                    reply(p, "list", list(p));
+                    reply(p, "list", EditorLists.list(p));
                 }
                 case "place" -> {
                     var other = lease(p, r.id().substring(0, r.id().indexOf(':')));
@@ -142,99 +150,6 @@ public final class EditorService {
         } catch (RuntimeException | IOException e) {
             result(p, "mce.editor.error:" + e.getMessage(), List.of());
         }
-    }
-
-    private JsonObject list(ServerPlayer p) {
-        StoryRegistry r = registry();
-        JsonObject out = new JsonObject();
-        String language = p.clientInformation().language();
-        java.util.function.UnaryOperator<String> words = key -> textOf(r, language, key);
-        out.addProperty("locale", language);
-        JsonObject kinds = new JsonObject();
-        TreeSet<String> namespaces = new TreeSet<>();
-        for (FileKind k : KINDS) {
-            JsonArray docs = new JsonArray();
-            for (ResourceLocation id : new TreeSet<>(defs(r, k).keySet())) {
-                namespaces.add(id.getNamespace());
-                JsonObject d = new JsonObject();
-                d.addProperty("id", id.toString());
-                d.addProperty("workspace", Files.exists(file(p, k, id)));
-                String label = k.label + " " + id;
-                var issues = r.report().issues().stream()
-                        .filter(i -> i.file().equals(label))
-                        .filter(i -> i.severity() != dev.mce.data.validate.Severity.INFO)
-                        .toList();
-                long errors = issues.stream()
-                        .filter(i -> i.severity() == dev.mce.data.validate.Severity.ERROR)
-                        .count();
-                d.addProperty("errors", errors);
-                d.addProperty("notes", issues.size() - errors);
-                DocNames.put(d, k, id, defs(r, k).get(id), words);
-                docs.add(d);
-            }
-            kinds.add(k.label, docs);
-        }
-        out.add("kinds", kinds);
-        JsonArray variables = new JsonArray();
-        new java.util.TreeMap<>(r.variables()).forEach((id, v) -> variables.add(named(id.toString(), v.type().id)));
-        out.add("variables", variables);
-        SingleFiles.parts(out, r, (id, title) -> named(id, words.apply(title)));
-        out.add("anchors", SingleFiles.anchors(p.server));
-        out.add("stands", NpcPlaces.list(p.server));
-        out.add("stages", Stages.list(p.server));
-        out.add("sounds", SoundFiles.list(p.server));
-        out.add("skins", DocNames.worn(SkinFiles.list(p.server, SkinFiles.DIR), r, words));
-        out.add("pictures", SkinFiles.list(p.server, SkinFiles.PARTICLES));
-        out.add("shots", SkinFiles.list(p.server, SkinFiles.PICTURES));
-        out.add("builds", dev.mce.runtime.story.Builds.list(p.server));
-        ModelFiles.list(p.server, out);
-        JsonArray ns = new JsonArray();
-        namespaces.forEach(ns::add);
-        out.add("namespaces", ns);
-        out.add("stories", DocNames.stories(r, words));
-        return out;
-    }
-
-    /** All documents a story is made of and what leads to what. */
-    private JsonObject map(ServerPlayer p) {
-        StoryRegistry r = registry();
-        Map<String, Map<String, JsonElement>> docs = new java.util.LinkedHashMap<>();
-        JsonArray nodes = new JsonArray();
-        for (String kind : StoryMap.KINDS) {
-            FileKind k = kind(kind).orElseThrow();
-            Map<String, JsonElement> all = new java.util.TreeMap<>();
-            defs(r, k).forEach((id, def) -> {
-                all.put(id.toString(), encode(k, def));
-                JsonObject n = new JsonObject();
-                n.addProperty("kind", kind);
-                n.addProperty("id", id.toString());
-                String file = k.label + " " + id;
-                n.addProperty(
-                        "errors",
-                        r.report().issues().stream()
-                                .filter(i -> i.severity() == dev.mce.data.validate.Severity.ERROR)
-                                .filter(i -> i.file().equals(file))
-                                .count());
-                DocNames.put(
-                        n, k, id, def, key -> textOf(r, p.clientInformation().language(), key));
-                nodes.add(n);
-            });
-            docs.put(kind, all);
-        }
-        JsonObject out = new JsonObject();
-        out.add("nodes", nodes);
-        out.add(
-                "stories",
-                DocNames.stories(r, key -> textOf(r, p.clientInformation().language(), key)));
-        out.add("links", new StoryMap(docs).json());
-        return out;
-    }
-
-    private static JsonObject named(String id, String label) {
-        JsonObject o = new JsonObject();
-        o.addProperty("id", id);
-        o.addProperty("label", label);
-        return o;
     }
 
     private JsonObject open(ServerPlayer p, FileKind k, ResourceLocation id) {
@@ -323,6 +238,8 @@ public final class EditorService {
             case TRIGGER -> s.triggers().trial(p, id);
             case ANIMATION -> s.animations().play(p, id, false, 1);
             case NOTE -> s.notes().give(p, id, true);
+            case REALM -> s.progress().own(p, new dev.mce.data.model.Crossing.Realm(id, dev.mce.data.model.Crossing.How.GO, false), "try " + id);
+            case PANEL -> s.progress().own(p, new dev.mce.data.model.Paneled.Panel(id, true), "try " + id);
             case EFFECT -> s.effects().inFront(p, id);
             case PROJECT -> {
                 if (!dev.mce.runtime.command.ResetCommand.begin(p, id.getNamespace())) return "mce.editor.no_start";
@@ -357,6 +274,7 @@ public final class EditorService {
     static Optional<FileKind> kind(String label) {
         return KINDS.stream().filter(k -> k.label.equals(label)).findFirst();
     }
+
     static Map<ResourceLocation, ?> defs(StoryRegistry r, FileKind k) {
         return switch (k) {
             case PROJECT -> SingleFiles.projects(r);
@@ -367,6 +285,8 @@ public final class EditorService {
             case TRIGGER -> r.triggers();
             case ANIMATION -> r.animations();
             case NOTE -> r.notes();
+            case REALM -> r.realms();
+            case PANEL -> r.panels();
             case EFFECT -> r.effects();
             case VARIABLES -> SingleFiles.variables(r);
             default -> Map.of();
@@ -385,14 +305,20 @@ public final class EditorService {
                     case TRIGGER -> TriggerDef.CODEC;
                     case ANIMATION -> AnimDef.CODEC;
                     case NOTE -> NoteDef.CODEC;
+                    case REALM -> dev.mce.data.model.RealmDef.CODEC;
+                    case PANEL -> dev.mce.data.model.PanelDef.CODEC;
                     case EFFECT -> dev.mce.data.model.EffectDef.CODEC;
                     case VARIABLES -> VariableDecl.File.CODEC;
                     default -> throw new IllegalArgumentException(k.label);
                 };
-        return codec.encodeStart(JsonOps.INSTANCE, def).getOrThrow();
+        JsonElement encoded = codec.encodeStart(JsonOps.INSTANCE, def).getOrThrow();
+        if (k == FileKind.NPC && def instanceof NpcDef npc && encoded instanceof JsonObject json)
+            // the default is left out by the codec, but the author has to see and be able to change it
+            json.addProperty("invulnerable", npc.invulnerable());
+        return encoded;
     }
 
-    private static String textOf(StoryRegistry r, String locale, String key) {
+    static String textOf(StoryRegistry r, String locale, String key) {
         String own = r.lang().getOrDefault(locale, Map.of()).get(key);
         if (own != null) return own;
         return r.lang().getOrDefault("en_us", Map.of()).getOrDefault(key, "");

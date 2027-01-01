@@ -84,7 +84,8 @@ final class PersonScreen extends Screen {
         small.init(doll);
         int right = width - NpcLook.WIDTH - 16, wide = right - LEFT;
         look.layout(right + 8, TOP, width - 8, height - 34);
-        int half = Math.min(130, (wide - 2 * GAP) / 3), y = TOP + 12;
+        int apart = wide - 3 * GAP, y = TOP + 12;
+        int half = Math.min(96, apart * 2 / 9), span = Math.min(130, (apart - 2 * half) / 2);
         gender(Gender.MALE, LEFT, y, half);
         gender(Gender.FEMALE, LEFT + half + GAP, y, half);
         List<Figure> all = new java.util.ArrayList<>(
@@ -98,14 +99,23 @@ final class PersonScreen extends Screen {
             bodies.add(new Body(all.get(i), x, top, x + one, low));
         }
         skins = add("mce.person.skins", LEFT, low + 8, half, this::skins).icon(Icon.NPC);
-        file = add("mce.person.file", LEFT + half + GAP, low + 8, half, this::file).icon(Icon.PLUS);
+        file = add("mce.person.file", LEFT + half + GAP, low + 8, half, this::file)
+                .icon(Icon.PLUS);
         skins.active = look.person();
-        HeightSlider tall = new HeightSlider(LEFT + 2 * (half + GAP), y, Math.min(half, right - LEFT - 2 * (half + GAP)), ROW, model(), look.person());
+        HeightSlider tall = new HeightSlider(LEFT + 2 * (half + GAP), y, span, ROW, model(), look.person());
         tall.setTooltip(Tooltip.create(Component.translatable("mce.person.height.hint")));
         addRenderableWidget(tall);
+        SpeedSlider quick = new SpeedSlider(LEFT + 2 * half + span + 3 * GAP, y, span, ROW, tree.doc);
+        quick.setTooltip(Tooltip.create(Component.translatable("mce.person.speed.hint")));
+        addRenderableWidget(quick);
         int end = width - 8;
         add("gui.back", end - 66, height - 24, 66, this::onClose).icon(Icon.BACK).visible = fresh;
-        UiButton make = add(fresh ? "mce.person.make" : "mce.person.done", fresh ? end - 170 : end - 100, height - 24, 100, this::make);
+        UiButton make = add(
+                fresh ? "mce.person.make" : "mce.person.done",
+                fresh ? end - 170 : end - 100,
+                height - 24,
+                100,
+                this::make);
         make.icon(Icon.CHECK).primary();
     }
 
@@ -153,7 +163,11 @@ final class PersonScreen extends Screen {
 
     private void skins() {
         SkinsScreen.ask(new SkinsScreen.Ask(
-                model(), Suggest.text(model(), "skin"), session.known.of("skin"), (id, slim) -> skin(id, slim), this::file));
+                model(),
+                Suggest.text(model(), "skin"),
+                session.known.of("skin"),
+                (id, slim) -> skin(id, slim),
+                this::file));
     }
 
     private void skin(String id, boolean slim) {
@@ -245,8 +259,10 @@ final class PersonScreen extends Screen {
         if (super.mouseClicked(mx, my, button)) return true;
         for (Body b : bodies) {
             if (!b.over(mx, my)) continue;
-            Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                    net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1));
+            Minecraft.getInstance()
+                    .getSoundManager()
+                    .play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                            net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1));
             body(b.figure);
             return true;
         }
@@ -255,7 +271,10 @@ final class PersonScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
-        return look.drag(dx, dy) || getFocused() instanceof HeightSlider s && s.mouseDragged(mx, my, button, dx, dy) || super.mouseDragged(mx, my, button, dx, dy);
+        return look.drag(dx, dy)
+                || getFocused() instanceof HeightSlider s && s.mouseDragged(mx, my, button, dx, dy)
+                || getFocused() instanceof SpeedSlider s && s.mouseDragged(mx, my, button, dx, dy)
+                || super.mouseDragged(mx, my, button, dx, dy);
     }
 
     @Override

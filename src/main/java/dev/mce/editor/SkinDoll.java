@@ -1,5 +1,7 @@
 package dev.mce.editor;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mce.client.SkinEvent;
 import dev.mce.client.anim.FaceLook;
@@ -7,6 +9,10 @@ import dev.mce.client.anim.Mannequin;
 import dev.mce.data.model.FaceDef;
 import dev.mce.data.model.Figure;
 import dev.mce.data.model.NpcDef;
+import dev.mce.runtime.npc.Worn;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import net.minecraft.Util;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.DefaultPlayerSkin;
@@ -24,6 +30,7 @@ final class SkinDoll extends Mannequin {
     private Figure figure = Figure.USUAL;
     private float grown = 1;
     private ItemStack hand, offhand; // null while it is being made
+    private Map<EquipmentSlot, ItemStack> worn;
 
     SkinDoll(LocalPlayer real) {
         super(real);
@@ -36,6 +43,14 @@ final class SkinDoll extends Mannequin {
     void holds(JsonObject npc) {
         hand = thing(Suggest.text(npc, "mainhand"));
         offhand = thing(Suggest.text(npc, "offhand"));
+        List<ResourceLocation> on = new ArrayList<>();
+        if (npc.get("wears") instanceof JsonArray all)
+            for (JsonElement e : all) {
+                ResourceLocation i = ResourceLocation.tryParse(e.getAsString());
+                if (i != null && BuiltInRegistries.ITEM.containsKey(i)) on.add(i);
+            }
+        worn = Worn.of(on);
+        dress();
     }
 
     private static ItemStack thing(String id) {
@@ -100,7 +115,7 @@ final class SkinDoll extends Mannequin {
 
     @Override
     protected ItemStack wears(EquipmentSlot slot) {
-        ItemStack s = slot == EquipmentSlot.MAINHAND ? hand : slot == EquipmentSlot.OFFHAND ? offhand : null;
+        ItemStack s = slot == EquipmentSlot.MAINHAND ? hand : slot == EquipmentSlot.OFFHAND ? offhand : worn == null ? null : worn.get(slot);
         return s == null ? ItemStack.EMPTY : s;
     }
 

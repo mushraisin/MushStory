@@ -5,6 +5,7 @@ import dev.mce.data.expr.Expr;
 import dev.mce.data.model.Deed;
 import dev.mce.data.model.V3;
 import dev.mce.runtime.npc.NpcEntity;
+import dev.mce.runtime.npc.NpcNow;
 import dev.mce.runtime.play.Fragments;
 import dev.mce.runtime.scene.AnchorStore;
 import java.util.Map;
@@ -109,10 +110,21 @@ final class Around {
                 p.pick(SIGHT, 1, false) instanceof BlockHitResult hit
                         && hit.getType() == HitResult.Type.BLOCK
                         && Deed.fits(level.getBlockState(hit.getBlockPos()).getBlockHolder(), what);
+            case "realm_open" -> dev.mce.runtime.play.Realms.open(p, ResourceLocation.parse(what));
+            case "realm_seen" -> dev.mce.runtime.play.Realms.seen(p.getUUID(), ResourceLocation.parse(what));
             case "dead" -> dev.mce.runtime.npc.NpcPlaces.dead(p.server, ResourceLocation.parse(what));
             case "happened" -> dev.mce.MceServices.get().triggers().happened(p, ResourceLocation.parse(what));
             default -> StoryTold.of().is(p.getUUID(), of, what);
         };
+    }
+
+    /** About the nearest character of this kind; one whose land is not loaded does nothing. */
+    static boolean who(ServerPlayer p, Expr.Who w) {
+        NpcEntity npc = NpcNow.nearest(p, w.npc()).orElse(null);
+        if (npc == null) return false;
+        return w.of().equals("npc_holds")
+                ? fits(npc.getMainHandItem(), w.what()) || fits(npc.getOffhandItem(), w.what())
+                : NpcNow.does(npc, w.what());
     }
 
     private static boolean fits(ItemStack s, String what) {

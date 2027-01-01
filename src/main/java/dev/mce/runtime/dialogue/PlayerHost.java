@@ -9,6 +9,7 @@ import dev.mce.data.model.Enums;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.Target;
 import dev.mce.data.model.V3;
+import dev.mce.runtime.anim.Typing;
 import dev.mce.runtime.net.DialoguePayloads;
 import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.npc.NpcEntity;
@@ -42,6 +43,9 @@ final class PlayerHost extends PlayerContext implements DialogueHost {
     /** A scene has begun out of this talk. */
     private boolean shows;
 
+    /** The line that is said now. */
+    private int says;
+
     final Acting acting;
     final Living living;
 
@@ -53,10 +57,18 @@ final class PlayerHost extends PlayerContext implements DialogueHost {
         this.def = def;
         this.registry = registry;
         this.living = new Living(def.settings(), id -> online().flatMap(p -> service.body(p, id)));
-        this.acting = new Acting(dialogue, def, () -> service.player(player), (view, about) -> {
-            if (hud()) return;
-            shots.told();
-            shot(view, about.isEmpty() ? shots.talker() : about, 8);
+        this.acting = new Acting(dialogue, def, () -> service.player(player), new Acting.Shots() {
+            @Override
+            public void show(Enums.TalkView view, String about) {
+                if (hud()) return;
+                shots.told();
+                shot(view, about.isEmpty() ? shots.talker() : about, 8);
+            }
+
+            @Override
+            public void goOn(int mark) {
+                online().ifPresent(p -> MceNetwork.send(p, new DialoguePayloads.GoOn(says, mark)));
+            }
         });
     }
 
@@ -120,7 +132,7 @@ final class PlayerHost extends PlayerContext implements DialogueHost {
                 line.speaker().map(ResourceLocation::toString),
                 line.mood().or(() -> line.portrait().flatMap(Enums.Mood::named)).orElse(Enums.Mood.NEUTRAL).id,
                 line.acts().stream()
-                        .map(c -> new dev.mce.runtime.anim.Typing.Mark(c.at(), c.pause()))
+                        .map(c -> new Typing.Mark(c.at(), c.holds() ? Typing.UNTIL : c.pause()))
                         .toList(),
                 def.settings().letters().of(npc.filter(NpcDef::high).isPresent()));
         String before = shots.talker();
@@ -136,6 +148,7 @@ final class PlayerHost extends PlayerContext implements DialogueHost {
                         .flatMap(id -> MceServices.get().npcs().speaker(p, id))
                         .ifPresent(e -> MceServices.get().npcs().turnTo(e, p));
         });
+        says = token;
         acting.line(line);
     }
 
@@ -154,6 +167,9 @@ final class PlayerHost extends PlayerContext implements DialogueHost {
     public void acted(int count) {
         acting.acted(count);
     }
+
+    @Override
+    public boolean going() { return acting.going(); }
 
     @Override
     public void said() {

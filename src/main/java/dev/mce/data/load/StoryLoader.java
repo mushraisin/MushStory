@@ -14,6 +14,7 @@ import dev.mce.data.model.NoteDef;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.ProjectDef;
 import dev.mce.data.model.QuestDef;
+import dev.mce.data.model.RealmDef;
 import dev.mce.data.model.SceneDef;
 import dev.mce.data.model.TriggerDef;
 import dev.mce.data.model.VariableDecl;
@@ -57,6 +58,8 @@ public final class StoryLoader {
         Map<ResourceLocation, TriggerDef> triggers = new HashMap<>();
         Map<ResourceLocation, AnimDef> animations = new HashMap<>();
         Map<ResourceLocation, NoteDef> notes = new HashMap<>();
+        Map<ResourceLocation, RealmDef> realms = new HashMap<>();
+        Map<ResourceLocation, dev.mce.data.model.PanelDef> panels = new HashMap<>();
         Map<ResourceLocation, EffectDef> effects = new HashMap<>();
         Map<String, Map<String, String>> lang = new HashMap<>();
 
@@ -89,6 +92,10 @@ public final class StoryLoader {
                             .ifPresent(a -> animations.put(file.id(), a));
                 case NOTE ->
                     decodeVersioned(file, json, NoteDef.CODEC, scope, true).ifPresent(n -> notes.put(file.id(), n));
+                case REALM ->
+                    decodeVersioned(file, json, RealmDef.CODEC, scope, true).ifPresent(r -> realms.put(file.id(), r));
+                case PANEL ->
+                    decodeVersioned(file, json, dev.mce.data.model.PanelDef.CODEC, scope, true).ifPresent(r -> panels.put(file.id(), r));
                 case EFFECT ->
                     decodeVersioned(file, json, EffectDef.CODEC, scope, true).ifPresent(e -> effects.put(file.id(), e));
                 case TRIGGER ->
@@ -107,6 +114,8 @@ public final class StoryLoader {
                 triggers,
                 animations,
                 notes,
+                realms,
+                panels,
                 effects,
                 lang,
                 ValidationReport.EMPTY,
@@ -124,6 +133,8 @@ public final class StoryLoader {
                 triggers,
                 animations,
                 notes,
+                realms,
+                panels,
                 effects,
                 lang,
                 report,

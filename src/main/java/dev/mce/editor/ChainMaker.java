@@ -55,6 +55,38 @@ final class ChainMaker {
         return m;
     }
 
+    /** After {@code from} the player goes to another place (D231). */
+    static ChainMaker travel(EditorSession session, String locale, StoryGraph.Box from, String place) {
+        ChainMaker m = new ChainMaker(session, locale, from.kind(), from.id());
+        m.change(from.kind(), from.id(), t -> {
+            if (from.kind().equals("trigger")) empty(t);
+            JsonObject go = new JsonObject();
+            go.addProperty("type", "skip");
+            go.addProperty("anchor", place);
+            Chain.does(from.kind(), t.doc, go);
+        });
+        return m;
+    }
+
+    /** The scene plays in another place, and those who saw it stay there. */
+    static ChainMaker move(EditorSession session, String locale, StoryGraph.Box scene, String place) {
+        ChainMaker m = new ChainMaker(session, locale, scene.kind(), scene.id());
+        m.change(scene.kind(), scene.id(), t -> put(session, t, place));
+        return m;
+    }
+
+    /** A location or a mark is used as it is; in a world the scene gets a place of its own that can be moved. */
+    static void put(EditorSession session, DocTree scene, String place) {
+        String at = place;
+        if (place.startsWith("world_")) {
+            at = scene.id.substring(scene.id.indexOf(':') + 1).replaceAll("[^a-z0-9_]", "_");
+            session.request("anchor", "=" + place, at);
+        }
+        session.fresh = scene.id;
+        scene.doc.addProperty("anchor", at);
+        scene.doc.addProperty("stays", true);
+    }
+
     private void tie(StoryGraph.Box from, String kind, String id) {
         change(from.kind(), from.id(), t -> {
             if (from.kind().equals("trigger")) empty(t);

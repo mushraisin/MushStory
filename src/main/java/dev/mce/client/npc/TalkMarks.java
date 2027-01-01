@@ -56,7 +56,7 @@ final class TalkMarks {
         all.forEach((id, s) -> {
             float alpha = Mth.lerp(partial, s.before, s.now);
             if (alpha < 0.05f || !(mc.level.getEntity(id) instanceof NpcEntity npc)) return;
-            var spot = screen.of(g, npc.getPosition(partial).add(0, npc.getBbHeight() + 0.3 + npcs.above(npc), 0));
+            var spot = screen.of(g, npc.getPosition(partial).add(0, npc.tall() + 0.3 + npcs.above(npc), 0));
             if (Projection.outside(g, spot) > 0) return;
             // whole dots up and down, slowly, like the arrow of a quest
             int up = (int) Math.round(Math.sin((mc.level.getGameTime() + partial) / 14) * 1.5);

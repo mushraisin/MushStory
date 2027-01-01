@@ -143,6 +143,7 @@ final class LensRun extends OwnRun<Lens> {
             if (h.npc().isEmpty() || h.anchor().isEmpty() && h.pos().equals(V3.ZERO) || placed.contains(i)) continue;
             var npcs = MceServices.get().npcs();
             if (npcs.find(p, h.npc().get(), 64).isEmpty()) {
+                if (!Guests.may(p)) continue;
                 List<Vec3> at = points(p, List.of(h.pos()), h.anchor());
                 if (at.isEmpty()) continue;
                 Vec3 way = p.position().subtract(at.get(0));

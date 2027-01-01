@@ -44,15 +44,16 @@ public sealed interface Show extends Own {
      * @param shadows how dark the shadows of the sun are
      * @param glare how much the sun shines into the eye
      * @param lamps how strong the coloured light of torches, lanterns, lava is
+     * @param soft how far the flat light the game gives around them goes away, so that theirs with its shadows is seen (D235)
      * @param water waves, the sky and the shores in the water, and sparks of the sun (D213)
      * @param hue the colours of the whole picture
      */
-    record Outdoors(boolean on, boolean sky, double clouds, double shadows, double glare, double lamps, double water, Hue hue)
+    record Outdoors(boolean on, boolean sky, double clouds, double shadows, double glare, double lamps, double soft, double water, Hue hue)
             implements Show {
-        public static final Outdoors USUAL = new Outdoors(true, true, 0.42, 0, 0.6, 0.5, 0, Hue.USUAL);
+        public static final Outdoors USUAL = new Outdoors(true, true, 0.42, 0, 0.6, 1, 1, 0, Hue.USUAL);
 
-        Outdoors(boolean sky, double clouds, double shadows, double glare, double lamps, double water, Tone tone) {
-            this(sky, sky, clouds, shadows, glare, lamps, water, new Hue(tone, 0, 0, 0, 0));
+        Outdoors(boolean sky, double clouds, double shadows, double glare, double lamps, double soft, double water, Tone tone) {
+            this(sky, sky, clouds, shadows, glare, lamps, soft, water, new Hue(tone, 0, 0, 0, 0));
         }
 
         public String type() {
@@ -86,10 +87,10 @@ public sealed interface Show extends Own {
 
     /** The same in a word, for the rules of a story. */
     enum Weather {
-        OFF("off", new Outdoors(false, 0, 0, 0, 0, 0, Tone.GAME)),
-        SKY("sky", new Outdoors(true, 0.42, 0, 0.6, 0, 0, Tone.GAME)),
+        OFF("off", new Outdoors(false, 0, 0, 0, 0, 0, 0, Tone.GAME)),
+        SKY("sky", new Outdoors(true, 0.42, 0, 0.6, 0, 0, 0, Tone.GAME)),
         USUAL("usual", Outdoors.USUAL),
-        STRONG("strong", new Outdoors(true, 0.5, 0.85, 0.9, 0.8, 1, Tone.RICH));
+        STRONG("strong", new Outdoors(true, 0.5, 0.85, 0.9, 1, 1, 1, Tone.RICH));
 
         public final String id;
         private final Outdoors rules;

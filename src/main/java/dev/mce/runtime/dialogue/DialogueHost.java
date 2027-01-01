@@ -28,6 +28,11 @@ public interface DialogueHost extends EvalContext {
     /** The line is over: what was to be done in it is done now. */
     default void said() {}
 
+    /** Whether somebody the last line sent out is still on the way (D229). */
+    default boolean going() {
+        return false;
+    }
+
     /** A node without words begins; {@link #mimes} goes on with it. */
     default void mime(int token, DialogueNode.Mime m) {}
 

@@ -1,0 +1,26 @@
+# A story into a file and back, beginning in the window of the editor
+size 1280 720
+quiet
+cmd gamemode creative
+settle
+wait 30
+press key.mce.editor
+wait 20
+button mce.editor.home.packs
+wait 20
+shot p1_files
+button mce.editor.packs.save
+wait 40
+shot p2_saved
+button mce.editor.packs.put
+wait 40
+shot p2b_put
+button mce.editor.packs.over
+wait 10
+shot p3_sure
+button mce.editor.packs.sure
+wait 40
+shot p4_loaded
+close
+wait 5
+quit

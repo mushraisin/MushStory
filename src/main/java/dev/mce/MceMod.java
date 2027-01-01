@@ -65,11 +65,14 @@ public final class MceMod {
         DialogueService dialogues = new DialogueService(stories::current, variables, acquaintances);
         SceneDirector scenes = new SceneDirector(stories::current, variables, acquaintances);
         NpcTypes npcTypes = new NpcTypes(MOD_ID);
+        dev.mce.core.Ready.here(net.neoforged.fml.ModList.get().isLoaded(dev.mce.core.Ready.MOD));
         npcTypes.register(modBus);
         dev.mce.runtime.play.MedicineItems.register(MOD_ID, modBus);
         dev.mce.runtime.play.FarItems.register(MOD_ID, modBus);
         dev.mce.runtime.play.HideBlocks.register(MOD_ID, modBus);
         dev.mce.runtime.play.StillBowl.register(MOD_ID, modBus, dev.mce.runtime.play.HideBlocks.TAB);
+        dev.mce.runtime.stage.GateBlock.register(MOD_ID, modBus, dev.mce.runtime.play.HideBlocks.TAB);
+        dev.mce.runtime.stage.LightBlock.register(MOD_ID, modBus, dev.mce.runtime.play.HideBlocks.TAB);
         dev.mce.runtime.play.DriftBlocks.register(MOD_ID, modBus);
         dev.mce.runtime.play.Handlights.register(MOD_ID, modBus);
         dev.mce.runtime.play.Fragments.register(MOD_ID, modBus, NeoForge.EVENT_BUS);
@@ -176,6 +179,7 @@ public final class MceMod {
             quests.tick(e.getServer());
             triggers.tick(e.getServer());
             dev.mce.runtime.play.Always.tick(e.getServer(), progress);
+            dev.mce.runtime.play.Panels.tick(e.getServer(), progress);
             dev.mce.runtime.anim.Manners.tick(e.getServer(), progress);
             dev.mce.runtime.anim.Miens.tick(e.getServer(), progress);
             e.getServer().getPlayerList().getPlayers().forEach(dev.mce.runtime.play.Handlights::tick);

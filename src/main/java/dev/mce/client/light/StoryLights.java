@@ -45,11 +45,13 @@ public final class StoryLights {
     /** The strongest that light may fall on something, of what a lamp of power 1 gives one block away. */
     private static final float FULL = 2.5f;
 
-    private static final int MOST = 24;
+    private static final int MOST = 72;
     /** So many lamps at once make shadows, the nearest first. */
-    private static final int MOST_SHADOWS = 12;
+    private static final int MOST_SHADOWS = 72;
     /** And so many of them quite soft ones. */
-    private static final int FINE_SHADOWS = 4;
+    private static final int FINE_SHADOWS = 2, SOFT_SHADOWS = 6;
+    /** So many blocks of the world get their surroundings read in one picture. */
+    private static final int FRESH = 2;
 
     /**
      * Coloured glass before a lamp: only what goes through it shines (D141).
@@ -81,7 +83,7 @@ public final class StoryLights {
     private ShaderInstance shader, lay;
 
     private RenderTarget copy;
-    private HalfPicture falls, air;
+    private HalfPicture falls, air, faces;
     private boolean open;
     private float night, nightFull = 1;
     private Consumer<RenderTarget> then;
@@ -105,6 +107,11 @@ public final class StoryLights {
                 e.getResourceProvider(),
                 ResourceLocation.fromNamespaceAndPath("mce", name),
                 DefaultVertexFormat.POSITION);
+    }
+
+    /** A block of the world is another one now. */
+    public static void changed(BlockPos at) {
+        LightGrid.changed(at);
     }
 
     /** The next picture shows a place that has no light but this; {@code much} is how strong lamps are in it (D91). */
@@ -199,6 +206,7 @@ public final class StoryLights {
         Vec3 eye = e.getCamera().getPosition();
         List<Map.Entry<Object, Shine>> near = lamps.entrySet().stream()
                 .filter(l -> l.getValue().at.length() < 96 + l.getValue().lamp.range())
+                .filter(l -> frame(there, l.getValue(), falls.width, falls.height))
                 .sorted(Comparator.comparingDouble(l -> l.getValue().at.length()))
                 .limit(MOST)
                 .sorted(Comparator.comparing(l -> l.getValue().faint)) // the others say first how much is left for it
@@ -206,21 +214,31 @@ public final class StoryLights {
         SkyEvent.Light over = net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new SkyEvent.Light());
         float brightest = Math.max(over.color.x, Math.max(over.color.y, over.color.z));
         float day = over.much > 0 ? 1 - over.much * (1 - Math.min(1, brightest)) : 1; // a scene may have made it night
-        int shadows = 0;
+        int shadows = 0, fresh = 0;
+        shader.setSampler("Faces", shapes.texture()); // it is written now, so it cannot be read
+        shader.safeGetUniform("Part").set(3f);
+        RenderSystem.disableScissor();
+        RenderSystem.disableBlend();
+        faces.bindWrite(true);
+        quad();
+        RenderSystem.enableBlend();
+        shader.setSampler("Faces", faces.getColorTextureId());
         boolean renewed = false;
         for (var one : near) {
             Shine l = one.getValue();
             if (!frame(there, l, falls.width, falls.height)) continue;
             BlockPos cell = BlockPos.containing(eye.add(l.at.x, l.at.y, l.at.z));
+            boolean block = one.getKey() instanceof WorldLamps.Of;
+            if (block && !grids.containsKey(one.getKey()) && fresh++ >= FRESH) continue; // its turn comes with the next picture
             shader.safeGetUniform("Size").set(0f);
-            shader.safeGetUniform("House").set(l.room == null ? 0f : 1f);
+            shader.safeGetUniform("House").set(l.room != null ? 1f : block ? 0.25f : 0f);
             if (l.lamp.shadow() && shadows++ < MOST_SHADOWS) {
                 if (l.room != null) shadows(l.room);
                 else renewed |= shadows(mc.level, one.getKey(), l.lamp, cell, eye, !renewed);
                 shader.setSampler("Shapes", shapes.texture());
-                shader.safeGetUniform("Rays").set(shadows <= FINE_SHADOWS ? 4f : 2f);
+                shader.safeGetUniform("Rays").set(shadows <= FINE_SHADOWS ? 4f : shadows <= SOFT_SHADOWS ? 2f : 1f);
             }
-            lamp(l, one.getKey().hashCode(), night > 0 ? night : 1 / daylight(mc.level, cell, day));
+            lamp(l, one.getKey().hashCode(), night > 0 ? night : 1 / daylight(mc.level, cell, day, block ? over.soft : 0));
             falls.bindWrite(true);
             shader.safeGetUniform("Part").set(0f);
             // light adds up; beside it is kept how much of a place the lamps light already
@@ -268,8 +286,9 @@ public final class StoryLights {
         if (falls == null) {
             falls = new HalfPicture(main.width, main.height);
             air = new HalfPicture(main.width, main.height);
+            faces = new HalfPicture(main.width, main.height);
         }
-        for (HalfPicture h : new HalfPicture[] {falls, air}) {
+        for (HalfPicture h : new HalfPicture[] {falls, air, faces}) {
             h.fit(main.width, main.height);
             h.clear(Minecraft.ON_OSX);
         }
@@ -315,7 +334,7 @@ public final class StoryLights {
         boolean fresh = g == null;
         if (fresh) grids.put(who, g = new LightGrid(size));
         g.used = now;
-        boolean make = fresh || g.away(cell) || may && g.old(now);
+        boolean make = fresh || g.away(cell) || may && g.old(now, who instanceof WorldLamps.Of || who instanceof BlockPos);
         if (make) g.make(level, cell.offset(-size / 2, -size / 2, -size / 2), shapes, now);
         Vec3 to = eye.subtract(Vec3.atLowerCornerOf(g.from));
         use(g, new Matrix4f().translation((float) to.x, (float) to.y, (float) to.z));
@@ -375,8 +394,8 @@ public final class StoryLights {
 
     /** How light it is there without it, 0 to 1: the darker, the more is seen of a lamp. */
     /** @param day how much of the light of the sky the sky of a scene lets through */
-    private static float daylight(ClientLevel level, BlockPos at, float day) {
-        float block = LightTexture.getBrightness(level.dimensionType(), level.getBrightness(LightLayer.BLOCK, at));
+    private static float daylight(ClientLevel level, BlockPos at, float day, float soft) {
+        float block = LightTexture.getBrightness(level.dimensionType(), level.getBrightness(LightLayer.BLOCK, at)) * (1 - 0.9f * soft);
         float sky = LightTexture.getBrightness(level.dimensionType(), level.getBrightness(LightLayer.SKY, at));
         return Math.clamp(Math.max(block, sky * day * level.getSkyDarken(1)) + 0.03f, 0.05f, 1);
     }

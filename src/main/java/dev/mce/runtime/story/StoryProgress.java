@@ -241,6 +241,7 @@ public final class StoryProgress {
     }
 
     public void own(ServerPlayer p, Own what, String where) {
+        if (!dev.mce.core.Ready.action(what.type())) return;
         if (!dev.mce.runtime.play.ForceRun.now(p, what)) own.get(what.type()).begin(p, what, where);
     }
 

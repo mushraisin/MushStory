@@ -100,6 +100,7 @@ record FormPaint(FormView form) {
         }
         String s = shown(l);
         int edge = form.icons.edge(l);
+        if (framed || offer) edge = Math.min(edge, form.right - 40); // stays in its box
         var at = field || spot ? form.spots.spots.of(l.row()) : java.util.Optional.<Spots.Spot>empty();
         if (at.isPresent() && at.get().block() != null) {
             thing(g, Spots.thing(at.get().block()), x + 4, y - 1);

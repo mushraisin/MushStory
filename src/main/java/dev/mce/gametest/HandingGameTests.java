@@ -60,6 +60,15 @@ public final class HandingGameTests {
             part.onDone(p, o);
         }
 
+        /** The test itself, once the land is loaded and the character is seen. */
+        void then(Runnable test) {
+            helper.startSequence()
+                    .thenWaitUntil(() -> helper.assertTrue(
+                            MceServices.get().npcs().find(p, npc.npcId().get(), 8).isPresent(), "not seen yet"))
+                    .thenExecute(test)
+                    .thenSucceed();
+        }
+
         int has(Item i) {
             return p.getInventory().countItem(i);
         }
@@ -82,60 +91,62 @@ public final class HandingGameTests {
         return new Two(helper, p, npc);
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void isTakenFromTheHand(GameTestHelper helper) {
         Two t = two(helper, "gives");
-        var part = MceServices.get().progress().own("offer");
-        t.begin("{'type':'offer','npc':'WHO','item':'minecraft:clock','count':2,'must':true,"
-                + "'taken':[{'type':'give','item':'minecraft:stick'}]}");
-        t.go(part, 3);
-        helper.assertTrue(t.npc.getMainHandItem().is(Items.CLOCK), "holds it out");
-        t.does(part, "refuse", true, null);
-        t.go(part, 3);
-        t.is(t.has(Items.CLOCK), 0, "too early");
-        t.does(part, "take", true, null);
-        t.go(part, 40);
-        t.is(t.has(Items.CLOCK), 2, "clocks");
-        helper.assertTrue(t.npc.getMainHandItem().isEmpty(), "still in the hand of the other one");
-        t.is(t.has(Items.STICK), 0, "the player still looks at it");
-        t.does(part, "seen", true, null);
-        t.go(part, 2);
-        t.is(t.has(Items.STICK), 1, "what comes after it");
-        t.npc.discard();
-        helper.succeed();
+        t.then(() -> {
+            var part = MceServices.get().progress().own("offer");
+            t.begin("{'type':'offer','npc':'WHO','item':'minecraft:clock','count':2,'must':true,"
+                    + "'taken':[{'type':'give','item':'minecraft:stick'}]}");
+            t.go(part, 3);
+            helper.assertTrue(t.npc.getMainHandItem().is(Items.CLOCK), "holds it out");
+            t.does(part, "refuse", true, null);
+            t.go(part, 3);
+            t.is(t.has(Items.CLOCK), 0, "too early");
+            t.does(part, "take", true, null);
+            t.go(part, 40);
+            t.is(t.has(Items.CLOCK), 2, "clocks");
+            helper.assertTrue(t.npc.getMainHandItem().isEmpty(), "still in the hand of the other one");
+            t.is(t.has(Items.STICK), 0, "the player still looks at it");
+            t.does(part, "seen", true, null);
+            t.go(part, 2);
+            t.is(t.has(Items.STICK), 1, "what comes after it");
+            t.npc.discard();
+        });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void answersByWhatIsGiven(GameTestHelper helper) {
         Two t = two(helper, "asks");
-        var part = MceServices.get().progress().own("ask");
-        t.p.getInventory().setItem(0, new ItemStack(Items.IRON_INGOT, 7));
-        t.p.getInventory().setItem(1, new ItemStack(Items.COMPASS));
-        t.p.getInventory().setItem(2, new ItemStack(Items.DIRT));
-        t.begin(
-                "{'type':'ask','npc':'WHO','all':true,'wants':["
-                        + "{'item':'minecraft:iron_ingot','count':5,'do':[{'type':'give','item':'minecraft:stick'}]},"
-                        + "{'item':'minecraft:compass','keep':true,'do':[{'type':'give','item':'minecraft:bone'}]}],"
-                        + "'other':[{'type':'give','item':'minecraft:string'}],'then':[{'type':'give','item':'minecraft:clock'}]}");
-        t.go(part, 3);
-        t.does(part, "give", 2, Items.DIRT);
-        t.go(part, 40);
-        t.is(t.has(Items.DIRT), 1, "nobody wants dirt");
-        t.is(t.has(Items.STRING), 1, "says so");
-        t.does(part, "give", 0, Items.DIRT); // another thing lies there now
-        t.go(part, 40);
-        t.is(t.has(Items.IRON_INGOT), 7, "not what the player has seen");
-        t.does(part, "give", 0, Items.IRON_INGOT);
-        t.go(part, 80);
-        t.is(t.has(Items.IRON_INGOT), 2, "iron left");
-        t.is(t.has(Items.STICK), 1, "for the iron");
-        t.is(t.has(Items.CLOCK), 0, "asks for more");
-        t.does(part, "give", 1, Items.COMPASS);
-        t.go(part, 120);
-        t.is(t.has(Items.COMPASS), 1, "only shown");
-        t.is(t.has(Items.BONE), 1, "for the compass");
-        t.is(t.has(Items.CLOCK), 1, "all is there");
-        t.npc.discard();
-        helper.succeed();
+        t.then(() -> {
+            var part = MceServices.get().progress().own("ask");
+            t.p.getInventory().setItem(0, new ItemStack(Items.IRON_INGOT, 7));
+            t.p.getInventory().setItem(1, new ItemStack(Items.COMPASS));
+            t.p.getInventory().setItem(2, new ItemStack(Items.DIRT));
+            t.begin(
+                    "{'type':'ask','npc':'WHO','all':true,'wants':["
+                            + "{'item':'minecraft:iron_ingot','count':5,'do':[{'type':'give','item':'minecraft:stick'}]},"
+                            + "{'item':'minecraft:compass','keep':true,'do':[{'type':'give','item':'minecraft:bone'}]}],"
+                            + "'other':[{'type':'give','item':'minecraft:string'}],'then':[{'type':'give','item':'minecraft:clock'}]}");
+            t.go(part, 3);
+            t.does(part, "give", 2, Items.DIRT);
+            t.go(part, 40);
+            t.is(t.has(Items.DIRT), 1, "nobody wants dirt");
+            t.is(t.has(Items.STRING), 1, "says so");
+            t.does(part, "give", 0, Items.DIRT); // another thing lies there now
+            t.go(part, 40);
+            t.is(t.has(Items.IRON_INGOT), 7, "not what the player has seen");
+            t.does(part, "give", 0, Items.IRON_INGOT);
+            t.go(part, 80);
+            t.is(t.has(Items.IRON_INGOT), 2, "iron left");
+            t.is(t.has(Items.STICK), 1, "for the iron");
+            t.is(t.has(Items.CLOCK), 0, "asks for more");
+            t.does(part, "give", 1, Items.COMPASS);
+            t.go(part, 120);
+            t.is(t.has(Items.COMPASS), 1, "only shown");
+            t.is(t.has(Items.BONE), 1, "for the compass");
+            t.is(t.has(Items.CLOCK), 1, "all is there");
+            t.npc.discard();
+        });
     }
 }

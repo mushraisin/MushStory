@@ -38,6 +38,7 @@ public final class SceneTimeline {
     private final Map<String, List<Double>> curves;
     private final Map<String, V3> places;
     private final List<TrackKey.Subtitle> subtitles = new ArrayList<>();
+    private final List<TrackKey.Text> texts = new ArrayList<>();
     private final List<TrackKey.Fade> fades = new ArrayList<>();
     private final List<TrackKey.Flash> flashes = new ArrayList<>();
     private final List<TrackKey.Shake> shakes = new ArrayList<>();
@@ -74,6 +75,7 @@ public final class SceneTimeline {
                         things.computeIfAbsent(track.target().orElse(""), k -> new ArrayList<>())
                                 .add(p);
                     case TrackKey.Subtitle s -> subtitles.add(s);
+                    case TrackKey.Text s -> texts.add(s);
                     case TrackKey.Pose p -> {} // kept in the extras
                     default -> {
                         if (key instanceof TrackKey.Fade f) fades.add(f);
@@ -321,6 +323,11 @@ public final class SceneTimeline {
             if (s.t() <= time && time < s.t() + s.ticks()) shown = s;
         }
         return Optional.ofNullable(shown);
+    }
+
+    /** Free words that are on the screen, the last ones on top. */
+    public List<TrackKey.Text> texts(double time) {
+        return texts.stream().filter(s -> s.t() <= time && time < s.t() + s.ticks()).toList();
     }
 
     /** Full-screen colour overlay (fade or flash) as ARGB; alpha 0 when nothing is active. */

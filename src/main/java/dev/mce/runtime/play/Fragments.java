@@ -58,7 +58,7 @@ public final class Fragments {
                 .copyOnDeath()
                 .sync((of, to) -> of == to && told(to), ByteBufCodecs.VAR_INT)
                 .build());
-        tabs.register(
+        if (dev.mce.core.Ready.here()) tabs.register(
                 "fragments",
                 () -> CreativeModeTab.builder()
                         .title(Component.translatable("itemGroup.mce.fragments"))

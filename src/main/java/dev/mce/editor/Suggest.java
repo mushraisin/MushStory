@@ -20,6 +20,11 @@ final class Suggest {
     interface Known {
         List<Option> of(String what);
 
+        /** The character who stands nearest to the author: most likely the one that is meant. */
+        default java.util.Optional<String> near() {
+            return java.util.Optional.empty();
+        }
+
         /** Makes a variable that does not exist yet. */
         default void declare(String id, String type) {}
 
@@ -31,7 +36,7 @@ final class Suggest {
     }
 
     private static final Set<String> DOCUMENTS =
-            Set.of("npc", "dialogue", "quest", "scene", "variable", "animation", "note", "effect", "trigger");
+            Set.of("npc", "dialogue", "quest", "scene", "variable", "animation", "note", "effect", "trigger", "realm", "panel");
     /** Lists whose lines are shown in the picture as they are pointed at. */
     static final Set<String> SEEN = Set.of("look", "anim", "mood", "effect", "color");
 
@@ -40,10 +45,13 @@ final class Suggest {
     static List<Option> values(DocTree tree, DocTree.Row r, Known known) {
         if (r.container() || DocTree.isTextKey(r.value())) return List.of();
         if (!Conditions.values(r, known).isEmpty()) return Conditions.values(r, known);
+        if ("at".equals(r.key()) && r.path().contains("day[")) return List.of(); // an hour, not a part of a body
         if (GrowPieces.mine(r)) return GrowPieces.values(tree, r);
-        if ("nameColor".equals(r.key()) || "color".equals(r.key())) return COLORS;
-        if (Set.of("low", "middle", "high", "glow", "light").contains(r.key()) && Closed.heaven(tree, r, "sky")
-                || "air".equals(r.key()) && Closed.heaven(tree, r, "planet")) return COLORS;
+        if (tree.kind.equals("panel") && "of".equals(r.key())) return PanelPieces.sources(known);
+        if (tree.kind.equals("panel") && "back".equals(r.key())) return colors();
+        if ("nameColor".equals(r.key()) || "color".equals(r.key())) return colors();
+        if (one(r, "low", "middle", "high", "glow", "light") && Closed.heaven(tree, r, "sky")
+                || "air".equals(r.key()) && Closed.heaven(tree, r, "planet")) return colors();
         if ("land".equals(r.key()) && Closed.heaven(tree, r, "planet")) return known.of("land");
         if (Cast.mine(tree, r)) return Cast.options(tree, r, known);
         if (tree.kind.equals("scene")) {
@@ -53,7 +61,7 @@ final class Suggest {
             boolean tie = "on".equals(r.key()) && text(owner(r), "action").isEmpty();
             boolean touch = "to".equals(r.key()) && !text(owner(r), "action").equals("jump");
             boolean effect = "on".equals(r.key()) && text(owner(r), "action").equals("effect");
-            if (tie || touch || effect || Set.of("actor", "with", "who").contains(r.key())) {
+            if (tie || touch || effect || one(r, "actor", "with", "who")) {
                 List<Option> all = bodies(tree);
                 if (!"actor".equals(r.key())) all.addAll(ids(tree, "props"));
                 return all;
@@ -77,10 +85,15 @@ final class Suggest {
             all.addAll(known.of(source));
             return all;
         }
-        if (!source.isEmpty()) return known.of(source);
+        if (!source.isEmpty()) return DOCUMENTS.contains(source) ? DocWords.near(tree.ns, known.of(source)) : known.of(source);
         List<Option> out = new ArrayList<>();
         for (String s : Closed.of(tree, r).split(" ")) if (!s.isEmpty()) out.add(new Option(s, ""));
         return out;
+    }
+
+    /** A line of a plain list has no name of its own. */
+    private static boolean one(DocTree.Row r, String... keys) {
+        return r.key() != null && List.of(keys).contains(r.key());
     }
 
     private static int trackOf(String path) {
@@ -110,6 +123,11 @@ final class Suggest {
                 || "color".equals(r.key())
                 || GrowPieces.mine(r)
                 || r.value().isJsonPrimitive() && r.value().getAsJsonPrimitive().isNumber();
+    }
+
+    /** With the names the author reads. */
+    static List<Option> colors() {
+        return COLORS.stream().map(o -> new Option(o.value(), EditorText.value(o.label()))).toList();
     }
 
     private static final List<Option> COLORS = List.of(
@@ -162,6 +180,10 @@ final class Suggest {
         if (r.key() == null)
             return r.path().startsWith("participants[")
                     ? "npc"
+                    : r.path().matches(".*wears\\[\\d+]")
+                            ? "item"
+                    : r.path().matches(".*only\\[\\d+]")
+                            ? "realm"
                     : r.path().matches(".*forget\\[\\d+]")
                             ? "variable"
                             : r.path().matches(".*offer\\[\\d+]")
@@ -174,7 +196,7 @@ final class Suggest {
         return switch (r.key()) {
             case "speaker", "npc", "giver", "guest" -> "npc";
             case "dialogue", "talk" -> "dialogue";
-            case "quest", "note", "chapter", "ending", "hero", "scene", "skin", "particle", "effect", "potion" ->
+            case "quest", "note", "realm", "panel", "chapter", "ending", "hero", "scene", "skin", "particle", "effect", "potion" ->
                 r.key();
             case "style" -> comic(r) ? "" : "style";
             case "as" -> look(r) ? "" : "hero";

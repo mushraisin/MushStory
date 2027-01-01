@@ -119,7 +119,7 @@ final class SpotPick {
         if (!running()) return;
         e.setCanceled(true);
         e.setSwingHand(false);
-        if (!e.isUseItem() || aimed == null) return;
+        if (e.isPickBlock() || aimed == null) return;
         Minecraft.getInstance().player.playSound(SoundEvents.STONE_BUTTON_CLICK_ON, 0.4f, 1.1f);
         end(Optional.of(new Pick(aimed, radius)));
     }

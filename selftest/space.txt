@@ -1,0 +1,49 @@
+# One workspace (D230): the list of the whole story at the side of every editor, the same line at the top
+size 1920 1009
+cmd gamemode creative
+cmd clear @s
+quiet
+cmd time set 6000
+cmd weather clear
+cmd fill 190 100 110 215 112 150 minecraft:air
+cmd fill 190 99 110 215 99 150 minecraft:grass_block
+cmd tp @s 200 100 120 0 10
+settle
+press key.mce.editor
+wait 40
+shot 01_first
+click 60 28
+wait 60
+shot 02_map
+click 60 67
+wait 50
+shot 03_side
+click 60 80
+wait 50
+shot 04_second
+button gui.back
+wait 60
+shot 05_back
+key escape
+wait 5
+size 1280 720
+press key.mce.editor
+wait 60
+shot 06_small_map
+click 10 47
+wait 10
+shot 07_small_list
+key escape
+wait 5
+size 1920 1009
+press key.mce.editor
+wait 60
+click 60 119
+wait 60
+shot 08_talk
+click 60 171
+wait 60
+shot 09_npc
+click 60 210
+wait 60
+shot 10_quest

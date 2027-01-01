@@ -3,19 +3,18 @@ package dev.mce.editor;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.mojang.serialization.JsonOps;
+import dev.mce.client.play.ChartHand;
 import dev.mce.client.play.ChartLand;
 import dev.mce.client.play.ChartLater;
 import dev.mce.client.play.ChartStage;
 import dev.mce.client.ui.Deco;
 import dev.mce.client.ui.Icon;
+import dev.mce.client.ui.Projection;
 import dev.mce.client.ui.Ui;
 import dev.mce.client.ui.UiButton;
 import dev.mce.data.model.V3;
-import dev.mce.runtime.timeline.AnchorFrame;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.function.IntConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -34,8 +33,6 @@ import org.lwjgl.glfw.GLFW;
 final class MapEditScreen extends Screen {
     private static final int LEAST = 128, MOST = 4096;
 
-    /** @param at in the world */
-    private record Spot(int index, String name, String icon, Vec3 at) {}
 
     private final Screen back;
     private final EditorSession session;
@@ -43,12 +40,14 @@ final class MapEditScreen extends Screen {
     private final String path, look;
     private final IntConsumer opens;
     private final ChartStage stage;
+    private final ChartHand hand;
+    private long last;
 
     private int x0, z0, size, asks, age;
     private final ChartLater later;
     private boolean more = true;
-    private List<Spot> spots = List.of();
-    private Spot hot, held;
+    private List<MapSpots.Spot> spots = List.of();
+    private MapSpots.Spot hot, held;
     private int picked = -1;
     private Vec3 to;
     private boolean moves, turns;
@@ -68,6 +67,7 @@ final class MapEditScreen extends Screen {
         JsonObject o = action();
         look = o.has("look") ? o.get("look").getAsString() : "mist";
         stage = new ChartStage(look);
+        hand = new ChartHand(stage);
         later = new ChartLater(stage, look);
         read();
         around(0);
@@ -77,33 +77,8 @@ final class MapEditScreen extends Screen {
         return Form.row(tree, path).value().getAsJsonObject();
     }
 
-    private Optional<AnchorFrame> frame(String anchor) {
-        return session.known.place(anchor, Minecraft.getInstance().level);
-    }
-
     private void read() {
-        List<Spot> out = new ArrayList<>();
-        if (action().get("places") instanceof JsonArray all)
-            for (int i = 0; i < all.size(); i++) {
-                JsonObject o = all.get(i).getAsJsonObject();
-                V3 pos = V3.ZERO;
-                if (o.has("pos"))
-                    pos = V3.CODEC.parse(JsonOps.INSTANCE, o.get("pos")).getOrThrow();
-                Vec3 at;
-                if (o.has("anchor")) {
-                    var f = frame(o.get("anchor").getAsString());
-                    if (f.isEmpty()) continue; // not in this world
-                    V3 w = f.get().toWorld(pos);
-                    at = new Vec3(w.x(), w.y(), w.z());
-                } else at = Minecraft.getInstance().player.position().add(pos.x(), pos.y(), pos.z());
-                String key = o.has("name") ? o.get("name").getAsString() : "";
-                out.add(new Spot(
-                        i,
-                        tree.text.getOrDefault(key, key),
-                        o.has("icon") ? o.get("icon").getAsString() : "",
-                        at));
-            }
-        spots = out;
+        spots = MapSpots.read(session, tree, path);
     }
 
     /** The place goes to a point of the world. */
@@ -112,7 +87,7 @@ final class MapEditScreen extends Screen {
         JsonObject o = r.value().getAsJsonObject().deepCopy();
         double x = Math.floor(at.x) + 0.5, z = Math.floor(at.z) + 0.5;
         if (!o.has("anchor")) o.addProperty("anchor", anchor()); // else it would be counted from the player
-        V3 local = frame(o.get("anchor").getAsString()).orElseThrow().toLocal(new V3(x, at.y, z));
+        V3 local = MapSpots.frame(session, o.get("anchor").getAsString()).orElseThrow().toLocal(new V3(x, at.y, z));
         JsonArray pos = new JsonArray();
         for (double v : new double[] {local.x(), local.y(), local.z()}) pos.add(Math.round(v * 100) / 100.0);
         o.add("pos", pos);
@@ -125,11 +100,11 @@ final class MapEditScreen extends Screen {
         if (action().get("places") instanceof JsonArray all)
             for (JsonElement e : all)
                 if (e.getAsJsonObject().has("anchor")
-                        && frame(e.getAsJsonObject().get("anchor").getAsString())
+                        && MapSpots.frame(session, e.getAsJsonObject().get("anchor").getAsString())
                                 .isPresent())
                     return e.getAsJsonObject().get("anchor").getAsString();
         String name = tree.ns.replaceAll("[^a-z0-9_]", "_") + "_map";
-        if (frame(name).isEmpty()) session.known.anchor(name);
+        if (MapSpots.frame(session, name).isEmpty()) session.known.anchor(name);
         return name;
     }
 
@@ -160,10 +135,10 @@ final class MapEditScreen extends Screen {
                 az = Minecraft.getInstance().player.getZ(),
                 bz = az;
         if (!spots.isEmpty()) {
-            ax = spots.stream().mapToDouble(s -> s.at.x).min().orElse(ax);
-            bx = spots.stream().mapToDouble(s -> s.at.x).max().orElse(bx);
-            az = spots.stream().mapToDouble(s -> s.at.z).min().orElse(az);
-            bz = spots.stream().mapToDouble(s -> s.at.z).max().orElse(bz);
+            ax = spots.stream().mapToDouble(s -> s.at().x).min().orElse(ax);
+            bx = spots.stream().mapToDouble(s -> s.at().x).max().orElse(bx);
+            az = spots.stream().mapToDouble(s -> s.at().z).min().orElse(az);
+            bz = spots.stream().mapToDouble(s -> s.at().z).max().orElse(bz);
         }
         int fits = Mth.smallestEncompassingPowerOfTwo((int) Math.max(bx - ax, bz - az) + 80);
         if (size == 0) size = Mth.clamp(fits, LEAST * 2, MOST);
@@ -186,7 +161,7 @@ final class MapEditScreen extends Screen {
         boolean flat = !look.equals("table") && !look.equals("mist");
         int x = x0, z = z0, wide = size, step = o.get("step").getAsInt();
         String told = o.get("land").getAsString();
-        List<Vec3> at = spots.stream().map(p -> p.at).toList();
+        List<Vec3> at = spots.stream().map(p -> p.at()).toList();
         later.show(
                 () -> {
                     ChartLand l = new ChartLand(told, x, z, step, wide, flat);
@@ -194,9 +169,15 @@ final class MapEditScreen extends Screen {
                     return l;
                 },
                 was -> {
-                    if (was != null && was.x0 == x && was.z0 == z && was.cells * was.step == wide) return;
+                    if (was != null && was.x0 == x && was.z0 == z && was.cells * was.step == wide) {
+                        stage.focus = stage.land.from(stage.focus, was); // more of it is known now
+                        hand.over(was, stage.land);
+                        return;
+                    }
                     stage.focus = ChartLater.middle(stage.land);
                     stage.away = stage.land.cells * 1.45f;
+                    hand.rest();
+                    hand.level();
                 });
     }
 
@@ -256,11 +237,11 @@ final class MapEditScreen extends Screen {
         read();
     }
 
-    private Spot at(double mx, double my) {
-        Spot best = null;
+    private MapSpots.Spot at(double mx, double my) {
+        MapSpots.Spot best = null;
         double near = 14;
-        for (Spot s : spots) {
-            Vec3 p = stage.seen(stage.land.spot(s.at.x, s.at.z).add(0, 2.5 * stage.scale(), 0));
+        for (MapSpots.Spot s : spots) {
+            Vec3 p = stage.seen(stage.land.spot(s.at().x, s.at().z).add(0, 2.5 * stage.scale(), 0));
             double d = Math.hypot(p.x - mx, p.y - my);
             if (d < near) {
                 near = d;
@@ -272,28 +253,35 @@ final class MapEditScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
+        long now = net.minecraft.Util.getMillis();
+        float dt = last == 0 ? 0 : Math.min(0.1f, (now - last) / 1000f);
+        last = now;
         g.fill(0, 0, width, height, 0xFF010102);
         if (stage.land != null) {
             stage.rise = 1000;
-            double low = stage.ground(stage.focus.x, stage.focus.z).y - stage.focus.y;
-            stage.focus = stage.focus.add(0, low * 0.2, 0);
-            stage.aim(width, height);
+            hand.step(width, height, dt, f -> {
+                int n = stage.land.cells;
+                return new Vec3(Mth.clamp(f.x, 0, n), f.y, Mth.clamp(f.z, 0, n));
+            });
             if (held == null && !moves && !turns) hot = at(mx, my);
             if (held != null) to = stage.under(mx, my);
             List<ChartStage.Piece> all = new ArrayList<>();
-            for (Spot s : spots) {
-                boolean on = s == hot || s.index == picked;
-                Vec3 p = s == held && to != null ? to.add(0, 2 * stage.scale(), 0) : stage.land.spot(s.at.x, s.at.z);
-                all.add(new ChartStage.Piece(p, ChartStage.item(s.icon), on ? 6.6f : 5.6f, 0, 20 - stage.turn));
+            for (MapSpots.Spot s : spots) {
+                boolean on = s == hot || s.index() == picked;
+                Vec3 p = s == held && to != null ? to.add(0, 2 * stage.scale(), 0) : stage.land.spot(s.at().x, s.at().z);
+                all.add(new ChartStage.Piece(p, ChartStage.item(s.icon()), on ? 6.6f : 5.6f, 0, 20 - stage.turn));
             }
             stage.draw(g, all, null, 0, List.of(), 6000);
-            for (Spot s : spots) {
-                Vec3 p = s == held && to != null ? to : stage.land.spot(s.at.x, s.at.z);
+            for (MapSpots.Spot s : spots) {
+                Vec3 p = s == held && to != null ? to : stage.land.spot(s.at().x, s.at().z);
                 Vec3 at = stage.seen(p.add(0, -0.6, 0));
-                String called = s.index == picked && !name.getValue().isBlank() ? name.getValue() : s.name;
-                int w = Ui.ink(font, called), x = (int) at.x - w / 2, y = (int) at.y + 5;
+                String called = s.index() == picked && !name.getValue().isBlank() ? name.getValue() : s.name();
+                int w = Ui.ink(font, called), x = Mth.floor(at.x) - w / 2, y = Mth.floor(at.y) + 5;
+                g.pose().pushPose(); // not in whole steps, else the names tremble over the moving land
+                g.pose().translate(Projection.snap((float) Mth.frac(at.x)), Projection.snap((float) Mth.frac(at.y)), 0);
                 g.fill(x - 4, y - 3, x + w + 4, y + 10, 0xC0060A16);
-                g.drawString(font, called, x, y, s.index == picked ? Ui.gold() : s == hot ? -1 : Ui.text());
+                g.drawString(font, called, x, y, s.index() == picked ? Ui.gold() : s == hot ? -1 : Ui.text());
+                g.pose().popPose();
             }
         }
         g.fill(0, 0, width, 22, 0xC0060A16);
@@ -316,6 +304,7 @@ final class MapEditScreen extends Screen {
         else {
             held = at(mx, my);
             moves = held == null;
+            if (moves) hand.take(mx, my);
         }
         return true;
     }
@@ -324,7 +313,7 @@ final class MapEditScreen extends Screen {
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
         if (stage.land == null) return true;
         if (turns) stage.turned(dx, dy);
-        else if (moves) stage.moved(mx, my, dx, dy);
+        else if (moves) hand.to(mx, my);
         return true;
     }
 
@@ -333,13 +322,13 @@ final class MapEditScreen extends Screen {
         boolean click = Math.hypot(mx - pressX, my - pressY) < 3;
         if (stage.land != null && button == 0) {
             Vec3 at = stage.under(mx, my);
-            if (held != null && click && held.index == picked) {
+            if (held != null && click && held.index() == picked) {
                 int i = picked;
                 onClose();
                 opens.accept(i);
             } else if (held != null) {
-                pick(held.index);
-                if (!click && stage.land.known(Mth.floor(at.x), Mth.floor(at.z))) put(held.index, world(at));
+                pick(held.index());
+                if (!click && stage.land.known(Mth.floor(at.x), Mth.floor(at.z))) put(held.index(), world(at));
             } else if (moves && click) {
                 if (picked >= 0) pick(-1);
                 else if (stage.land.known(Mth.floor(at.x), Mth.floor(at.z))) make(world(at));
@@ -347,13 +336,14 @@ final class MapEditScreen extends Screen {
         }
         held = null;
         to = null;
+        if (moves) hand.let();
         moves = turns = false;
         return true;
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
-        if (stage.land != null) stage.zoomed(sy);
+        if (stage.land != null) hand.zoomed(sy);
         return true;
     }
 

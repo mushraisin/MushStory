@@ -26,12 +26,16 @@ final class ChartMist {
     private final ChartLand land;
     private final List<Vec3> lamps;
     private final Vec3 from;
+    /** Colours belong to the place of the world, not to the part of it that is shown. */
+    private final int ox, oz;
 
     private ChartMist(BufferBuilder to, ChartLand land, List<Vec3> lamps, Vec3 from) {
         this.to = to;
         this.land = land;
         this.lamps = lamps;
         this.from = from;
+        ox = Math.floorDiv(land.x0, land.step);
+        oz = Math.floorDiv(land.z0, land.step);
     }
 
     /** All of it, but not yet on the graphics card; it may be made beside the game. */
@@ -168,7 +172,7 @@ final class ChartMist {
             wall(x0, z0, x1, z1, Math.max(low, turf), h, ChartLand.shade(c, 0.92f), s[4], s[5]);
             // a low step shows earth, a cliff shows rock
             float cliff = Mth.clamp((h - low - 1.5f) / 2.5f, 0, 1);
-            int under = mix(EARTH, rock(x, z), cliff);
+            int under = mix(EARTH, rock(x + ox, z + oz), cliff);
             wall(x0, z0, x1, z1, low, Math.max(low, turf), under, s[4], s[5]);
         }
         if (land.tree(x, z)) tree(x, z, i, h);
@@ -176,7 +180,7 @@ final class ChartMist {
 
     private void tree(int x, int z, int i, float ground) {
         float all = land.crown[i], top = ground + all, low = ground + Math.min(all * 0.3f, 1.4f);
-        float by = 0.94f + 0.05f * ChartLand.noise(z, x) + 0.07f * patch(x, z, 5);
+        float by = 0.94f + 0.05f * ChartLand.noise(z + oz, x + ox) + 0.07f * patch(x + ox, z + oz, 5);
         int c = ChartLand.shade(grade(land.leaf[i], 0.80f), by * 0.92f);
         flat(x, z, x + 1, z + 1, top, c, 255);
         for (int[] s : SIDES) {
@@ -185,7 +189,7 @@ final class ChartMist {
             wall(x + s[0], z + s[1], x + s[2], z + s[3], to, top, ChartLand.shade(c, 0.9f), s[4], s[5]);
         }
         boolean inner = land.tree(x - 1, z) && land.tree(x + 1, z) && land.tree(x, z - 1) && land.tree(x, z + 1);
-        if (!inner || Math.floorMod(x + z * 2, 4) != 0) return;
+        if (!inner || Math.floorMod(x + ox + (z + oz) * 2, 4) != 0) return;
         for (int[] s : SIDES) wall(x + s[0], z + s[1], x + s[2], z + s[3], ground, low, TRUNK, s[4], s[5]);
     }
 
@@ -197,8 +201,8 @@ final class ChartMist {
         for (int[] w : WAYS) steep = Math.max(steep, Math.abs(land.at(x + w[0], z + w[1]) - h));
         if (!land.known(x - 1, z) || !land.known(x + 1, z) || !land.known(x, z - 1) || !land.known(x, z + 1)) steep = 0;
         int own = grade(c, 0.86f);
-        own = mix(own, rock(x, z), Mth.clamp((steep - 2.2f) / 2, 0, 0.75f));
-        return ChartLand.shade(own, 1 + 0.025f * ChartLand.noise(x, z) + 0.09f * patch(x, z, 9));
+        own = mix(own, rock(x + ox, z + oz), Mth.clamp((steep - 2.2f) / 2, 0, 0.75f));
+        return ChartLand.shade(own, 1 + 0.025f * ChartLand.noise(x + ox, z + oz) + 0.09f * patch(x + ox, z + oz, 9));
     }
 
     private static int rock(int x, int z) {

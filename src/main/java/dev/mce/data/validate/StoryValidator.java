@@ -7,6 +7,7 @@ import dev.mce.data.model.Hour;
 import dev.mce.data.model.NpcDef;
 import dev.mce.data.model.ProjectDef;
 import dev.mce.data.model.QuestDef;
+import dev.mce.data.model.RealmDef;
 import dev.mce.data.model.Senses;
 import dev.mce.data.model.StoryRef;
 import dev.mce.data.model.TriggerDef;
@@ -54,6 +55,8 @@ public final class StoryValidator {
                 c.key(f, id.getNamespace(), "pages[" + i + "]", n.pages().get(i));
             n.from().ifPresent(k -> c.key(f, id.getNamespace(), "from", k));
         });
+        reg.realms().forEach(this::realm);
+        reg.panels().forEach((id, d) -> PanelChecks.of(c, sink.file("panel " + id), id.getNamespace(), d, reg));
         reg.animations().forEach((id, a) -> AnimChecks.file(c, sink.file("animation " + id), a, known));
         new LangValidator(reg, sink, c.keys, defaultLocales()).run();
     }
@@ -131,6 +134,29 @@ public final class StoryValidator {
             f.error(p + ".flag", "invalid_value", "only bool variables can be flags");
     }
 
+    private void realm(ResourceLocation id, RealmDef r) {
+        IssueSink.FileScope f = sink.file("realm " + id);
+        String ns = id.getNamespace();
+        c.key(f, ns, "name", r.name());
+        r.about().ifPresent(k -> c.key(f, ns, "about", k));
+        r.shut().ifPresent(k -> c.key(f, ns, "shut", k));
+        r.item().ifPresent(i -> c.item(f, "item", i));
+        r.require().ifPresent(e -> c.condition(f, "require", e));
+        if (r.anchor().isEmpty() && r.changes().stream().allMatch(x -> x.anchor().isEmpty()))
+            f.warn("anchor", "missing", "nobody can go there: it has no place");
+        for (int i = 0; i < r.changes().size(); i++) {
+            RealmDef.Change x = r.changes().get(i);
+            String at = "changes[" + i + "].";
+            c.condition(f, at + "require", x.require());
+            x.name().ifPresent(k -> c.key(f, ns, at + "name", k));
+            x.about().ifPresent(k -> c.key(f, ns, at + "about", k));
+            x.shut().ifPresent(k -> c.key(f, ns, at + "shut", k));
+            x.item().ifPresent(k -> c.item(f, at + "item", k));
+        }
+        c.actions(f, "first", r.first());
+        c.actions(f, "enter", r.enter());
+    }
+
     private void npc(ResourceLocation id, NpcDef n) {
         IssueSink.FileScope f = sink.file("npc " + id);
         String ns = id.getNamespace();
@@ -150,6 +176,7 @@ public final class StoryValidator {
         }
         n.held().hand().ifPresent(x -> c.item(f, "mainhand", x));
         n.held().offhand().ifPresent(x -> c.item(f, "offhand", x));
+        n.held().wears().forEach(x -> c.item(f, "wears", x));
         n.routine().ifPresent(r -> routine(f, id, r));
         reacts(f, id, n);
         n.interaction().ifPresent(i -> {
@@ -274,6 +301,8 @@ public final class StoryValidator {
             f.error("of", "missing_field", "what does the player write?");
         if (t.when() == dev.mce.data.model.Enums.TriggerWhen.SIGNAL && t.of().isEmpty())
             f.error("of", "missing_field", "which signal?");
+        if (t.when() == dev.mce.data.model.Enums.TriggerWhen.KEY && t.of().isEmpty())
+            f.error("of", "missing_field", "which key?");
         if (t.when() == dev.mce.data.model.Enums.TriggerWhen.FACT && t.require().isEmpty())
             f.warn("require", "missing_field", "without a condition this never happens");
         if (t.shape().orElse(null) instanceof TriggerDef.Box b

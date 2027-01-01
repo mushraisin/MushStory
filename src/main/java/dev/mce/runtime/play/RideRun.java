@@ -38,7 +38,10 @@ final class RideRun extends OwnRun<Own.Ride> {
     @Override
     protected boolean tick(ServerPlayer p) {
         if (way == null || p.isDeadOrDying()) return true;
-        if (carrier == null || carrier.isRemoved()) board(p);
+        if (carrier == null || carrier.isRemoved()) {
+            if (what.npc().isPresent() && !Guests.may(p)) return true;
+            board(p);
+        }
         if (p.getVehicle() != carrier && !p.startRiding(carrier, true)) return true;
         double left = way.length() - along;
         if (!busy(p) || along > 0)

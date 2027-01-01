@@ -57,6 +57,11 @@ public interface EvalContext {
         return false;
     }
 
+    /** @see Expr.Who */
+    default boolean who(Expr.Who w) {
+        return false;
+    }
+
     /** @see Expr.There */
     default boolean there(Expr.There t) {
         return false;

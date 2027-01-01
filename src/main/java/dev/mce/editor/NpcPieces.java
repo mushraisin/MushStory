@@ -20,7 +20,9 @@ final class NpcPieces {
             p("talk_usual", "{'dialogue':'@dialogue'}"));
 
     private static Piece look(String name, String when) {
-        return p(name, "{'require':" + when + ",'model':{'kind':'player','skin':'" + EditorKnown.SKINS + "slim/alex.png'}}");
+        return p(
+                name,
+                "{'require':" + when + ",'model':{'kind':'player','skin':'" + EditorKnown.SKINS + "slim/alex.png'}}");
     }
 
     static final List<Piece> LOOKS = List.of(
@@ -47,6 +49,8 @@ final class NpcPieces {
                                     p("idle", "'mce:cross_arms'"),
                                     p("walk", "npc_walk", "'mce:walk_proud'"),
                                     p("run", "npc_run", "'mce:run_afraid'"),
+                                    p("speed", "1.0"),
+                                    p("doors", "'all'"),
                                     p("lively", "false"),
                                     p("interaction", "{'prompt':'@text','range':3.0}"),
                                     p("bond", "npc_bond", "{'start':10}"),
@@ -61,20 +65,16 @@ final class NpcPieces {
                                     p("routine", "{'steps':[]}"),
                                     p("mainhand", "'minecraft:lantern'"),
                                     p("offhand", "'minecraft:shield'"),
+                                    p("wears", "['minecraft:iron_helmet']"),
                                     p("flies", "{'height':1.2}"),
                                     p("light", "{'color':'#7ec8ff'}"),
                                     p("aura", "'mce:stardust'"),
                                     p("sign", "'moth'"),
                                     p("senses", "{'sight':14,'angle':110,'hearing':7,'spot':{'text':'@text'}}"),
-                                    p("invulnerable", "false")),
+                                    p("invulnerable", "true")),
                             ConditionPieces.of("seenIf"))),
             Map.entry(
-                    "routine",
-                    List.of(
-                            p("anchor", "'@anchor'"),
-                            p("speed", "0.6"),
-                            p("begins", "7"),
-                            p("ends", "20"))),
+                    "routine", List.of(p("anchor", "'@anchor'"), p("speed", "0.6"), p("begins", "7"), p("ends", "20"))),
             Map.entry(
                     "senses",
                     Piece.join(

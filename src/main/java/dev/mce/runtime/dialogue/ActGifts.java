@@ -17,7 +17,7 @@ final class ActGifts {
     /** Ticks until the hands meet. */
     static final int HANDS = 9;
 
-    private record Later(int[] left, Runnable what) {}
+    private record Later(ActBody who, int[] left, Runnable what) {}
 
     private final Acting talk;
     private final List<Later> later = new ArrayList<>();
@@ -54,11 +54,11 @@ final class ActGifts {
             ActBody b = other(c);
             if (b == null) return;
             ItemStack s = c.item().isPresent() ? ActBody.stack(c.item()) : b.npc.getMainHandItem();
-            if (!s.isEmpty()) Inventories.give(p, id(s), 1, false);
+            if (!s.isEmpty()) Inventories.hand(p, s.copyWithCount(1));
             b.keep(ItemStack.EMPTY);
         } else if (c.act() == Cue.Act.GIVE) {
             c.item().ifPresent(i -> Inventories.give(p, i, 1, true));
-            hands(c, c.item());
+            hands(c, ActBody.stack(c.item()));
         }
     }
 
@@ -66,17 +66,27 @@ final class ActGifts {
 
     void give(ActBody b, Cue c) {
         if (c.item().isPresent()) b.hold(c.item());
-        var what = c.item().or(() -> Optional.of(id(b.npc.getMainHandItem())));
+        ItemStack what = b.npc.getMainHandItem().copyWithCount(1);
         b.move(move("give"), Mood.NEUTRAL);
-        later.add(new Later(new int[] {HANDS}, () -> {
+        later(b, () -> {
             b.keep(ItemStack.EMPTY);
             hands(c, what);
-        }));
+        });
     }
 
     void take(ActBody b, Cue c) {
         b.move(move("take"), Mood.NEUTRAL);
-        later.add(new Later(new int[] {HANDS}, () -> taken(b, c)));
+        later(b, () -> taken(b, c));
+    }
+
+    /** The movement goes on a little after the hands have met. */
+    private void later(ActBody b, Runnable what) {
+        later.add(new Later(b, new int[] {HANDS}, what));
+        later.add(new Later(b, new int[] {HANDS * 2}, () -> {}));
+    }
+
+    boolean busy(ActBody b) {
+        return later.stream().anyMatch(l -> l.who == b);
     }
 
     /** What nobody has cannot be taken. */
@@ -98,13 +108,13 @@ final class ActGifts {
     }
 
     /** It is in the hands of the other one now. */
-    private void hands(Cue c, Optional<ResourceLocation> item) {
+    private void hands(Cue c, ItemStack s) {
         if (player(c)) {
-            talk.player().ifPresent(p -> item.ifPresent(i -> Inventories.give(p, i, 1, false)));
+            if (!s.isEmpty()) talk.player().ifPresent(p -> Inventories.hand(p, s));
             return;
         }
         ActBody b = other(c);
-        if (b != null) b.keep(ActBody.stack(item));
+        if (b != null) b.keep(s);
     }
 
     // --- time ---

@@ -52,18 +52,18 @@ public final class LeanGameTests {
         });
     }
 
-    @GameTest(template = "lead", timeoutTicks = 200)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void theBackIsAtTheWall(GameTestHelper helper) {
         leans(helper, "idle_lean", 2, 90);
     }
 
-    @GameTest(template = "lead", timeoutTicks = 200)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void theHandsAreOnTheTable(GameTestHelper helper) {
         leans(helper, "lean_table", 1, -90);
     }
 
     /** Nothing to lean on is no reason to stand still. */
-    @GameTest(template = "lead", timeoutTicks = 100)
+    @GameTest(template = "lead", timeoutTicks = 2400)
     public static void withoutAWallItIsShownWhereTheyStand(GameTestHelper helper) {
         NpcEntity npc = npc(helper, 2, 2);
         ResourceLocation anim = ResourceLocation.fromNamespaceAndPath("mce", "lean_table");

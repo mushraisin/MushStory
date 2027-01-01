@@ -62,15 +62,24 @@ final class Form {
     private final DocTree tree;
     private final List<Line> out = new ArrayList<>();
 
+    private Set<String> only;
+
     private Form(DocTree tree) {
         this.tree = tree;
     }
 
     /** The lines of the part at {@code root}, "" for the whole document. */
     static List<Line> of(DocTree tree, String root) {
+        return of(tree, root, null);
+    }
+
+    /** @param only the fields of the document that are wanted, null for all of them */
+    static List<Line> of(DocTree tree, String root, Set<String> only) {
         Form f = new Form(tree);
+        f.only = only;
         DocTree.Row r = row(tree, root);
-        if (r != null) f.inside(r, 0);
+        if (r != null && !r.container()) f.add(Sort.FIELD, r, FormWords.field("doc:" + tree.kind, "text"), 0, false); // a page of a note
+        else if (r != null) f.inside(r, 0);
         return f.out;
     }
 
@@ -134,18 +143,24 @@ final class Form {
             return;
         }
         boolean event = o.has("shape") && o.get("shape").isJsonObject(); // or an action with a place
+        boolean some = only != null && r.path().isEmpty();
         for (String k : FormOrder.of(context, o, Offers.of(tree, r, context))) {
+            if (some && !only.contains(k)) continue;
             if (k.equals(Offers.STANDS)) add(Sort.STANDS, in(r, k), I18n.get("mce.editor.stands"), depth, false);
             else if (!o.has(k)) add(Sort.OFFER, in(r, k), FormWords.field(context, k), depth, false);
             else if (event && k.equals("shape")) spot(in(r, k), context, depth);
             else if (!told(r, k) && !(event && k.equals("anchor"))) entry(in(r, k), context, depth);
         }
-        if (!Pieces.fields(tree, r).isEmpty()) add(Sort.MORE, r, I18n.get("mce.editor.key.more"), depth, false);
+        if (Pieces.fields(tree, r).stream().anyMatch(p -> !some || only.contains(p.name()))) add(Sort.MORE, r, I18n.get("mce.editor.key.more"), depth, false);
     }
 
     /** The block or the place of an event; its corners and what they are counted from only for who unfolds them. */
     private void spot(DocTree.Row r, String context, int depth) {
-        add(Sort.SPOT, r, I18n.get("mce.editor.spot." + (Spots.block(r.parent().getAsJsonObject()) ? "block" : "place")), depth,
+        add(
+                Sort.SPOT,
+                r,
+                I18n.get("mce.editor.spot." + (Spots.block(r.parent().getAsJsonObject()) ? "block" : "place")),
+                depth,
                 !r.path().equals("shape") || !TriggerPieces.placed(tree.doc));
         if (!r.path().equals("shape") || !open(r)) return;
         inside(r, depth + 1);
@@ -223,7 +238,8 @@ final class Form {
         DocTree.Row args = in(r, "args"), first = in(args, 0);
         if (first.value().isJsonObject()) inside(first, depth);
         else add(Sort.FIELD, first, FormWords.field("if", "value"), depth, false);
-        boolean state = first.value() instanceof JsonObject f && DialogueGraph.text(f, "fn").equals("quest_state");
+        boolean state = first.value() instanceof JsonObject f
+                && DialogueGraph.text(f, "fn").equals("quest_state");
         if (!state || !r.value().getAsJsonObject().get("op").getAsString().equals("=="))
             add(Sort.FIELD, in(r, "op"), FormWords.field("if", "op"), depth, false);
         for (int i = 1; i < args.value().getAsJsonArray().size(); i++)
@@ -247,6 +263,17 @@ final class Form {
             if (past && l.sort() == Sort.FIELD && !flag(l) && written.test(l.row()))
                 return l.row().path();
             past |= l.row().path().equals(from);
+        }
+        return null;
+    }
+
+    /** The line written by hand before this one, or null. */
+    static String before(List<Line> lines, String from, java.util.function.Predicate<DocTree.Row> written) {
+        String out = null;
+        for (Line l : lines) {
+            if (l.row().path().equals(from)) return out;
+            if (l.sort() == Sort.FIELD && !flag(l) && written.test(l.row()))
+                out = l.row().path();
         }
         return null;
     }

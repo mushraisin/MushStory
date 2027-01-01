@@ -3,15 +3,19 @@ package dev.mce.client.play;
 import dev.mce.client.ui.Game;
 import dev.mce.client.ui.GameButton;
 import dev.mce.client.ui.Keys;
+import dev.mce.client.ui.Projection;
 import dev.mce.client.ui.Ui;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 /** What is written about the places of a map: their names on the land and the card of the picked one (D106). */
@@ -21,20 +25,51 @@ final class ChartCard {
 
     private final ChartScreen screen;
     private int top, low, buttonX, buttonY;
+    /** How much of each name is seen, 0 to 1, and the time since the last picture. */
+    private final Map<String, Float> come = new HashMap<>();
+
+    float passed;
 
     ChartCard(ChartScreen screen) {
         this.screen = screen;
     }
 
-    void name(GuiGraphics g, String s, Vec3 at, boolean on, float alpha, List<int[]> taken) {
+    void name(GuiGraphics g, String id, String s, Vec3 at, boolean on, float alpha, List<int[]> taken) {
         Font font = Minecraft.getInstance().font;
         Vec3 under = screen.stage.seen(at.add(0, -0.6, 0));
-        int w = Ui.ink(font, s), x = (int) under.x - w / 2, y = (int) under.y + 5;
-        if (screen.stage.rise < 60 || x < 4 || y < 4 || x + w > screen.width - 4 || y > screen.height - 34) return;
-        if (screen.picked != null && x + w > screen.width - WIDE - 14 && y < low && y > top - 12) return;
-        for (int[] b : taken) if (x - 4 < b[2] && x + w + 4 > b[0] && y - 4 < b[3] && y + 11 > b[1]) return;
-        taken.add(new int[] {x - 5, y - 4, x + w + 5, y + 11});
-        Ui.outlined(g, font, s, x, y, Ui.text(on ? 0xFFFFE6A8 : 0xFFF2F4FA, alpha), Ui.text(0xFF080B14, alpha));
+        int w = Ui.ink(font, s), x = Mth.floor(under.x) - w / 2, y = Mth.floor(under.y) + 5;
+        boolean was = come.containsKey(id), room = room(x, y, w, was ? 0 : 7, taken);
+        float much = Mth.clamp(come.getOrDefault(id, 0f) + (room ? passed : -passed) * 7, 0, 1);
+        if (much <= 0) come.remove(id);
+        else come.put(id, much);
+        if (room) taken.add(new int[] {x - 5, y - 4, x + w + 5, y + 11});
+        if (much <= 0.05f) return;
+        float a = alpha * much;
+        exact(g, under, () -> Ui.outlined(
+                g, font, s, x, y, Ui.text(on ? 0xFFFFE6A8 : 0xFFF2F4FA, a), Ui.text(0xFF080B14, a)));
+    }
+
+    /** Seen in the last picture: it keeps its room, so that names do not flicker while the map moves. */
+    boolean shown(String id) {
+        return come.containsKey(id);
+    }
+
+    /** @param more a new name needs a little more room than one that is there already */
+    private boolean room(int x, int y, int w, int more, List<int[]> taken) {
+        if (screen.stage.rise < 60 || x < 4 || y < 4 || x + w > screen.width - 4 || y > screen.height - 34) return false;
+        if (screen.picked != null && x + w > screen.width - WIDE - 14 && y < low && y > top - 12) return false;
+        for (int[] b : taken)
+            if (x - 4 - more < b[2] && x + w + 4 + more > b[0] && y - 4 - more < b[3] && y + 11 + more > b[1])
+                return false;
+        return true;
+    }
+
+    /** Drawn at whole numbers, but shown to a dot of the screen where it is: else it trembles over the moving land. */
+    private static void exact(GuiGraphics g, Vec3 at, Runnable draw) {
+        g.pose().pushPose();
+        g.pose().translate(Projection.snap((float) Mth.frac(at.x)), Projection.snap((float) Mth.frac(at.y)), 0);
+        draw.run();
+        g.pose().popPose();
     }
 
     /** Where the sides of the world are, on the frame of the table. */
@@ -51,11 +86,13 @@ final class ChartCard {
             boolean roams = mist && screen.chart.edges != null;
             Vec3 v = roams ? edge(i) : s.seen(mist ? over(s, at[i], m) : at[i]);
             if (v.z <= 0 || s.rise < 60) continue;
-            int x = (int) Math.round(v.x) - Ui.ink(font, all[i]) / 2, y = (int) Math.round(v.y) - Ui.INK / 2;
+            int x = Mth.floor(v.x) - Ui.ink(font, all[i]) / 2, y = Mth.floor(v.y) - Ui.INK / 2;
             if (x < 4 || y < 4 || x > screen.width - 16 || y > screen.height - 34) continue;
             Vec3 moth = s.mothAt == null ? null : s.seen(s.mothAt);
             if (moth != null && Math.hypot(moth.x - v.x, moth.y - 14 - v.y) < 20) continue;
-            Ui.outlined(g, font, all[i], x, y, Ui.text(i == 0 ? 0xFFFFB46A : 0xFFD8C8A8, alpha), Ui.text(0xFF080B14, alpha));
+            String side = all[i];
+            int color = Ui.text(i == 0 ? 0xFFFFB46A : 0xFFD8C8A8, alpha);
+            exact(g, v, () -> Ui.outlined(g, font, side, x, y, color, Ui.text(0xFF080B14, alpha)));
         }
     }
 

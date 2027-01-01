@@ -5,6 +5,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mce.MceMod;
+import dev.mce.core.Ready;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -133,6 +134,8 @@ public final class GameFile {
             String id = f.getMods().isEmpty() ? "" : f.getMods().getFirst().getModId();
             if (NOT_MODS.contains(id)) continue;
             if (id.equals(MceMod.MOD_ID)) p = own();
+            else if (id.equals(Ready.MOD) && !Files.isRegularFile(p)) // started from its source: the one built with the mod
+                p = own().resolveSibling(own().getFileName().toString().replace("mushstory-", "mushstory-mechanics-"));
             if (p.getFileSystem() == FileSystems.getDefault()
                     && Files.isRegularFile(p)
                     && p.toString().endsWith(".jar")) all.put(p.getFileName().toString(), p);

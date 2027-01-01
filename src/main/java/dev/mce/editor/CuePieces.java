@@ -14,6 +14,7 @@ final class CuePieces {
     /** In the order they are offered: what is needed most comes first. */
     static final List<Piece> ALL = List.of(
             p("wait", "cue_wait", "{'act':'wait','seconds':0.8}"),
+            p("until", "cue_until", "{'act':'wait','who':'@npc'}"),
             p("look", "cue_look", "{'act':'look','to':'player'}"),
             p("pose", "cue_pose", "{'act':'pose','anim':'mce:cross_arms'}"),
             p("move", "cue_move", "{'act':'move','anim':'mce:talk_nod'}"),
@@ -24,6 +25,7 @@ final class CuePieces {
             p("give", "cue_give", "{'act':'give','to':'player','item':'minecraft:bread'}"),
             p("take", "cue_take", "{'act':'take','to':'player','item':'minecraft:bread'}"),
             p("hold", "cue_hold", "{'act':'hold','item':'minecraft:lantern'}"),
+            p("wear", "cue_wear", "{'act':'do','do':[{'type':'wear','npc':'@npc'}]}"),
             p("come", "cue_come", "{'act':'come','pos':[3,0,3]}"),
             p("leave", "cue_leave", "{'act':'leave','pos':[8,0,0]}"),
             p("free", "cue_free", "{'act':'free'}"),
@@ -63,12 +65,21 @@ final class CuePieces {
             Map.entry("leave", Set.of("who", "to", "pos", "anchor", "speed", "anim", "meanwhile")),
             Map.entry("follow", Set.of("who", "to", "speed", "anim")),
             Map.entry("free", Set.of("who")),
-            Map.entry("wait", Set.of("seconds")),
+            Map.entry("wait", Set.of("who", "seconds")),
             Map.entry("view", Set.of("view")),
             Map.entry("do", Set.of("do")));
 
     static String act(JsonObject cue) {
         return cue.has("act") ? cue.get("act").getAsString() : "";
+    }
+
+    /** Not silence for some time, but until somebody is done. */
+    static boolean until(JsonObject cue) {
+        return act(cue).equals("wait") && cue.has("who");
+    }
+
+    static boolean pause(JsonObject cue) {
+        return act(cue).equals("wait") && !cue.has("who");
     }
 
     /** Is one of these remarks. */
@@ -85,6 +96,7 @@ final class CuePieces {
     /** Whether the field is offered: a place, or somebody, and not both. */
     static boolean open(JsonObject o, String field) {
         if (!o.has("act")) return true;
+        if (act(o).equals("wait") && !field.equals("at")) return field.equals(o.has("who") ? "who" : "seconds");
         boolean aimed = o.has("pos") || o.has("anchor");
         return fits(o, field) && !(field.equals("to") && aimed) && !(field.equals("pos") && o.has("to"));
     }

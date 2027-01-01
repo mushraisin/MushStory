@@ -21,11 +21,14 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 
 /**
  * The player goes in another way than usual (D69). The picture flies without a cut from where the last scene has left
- * it to behind the shoulder, and at the end into the eyes; the player leads the body all the time.
+ * it to behind the shoulder, and at the end back to the view the player had; the player leads the body all the time. Who
+ * only has to come somewhere keeps the own view from beginning to end.
  */
 public final class OwnMoves {
     /** Behind the player, to the right and up from the eyes. */
     private static final double BACK = 3.1, RIGHT = 0.6, UP = 0.15;
+    /** The same of the game itself. */
+    private static final double USUAL = 4;
 
     private record Look(Vec3 pos, float yaw, float pitch, double fov) {}
 
@@ -59,6 +62,11 @@ public final class OwnMoves {
         waits = true;
     }
 
+    /** The camera is not the business of what goes on now. */
+    private boolean plain() {
+        return move == null || move.plain();
+    }
+
     private static KitPayloads.Move placeless(KitPayloads.Move m) {
         return new KitPayloads.Move(
                 m.entity(),
@@ -66,6 +74,7 @@ public final class OwnMoves {
                 m.gait(),
                 m.idle(),
                 m.third(),
+                m.plain(),
                 m.blend(),
                 m.run(),
                 m.jump(),
@@ -102,8 +111,8 @@ public final class OwnMoves {
         if (move != null && !move.run()) mc.player.setSprinting(false);
         if (saved == null) return;
         age++;
-        if (age >= blend && (move == null || !move.third())) { // in the eyes
-            mc.options.setCameraType(move == null ? saved : CameraType.FIRST_PERSON);
+        if (age >= blend && (plain() || !move.third())) { // in the eyes, or as they had it
+            mc.options.setCameraType(plain() ? saved : CameraType.FIRST_PERSON);
             saved = null;
         } else if (mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK)
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
@@ -112,6 +121,7 @@ public final class OwnMoves {
     private void begin(Minecraft mc) {
         waits = false;
         if (move != null) move.text().ifPresent(say);
+        if (saved == null && plain()) return; // they see as they like, nothing flies
         from = last;
         age = 0;
         room = 1;
@@ -132,9 +142,12 @@ public final class OwnMoves {
                 || film.getAsBoolean()
                 || e.camera().getEntity() != p) return;
         if (waits) begin(mc); // the first frame after a scene comes before the next tick
+        if (saved == null) return;
         Vec3 eye = p.getEyePosition(e.partial());
         float yaw = p.getViewYRot(e.partial()), pitch = p.getViewXRot(e.partial());
-        Vec3 pos = move != null && move.third() ? shoulder(mc, eye, yaw, pitch) : eye;
+        Vec3 pos = eye;
+        if (!plain() && move.third()) pos = behind(mc, eye, yaw, pitch, BACK, RIGHT, UP);
+        else if (plain() && saved == CameraType.THIRD_PERSON_BACK) pos = behind(mc, eye, yaw, pitch, USUAL, 0, 0);
         float w = weight(e.partial());
         if (w < 1) {
             around(e, eye, pos, yaw, pitch, w);
@@ -162,9 +175,9 @@ public final class OwnMoves {
     }
 
     /** A wall brings the camera nearer at once, and it goes back slowly. */
-    private Vec3 shoulder(Minecraft mc, Vec3 eye, float yaw, float pitch) {
+    private Vec3 behind(Minecraft mc, Vec3 eye, float yaw, float pitch, double back, double right, double up) {
         Vec3 ahead = Vec3.directionFromRotation(pitch, yaw), side = Vec3.directionFromRotation(0, yaw + 90);
-        Vec3 way = ahead.scale(-BACK).add(side.scale(RIGHT)).add(0, UP, 0);
+        Vec3 way = ahead.scale(-back).add(side.scale(right)).add(0, up, 0);
         double far = way.length();
         HitResult hit = mc.level.clip(new ClipContext(
                 eye,

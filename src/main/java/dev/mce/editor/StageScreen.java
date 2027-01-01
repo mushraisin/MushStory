@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /** What the editors of animations and of scenes have in common: a document behind and panels to hide. */
-abstract class StageScreen extends Screen implements Veil.Of {
+abstract class StageScreen extends Screen implements Veil.Of, Side.On {
     protected final DocumentScreen doc;
     protected final EditorSession session;
     protected final DocTree tree;
@@ -24,6 +24,14 @@ abstract class StageScreen extends Screen implements Veil.Of {
         this.tree = tree;
         history = tree.history;
         saver = new Saver(session, tree, locale);
+    }
+
+    /** Opens the list of the whole story over the picture. */
+    protected void list(int x, int y) {
+        var b = new dev.mce.client.ui.UiButton(Component.translatable("mce.editor.side.list"), x, y, 18, 15, session.side::toggle)
+                .icon(dev.mce.client.ui.Icon.CHOICE);
+        b.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("mce.editor.side.list")));
+        addRenderableWidget(b);
     }
 
     void save() {
@@ -68,6 +76,29 @@ abstract class StageScreen extends Screen implements Veil.Of {
     public Veil veil() {
         return veil;
     }
+
+    @Override
+    public boolean whole() {
+        return true;
+    }
+
+    @Override
+    public String here() {
+        return tree.kind + " " + tree.id;
+    }
+
+    /** All of it is closed, the form behind too. */
+    @Override
+    public void go(Runnable then) {
+        saver.leave(this, () -> {
+            onClose(false);
+            doc.closed();
+            then.run();
+        });
+    }
+
+    /** What has to be put away. */
+    protected void onClose(boolean back) {}
 
     @Override
     public void onClose() {

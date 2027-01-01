@@ -222,6 +222,22 @@ public final class DialoguePayloads {
         }
     }
 
+    /** What the line has stopped for is done. */
+    public record GoOn(int token, int mark) implements CustomPacketPayload {
+        public static final Type<GoOn> TYPE = typeOf("dialogue_go_on");
+        public static final StreamCodec<RegistryFriendlyByteBuf, GoOn> CODEC = CustomPacketPayload.codec(
+                (p, buf) -> {
+                    buf.writeVarInt(p.token);
+                    buf.writeVarInt(p.mark);
+                },
+                buf -> new GoOn(buf.readVarInt(), buf.readVarInt()));
+
+        @Override
+        public Type<GoOn> type() {
+            return TYPE;
+        }
+    }
+
     /** What the camera shows from now on (D63); {@code entity} is the one who speaks, or -1. */
     public record Shot(dev.mce.data.model.Enums.TalkView view, int entity, int blend) implements CustomPacketPayload {
         public static final Type<Shot> TYPE = typeOf("dialogue_shot");

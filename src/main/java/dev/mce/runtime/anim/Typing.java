@@ -11,12 +11,16 @@ public final class Typing {
     /** Letters a second at most for a line with remarks: they have to be seen. */
     public static final int WITH_REMARKS = 24;
 
+    /** A pause of a length nobody knows yet: until {@link #goOn}. */
+    public static final int UNTIL = -1;
+
     /** Before which word, and how many ticks the line stops there. */
     public record Mark(int word, int pause) {}
 
     private final int length;
     private final double pace;
-    private final int[] at, pause;
+    private final int[] at;
+    private final double[] pause;
 
     /** @param pace letters a tick */
     public Typing(String text, double pace, List<Mark> marks) {
@@ -24,12 +28,30 @@ public final class Typing {
         this.pace = Math.max(0.01, pace);
         List<Integer> words = words(text);
         at = new int[marks.size()];
-        pause = new int[marks.size()];
+        pause = new double[marks.size()];
         for (int i = 0; i < at.length; i++) {
             int w = marks.get(i).word();
             at[i] = w < words.size() ? words.get(w) : length;
-            pause[i] = marks.get(i).pause();
+            int p = marks.get(i).pause();
+            pause[i] = p == UNTIL ? Double.POSITIVE_INFINITY : p;
         }
+    }
+
+    /** What the line stopped for is done: the pause is over, or never was when it had not come so far. */
+    public void goOn(int mark, double ticks) {
+        if (mark < 0 || mark >= pause.length || !Double.isInfinite(pause[mark])) return;
+        pause[mark] = Math.max(0, ticks - when(mark));
+    }
+
+    /** When it stops for something that is not done yet, or is over. */
+    public double stops() {
+        for (int i = 0; i < pause.length; i++) if (Double.isInfinite(pause[i])) return when(i);
+        return end();
+    }
+
+    /** Something is still waited for. */
+    public boolean holds() {
+        return Double.isInfinite(end());
     }
 
     /** Where every word begins. */
@@ -110,7 +132,7 @@ public final class Typing {
     /** When all is said and done. */
     public double end() {
         double t = length / pace;
-        for (int p : pause) t += p;
+        for (double p : pause) t += p;
         return t;
     }
 }

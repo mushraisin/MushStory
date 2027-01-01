@@ -1,0 +1,42 @@
+# The engine alone, as other authors get it (D237): play with MCE_BARE=1. The game keeps its own hotbar and inventory
+size 1280 720
+cmd time set 6000
+cmd difficulty peaceful
+cmd gamemode survival
+cmd clear @s
+cmd give @s minecraft:bread 12
+settle
+wait 40
+shot 1_game
+press key.inventory
+wait 15
+shot 2_inventory
+key escape
+wait 10
+press key.mce.editor
+wait 25
+shot 3_home
+scroll 300 250 -10
+wait 5
+shot 3b_home
+scroll 300 250 10
+button mce.editor.home.new.panel
+wait 10
+key enter
+wait 60
+shot 4_panel
+key escape
+wait 10
+shot 4b_leave
+click 320 186
+wait 10
+key escape
+wait 10
+until window none
+cmd gamemode creative
+wait 10
+press key.inventory
+wait 15
+shot 5_tabs
+key escape
+quit

@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "realm",
+     "realm": "gallery:meadow",
+     "be": "lock"
+    },
+    {
+     "type": "realm",
+     "realm": "gallery:embers",
+     "be": "lock"
+    },
+    {
+     "type": "realms"
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

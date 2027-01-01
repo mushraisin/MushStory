@@ -22,7 +22,7 @@ final class FormEdit {
 
     private static final String POINT = "+point";
 
-    private static final Set<String> MADE = Set.of("npc", "dialogue", "quest", "scene", "note", "animation", "effect");
+    private static final Set<String> MADE = Set.of("npc", "dialogue", "quest", "scene", "note", "realm", "panel", "animation", "effect");
     private static final Pattern OF_MANY = Pattern.compile("(.*)\\.(all|any)\\[(\\d+)]");
 
     private final DocTree tree;
@@ -60,9 +60,11 @@ final class FormEdit {
     }
 
     /** Offers the fields that are not set; a condition is asked for in a second list. */
-    void more(EditorSession session, SuggestBox box, DocTree.Row r, Consumer<String> then) {
+    void more(EditorSession session, SuggestBox box, DocTree.Row r, Set<String> only, Consumer<String> then) {
         String context = Pieces.context(tree, r.path(), r.value().getAsJsonObject());
-        List<Piece> all = Pieces.fields(tree, r);
+        List<Piece> all = Pieces.fields(tree, r).stream()
+                .filter(p -> only == null || only.contains(p.name()))
+                .toList();
         List<Suggest.Option> options = all.stream()
                 .map(Piece::name)
                 .distinct()
@@ -82,7 +84,7 @@ final class FormEdit {
     }
 
     /** Pieces are told apart by their own words. */
-    private static List<Suggest.Option> asked(List<Piece> of) {
+    static List<Suggest.Option> asked(List<Piece> of) {
         return of.stream()
                 .map(p -> new Suggest.Option(p.label(), EditorText.option(p).label()))
                 .toList();
@@ -243,12 +245,10 @@ final class FormEdit {
         });
     }
 
-    private void element(DocTree.Row r, Piece p, Consumer<String> then) {
+    void element(DocTree.Row r, Piece p, Consumer<String> then) {
         JsonArray list = now(r).value().getAsJsonArray();
         JsonElement made = Pieces.make(p, tree, known, list);
-        int i = list.size();
-        if (r.path().equals("nodes")) i = tree.addNode(made.getAsJsonObject(), null);
-        else tree.add(now(r), made);
+        int i = r.path().equals("nodes") ? tree.addNode(made.getAsJsonObject(), null) : tree.add(now(r), made);
         then.accept(r.path() + "[" + i + "]");
     }
 

@@ -48,20 +48,39 @@ final class DocTree {
     final JsonObject doc;
     /** Text in the author's language by key. */
     final Map<String, String> text = new HashMap<>();
+
     final Set<String> changedText = new HashSet<>(), newKeys = new HashSet<>(), collapsed = new HashSet<>();
     final Map<String, String> errors = new HashMap<>();
     final History history = new History();
     /** The line a new document begins with being asked for. */
     String begun;
+    /** What waits until this document is on the server: whatever names it, for one. */
+    Runnable arrived = () -> {};
+
     boolean dirty;
     Suggest.Known known;
+
+    /** What a new document begins with only because its list may not be empty: the first real thing takes its place. */
+    private record Sample(String list, JsonElement is, String words) {}
+
+    private Sample sample;
+
+    private Sample sample(String list) {
+        JsonElement first = doc.getAsJsonArray(list).get(0);
+        String key = Suggest.text(first.getAsJsonObject(), "text");
+        return new Sample(list, first.deepCopy(), text.getOrDefault(key, ""));
+    }
+
+    void begins(String list) {
+        sample = sample(list);
+    }
 
     DocTree(String kind, String id, JsonObject doc) {
         this.kind = kind;
         this.id = id;
         this.ns = id.substring(0, id.indexOf(':'));
         this.doc = doc;
-        tidy(doc);
+        DocOrder.tidy(doc);
         // long lists start folded so the outline is readable, and the numbers of a place
         if (kind.equals("trigger")) collapsed.add("shape");
         if (doc.has("nodes")) foldChildren("nodes", doc.getAsJsonArray("nodes"));
@@ -75,35 +94,6 @@ final class DocTree {
                 .entrySet()
                 .forEach(e -> tree.text.put(e.getKey(), e.getValue().getAsString()));
         return tree;
-    }
-
-    /** Reorders fields for reading: id and type first, plain values, then objects, then lists. */
-    static void tidy(JsonElement e) {
-        if (e.isJsonArray()) {
-            e.getAsJsonArray().forEach(DocTree::tidy);
-            return;
-        }
-        if (!e.isJsonObject()) return;
-        JsonObject o = e.getAsJsonObject();
-        List<Map.Entry<String, JsonElement>> entries = new ArrayList<>(o.entrySet());
-        entries.sort(java.util.Comparator.comparingInt(DocTree::rank));
-        entries.forEach(x -> o.remove(x.getKey()));
-        entries.forEach(x -> {
-            tidy(x.getValue());
-            o.add(x.getKey(), x.getValue());
-        });
-    }
-
-    private static int rank(Map.Entry<String, JsonElement> x) {
-        String k = x.getKey();
-        if (k.equals("id")) return 0;
-        if (k.equals("type") || k.equals("kind")) return 1;
-        if (k.equals("speaker")) return 2;
-        if (Templates.TEXT_FIELDS.contains(k)) return 3;
-        JsonElement v = x.getValue();
-        if (v.isJsonArray()) return 6;
-        if (v.isJsonObject()) return 5;
-        return 4;
     }
 
     private void foldChildren(String path, JsonArray array) {
@@ -217,8 +207,33 @@ final class DocTree {
         if (r.parent().isJsonObject()) {
             r.parent().getAsJsonObject().remove(r.key());
         } else {
+            String list = listPath(r);
+            if (list != null) DocOrder.shift(collapsed, list, r.index(), -1);
+            collapsed.remove(r.path());
             r.parent().getAsJsonArray().remove(r.index());
         }
+    }
+
+    /** A copy of a list element right after it: new ids and new text keys, with the same words. */
+    String duplicate(Row r) {
+        if (!r.parent().isJsonArray()) return null;
+        JsonArray a = r.parent().getAsJsonArray();
+        if (r.index() < 0 || r.index() >= a.size()) return null;
+        String list = listPath(r);
+        if (list == null) return null;
+        history.remember(this);
+        int at = r.index() + 1;
+        DocOrder.shift(collapsed, list, at, 1);
+        JsonElement made = DocCopy.of(this, a.get(r.index()).deepCopy());
+        a.add(made);
+        for (int i = a.size() - 1; i > at; i--) a.set(i, a.get(i - 1));
+        a.set(at, made);
+        return list + "[" + at + "]";
+    }
+
+    private static String listPath(Row r) {
+        int at = r.path().lastIndexOf('[');
+        return at <= 0 ? null : r.path().substring(0, at);
     }
 
     void moveUp(Row r) {
@@ -235,7 +250,7 @@ final class DocTree {
         history.remember(this);
         JsonArray a = r.value().getAsJsonArray();
         JsonElement copy =
-                a.isEmpty() ? new JsonPrimitive("") : fresh(a.get(a.size() - 1).deepCopy());
+                a.isEmpty() ? new JsonPrimitive("") : DocCopy.of(this, a.get(a.size() - 1).deepCopy());
         a.add(copy);
         collapsed.remove(r.path());
     }
@@ -270,12 +285,16 @@ final class DocTree {
         collapsed.remove(r.path());
     }
 
-    void add(Row r, JsonElement element) {
+    /** @return where in the list it is */
+    int add(Row r, JsonElement element) {
         history.remember(this);
-        tidy(element);
-        r.value().getAsJsonArray().add(element);
+        DocOrder.tidy(element);
+        JsonArray list = r.value().getAsJsonArray();
+        if (sample != null && r.path().equals(sample.list) && list.size() == 1 && sample.equals(sample(sample.list))) list.remove(0);
+        list.add(element);
         if (kind.equals("scene")) SceneKeys.duration(doc, SceneKeys.duration(doc)); // room for a new key
         collapsed.remove(r.path());
+        return list.size() - 1;
     }
 
     /** {@code name: value} (value as JSON, or as plain text when it does not parse). */
@@ -315,25 +334,8 @@ final class DocTree {
         }
         if (at == nodes.size()) copy.add(node);
         doc.add("nodes", copy);
-        tidy(node);
+        DocOrder.tidy(node);
         return at;
-    }
-
-    private JsonElement fresh(JsonElement e) {
-        if (e.isJsonObject()) {
-            JsonObject o = e.getAsJsonObject();
-            if (o.has("id") && o.get("id").isJsonPrimitive())
-                o.addProperty("id", o.get("id").getAsString() + "_2");
-            for (var entry : o.entrySet()) entry.setValue(fresh(entry.getValue()));
-        } else if (e.isJsonArray()) {
-            JsonArray a = e.getAsJsonArray();
-            for (int i = 0; i < a.size(); i++) a.set(i, fresh(a.get(i)));
-        } else if (isTextKey(e)) {
-            String old = e.getAsString();
-            String field = old.substring(old.lastIndexOf('.') + 1).replaceAll("[0-9]+$", "");
-            return new JsonPrimitive(newKey(field.isEmpty() ? "text" : field, text.getOrDefault(old, "")));
-        }
-        return e;
     }
 
     /** Where the name of the document is kept: in its own title, else beside it (D137). */

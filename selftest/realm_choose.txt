@@ -1,0 +1,75 @@
+# The window where the player chooses a world (D233)
+size 1920 1009
+cmd gamemode survival
+cmd difficulty peaceful
+cmd clear @s
+quiet
+cmd time set 13000
+cmd weather clear
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd tp @s 200 100 120 0 5
+settle
+cmd fill 190 99 110 215 99 140 minecraft:grass_block
+cmd fill 190 100 110 215 108 140 minecraft:air
+cmd tp @s 200 100 120 0 5
+wait 20
+hud off
+cmd mce dialogue start gallery:realms_all
+wait 60
+shot 00_soon
+wait 100
+shot 01_open
+key right
+wait 40
+shot 02_next
+key right
+wait 40
+shot 03_third
+key right
+wait 40
+shot 04_fourth
+mouse 480 470
+wait 5
+shot 04b_over
+key escape
+wait 30
+cmd mce dialogue start gallery:realms_open
+wait 34
+shot 07_opens_0
+wait 9
+shot 07_opens_a
+wait 7
+shot 07_opens_b
+wait 7
+shot 07_opens_c
+wait 60
+shot 08_opened
+mouse 480 470
+wait 5
+shot 09_over
+key escape
+wait 30
+size 1280 720
+cmd mce dialogue start gallery:realms_all
+wait 100
+shot 05_small
+cmd mce dialogue stop
+key escape
+wait 20
+cmd mce dialogue start gallery:realms_shut
+wait 90
+shot 05b_shut
+key right
+wait 40
+shot 05c_shut
+key escape
+wait 20
+cmd mce dialogue start gallery:realms_all
+wait 60
+key right
+key right
+wait 30
+key enter
+wait 200
+state
+shot 06_there

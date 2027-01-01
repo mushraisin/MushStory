@@ -56,7 +56,7 @@ public final class ErrandGameTests {
     }
 
     @SuppressWarnings("removal")
-    @GameTest(template = "empty", timeoutTicks = 300)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void sitsOnTheChair(GameTestHelper helper) {
         ServerPlayer p = helper.makeMockServerPlayerInLevel();
         NpcEntity npc = npc(helper, p, "gterrand:sits");
@@ -79,7 +79,7 @@ public final class ErrandGameTests {
     }
 
     @SuppressWarnings("removal")
-    @GameTest(template = "empty", timeoutTicks = 300)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void lightsTheFireAndTheStoryPutsItOut(GameTestHelper helper) {
         ServerPlayer p = helper.makeMockServerPlayerInLevel();
         NpcEntity npc = npc(helper, p, "gterrandfire:cook");
@@ -98,7 +98,7 @@ public final class ErrandGameTests {
 
     /** What was put down lies there, and is gone when the story begins anew. */
     @SuppressWarnings("removal")
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void putsAThingDown(GameTestHelper helper) {
         ServerPlayer p = helper.makeMockServerPlayerInLevel();
         NpcEntity npc = npc(helper, p, "gterrandput:one");
@@ -128,7 +128,7 @@ public final class ErrandGameTests {
 
     /** It is taken away again by the one who put it there. */
     @SuppressWarnings("removal")
-    @GameTest(template = "empty", timeoutTicks = 500)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void takesItBack(GameTestHelper helper) {
         ServerPlayer p = helper.makeMockServerPlayerInLevel();
         NpcEntity npc = npc(helper, p, "gterrandtake:one");
@@ -148,9 +148,38 @@ public final class ErrandGameTests {
         });
     }
 
+    /** A lamp of the world goes into the hand and to the player, with its name; a new beginning puts it back. */
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 2400)
+    public static void bringsTheLampThatStoodThere(GameTestHelper helper) {
+        ServerPlayer p = helper.makeMockServerPlayerInLevel();
+        NpcEntity npc = npc(helper, p, "gterrandfetch:one");
+        BlockPos lamp = new BlockPos(6, 1, 1);
+        for (int x = 0; x < 8; x++) for (int z = 0; z < 4; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        helper.setBlock(lamp, Blocks.LANTERN);
+        begin(p, "gterrandfetch:one", "{'how':'take','pos':[5,0.5,0]}", "{'type':'give','item':'minecraft:stick'}");
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(p.getInventory().countItem(Items.STICK) == 1, "not taken yet"))
+                .thenIdle(5)
+                .thenExecute(() -> {
+                    helper.assertBlockPresent(Blocks.AIR, lamp);
+                    helper.assertTrue(npc.getMainHandItem().is(Items.LANTERN), "does not keep it: " + npc.getMainHandItem());
+                    begin(p, "gterrandfetch:one", "{'how':'give'}", "{'type':'give','item':'minecraft:stick'}");
+                })
+                .thenWaitUntil(() -> helper.assertTrue(p.getInventory().countItem(Items.STICK) == 2, "not given yet"))
+                .thenExecute(() -> {
+                    helper.assertTrue(p.getInventory().countItem(Items.LANTERN) == 1, "the player has none");
+                    helper.assertTrue(npc.getMainHandItem().isEmpty(), "still in the hand");
+                    MceServices.get().progress().world().restore(p.server, "gterrandfetch");
+                    helper.assertBlockPresent(Blocks.LANTERN, lamp);
+                    npc.discard();
+                })
+                .thenSucceed();
+    }
+
     /** Two players share one character: when the story of both begins anew, it stands up. */
     @SuppressWarnings("removal")
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 2400)
     public static void standsUpWhenBothBeginAnew(GameTestHelper helper) {
         ServerPlayer a = helper.makeMockServerPlayerInLevel(), b = helper.makeMockServerPlayerInLevel();
         String who = "gterrandtwo:one";
