@@ -51,7 +51,7 @@ final class Numbers {
         if (p.onFace()) {
             if (p.face() != null) {
                 padTop = y;
-                y += PAD + 8;
+                if (p.pad()) y += PAD + 8;
                 int n = p.face() == Face.LOOK || p.face() == Face.LIDS ? 2 : 3;
                 for (int i = 0; i < n; i++, y += ROW) cells.add(new Cell("face", i, x + 4, y, WIDTH - 8));
             }
@@ -111,7 +111,7 @@ final class Numbers {
     }
 
     private boolean onPad(double mx, double my) {
-        return rig.part.face() != null
+        return rig.part.pad()
                 && Math.abs(mx - x - WIDTH / 2.0) <= PAD / 2.0 + 3
                 && my >= padTop - 3
                 && my <= padTop + PAD + 3;
@@ -127,7 +127,11 @@ final class Numbers {
     private void set(Cell c, double to) {
         V3 v = rig.part.now(host.pose(), c.field);
         double n = Math.max(
-                c.field.equals("faceSize") ? 0 : -Units.limit(c.field, c.axis),
+                c.field.equals("faceSize")
+                        ? 0
+                        : c.field.equals("face")
+                                ? rig.part.face().least(c.axis)
+                                : -Units.limit(c.field, c.axis),
                 Math.min(Units.limit(c.field, c.axis), to));
         write(c.field, new V3(c.axis == 0 ? n : v.x(), c.axis == 1 ? n : v.y(), c.axis == 2 ? n : v.z()));
     }
@@ -285,7 +289,7 @@ final class Numbers {
             }
             if (p.end() != null) return;
         }
-        if (p.face() != null) pad(g, onPad(mx, my) || pad);
+        if (p.pad()) pad(g, onPad(mx, my) || pad);
         String field = "";
         Cell hot = held != null ? held : at(mx, my);
         for (Cell c : cells) {

@@ -49,6 +49,7 @@ public final class StoryProgress {
     private final StoryPictures pictures = new StoryPictures();
     private final StoryMusic music = new StoryMusic();
     private final StoryHearts hearts = new StoryHearts();
+    private final StoryClothes clothes = new StoryClothes();
     private final StoryLater putOff = new StoryLater();
     private final StoryTimers timers = new StoryTimers();
     private final StoryShops shops = new StoryShops();
@@ -203,6 +204,11 @@ public final class StoryProgress {
         return hearts.beats(who);
     }
 
+    /** What people wear since the story changed it. */
+    public StoryClothes clothes() {
+        return clothes;
+    }
+
     /** What the story has changed in the world. */
     public StoryWorld world() {
         return world;
@@ -342,7 +348,7 @@ public final class StoryProgress {
         shops.forget(p.getUUID(), namespace);
         world.restore(p.server, namespace);
         dev.mce.MceServices.get().npcs().forget(p, namespace);
-        dirty |= pictures.forget(p) | music.forget(p);
+        dirty |= pictures.forget(p) | music.forget(p) | clothes.forget(p, namespace);
         dirty |= hearts.stop(p, 20);
         if (!any) return;
         dirty = true;
@@ -370,11 +376,12 @@ public final class StoryProgress {
         saved.map("pictures", pictures::save, pictures::load, pictures::clear)
                 .told(pictures::forget, pictures::onLogin);
         saved.map("music", music::save, music::load, music::clear).told(music::forget, music::onLogin);
+        saved.map("clothes", clothes::save, clothes::load, clothes::clear);
         saved.map("hearts", hearts::save, hearts::load, hearts::clear).told(p -> hearts.stop(p, 0), hearts::onLogin);
     }
 
     public boolean takeDirty() {
-        boolean d = dirty | world.takeDirty() | shops.takeDirty() | moves.takeDirty();
+        boolean d = dirty | world.takeDirty() | shops.takeDirty() | moves.takeDirty() | clothes.takeDirty();
         for (StoryPart x : parts.values()) d |= x.takeDirty();
         dirty = false;
         return d;

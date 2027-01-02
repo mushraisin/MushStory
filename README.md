@@ -12,7 +12,8 @@ editor inside the game. No code is needed.
 ## What can be made
 
 - **Characters** with own skins and models, talks with choices, talks while the player walks, daily life, relations.
-- **Cutscenes** on a timeline: camera, movements, things, sound, sky. More than 350 movements are in the mod, own ones are made in the pose
+  550 ready people of all ages and times, and a wardrobe to put an own one together. They can change clothes in the middle of a story.
+- **Cutscenes** on a timeline: camera, movements, things, sound, sky. About 500 movements are in the mod, own ones are made in the pose
   editor.
 - **Quests, triggers and conditions**, notes, maps, a journal, saved places of a story.
 - **Mechanics**, each with a switch and settings: wounds, hunger, bag, skills, map, locks, inquiry, boss, duel, chase, trade, horror.

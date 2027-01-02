@@ -1,5 +1,6 @@
 package dev.mce.editor;
 
+import com.google.gson.JsonObject;
 import dev.mce.client.AnimsEvent;
 import dev.mce.client.NpcLookEvent;
 import dev.mce.client.anim.ClientAnims;
@@ -107,6 +108,11 @@ final class WhoDoll {
     }
 
     private void dress(NpcLookEvent look, FigureView in) {
+        if (worn != null && body instanceof SkinDoll doll) {
+            doll.wear(worn);
+            in.fit(0.6f, Math.max(1.9f, doll.tall()));
+            return;
+        }
         if (body instanceof GeoDoll beast) {
             beast.wear(look.body().geo(), look.body().idle());
             in.fit(look.body().wide(), look.body().tall());
@@ -118,14 +124,25 @@ final class WhoDoll {
         }
     }
 
+    private JsonObject worn;
+
+    /** Other clothes than theirs, null for their own. */
+    void wears(JsonObject model) {
+        if (java.util.Objects.equals(worn, model)) return;
+        worn = model;
+        body = null;
+    }
+
     private void make(NpcLookEvent look) {
         Minecraft mc = Minecraft.getInstance();
         boolean right = body != null
                 && body.level() == mc.level
-                && look.model() == body instanceof GeoDoll
-                && !(body instanceof Mannequin m && !m.of(mc.player));
+                && (worn != null || look.model() == body instanceof GeoDoll)
+                && !(worn == null && body instanceof Mannequin m && !m.of(mc.player));
         if (right) return;
-        body = look.model()
+        body = worn != null
+                ? new SkinDoll(mc.player)
+                : look.model()
                 ? new GeoDoll(mc.level)
                 : who.equals(Hero.ME) ? new Mannequin(mc.player) : new SkinDoll(mc.player);
         figure.init(body);

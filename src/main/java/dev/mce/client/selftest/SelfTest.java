@@ -130,6 +130,7 @@ public final class SelfTest {
         }
         if (settle.waits(mc)) return;
         if (Pointer.hauls(mc.screen)) return;
+        if (line == 0 && mc.screen instanceof net.minecraft.client.gui.screens.ReceivingLevelScreen) return; // a busy computer
         if (wait > 0) {
             wait--;
             return;

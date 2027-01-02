@@ -2,6 +2,29 @@
 
 ## [Unreleased]
 
+## [1.1.7]
+
+New:
+- 550 ready characters instead of 85: young, old and children, for towns, villages, seas, deserts, war, magic, horror, the future
+  and our days. The window of skins finds them by theme, age and word;
+- wardrobe: a skin put together from hair, clothes, headgear and small things in any colours, on a ready skin or on the author's own;
+- 112 more movements: magic, sport and games, work, dances, sitting and lying, two together;
+- faces: tears, almost crying, a blush, paleness, cold sweat, shadows, blood from the nose. 28 ready faces, and all of it can be set
+  by hand in the editor of movements;
+- clothes change in the middle of a story: a character or the player puts on another skin, or turns into a 3D model, at a word of a talk,
+  in a scene, a quest or an event, and looks as usual again when the author wants it;
+- seven more moods for lines of a talk: tearful, crying, touched, embarrassed, nervous, horrified, exhausted.
+
+Changed:
+- the mouth moves in whole pixels of the skin, in its own colours;
+- the Russian translation was read through and about 1200 lines of it are put right;
+- the window of skins says when nothing was found, and where else there is something;
+- "Play" in the editor begins with everybody in their usual clothes.
+
+Fixed:
+- a skin of a child never gets the body of a woman;
+- a character of the player without a name was called by its id in the title of the window.
+
 ## [1.1.6]
 
 New:

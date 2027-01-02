@@ -40,6 +40,7 @@ final class NodeWords {
             for (var a : all) {
                 JsonObject o = a.getAsJsonObject();
                 if (DialogueGraph.text(o, "type").equals("wear")) out.add(clothes(o));
+                else if (DialogueGraph.text(o, "type").equals("dress")) out.add(looks(o));
                 else out.add(FormWords.piece("action:" + DialogueGraph.text(o, "type"), o, 0));
             }
             return String.join(", ", out);
@@ -68,6 +69,13 @@ final class NodeWords {
         List<String> on = new ArrayList<>();
         all.forEach(x -> on.add(Called.brief("item", x.getAsString())));
         return I18n.get("mce.editor.cue.wear", who, String.join(", ", on));
+    }
+
+    private String looks(JsonObject o) {
+        String who = o.has("npc") ? names.name("npc", DialogueGraph.text(o, "npc")) : I18n.get("mce.editor.value.player");
+        String skin = o.get("model") instanceof JsonObject m ? DialogueGraph.text(m, "skin") : "";
+        if (!o.has("model")) return I18n.get("mce.editor.cue.dress_off", who);
+        return skin.isEmpty() ? I18n.get("mce.editor.cue.dress.any", who) : I18n.get("mce.editor.cue.dress", who, SkinsScreen.name(skin));
     }
 
     /** The problem the server found in a node, or null. */

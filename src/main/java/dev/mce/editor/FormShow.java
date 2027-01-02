@@ -14,6 +14,13 @@ final class FormShow {
     private final DocTree tree;
     /** Asks for a skin from the author's computer; null where nobody waits for one. */
     Runnable file;
+    /** Opens the wardrobe and gives the skin back; null where nobody waits for one. */
+    Dresser dresser;
+
+    interface Dresser {
+        void dress(JsonObject model, java.util.function.BiConsumer<String, Boolean> then);
+    }
+
     /** In a talk: asks where to, or to whom. */
     TalkWhere asks;
 
@@ -38,7 +45,7 @@ final class FormShow {
     /** Opens the window of all movements for a field of that kind (D145). */
     boolean ask(DocTree.Row r, List<Suggest.Option> all, FormEdit edits, EditorSession session, Consumer<Suggest.Link> follow) {
         if (asks != null && asks.field(r)) return true;
-        if (Suggest.source(tree, r).equals("skin")) return skin(r, all, edits);
+        if (Suggest.source(tree, r).equals("skin")) return skin(r, all, edits, session);
         if (!Suggest.source(tree, r).equals("animation")) return false;
         String who = who(r.path());
         boolean makes = all.stream().anyMatch(o -> o.value().equals(FormEdit.NEW));
@@ -53,14 +60,21 @@ final class FormShow {
         return true;
     }
 
-    private boolean skin(DocTree.Row r, List<Suggest.Option> all, FormEdit edits) {
+    private boolean skin(DocTree.Row r, List<Suggest.Option> all, FormEdit edits, EditorSession session) {
         if (!(r.parent() instanceof JsonObject model)) return false;
         String now = r.value().getAsString();
-        SkinsScreen.ask(new SkinsScreen.Ask(model, now, all, (id, slim) -> {
+        java.util.function.BiConsumer<String, Boolean> take = (id, slim) -> {
             edits.choose(r, id);
             if (slim) model.addProperty("slim", true);
             else model.remove("slim");
-        }, file));
+            OurSkins.suit(model, id);
+        };
+        if (dresser == null) { // somebody changes in the middle of a story
+            String who = who(r.path());
+            Clothing.pick(session, tree.ns, who == null ? Hero.ME : who, model, take);
+            return true;
+        }
+        SkinsScreen.ask(new SkinsScreen.Ask(model, now, all, take, file, m -> dresser.dress(m, take)));
         return true;
     }
 

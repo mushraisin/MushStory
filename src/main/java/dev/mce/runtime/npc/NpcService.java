@@ -293,7 +293,11 @@ public final class NpcService {
 
     /** Face/skin value for player-model NPCs: texture id, or the built-in default skin. */
     public static Optional<String> skin(NpcDef n) {
-        if (n.model() instanceof NpcDef.PlayerModel m) {
+        return skin(n.model());
+    }
+
+    static Optional<String> skin(NpcDef.Model of) {
+        if (of instanceof NpcDef.PlayerModel m) {
             return Optional.of(m.skin().map(ResourceLocation::toString).orElse(m.slim() ? "default_slim" : "default"));
         }
         return Optional.empty();
@@ -342,7 +346,7 @@ public final class NpcService {
     NpcPayloads.Table table(ServerPlayer player) {
         List<NpcPayloads.Entry> entries = new ArrayList<>();
         for (Map.Entry<ResourceLocation, NpcDef> e : registry.get().npcs().entrySet()) {
-            NpcDef n = NpcTurns.seen(player, e.getValue());
+            NpcDef n = NpcTurns.seen(player, e.getKey(), e.getValue());
             boolean slim = n.model() instanceof NpcDef.PlayerModel m && m.slim();
             entries.add(new NpcPayloads.Entry(
                     e.getKey().toString(),
@@ -369,6 +373,7 @@ public final class NpcService {
                     n.grown(),
                     n.held()));
         }
+        entries.addAll(Dressed.all(player.server));
         return new NpcPayloads.Table(entries);
     }
 

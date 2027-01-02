@@ -288,7 +288,9 @@ public final class MceClient {
         NeoForge.EVENT_BUS.addListener(EffectEvent.class, effects::onAsked);
         NeoForge.EVENT_BUS.addListener(
                 SkinEvent.class, e -> e.answer(dialogue.faces().texture(e.skin())));
+        NeoForge.EVENT_BUS.addListener(DressEvent.class, e -> e.answer(dialogue.faces().dress(e.skin())));
         NeoForge.EVENT_BUS.addListener(NpcLookEvent.class, npcs::onAsked);
+        NeoForge.EVENT_BUS.addListener(TryLookEvent.class, npcs::onTried);
         NeoForge.EVENT_BUS.addListener(RenderGuiLayerEvent.Pre.class, e -> {
             // a cutscene shows only its own overlays (and dialogue); the vanilla HUD hides
             boolean film = scenes.playing() || dialogue.camera().filming() || duel.on();

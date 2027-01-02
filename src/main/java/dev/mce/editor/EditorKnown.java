@@ -342,8 +342,7 @@ final class EditorKnown implements Suggest.Known {
                         BuiltInRegistries.ENTITY_TYPE.getKey(t).toString(),
                         t.getDescription().getString())));
             case "skin" -> {
-                for (List<String> ours : List.of(OurSkins.WOMEN, OurSkins.MEN))
-                    for (String id : ours) out.add(new Suggest.Option(id, SkinsScreen.name(id)));
+                for (String id : OurSkins.ALL.keySet()) out.add(new Suggest.Option(id, SkinsScreen.name(id)));
                 for (String arms : new String[] {"slim", "wide"})
                     for (String name : "alex ari efe kai makena noor steve sunny zuri".split(" "))
                         out.add(new Suggest.Option(

@@ -224,6 +224,7 @@ public final class EditorService {
         ResourceLocation id = ResourceLocation.parse(at[0]);
         var s = MceServices.get();
         s.progress().once().anew(p, k.name().toLowerCase(java.util.Locale.ROOT) + " " + id); // tried once more
+        s.progress().clothes().asBefore(p, id.getNamespace()); // everybody begins as they usually look
         switch (k) {
             case DIALOGUE -> {
                 var talk = registry().dialogues().get(id);

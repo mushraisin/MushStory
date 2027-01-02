@@ -211,9 +211,25 @@ public record AnimDef(
         LOOK("look"),
         LIDS("lids"),
         BROWS("brows"),
-        MOUTH("mouth");
+        MOUTH("mouth"),
+        /** How wet the eyes are, then how much runs from the right and from the left one (D264). */
+        TEARS("tears"),
+        /** Pale below zero and a blush above it, a shadow over the eyes, rings under them. */
+        SKIN("skin"),
+        /** Sweat, blood from the nose, blood from the mouth. */
+        DROPS("drops");
 
         public final String id;
+
+        /** Something on the face, not a movement of it: only how much there is. */
+        public boolean sign() {
+            return this == TEARS || this == SKIN || this == DROPS;
+        }
+
+        /** How low a number goes: a sign is there or not, only the skin can be pale as well as red. */
+        public double least(int axis) {
+            return sign() && !(this == SKIN && axis == 0) ? 0 : -1;
+        }
 
         Face(String id) {
             this.id = id;

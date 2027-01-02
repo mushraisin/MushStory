@@ -27,7 +27,7 @@ record AddGroups(Map<String, List<Piece>> groups) {
 
     private static final Map<String, String> SCENE = ordered(
             "people",
-            "anim move_player actor pose_track wounded_after hold touch handshake hug do_errand do_errand_fetch do_errand_take do_errand_give do_errand_off do_chat do_chat_secret do_chat_walk do_chat_trade do_chat_quarrel do_chat_off do_offer do_offer_story do_ask do_ask_show do_ask_any do_ask_off do_act do_walk do_together do_apart do_reveal do_wear do_wear_off do_face_on do_face_off do_move do_move_free do_stand do_stand_more do_stand_away",
+            "anim move_player actor pose_track wounded_after hold touch handshake hug do_errand do_errand_fetch do_errand_take do_errand_give do_errand_off do_chat do_chat_secret do_chat_walk do_chat_trade do_chat_quarrel do_chat_off do_offer do_offer_story do_ask do_ask_show do_ask_any do_ask_off do_act do_walk do_together do_apart do_reveal do_wear do_wear_off do_dress do_dress_off do_dress_player do_dress_player_off do_face_on do_face_off do_move do_move_free do_stand do_stand_more do_stand_away",
             "camera",
             "camera smooth_move eyes eyes_of look",
             "bond",
@@ -73,7 +73,7 @@ record AddGroups(Map<String, List<Piece>> groups) {
 
     private static final Map<String, String> ACTIONS = ordered(
             "people",
-            "stand stand_more stand_away errand errand_fetch errand_take errand_give errand_off chat chat_secret chat_walk chat_trade chat_quarrel chat_off offer offer_story ask ask_show ask_any ask_off walk act act_player wear wear_off face_on face_off wounded move move_free together apart reveal",
+            "stand stand_more stand_away errand errand_fetch errand_take errand_give errand_off chat chat_secret chat_walk chat_trade chat_quarrel chat_off offer offer_story ask ask_show ask_any ask_off walk act act_player wear wear_off dress dress_off dress_player dress_player_off face_on face_off wounded move move_free together apart reveal",
             "bond",
             "camp bond bond_less bond_by",
             "far",

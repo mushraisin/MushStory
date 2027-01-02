@@ -46,9 +46,18 @@ record FaceMap(List<Eye> eyes, List<Brow> brows, Optional<Mouth> mouth) {
     /**
      * @param left the pixel beside it, and {@code right}: with a beard they are not the skin
      * @param drawn the skin has a mouth there; otherwise it is seen only when it moves
+     * @param cell how large a pixel of it is: as high as it is painted
      */
     record Mouth(
-            Box box, Dot lips, Dot skin, Dot left, Dot right, boolean drawn, List<Tile> paint, boolean outer) {}
+            Box box,
+            Dot lips,
+            Dot skin,
+            Dot left,
+            Dot right,
+            boolean drawn,
+            List<Tile> paint,
+            float cell,
+            boolean outer) {}
 
     static FaceMap of(ResourceLocation skin, Marks marks, Colors colors) {
         Key key = new Key(skin, marks, colors);
@@ -199,7 +208,7 @@ record FaceMap(List<Eye> eyes, List<Brow> brows, Optional<Mouth> mouth) {
         int row = Math.min(p.size() - 1, y);
         int before = Math.round(b.x() * p.fine()) - 1, after = Math.round(b.right() * p.fine());
         Dot left = before < 0 ? skin : p.dot(before, row), right = after >= p.size() ? skin : p.dot(after, row);
-        return new Mouth(b, p.dot(x, row), skin, left, right, drawn, paint, p.covered(b));
+        return new Mouth(b, p.dot(x, row), skin, left, right, drawn, paint, Math.clamp(b.height(), 1f / p.fine(), 1), p.covered(b));
     }
 
     /** Whether something is painted there at all. */

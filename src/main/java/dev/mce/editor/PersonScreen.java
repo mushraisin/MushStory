@@ -6,6 +6,7 @@ import dev.mce.client.ui.Deco;
 import dev.mce.client.ui.Icon;
 import dev.mce.client.ui.Ui;
 import dev.mce.client.ui.UiButton;
+import dev.mce.client.Young;
 import dev.mce.data.model.Figure;
 import dev.mce.data.model.Gender;
 import java.nio.file.Path;
@@ -43,7 +44,7 @@ final class PersonScreen extends Screen {
     /** The look before a model of their own was put on, to come back to. */
     private JsonObject person;
 
-    private UiButton skins, file;
+    private UiButton skins, file, dressed;
     private String message = "";
 
     private PersonScreen(EditorSession session, DocTree tree, boolean fresh, Runnable then) {
@@ -89,7 +90,7 @@ final class PersonScreen extends Screen {
         gender(Gender.MALE, LEFT, y, half);
         gender(Gender.FEMALE, LEFT + half + GAP, y, half);
         List<Figure> all = new java.util.ArrayList<>(
-                woman() ? List.of(Figure.SMALL, Figure.MEDIUM, Figure.LARGE, Figure.USUAL) : List.of(Figure.USUAL));
+                woman() && !Young.child(Suggest.text(model(), "skin")) ? List.of(Figure.SMALL, Figure.MEDIUM, Figure.LARGE, Figure.USUAL) : List.of(Figure.USUAL));
         all.add(null);
         int one = Math.min(WIDEST, (wide - GAP * (all.size() - 1)) / all.size());
         int top = y + ROW + 18, low = Math.min(top + 190, height - 72);
@@ -102,6 +103,8 @@ final class PersonScreen extends Screen {
         file = add("mce.person.file", LEFT + half + GAP, low + 8, half, this::file)
                 .icon(Icon.PLUS);
         skins.active = look.person();
+        dressed = add("mce.person.dress", LEFT, low + 8 + ROW + GAP, 2 * half + GAP, () -> dress(model())).icon(Icon.PENCIL);
+        dressed.active = look.person();
         HeightSlider tall = new HeightSlider(LEFT + 2 * (half + GAP), y, span, ROW, model(), look.person());
         tall.setTooltip(Tooltip.create(Component.translatable("mce.person.height.hint")));
         addRenderableWidget(tall);
@@ -167,13 +170,19 @@ final class PersonScreen extends Screen {
                 Suggest.text(model(), "skin"),
                 session.known.of("skin"),
                 (id, slim) -> skin(id, slim),
-                this::file));
+                this::file,
+                this::dress));
+    }
+
+    private void dress(JsonObject with) {
+        look.dress(with, this::skin, told -> message = told);
     }
 
     private void skin(String id, boolean slim) {
         model().addProperty("skin", id);
         if (slim) model().addProperty("slim", true);
         else model().remove("slim");
+        OurSkins.suit(model(), id);
     }
 
     private void file() {

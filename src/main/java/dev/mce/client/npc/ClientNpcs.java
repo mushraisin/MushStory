@@ -2,6 +2,7 @@ package dev.mce.client.npc;
 
 import dev.mce.client.NpcLookEvent;
 import dev.mce.client.SightEvent;
+import dev.mce.client.TryLookEvent;
 import dev.mce.client.anim.FaceLook;
 import dev.mce.client.anim.Speakers;
 import dev.mce.client.config.ClientConfig;
@@ -18,6 +19,7 @@ import dev.mce.data.model.Handing;
 import dev.mce.data.model.IdOrTag;
 import dev.mce.data.model.Manner;
 import dev.mce.runtime.net.NpcPayloads;
+import dev.mce.runtime.npc.Dressed;
 import dev.mce.runtime.npc.NpcEntity;
 import java.util.HashMap;
 import java.util.Map;
@@ -131,6 +133,20 @@ public final class ClientNpcs {
         this.faces = faces;
     }
 
+    /** What somebody wears only in a preview. */
+    private Map<String, NpcPayloads.Entry> tried = Map.of();
+
+    public void onTried(TryLookEvent e) {
+        Map<String, NpcPayloads.Entry> all = new HashMap<>();
+        e.all().forEach((who, m) -> all.put(who, Dressed.as(Optional.ofNullable(table.get(who)), who, m)));
+        tried = all;
+    }
+
+    private NpcPayloads.Entry told(String id) {
+        NpcPayloads.Entry e = tried.get(id);
+        return e != null ? e : table.get(id);
+    }
+
     public void onTable(NpcPayloads.Table p) {
         Map<String, NpcPayloads.Entry> m = new HashMap<>();
         p.entries().forEach(e -> m.put(e.id(), e));
@@ -184,7 +200,8 @@ public final class ClientNpcs {
 
     Optional<NpcPayloads.Entry> entry(NpcEntity npc) {
         if (npc instanceof GeoDoll doll) return Optional.of(doll.entry());
-        return npc.npcId().map(ResourceLocation::toString).map(table::get);
+        if (npc.likeness().isPresent()) return Optional.ofNullable(table.get(NpcPayloads.OWN + npc.likeness().get()));
+        return npc.npcId().map(ResourceLocation::toString).map(this::told);
     }
 
     /** How this character stands and goes when nothing else happens. */
@@ -194,15 +211,15 @@ public final class ClientNpcs {
 
     /** How a character of the story looks, whether they are in the world or not; null without a player's body. */
     public NpcLookEvent.Look look(String id) {
-        NpcPayloads.Entry e = table.get(id);
+        NpcPayloads.Entry e = told(id);
         if (e == null || e.geo().isPresent()) return null;
         var skin = faces.texture(e.skin().orElse("default"));
-        return new NpcLookEvent.Look(text(e.nameKey()), skin, e.slim(), e.face(), e.figure(), e.grown(), e.held());
+        return new NpcLookEvent.Look(text(e.nameKey()), skin, e.slim(), e.face(), figure(e), e.grown(), e.held());
     }
 
     /** Answers how a character looks and what they are called. */
     public void onAsked(NpcLookEvent e) {
-        NpcPayloads.Entry one = table.get(e.npc());
+        NpcPayloads.Entry one = told(e.npc());
         if (one != null)
             e.answer(
                     text(one.nameKey()),
@@ -214,6 +231,7 @@ public final class ClientNpcs {
                                     geos.size(g.model()).height() * g.scale()))
                             .orElse(null));
         e.answer(look(e.npc()));
+        if (one != null) one.skin().ifPresent(e::wears);
     }
 
     String text(String key) {
@@ -265,7 +283,11 @@ public final class ClientNpcs {
 
     /** The form of their body; whoever stands for a player has the usual one. */
     Figure figure(NpcEntity npc) {
-        return like(npc) != null ? Figure.USUAL : entry(npc).map(NpcPayloads.Entry::figure).orElse(Figure.USUAL);
+        return like(npc) != null ? Figure.USUAL : entry(npc).map(ClientNpcs::figure).orElse(Figure.USUAL);
+    }
+
+    private static Figure figure(NpcPayloads.Entry e) {
+        return e.skin().map(s -> dev.mce.client.Young.figure(s, e.figure())).orElse(e.figure());
     }
 
     /** How much larger than a player they are drawn. */
@@ -274,9 +296,9 @@ public final class ClientNpcs {
     }
 
     /** The own skin of the player this one stands for while they play somebody else (D91), or null. */
-    private static net.minecraft.client.resources.PlayerSkin like(NpcEntity npc) {
+    private net.minecraft.client.resources.PlayerSkin like(NpcEntity npc) {
         var players = Minecraft.getInstance().getConnection();
-        var info = players == null || npc.likeness().isEmpty()
+        var info = players == null || npc.likeness().isEmpty() || entry(npc).isPresent()
                 ? null
                 : players.getPlayerInfo(npc.likeness().get());
         return info == null ? null : info.getSkin();

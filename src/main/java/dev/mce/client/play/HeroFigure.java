@@ -9,6 +9,7 @@ import dev.mce.data.model.Hero;
 import dev.mce.runtime.anim.BodyPose;
 import dev.mce.runtime.anim.Play;
 import dev.mce.runtime.anim.PlayList;
+import dev.mce.runtime.net.NpcPayloads;
 import dev.mce.runtime.npc.NpcEntity;
 import java.util.Optional;
 import net.minecraft.Util;
@@ -58,6 +59,10 @@ final class HeroFigure {
 
         @Override
         public PlayerSkin getSkin() {
+            var own = NeoForge.EVENT_BUS.post(new NpcLookEvent(NpcPayloads.OWN + getUUID())).look();
+            if (own != null && own.skin() != null) // clothes a story has put on them
+                return new PlayerSkin(
+                        own.skin(), null, null, null, own.slim() ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE, true);
             var info = Minecraft.getInstance().getConnection().getPlayerInfo(getUUID());
             return info == null ? DefaultPlayerSkin.get(getUUID()) : info.getSkin();
         }

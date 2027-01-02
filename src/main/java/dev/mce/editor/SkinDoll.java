@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mce.client.SkinEvent;
+import dev.mce.client.Young;
 import dev.mce.client.anim.FaceLook;
 import dev.mce.client.anim.Mannequin;
 import dev.mce.data.model.FaceDef;
@@ -61,7 +62,7 @@ final class SkinDoll extends Mannequin {
     void wear(JsonObject model) {
         wear(texture(model), model.has("slim") && model.get("slim").getAsBoolean(), FaceEdit.read(model));
         form(
-                Figure.named(Suggest.text(model, "bust")),
+                Young.figure(Suggest.text(model, "skin"), Figure.named(Suggest.text(model, "bust"))),
                 model.has("height") ? (float) (model.get("height").getAsDouble() / NpcDef.TALL) : 1);
     }
 

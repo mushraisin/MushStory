@@ -4,6 +4,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mce.client.npc.GeoDoll;
 import dev.mce.client.ui.Ui;
+import dev.mce.data.model.Figure;
+import dev.mce.data.model.Gender;
 import dev.mce.runtime.anim.BodyPose;
 import dev.mce.runtime.net.NpcPayloads;
 import dev.mce.runtime.story.GeoFiles;
@@ -83,6 +85,30 @@ final class NpcLook {
         }
     }
 
+    /** Puts a skin together (D260). @param of the part with the skin, null for the character's own @param then what gets its name */
+    void dress(JsonObject of, java.util.function.BiConsumer<String, Boolean> then, java.util.function.Consumer<String> told) {
+        JsonObject m = of != null ? of : model();
+        String id = tree.id.substring(tree.id.indexOf(':') + 1).replaceAll("[^a-z0-9_]", "_");
+        WardrobeScreen.ask(new WardrobeScreen.Ask(
+                Suggest.text(m, "skin"),
+                Suggest.text(tree.doc, "gender").equals(Gender.FEMALE.id),
+                Figure.named(Suggest.text(m, "bust")),
+                id.length() > 30 ? id.substring(0, 30) : id,
+                session.known.of("skin"),
+                pick -> {
+                    instead = then;
+                    told.accept(send(pick));
+                }));
+    }
+
+    private java.util.function.BiConsumer<String, Boolean> instead;
+
+    private String send(SkinPick pick) {
+        slim = pick.slim();
+        session.skin(tree.ns, pick);
+        return I18n.get("mce.editor.saving");
+    }
+
     private String text(String field) {
         JsonObject m = model();
         return m != null && m.has(field) ? m.get(field).getAsString() : "";
@@ -99,6 +125,9 @@ final class NpcLook {
                 now.addProperty("model", id);
                 tree.doc.add("model", now);
             }
+        } else if (instead != null && answer.has("skin")) {
+            instead.accept(answer.get("skin").getAsString(), slim);
+            instead = null;
         } else if (person()) {
             tree.history.remember(tree);
             model().addProperty("skin", answer.get("skin").getAsString());

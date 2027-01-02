@@ -257,6 +257,7 @@ final class TalkFilm {
 
     /** Somebody does it from {@code t} on; when it is done. */
     private int cue(JsonObject c, int t) {
+        clothes(c, t);
         FilmBody b = c.has("who") ? bodies.get(DialogueGraph.text(c, "who")) : speaker;
         if (b == null || !TalkWords.body(c)) return t;
         String act = CuePieces.act(c), anim = DialogueGraph.text(c, "anim");
@@ -360,6 +361,19 @@ final class TalkFilm {
         b.pose(t, anim, true);
         b.fix();
         return t + 10;
+    }
+
+    /** What happens in the story is not shown, but a change of clothes is. */
+    private void clothes(JsonObject c, int t) {
+        JsonArray all = new JsonArray();
+        for (JsonElement a : DialogueGraph.list(c, "do"))
+            if (a instanceof JsonObject o && DialogueGraph.text(o, "type").equals("dress")) all.add(o);
+        if (all.isEmpty()) return;
+        JsonObject k = new JsonObject();
+        k.addProperty("t", t);
+        k.addProperty("action", "do");
+        k.add("do", all);
+        events.add(k);
     }
 
     private void holds(FilmBody b, int t, String item) {

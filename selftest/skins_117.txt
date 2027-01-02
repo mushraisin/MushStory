@@ -1,0 +1,27 @@
+# All people of the pack, by who they are and where they are from (D262)
+size 1920 1009
+cmd gamemode creative
+quiet
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd tp @s 400.5 100 404.5 180 0
+settle
+wait 40
+press key.mce.editor
+wait 40
+open npc gallery:mira
+wait 40
+button mce.person.open
+wait 40
+button mce.person.skins
+wait 60
+shot 01_all
+button mce.skins.theme_dark
+wait 40
+shot 02_dark
+button mce.skins.theme_dark
+wait 10
+button mce.skins.children
+wait 40
+shot 03_children

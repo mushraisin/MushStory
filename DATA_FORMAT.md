@@ -687,7 +687,8 @@ Model (dispatch on `kind`):
 
 ### 8.1 Mood
 
-`neutral happy sad angry afraid surprised sly tired asking lively`. Sets the face while a line is spoken;
+`neutral happy sad angry afraid surprised sly tired asking lively`, and with something on the face (D264) `tearful crying touched
+embarrassed nervous horrified exhausted`. Sets the face while a line is spoken;
 the lips follow the letters. Without `mood` the portrait name counts if it is one of these, then "?"
 and "!" at the end of the line.
 
@@ -741,6 +742,9 @@ With `free` the player lets go by crouching for a second. The character stays wh
 - Face, -1..1: `look [right, up, 0]`, `lids [right, left, 0]`, `brows [right, left, angry]`,
   `mouth [open, smile, width]`. The mouth has few shapes (D153): closed below 0.2, a little open, wide open from 0.65;
   a smile above 0.3, sad below -0.3.
+  What is on the face (D264), 0..1, never to be seen on a face that is switched off: `tears [wet eyes, runs from the right,
+  runs from the left]`, `skin [-1 pale .. 1 blush, shadow over the eyes, rings under them]`, `drops [sweat, blood from the
+  nose, blood from the mouth]`. The tears need `eyes`, the blood from the mouth needs `mouth` of the character's face.
 - Event: `t` and any of `sound`, `volume`, `shake`, `particle`, `count`, `effect` (§9b), `at` (the spot of the body the
   effect is at, see §7.5; without it the feet).
 - Bind (D47): `part` (`right_hand left_hand right_foot left_foot`) stays at a spot whatever the body
@@ -856,6 +860,7 @@ Used by quests, triggers, dialogue options, senses and scene controls.
 | `revive` | the player comes back here after a death: `on: bool` (true), `anchor?`, `pos?` (neither: where they are), `then: Action[]` each time (D181) |
 | `face` | `npc`, `mood?` or `anim?`, `seconds?` - what is on the face from now on, or for so long; without `mood` and `anim` the usual look again (D253) |
 | `wear` | `npc`, `wears: id[]` ([]) - the character has these things on from now on and nothing else, until the story begins anew (D249) |
+| `dress` | `npc` (without it the player, or the character they play), `model` (as in a character; without it: as usual again) - somebody looks another way from now on: other clothes, a disguise, a 3D model. Kept for each player until the story begins anew; what a player wears is seen by everybody (D268) |
 | `signal` | `name` - events with `when: signal` happen, `all: false` for every player (D178) |
 | `word` | the player writes something: `text: key` the question, `into: id` a text variable, `longest: 1..32` (16), `then: Action[]` (D179) |
 | `map` | the player has a map (key M, item `mce:map`): `on: bool` (true), `map: id` ("map"; several maps have several names), `look: mist\|table\|paper\|night` (mist: the land in mist; table: a small copy on a table), `places: Place[]` (up to 64: `id`, `name` text, `about?` text, `anchor?`, `pos?` from it, `icon?` a block or an item, `known: bool` (false) seen at once, `travel: bool` (true), `near: 24` found on foot within so many blocks, `require?` condition, `found: Action[]`, `then: Action[]` after coming by the map), `from: anywhere\|places\|never` (anywhere) from where one can go, `size: 0` width in blocks (0: opens as wide as its places need, and all land the player has seen can be looked at), `open: bool` (false) all the land is seen, `time: bool` (true) time passes on the way when the player is alone in the world, `show: bool` (false) opens at once (D106) |

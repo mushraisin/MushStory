@@ -329,10 +329,14 @@ public record NpcDef(
 
     /** The same one, looking like this. */
     public NpcDef in(Outfit o) {
+        return in(o.model(), o.name());
+    }
+
+    public NpcDef in(Model as, Optional<String> called) {
         return new NpcDef(
-                o.name().orElse(name),
+                called.orElse(name),
                 nameColor,
-                o.model(),
+                as,
                 portraits,
                 nameplate,
                 lookAt,
@@ -342,7 +346,7 @@ public record NpcDef(
                 patrol,
                 invulnerable,
                 persistent,
-                o.name().isPresent() ? Optional.empty() : unknownName,
+                called.isPresent() ? Optional.empty() : unknownName,
                 bubbles,
                 manner,
                 senses,

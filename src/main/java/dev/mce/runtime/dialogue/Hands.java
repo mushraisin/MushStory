@@ -29,9 +29,9 @@ final class Hands {
                     case CALM -> CALM[Math.floorMod(who.hashCode() + n, CALM.length)];
                     case LIVELY ->
                         switch (mood) {
-                            case HAPPY, LIVELY -> "talk_happy";
+                            case HAPPY, LIVELY, TOUCHED -> "talk_happy";
                             case ANGRY -> "talk_angry";
-                            case SAD, TIRED -> "talk_sad";
+                            case SAD, TIRED, TEARFUL, CRYING, EXHAUSTED -> "talk_sad";
                             default -> "talk";
                         };
                 };

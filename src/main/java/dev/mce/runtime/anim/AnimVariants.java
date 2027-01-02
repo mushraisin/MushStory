@@ -121,7 +121,8 @@ public final class AnimVariants {
                         switch (f) {
                             case LOOK -> new V3(-v.x(), v.y(), v.z());
                             case LIDS, BROWS -> new V3(v.y(), v.x(), v.z());
-                            case MOUTH -> v;
+                            case TEARS -> new V3(v.x(), v.z(), v.y());
+                            case MOUTH, SKIN, DROPS -> v;
                         }));
         return new AnimDef.Key(
                 k.t(),

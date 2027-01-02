@@ -1,0 +1,15 @@
+# Player B: sees what A wears; the character looks as always in the story of B (D268)
+signal b_in
+await knight
+wait 10
+shot 1_sees_knight
+signal b_knight
+await fox
+wait 5
+shot 2_sees_fox
+signal b_fox
+await off
+wait 10
+shot 3_sees_usual
+signal b_off
+quit

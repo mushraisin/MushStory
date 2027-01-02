@@ -230,6 +230,12 @@ final class EditorSession {
         send(body);
     }
 
+    /** The same; only {@code then} gets the answer. */
+    void skin(String story, SkinPick pick, Consumer<JsonObject> then) {
+        aside.add(then);
+        skin(story, pick);
+    }
+
     /** Puts a 3D model into a story, in place of {@code over} if it has the same name. */
     void model(String story, ModelPick pick, String over) {
         JsonObject body = new JsonObject();

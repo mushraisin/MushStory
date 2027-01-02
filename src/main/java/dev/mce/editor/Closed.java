@@ -104,7 +104,7 @@ final class Closed {
             case "to", "moves", "trace", "signs" -> ReactPieces.closed(r);
             case "tie" -> r.path().endsWith(".vote.tie") ? "random first asked" : "";
             case "often" -> "once day always";
-            case "mood" -> "neutral happy sad angry afraid surprised sly tired asking lively";
+            case "mood" -> "neutral happy sad angry afraid surprised sly tired asking lively tearful crying touched embarrassed nervous horrified exhausted";
             case "key" -> tree.kind.equals("scene") ? CONTROL_KEYS : tree.kind.equals("panel") ? PanelPieces.KEYS : "";
             case "of" -> tree.kind.equals("trigger") && text(owner, "when").equals("key") ? PanelPieces.KEYS : "";
             case "tone" -> text(owner, "type").equals("outdoors") ? "film warm cold rich soft dark old game" : "";

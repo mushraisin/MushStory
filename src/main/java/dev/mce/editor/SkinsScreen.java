@@ -11,6 +11,7 @@ import dev.mce.client.ui.UiField;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -32,8 +33,10 @@ final class SkinsScreen extends Screen {
      * @param model the character's own look, for its face
      * @param take the skin and whether its arms are slim
      * @param file asks for a file, null where that is not possible
+     * @param dress opens the wardrobe with this skin, null where that is not possible
      */
-    record Ask(JsonObject model, String now, List<Suggest.Option> all, BiConsumer<String, Boolean> take, Runnable file) {}
+    record Ask(
+            JsonObject model, String now, List<Suggest.Option> all, BiConsumer<String, Boolean> take, Runnable file, Consumer<JsonObject> dress) {}
 
     private final Screen back;
     private final Ask ask;
@@ -42,8 +45,11 @@ final class SkinsScreen extends Screen {
     private final MoveGrid grid = new MoveGrid(this::body);
     private SkinDoll doll;
     private String picked;
+    private static final int TABS = 92;
+    /** Chosen kinds of people, null for everybody; kept until the game is closed. */
+    private static String who, theme;
     private EditBox find;
-    private UiButton take;
+    private UiButton take, everywhere;
     private boolean turning, turned;
     private long clicked;
 
@@ -84,7 +90,12 @@ final class SkinsScreen extends Screen {
         big.init(doll);
         String looked = find == null ? "" : find.getValue();
         int x = width - SIDE - 8, y = height - 24;
-        grid.layout(LEFT, TOP, x - 10, height - 8);
+        grid.layout(LEFT + TABS + 6, TOP, x - 10, height - 8);
+        int tab = TOP;
+        for (String k : List.of("women", "men", "children", "old")) tab = tab(k, tab, k.equals(who), () -> who = k.equals(who) ? null : k);
+        tab += 6;
+        for (String k : OurSkins.THEMES) tab = tab("theme_" + k, tab, k.equals(theme), () -> theme = k.equals(theme) ? null : k);
+        tab("own", tab + 6, "own".equals(theme), () -> theme = "own".equals(theme) ? null : "own");
         addRenderableWidget(new UiButton(Component.translatable("gui.back"), x, y, SIDE, 18, this::onClose).icon(Icon.BACK));
         if (ask.file != null)
             addRenderableWidget(new UiButton(Component.translatable("mce.skins.file"), x, y -= 21, SIDE, 18, () -> {
@@ -92,6 +103,8 @@ final class SkinsScreen extends Screen {
                         ask.file.run();
                     })
                     .icon(Icon.PLUS));
+        if (ask.dress != null)
+            addRenderableWidget(new UiButton(Component.translatable("mce.skins.dress"), x, y -= 21, SIDE, 18, this::dress).icon(Icon.PENCIL));
         take = new UiButton(Component.translatable("mce.moves.take"), x, y -= 21, SIDE, 18, this::take).icon(Icon.CHECK);
         addRenderableWidget(take);
         find = new UiField(font, x, y - 20, SIDE, 16);
@@ -99,18 +112,61 @@ final class SkinsScreen extends Screen {
         find.setValue(looked);
         find.setResponder(s -> look());
         addRenderableWidget(find);
+        everywhere = new UiButton(Component.empty(), (LEFT + TABS + width - SIDE) / 2 - 75, TOP + 44, 150, 18, () -> {
+            who = theme = null;
+            grid.top();
+            rebuildWidgets();
+        });
+        addRenderableWidget(everywhere);
         look();
         grid.to(picked);
     }
 
+    private int tab(String name, int y, boolean on, Runnable does) {
+        int step = Math.min(19, (height - 8 - TOP - 12) / 11);
+        addRenderableWidget(new UiButton(Component.translatable("mce.skins." + name), LEFT, y, TABS, step - 2, () -> {
+                    does.run();
+                    grid.top();
+                    rebuildWidgets();
+                })
+                .picked(on));
+        return y + step;
+    }
+
+    /** People of the chosen kind; skins of the author and of the game are not sorted, so they only come without one or among the own. */
+    private static boolean fits(String id) {
+        OurSkins.Who w = OurSkins.ALL.get(id);
+        if ("own".equals(theme)) return w == null && !id.contains("/player/");
+        if (w == null) return who == null && theme == null;
+        return (theme == null || w.theme().equals(theme))
+                && (who == null
+                        || switch (who) {
+                            case "women" -> w.she() && !w.age().equals("child");
+                            case "men" -> !w.she() && !w.age().equals("child");
+                            case "children" -> w.age().equals("child");
+                            default -> w.age().equals("old");
+                        });
+    }
+
     private void look() {
         String want = find.getValue().strip().toLowerCase(Locale.ROOT);
-        grid.shown = ask.all.stream()
+        var found = ask.all.stream()
                 .filter(o -> (MoveGrid.words(o) + " " + o.value()).toLowerCase(Locale.ROOT).contains(want))
-                        .sorted(java.util.Comparator.comparingInt(o -> want.isEmpty() ? 0 : SuggestBox.far(o, want)))
+                .sorted(java.util.Comparator.comparingInt(o -> want.isEmpty() ? 0 : SuggestBox.far(o, want)))
                 .toList();
+        grid.shown = found.stream().filter(o -> fits(o.value())).toList();
+        everywhere.visible = grid.shown.isEmpty() && !found.isEmpty() && !want.isEmpty();
+        everywhere.setMessage(Component.translatable("mce.skins.everywhere", found.size()));
         picked = grid.found(want, picked);
         grid.cut();
+    }
+
+    /** The picked skin with other clothes over it. */
+    private void dress() {
+        JsonObject with = ask.model.deepCopy();
+        if (!picked.isEmpty()) with.addProperty("skin", picked);
+        onClose();
+        ask.dress.accept(with);
     }
 
     private void take() {
@@ -137,6 +193,7 @@ final class SkinsScreen extends Screen {
         if (id.isEmpty()) look.remove("skin");
         else look.addProperty("skin", id);
         look.addProperty("slim", !id.isEmpty() && slim(id));
+        OurSkins.suit(look, id);
         doll.wear(look);
         in.fit(0.6f, 1.9f);
         in.render(g, moves.pose(on ? WAVE : STAND));
@@ -148,6 +205,11 @@ final class SkinsScreen extends Screen {
         Deco.title(g, font, title.getString(), 10, 9);
         int over = grid.at(mx, my);
         grid.render(g, font, over, picked);
+        if (grid.shown.isEmpty()) {
+            boolean none = "own".equals(theme) && find.getValue().isBlank();
+            int middle = (LEFT + TABS + width - SIDE) / 2;
+            Ui.centered(g, font, I18n.get(none ? "mce.skins.own.none" : "mce.editor.find.none"), middle, TOP + 30, Ui.muted());
+        }
         String id = over < 0 ? picked : grid.shown.get(over).value();
         int x = width - SIDE - 8, y = find.getY() - 6;
         Ui.panel(g, x, TOP, x + SIDE, y);

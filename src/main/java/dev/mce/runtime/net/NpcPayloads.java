@@ -18,6 +18,9 @@ import net.minecraft.resources.ResourceLocation;
 
 /** NPC payloads: the per-player NPC table (names already resolved, D10) and barks. */
 public final class NpcPayloads {
+    /** Before the id of a player: what is seen on them now, and what their own body wears (D268). */
+    public static final String WORN = "mce:worn/", OWN = "mce:own/";
+
     private NpcPayloads() {}
 
     private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> typeOf(String path) {

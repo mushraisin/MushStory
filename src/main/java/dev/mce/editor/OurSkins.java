@@ -1,29 +1,73 @@
 package dev.mce.editor;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import dev.mce.client.Young;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.stream.Stream;
+import java.util.Map;
+import org.slf4j.LoggerFactory;
 
-/** The skins the mod brings along, painted by tools/make_skins.py (D222). */
+/** The skins the mod brings along, painted by tools/dress, and who the people on them are (D222, D262). */
 final class OurSkins {
-    /** Women have slim arms, men wide ones. */
-    static final List<String> WOMEN = of(
-                    "slim",
-                    "mira daryna ivy rosa farmer_f baker_f florist healer_f teacher_f student_f scholar_f doctor_f "
-                    + "hunter_f ranger_f knight_f guard_f mage_f witch priestess queen noble_f maid bard_f sailor_f "
-                    + "pirate_f smith_f engineer_f alchemist_f traveller_f villager_f wreath_f elder_f city_f sport_f "
-                    + "hoodie_f sweater_f rock_f soldier_f survivor_f north_f desert_f dancer assassin_f reader_f"),
-            MEN = of(
-                    "wide",
-                    "farmer_m baker_m healer_m teacher_m student_m scholar_m doctor_m hunter_m ranger_m knight_m "
-                    + "blackknight guard_m mage_m necromancer monk priest king noble_m bard_m sailor_m captain "
-                    + "pirate_m smith_m engineer_m alchemist_m traveller_m merchant cossack villager_m elder_m city_m "
-                    + "suit_m sport_m hoodie_m sweater_m soldier_m survivor_m north_m desert_m assassin_m prisoner");
+    /**
+     * @param age adult, child or old
+     * @param theme work, old, world, now, ahead or dark
+     * @param plain somebody new may look like this without being asked
+     */
+    record Who(boolean she, String age, String theme, boolean plain) {}
+
+    static final List<String> THEMES = List.of("work", "old", "world", "now", "ahead", "dark");
+
+    static final Map<String, Who> ALL = read();
+    static final List<String> WOMEN = plain(true), MEN = plain(false);
 
     private OurSkins() {}
 
-    private static List<String> of(String arms, String names) {
-        return Stream.of(names.split(" "))
-                .map(n -> EditorKnown.OURS + arms + "/" + n + ".png")
+    private static final double SMALL = 1.3;
+
+    /** The skin of a man or a child takes the form of a woman off; a child is small until the author says another height. */
+    static void suit(JsonObject model, String skin) {
+        Who w = ALL.get(skin);
+        if (w != null && !w.she || Young.child(skin)) model.remove("bust");
+        boolean small = model.has("height") && model.get("height").getAsDouble() == SMALL;
+        if (!Young.child(skin)) {
+            if (small) model.remove("height");
+        } else if (!model.has("height")) model.addProperty("height", SMALL);
+    }
+
+    private static List<String> plain(boolean she) {
+        return ALL.entrySet().stream()
+                .filter(e -> e.getValue().plain && e.getValue().she == she && !e.getValue().age.equals("child"))
+                .map(Map.Entry::getKey)
                 .toList();
+    }
+
+    private static Map<String, Who> read() {
+        Map<String, Who> out = new LinkedHashMap<>();
+        try (InputStream in = OurSkins.class.getResourceAsStream("/assets/mce/skins.json")) {
+            if (in == null) throw new IOException("skins.json is missing");
+            List<JsonElement> all = new ArrayList<>(
+                    JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray().asList());
+            for (JsonElement e : all) {
+                JsonObject o = e.getAsJsonObject();
+                out.put(
+                        EditorKnown.OURS + (o.get("slim").getAsBoolean() ? "slim/" : "wide/") + o.get("id").getAsString() + ".png",
+                        new Who(
+                                o.get("she").getAsBoolean(),
+                                o.get("age").getAsString(),
+                                o.get("theme").getAsString(),
+                                o.get("plain").getAsBoolean()));
+            }
+        } catch (IOException | RuntimeException e) {
+            LoggerFactory.getLogger("MCE/Editor/").error("The list of skins cannot be read", e);
+        }
+        return out;
     }
 }

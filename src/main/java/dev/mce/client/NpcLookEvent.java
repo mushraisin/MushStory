@@ -20,6 +20,7 @@ public final class NpcLookEvent extends Event {
     private Look look;
     private String name;
     private Body body;
+    private String skin;
 
     public NpcLookEvent(String npc) {
         this.npc = npc;
@@ -37,6 +38,15 @@ public final class NpcLookEvent extends Event {
     public void answer(String name, Body body) {
         this.name = name;
         this.body = body;
+    }
+
+    /** The id of the skin they wear, "" for that of the player who looks or for none. */
+    public String skin() {
+        return skin == null || skin.startsWith("default") ? "" : skin;
+    }
+
+    public void wears(String skin) {
+        this.skin = skin;
     }
 
     /** Null when nobody knows them. */

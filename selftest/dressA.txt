@@ -1,0 +1,40 @@
+# Player A (operator): clothes put on by the story of A, seen by B (D268), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd tp DevA 0 -60 0 180 0
+cmd tp DevB 0 -60 -4 0 5
+cmd execute positioned 1.6 -60 0 rotated 180 0 run mce npc spawn gallery:noor
+wait 30
+cmd mce dialogue start gallery:dress DevA
+wait 30
+shot 1_own_view
+view front
+wait 10
+shot 1_knight
+view first
+signal knight
+await b_knight
+cmd mce dialogue start gallery:dress_fox DevA
+wait 40
+view third
+wait 10
+shot 2_fox
+hold w 20
+wait 10
+shot 2_fox_walks
+wait 15
+view first
+signal fox
+await b_fox
+cmd tp DevA 0 -60 0 180 0
+cmd mce dialogue start gallery:dress_off DevA
+wait 30
+signal off
+view front
+wait 10
+shot 3_usual
+await b_off
+quit

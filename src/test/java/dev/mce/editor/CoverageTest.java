@@ -43,6 +43,9 @@ class CoverageTest {
             "quest onComplete[].shape sphere",
             "quest onFail[].shape sphere",
             "npc model kind geckolib", // and so is the model
+            "dialogue model kind geckolib",
+            "quest model kind geckolib",
+            "trigger model kind geckolib",
             "key:audio levels", // points on the wave in the scale of a scene, see SoundLine
             "key:filter color", // only when the look is "own colour", see ControlPieces.fits
             "action:filter color",

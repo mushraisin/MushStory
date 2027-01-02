@@ -1,0 +1,29 @@
+# The groups of new movements (D264)
+size 1920 1009
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+wait 40
+press key.mce.editor
+wait 20
+open npc gallery:mira
+wait 40
+click 500 273
+wait 20
+click 60 203
+mouse 1 1
+wait 30
+shot 01_magic
+click 60 248
+mouse 1 1
+wait 30
+shot 02_sport
+click 60 218
+mouse 1 1
+wait 30
+shot 03_daily
+click 60 113
+mouse 1 1
+wait 30
+shot 04_signs
+quit

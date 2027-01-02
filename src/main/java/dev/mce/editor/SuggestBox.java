@@ -243,7 +243,7 @@ final class SuggestBox {
             boolean hover = mx >= x0 && mx < x1 && my >= y && my < y + ROW;
             if (first + i == picked || hover) g.fill(x0, y, x1, y + ROW, Ui.picked());
             // the name comes first; an id is said beside it only where two things may have the same name
-            boolean words = asks && !o.label().isEmpty() && !o.label().startsWith("3D");
+            boolean words = asks && !o.label().isEmpty() && !o.label().startsWith("3D ");
             boolean bare = words && !o.value().matches("(?!mce:)[a-z0-9_.-]+:[a-z0-9_./-]+");
             String value = font.plainSubstrByWidth(words ? o.label() : o.value(), x1 - x0 - 12);
             g.drawString(font, value, x0 + 4, y + 1, Ui.text());

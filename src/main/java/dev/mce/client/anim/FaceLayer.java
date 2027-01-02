@@ -92,7 +92,8 @@ public final class FaceLayer<T extends LivingEntity, M extends PlayerModel<T>> e
         float blink = alive ? blink(who.getUUID().hashCode(), who.tickCount + partial) : 0;
         FaceLook own = looks.apply(who);
         boolean moves = (blink > 0 || body.hasFace()) && (own.eyes() || own.brows() || own.mouth());
-        if (!moves && own.colors().equals(Colors.NONE)) return;
+        boolean signs = FaceSigns.any(body) && (own.eyes() || own.brows() || own.mouth());
+        if (!moves && !signs && own.colors().equals(Colors.NONE)) return;
         var skin = getTextureLocation(who);
         FaceMap map = FaceMap.of(skin, own.marks(), own.colors());
         pose.pushPose();
@@ -111,7 +112,8 @@ public final class FaceLayer<T extends LivingEntity, M extends PlayerModel<T>> e
             if (!b.outer() || outer != null) brow(b.outer() ? outer : inner, b, own.brows() ? body : STILL);
         map.mouth()
                 .filter(m -> !m.outer() || outer != null)
-                .ifPresent(m -> FaceMouth.draw(m.outer() ? outer : inner, m, own.mouth() ? body : STILL));
+                .ifPresent(m -> FaceMouth.draw(m.outer() ? outer : inner, m, map.eyes(), own.mouth() ? body : STILL));
+        if (signs) FaceSigns.draw(inner, outer, map, skin, own, body, who.tickCount + partial, own.eyes() ? blink : 0);
         pose.popPose();
     }
 

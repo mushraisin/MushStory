@@ -61,6 +61,8 @@ final class FormWords {
             return EditorText.value("does", o.get("does").getAsString());
         if (context.equals("action:skip") && !o.has("text") && !o.has("with")) return piece("action:travel", i);
         if (context.equals("action:move") && o.has("pos")) return piece("action:go_to", i);
+        if (context.equals("action:dress"))
+            return piece("action:dress" + (o.has("npc") ? "" : "_player") + (o.has("model") ? "" : "_off"), i);
         if (context.equals("cue")) return piece("cue_" + (CuePieces.until(o) ? "until" : CuePieces.act(o)), i);
         if (context.equals("react") && o.has("to"))
             return EditorText.value("to", o.get("to").getAsString());

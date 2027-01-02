@@ -1,0 +1,27 @@
+# Seventeen moods in the window of a face, with their tears and blush (D264)
+size 1920 1009
+cmd gamemode creative
+cmd time set 6000
+cmd weather clear
+wait 40
+press key.mce.editor
+wait 20
+open npc gallery:mira
+wait 40
+button mce.editor.face.open
+wait 20
+shot 01_open
+button mce.editor.value.crying
+wait 60
+shot 02_crying
+button mce.editor.value.embarrassed
+wait 40
+shot 03_embarrassed
+button mce.editor.value.horrified
+wait 40
+shot 04_horrified
+button mce.editor.value.happy
+button mce.editor.face.talk
+wait 23
+shot 05_happy_talk
+quit

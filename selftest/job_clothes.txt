@@ -1,0 +1,105 @@
+# A character and the player change clothes at a word of a talk, with the mouse (D268)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 0 121 0 0 15
+settle
+cmd fill -12 119 -12 12 119 12 minecraft:grass_block
+cmd fill -8 120 9 8 123 9 minecraft:oak_planks
+cmd tp @s 0.5 120 0.5 0 15
+cmd clear @s
+cmd effect give @s minecraft:night_vision infinite 0 true
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.npc
+wait 8
+type Степан
+key enter
+wait 40
+button mce.person.make
+wait 12
+click 250 62
+wait 8
+key escape
+click 250 158
+wait 30
+click 160 80
+wait 4
+key enter
+wait 20
+click 250 62
+wait 8
+key enter
+wait 10
+cmd tp @s 0.5 120 0.5 0 30
+wait 5
+press key.use
+wait 40
+click 250 77
+wait 10
+key enter
+wait 20
+click 200 52
+wait 4
+key ctrl+a
+type Ходімо, покажу.
+wait 4
+mouse 200 300
+click 614 196
+wait 6
+shot 00_list
+type одяг
+wait 5
+key enter
+wait 8
+shot 01_menu
+click 280 285
+wait 20
+shot 02_skins
+type рибал
+wait 10
+shot 03_found
+key enter
+wait 12
+shot 04_line
+wait 30
+shot 04a_film
+mouse 200 300
+click 150 48
+wait 4
+click 614 196
+wait 4
+type одяг
+wait 5
+key enter
+wait 8
+click 280 347
+wait 8
+shot 04b_player
+click 280 315
+wait 12
+type пірат
+wait 10
+key enter
+wait 12
+shot 04c_both
+button mce.editor.save
+wait 20
+shot 05_saved
+click 14 52
+wait 4
+button mce.editor.test
+wait 60
+shot 06_wears
+wait 60
+shot 07_wears
+view front
+wait 20
+shot 08_front
+view first
+wait 5
+quit

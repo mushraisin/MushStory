@@ -18,7 +18,7 @@ public final class Journey {
     private Journey() {}
 
     /** What is done at once. */
-    public sealed interface Step extends Action.Kit permits Stand, Signal, Word, Wear, Face {}
+    public sealed interface Step extends Action.Kit permits Stand, Signal, Word, Wear, Face, Dress {}
 
     /**
      * It gets dark, and when it is light again some time has gone by.
@@ -218,6 +218,23 @@ public final class Journey {
     }
 
     /**
+     * Somebody looks another way from now on, in the story of this player: other clothes, a disguise, a beast (D268).
+     *
+     * @param npc nobody: the player, or the character they play now
+     * @param model without it: as usual again
+     */
+    public record Dress(Optional<ResourceLocation> npc, Optional<NpcDef.Model> model) implements Step {
+        static final MapCodec<Dress> MAP = RecordCodecBuilder.mapCodec(i -> i.group(
+                        opt("npc", Primitives.ID).forGetter(Dress::npc),
+                        opt("model", Codec.lazyInitialized(() -> NpcDef.MODEL_CODEC)).forGetter(Dress::model))
+                .apply(i, Dress::new));
+
+        public String type() {
+            return "dress";
+        }
+    }
+
+    /**
      * The player writes a word of their own, and the story keeps it (D179).
      *
      * @param into the variable that keeps it
@@ -243,6 +260,7 @@ public final class Journey {
                 .add("word", Word.MAP)
                 .add("wear", Wear.MAP)
                 .add("face", Face.MAP)
+                .add("dress", Dress.MAP)
                 .add(
                         "skip",
                         RecordCodecBuilder.<Skip>mapCodec(i -> i.group(

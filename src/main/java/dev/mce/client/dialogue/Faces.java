@@ -3,6 +3,7 @@ package dev.mce.client.dialogue;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.mce.client.anim.FaceLayer;
+import dev.mce.core.PngNote;
 import dev.mce.runtime.net.AssetPayloads;
 import dev.mce.runtime.net.DialoguePayloads;
 import java.io.IOException;
@@ -29,6 +30,13 @@ public final class Faces {
     private final Map<String, ResourceLocation> resolved = new HashMap<>();
     private final Set<String> asked = new HashSet<>();
     private final Set<ResourceLocation> registered = new HashSet<>();
+
+    /** What a skin was put together of in the editor, by its id (D260). */
+    private final Map<String, String> dresses = new HashMap<>();
+
+    public String dress(String skin) {
+        return dresses.get(skin);
+    }
 
     /** Texture for a payload skin value, or null while it is not known (yet). */
     public ResourceLocation texture(String skin) {
@@ -67,6 +75,7 @@ public final class Faces {
             Minecraft.getInstance().getTextureManager().register(rl, new DynamicTexture(image));
             registered.add(rl);
             resolved.put(data.id(), rl);
+            PngNote.read(data.png(), "mce-dress").ifPresent(t -> dresses.put(data.id(), t));
         } catch (IOException | RuntimeException e) {
             LOGGER.warn("Cannot read image {}", data.id(), e);
         }
@@ -75,6 +84,7 @@ public final class Faces {
     /** On logout: forget everything, the next server may have other images. */
     public void clear() {
         resolved.clear();
+        dresses.clear();
         FaceLayer.forget(); // the same name may be another picture there
         asked.clear();
         registered.forEach(Minecraft.getInstance().getTextureManager()::release);

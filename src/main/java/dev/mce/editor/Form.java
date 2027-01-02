@@ -50,7 +50,7 @@ final class Form {
     record Line(Sort sort, DocTree.Row row, String label, int depth, boolean extra) {}
 
     /** The body of a character, or of one of its other looks. */
-    static final String MODEL = "(looks\\[\\d+]\\.)?model";
+    static final String MODEL = "(.*]\\.)?model";
 
     private static final Pattern STEP = Pattern.compile("([^.\\[\\]]+)|\\[(\\d+)]");
     /** Told by the head of the part, or by nobody. */

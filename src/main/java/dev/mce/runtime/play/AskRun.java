@@ -110,13 +110,13 @@ final class AskRun extends HandRun<Handing.Ask> {
 
     private static String gesture(Mood m) {
         return switch (m) {
-            case SAD -> "cry";
+            case SAD, TEARFUL, CRYING -> "cry";
             case ANGRY -> "angry";
-            case AFRAID -> "shiver";
+            case AFRAID, NERVOUS, HORRIFIED -> "shiver";
             case SURPRISED -> "surprised";
             case SLY, ASKING -> "think";
             case LIVELY -> "cheer";
-            case TIRED -> "shake_head";
+            case TIRED, EXHAUSTED -> "shake_head";
             default -> "nod";
         };
     }

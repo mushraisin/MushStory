@@ -47,6 +47,10 @@ final class ActionPieces {
             p("wear_off", "{'type':'wear','npc':'@npc'}"),
             p("face_on", "{'type':'face','npc':'@npc','mood':'sad'}"),
             p("face_off", "{'type':'face','npc':'@npc'}"),
+            p("dress", "{'type':'dress','npc':'@npc','model':{'kind':'player','skin':'" + EditorKnown.OURS + "wide/guard_m.png'}}"),
+            p("dress_off", "{'type':'dress','npc':'@npc'}"),
+            p("dress_player", "{'type':'dress','model':{'kind':'player','skin':'" + EditorKnown.OURS + "wide/guard_m.png'}}"),
+            p("dress_player_off", "{'type':'dress'}"),
             p("act_player", "{'type':'act','anim':'mce:wave'}"),
             p(
                     "wounded",
@@ -426,6 +430,7 @@ final class ActionPieces {
             Map.entry("action:later", Piece.join(List.of(p("ticks", "60")), ConditionPieces.of("until"))),
             Map.entry("action:wear", List.of(p("wears", "['minecraft:iron_helmet']"))),
             Map.entry("action:face", List.of(p("mood", "'happy'"), p("anim", "face_anim", "'mce:face_smile'"), p("seconds", "5.0"))),
+            Map.entry("action:dress", List.of(p("npc", "'@npc'"), p("model", "{'kind':'player'}"))),
             Map.entry("action:signal", List.of(p("all", "true"))),
             Map.entry(
                     "action:word",

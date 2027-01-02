@@ -115,6 +115,7 @@ final class KitActions {
                         .find(p, f.npc(), 128)
                         .ifPresentOrElse(
                                 n -> n.face.tells(f), () -> LOGGER.warn("Nobody like {} is near in {}", f.npc(), where));
+            case Journey.Dress d -> MceServices.get().progress().clothes().change(p, d, where);
             case Journey.Signal s -> MceServices.get().triggers().signal(p, s);
             case Action.Words w -> Titles.words(p, w);
             case Action.Title t -> Titles.show(p, t.text(), t.sub(), t.ticks(), t.look());

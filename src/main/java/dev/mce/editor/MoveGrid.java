@@ -18,6 +18,8 @@ final class MoveGrid {
     private final Body body;
     List<Suggest.Option> shown = List.of();
     private String picked = "";
+    /** Others that are marked besides the picked one, null for none. */
+    java.util.function.Predicate<String> marked;
     private int left, top, right, bottom;
     private double scroll, wanted;
 
@@ -119,7 +121,8 @@ final class MoveGrid {
     }
 
     private boolean on(int i) {
-        return shown.get(i).value().equals(picked);
+        String id = shown.get(i).value();
+        return marked != null ? marked.test(id) : id.equals(picked);
     }
 
     private void frame(GuiGraphics g, int i, int over) {
@@ -135,10 +138,26 @@ final class MoveGrid {
     }
 
     private void name(GuiGraphics g, Font font, int i, int over) {
-        var rows = Ui.rows(font, words(shown.get(i)), tile() - 6);
+        int room = tile() - 6, wide = room;
+        String name = whole(font, words(shown.get(i)), room);
+        for (String w : name.split(" ")) wide = Math.max(wide, font.width(w) + 1);
+        var rows = Ui.rows(font, name, wide); // a word is never broken, the letters get smaller
         int row = y(i) + TALL - (rows.size() == 1 ? 15 : 20), ink = on(i) ? Ui.gold() : i == over ? Ui.text() : Ui.soft();
-        for (int k = 0; k < Math.min(2, rows.size()); k++)
-            Ui.centered(g, font, rows.get(k), x(i) + tile() / 2f, row + k * 9, ink);
+        float small = (float) room / wide;
+        for (int k = 0; k < Math.min(2, rows.size()); k++) {
+            g.pose().pushPose();
+            g.pose().translate(x(i) + tile() / 2f, row + k * 9 + 4 * (1 - small), 0);
+            g.pose().scale(small, small, 1);
+            Ui.centered(g, font, rows.get(k), 0, 0, ink);
+            g.pose().popPose();
+        }
+    }
+
+    /** A word with a hyphen that is too wide goes on below after the hyphen, not in the middle of a syllable. */
+    private static String whole(Font font, String s, int room) {
+        StringBuilder out = new StringBuilder();
+        for (String w : s.split(" ")) out.append(out.isEmpty() ? "" : " ").append(font.width(w) > room ? w.replaceFirst("-", "- ") : w);
+        return out.toString();
     }
 
     static String words(Suggest.Option o) {

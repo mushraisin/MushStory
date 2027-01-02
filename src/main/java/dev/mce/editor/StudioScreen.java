@@ -47,6 +47,7 @@ final class StudioScreen extends StageScreen implements TopBar.On, Told {
         look = new NpcLook(session, tree);
         moves = new FaceSwitches(tree);
         form.shows.file = () -> look.ask(told -> message = told);
+        if (look.shown()) form.shows.dresser = (model, then) -> look.dress(model, then, told -> message = told);
     }
 
     @Override

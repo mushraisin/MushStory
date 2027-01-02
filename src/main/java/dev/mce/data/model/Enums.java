@@ -365,7 +365,15 @@ public final class Enums {
         SLY,
         TIRED,
         ASKING,
-        LIVELY;
+        LIVELY,
+        /** Those with something on the face (D264). */
+        TEARFUL,
+        CRYING,
+        TOUCHED,
+        EMBARRASSED,
+        NERVOUS,
+        HORRIFIED,
+        EXHAUSTED;
 
         public final String id = name().toLowerCase(java.util.Locale.ROOT);
 

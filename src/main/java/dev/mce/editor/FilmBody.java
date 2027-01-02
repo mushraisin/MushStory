@@ -274,7 +274,12 @@ final class FilmBody {
             case "tired" -> "sleepy";
             case "asking" -> "doubt";
             case "lively" -> "grin";
-            case "sad", "angry", "afraid", "sly" -> mood;
+            case "sad", "angry", "afraid", "sly", "nervous", "exhausted" -> mood;
+            case "tearful" -> "almost_cry";
+            case "crying" -> "cry";
+            case "touched" -> "tears_of_joy";
+            case "embarrassed" -> "blush";
+            case "horrified" -> "horror";
             default -> "calm";
         };
     }

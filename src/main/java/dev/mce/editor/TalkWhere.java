@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mce.client.ui.Icon;
 import dev.mce.data.model.Cue;
+import dev.mce.data.model.Hero;
 import dev.mce.data.model.Enums.Mood;
 import dev.mce.data.model.Errand.How;
 import dev.mce.editor.CutMenu.Line;
@@ -91,7 +92,7 @@ final class TalkWhere {
             case "go", "use", "follow", "come", "leave" -> somebody(this::go, false);
             case "look" -> somebody(this::look, false);
             case "until" -> somebody(this::until, false);
-            case "wear" -> somebody(this::dress, false);
+            case "wear" -> somebody(this::dress, true);
             case "face" -> somebody(this::face, false);
             case "give", "take", "hold" -> somebody(this::things, true);
             default -> does(act, c -> {});
@@ -256,10 +257,36 @@ final class TalkWhere {
 
     private void dress() {
         List<Line> out = new ArrayList<>();
-        out.add(new Line(Icon.NPC, say("wear"), "", this::clothes));
-        out.add(new Line(Icon.NPC, say("bare"), "", () -> wears(null)));
-        other(out, this::dress, false);
+        out.add(new Line(Icon.NPC, say("dress"), "", this::looks));
+        out.add(new Line(Icon.UNDO, say("dress_off"), "", () -> looks(null)));
+        if (!who.equals(Cue.PLAYER)) {
+            out.add(Line.GAP);
+            out.add(new Line(Icon.THING, say("wear"), "", this::clothes));
+            out.add(new Line(Icon.THING, say("bare"), "", () -> wears(null)));
+        }
+        other(out, this::dress, true);
         open(out);
+    }
+
+    /** Another look, chosen by its picture. */
+    private void looks() {
+        TalkInk was = hand.ink;
+        String whose = who.equals(Cue.PLAYER) ? Hero.ME : who;
+        Clothing.ask(on.session, on.tree.ns, whose, Clothing.now(whose), model -> {
+            hand.ink = was;
+            looks(model);
+        });
+    }
+
+    /** null: as usual again. */
+    private void looks(JsonObject model) {
+        JsonObject dress = new JsonObject();
+        dress.addProperty("type", "dress");
+        if (!who.equals(Cue.PLAYER)) dress.addProperty("npc", who);
+        if (model != null) dress.add("model", model);
+        JsonArray deeds = new JsonArray();
+        deeds.add(dress);
+        does("wear", c -> c.add("do", deeds));
     }
 
     private void clothes() {

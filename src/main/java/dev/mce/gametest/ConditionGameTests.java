@@ -310,4 +310,25 @@ public final class ConditionGameTests {
                 })
                 .thenSucceed();
     }
+
+    /** Other clothes stay on through a save, only the story that put them on takes them off, and the usual ones come back. */
+    @GameTest(template = "empty")
+    public static void clothesChangeInAStory(GameTestHelper helper) {
+        ServerPlayer p = player(helper);
+        var clothes = MceServices.get().progress().clothes();
+        String look = "'model':{'kind':'player','skin':'mce:textures/entity/player/wide/guard_m.png'}}";
+        run(p, "dialogue gtwears:talk", "{'type':'dress'," + look);
+        run(p, "dialogue gtwears:talk", "{'type':'dress','npc':'gtwears:one'," + look);
+        helper.assertTrue(clothes.on(p.getUUID()).isPresent(), "the player wears what they wore");
+        helper.assertTrue(clothes.of(p.getUUID(), "gtwears:one").isPresent(), "the character wears what they wore");
+        var saved = MceServices.get().progress().save().getAsJsonObject("clothes");
+        helper.assertTrue(saved.has(p.getStringUUID()), "the clothes are not saved");
+        run(p, "dialogue gtwears:talk", "{'type':'dress','npc':'gtwears:one'}");
+        helper.assertTrue(clothes.of(p.getUUID(), "gtwears:one").isEmpty(), "not as usual again");
+        MceServices.get().progress().forget(p, "another");
+        helper.assertTrue(clothes.on(p.getUUID()).isPresent(), "another story took the clothes");
+        MceServices.get().progress().forget(p, "gtwears");
+        helper.assertTrue(clothes.on(p.getUUID()).isEmpty(), "still dressed in a new story");
+        helper.succeed();
+    }
 }

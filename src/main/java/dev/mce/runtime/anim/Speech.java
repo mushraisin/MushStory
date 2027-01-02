@@ -45,6 +45,7 @@ public final class Speech {
             out.face(Face.BROWS, look.brows, in);
             out.face(Face.LIDS, look.lids, in);
             if (look.eyes != null) out.face(Face.LOOK, look.eyes, in);
+            if (look.signs != null) for (int i = 0; i < SIGNS.length; i++) out.face(SIGNS[i], look.signs[i], in);
         }
         float smile = look == null ? 0 : look.mouth.y;
         Vector3f m = moving(text, ticks, pace);
@@ -112,7 +113,14 @@ public final class Speech {
         return t.endsWith("!") ? Mood.LIVELY : Mood.NEUTRAL;
     }
 
-    private record Look(Vector3f brows, Vector3f lids, Vector3f mouth, Vector3f eyes) {}
+    private static final Face[] SIGNS = {Face.TEARS, Face.SKIN, Face.DROPS};
+
+    /** @param signs tears, skin and drops, null for a dry face */
+    private record Look(Vector3f brows, Vector3f lids, Vector3f mouth, Vector3f eyes, Vector3f[] signs) {
+        Look with(float wet, float runs, float blush, float shade, float rings, float sweat) {
+            return new Look(brows, lids, mouth, eyes, new Vector3f[] {new Vector3f(wet, runs, runs * 0.9f), new Vector3f(blush, shade, rings), new Vector3f(sweat, 0, 0)});
+        }
+    }
 
     private static Look look(Mood mood) {
         return switch (mood) {
@@ -126,6 +134,13 @@ public final class Speech {
             case SURPRISED -> look(1, 1, 0, 0, 0, 0.6f, 0, -0.6f, null);
             case SLY -> look(0.7f, -0.3f, 0.35f, 0.35f, 0.35f, 0, 0.5f, 0, new Vector3f(0.7f, 0, 0));
             case TIRED -> look(-0.1f, -0.1f, -0.3f, 0.5f, 0.5f, 0, -0.2f, 0, null);
+            case TEARFUL -> look(0.35f, 0.35f, -0.95f, 0.12f, 0.12f, 0, -0.6f, 0, new Vector3f(0, -0.3f, 0)).with(1, 0.12f, 0.15f, 0, 0, 0);
+            case CRYING -> look(0.3f, 0.3f, -1, 0.5f, 0.5f, 0.3f, -0.9f, 0.3f, null).with(1, 0.8f, 0.45f, 0, 0, 0);
+            case TOUCHED -> look(0.45f, 0.45f, -0.6f, 0.2f, 0.2f, 0, 0.7f, 0, null).with(0.9f, 0.25f, 0.35f, 0, 0, 0);
+            case EMBARRASSED -> look(0.35f, 0.35f, -0.45f, 0.3f, 0.3f, 0, 0.35f, -0.3f, new Vector3f(0.5f, -0.5f, 0)).with(0, 0, 1, 0, 0, 0);
+            case NERVOUS -> look(0.5f, 0.3f, -0.4f, 0, 0, 0, -0.35f, 0.2f, new Vector3f(-0.4f, 0, 0)).with(0, 0, -0.3f, 0, 0, 0.8f);
+            case HORRIFIED -> look(0.9f, 0.9f, -0.75f, 0, 0, 0.7f, -0.4f, 0.3f, null).with(0.3f, 0, -0.9f, 0.7f, 0.3f, 0.4f);
+            case EXHAUSTED -> look(-0.05f, -0.05f, -0.45f, 0.55f, 0.55f, 0.25f, -0.35f, 0, new Vector3f(0, -0.3f, 0)).with(0, 0, -0.4f, 0.15f, 1, 0.3f);
         };
     }
 
@@ -140,6 +155,6 @@ public final class Speech {
             float wide,
             Vector3f eyes) {
         return new Look(
-                new Vector3f(right, left, frown), new Vector3f(lid, lid2, 0), new Vector3f(open, smile, wide), eyes);
+                new Vector3f(right, left, frown), new Vector3f(lid, lid2, 0), new Vector3f(open, smile, wide), eyes, null);
     }
 }

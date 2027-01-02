@@ -20,7 +20,7 @@ class DemandTest {
     private static final Set<String> MEANT = Set.of(
             "effect_npc", "together", "act", "photo", "heroes", "hero_as", "glass_guest", "glass_other", "lens_hidden",
             "chat", "chat_secret", "chat_walk", "chat_trade", "chat_quarrel", "device", "device_phone", "device_mirror",
-            "call", "call_radio", "call_mirror", "skip");
+            "call", "call_radio", "call_mirror", "skip", "dress", "dress_off");
 
     private static boolean reads(JsonObject o) {
         String json = o.toString()

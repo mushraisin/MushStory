@@ -37,6 +37,9 @@ record Part(String id, Bone bone, Face face, Feature feature, Grip end, int dept
             face(null, Feature.RIGHT_BROW),
             face(null, Feature.LEFT_BROW),
             face(Face.MOUTH, Feature.MOUTH),
+            face(Face.TEARS, null),
+            face(Face.SKIN, null),
+            face(Face.DROPS, null),
             bone(Bone.RIGHT_ARM, 3),
             bone(Bone.RIGHT_FOREARM, 4),
             end("right_hand", Grip.RIGHT_HAND, 5),
@@ -77,6 +80,11 @@ record Part(String id, Bone bone, Face face, Feature feature, Grip end, int dept
     /** What a part has that no key says anything about. */
     static V3 usual(String field) {
         return field.equals("faceSize") ? ONE : V3.ZERO;
+    }
+
+    /** The field to drag a point in says where something goes; tears and the like only have how much. */
+    boolean pad() {
+        return face != null && !face.sign();
     }
 
     boolean onFace() {

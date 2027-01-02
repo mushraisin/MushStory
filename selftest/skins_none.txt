@@ -1,0 +1,36 @@
+# The window of skins when nothing fits: says so and leads to the other groups
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+settle
+press key.mce.editor
+wait 12
+button mce.editor.home.new.npc
+wait 6
+key ctrl+a
+type Оля
+key enter
+wait 20
+button mce.person.skins
+wait 20
+shot 0_all
+button mce.skins.own
+wait 10
+shot 1_own
+button mce.skins.own
+wait 5
+button mce.skins.theme_ahead
+wait 5
+key ctrl+f
+type рибал
+wait 15
+shot 2_elsewhere
+button mce.skins.everywhere
+wait 20
+shot 3_found
+key ctrl+a
+type ъъъ
+wait 10
+shot 4_nothing
+quit

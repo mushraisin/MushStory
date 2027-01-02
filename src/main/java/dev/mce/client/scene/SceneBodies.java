@@ -45,6 +45,7 @@ final class SceneBodies {
     private final Map<String, Touches.Body> posed = new LinkedHashMap<>();
 
     private final SceneThings things;
+    private final SceneClothes clothes = new SceneClothes();
     private final SceneGhosts ghosts = new SceneGhosts();
     private final SceneControls controls;
     private List<SceneControls.Leaning> leans = List.of();
@@ -89,6 +90,7 @@ final class SceneBodies {
         actors(t.definition());
         t.eyes = id -> actors.containsKey(id) ? actors.get(id).getEyeHeight() : SceneTimeline.EYE;
         things.follow(now);
+        clothes.show(now, mc.player.getUUID());
         anims.drawn = this::draws;
     }
 
@@ -109,6 +111,7 @@ final class SceneBodies {
 
     void clear() {
         things.clear();
+        clothes.show(null, null);
         ghosts.forget();
         posed.clear();
         posedAt = Double.NaN;

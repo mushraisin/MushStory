@@ -60,17 +60,26 @@ public final class NpcTurns {
         return -1;
     }
 
-    /** The character as this player sees them. */
+    /** The character as this player sees them, without what an action has put on. */
     public static NpcDef seen(ServerPlayer p, NpcDef d) {
         int i = look(p, d.looks());
         return i < 0 ? d : d.in(d.looks().get(i));
     }
 
+    /** The character as this player sees them; what an action has put on stays on over everything (D268). */
+    public static NpcDef seen(ServerPlayer p, ResourceLocation id, NpcDef d) {
+        NpcDef n = seen(p, d);
+        return MceServices.get().progress().clothes().of(p.getUUID(), id.toString())
+                .map(m -> n.in(m, Optional.empty()))
+                .orElse(n);
+    }
+
     /** A player whose story has gone on sees it in the characters soon. */
     public void tick(MinecraftServer server) {
         if (server.getTickCount() % EVERY != 0) return;
+        int worn = Dressed.all(server).hashCode(); // somebody came, went or plays another character
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            int now = 0;
+            int now = worn;
             for (NpcDef d : npcs.all().values()) {
                 if (d.talks().isEmpty() && d.looks().isEmpty() && d.interaction().isEmpty()) continue;
                 int one = next(p, d).map(d.talks()::indexOf).orElse(-1);

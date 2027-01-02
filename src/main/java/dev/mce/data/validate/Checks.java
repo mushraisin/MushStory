@@ -317,6 +317,7 @@ final class Checks implements TypeChecker.Vars {
                 ref(f, join(p, "npc"), "npc", reg.npcs(), x.npc());
                 x.anim().ifPresent(a -> ref(f, join(p, "anim"), "animation", reg.animations(), a));
             }
+            case Journey.Dress d -> d.npc().ifPresent(n -> ref(f, join(p, "npc"), "npc", reg.npcs(), n));
             case Journey.Word w -> {
                 write(f, p, w.into(), Enums.SetOp.ASSIGN, new Expr.Literal(new Value.Str("")));
                 actions(f, join(p, "then"), w.then());

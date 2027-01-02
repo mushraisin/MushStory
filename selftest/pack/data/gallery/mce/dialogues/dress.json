@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "do": [
+    {
+     "type": "dress",
+     "model": {
+      "kind": "player",
+      "skin": "mce:textures/entity/player/wide/knight_m.png"
+     }
+    },
+    {
+     "type": "dress",
+     "npc": "gallery:noor",
+     "model": {
+      "kind": "player",
+      "skin": "mce:textures/entity/player/wide/monk.png"
+     }
+    }
+   ],
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

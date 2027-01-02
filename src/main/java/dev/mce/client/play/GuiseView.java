@@ -7,6 +7,7 @@ import dev.mce.client.NpcLookEvent;
 import dev.mce.client.anim.ClientAnims;
 import dev.mce.client.anim.Mannequin;
 import dev.mce.data.model.Hero;
+import dev.mce.runtime.net.NpcPayloads;
 import dev.mce.runtime.npc.NpcEntity;
 import java.util.HashMap;
 import java.util.Map;
@@ -43,8 +44,8 @@ final class GuiseView extends PlayView {
     GuiseView(ClientAnims anims) {
         this.anims = anims;
         NeoForge.EVENT_BUS.addListener(GuiseEvent.class, e -> {
-            String hero = all.get(e.player());
-            if (hero != null) e.answer(ask(hero).look());
+            String as = as(e.player());
+            if (as != null) e.answer(ask(as).look());
         });
         NeoForge.EVENT_BUS.addListener(RenderNameTagEvent.class, e -> {
             String hero = e.getEntity() instanceof Player p ? all.get(p.getUUID()) : null;
@@ -53,9 +54,17 @@ final class GuiseView extends PlayView {
         });
         NeoForge.EVENT_BUS.addListener(RenderPlayerEvent.Pre.class, this::draw);
         NeoForge.EVENT_BUS.addListener(RenderArmEvent.class, e -> {
-            String hero = all.get(e.getPlayer().getUUID());
+            String hero = as(e.getPlayer().getUUID());
             if (hero != null && ask(hero).model()) e.setCanceled(true); // nobody knows what its arm is
         });
+    }
+
+    private final Map<UUID, String> worn = new HashMap<>();
+
+    /** Whose look a player has: clothes a story has put on them (D268), else the character they play; null for their own. */
+    private String as(UUID who) {
+        String clothes = worn.computeIfAbsent(who, k -> NpcPayloads.WORN + k);
+        return ask(clothes).name() != null ? clothes : all.get(who);
     }
 
     private static NpcLookEvent ask(String hero) {
@@ -65,7 +74,7 @@ final class GuiseView extends PlayView {
     /** A character with a 3D model is drawn instead of the player. */
     private void draw(RenderPlayerEvent.Pre e) {
         Player p = e.getEntity();
-        String hero = all.get(p.getUUID());
+        String hero = as(p.getUUID());
         if (hero == null
                 || p instanceof Mannequin m && m.themselves()
                 || !ask(hero).model()) return;
@@ -133,7 +142,7 @@ final class GuiseView extends PlayView {
     @Override
     void tick(LocalPlayer p, boolean free) {
         doubles.entrySet().removeIf(e -> {
-            boolean gone = !all.containsKey(e.getKey().getUUID());
+            boolean gone = as(e.getKey().getUUID()) == null;
             if (gone) anims.unbind(e.getValue().body);
             return gone;
         });
@@ -142,6 +151,7 @@ final class GuiseView extends PlayView {
     @Override
     void reset() {
         all.clear();
+        worn.clear();
         doubles.values().forEach(d -> anims.unbind(d.body));
         doubles.clear();
     }

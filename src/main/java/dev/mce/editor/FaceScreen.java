@@ -52,7 +52,7 @@ final class FaceScreen extends Screen {
     private String message = "";
 
     FaceScreen(Screen back, EditorSession session, DocTree tree, String locale) {
-        super(Component.translatable("mce.editor.face.title", tree.id));
+        super(Component.translatable("mce.editor.face.title", tree.name()));
         this.back = back;
         this.session = session;
         this.tree = tree;
@@ -79,7 +79,7 @@ final class FaceScreen extends Screen {
         button("mce.editor.face.find", toolsX, y + 18, TOOLS, 15, () -> edit.mark(canvas.part, null));
         button("mce.editor.face.none", toolsX, y + 36, TOOLS, 15, () -> edit.mark(canvas.part, List.of()));
 
-        int right = width - 10, half = (right - headX - 3) / 2, rows = (Mood.values().length + 1) / 2;
+        int right = width - 10, half = (right - headX - 3) / 2, rows = (Mood.values().length + 2) / 3, third = (right - headX - 6) / 3;
         int low = height - 36 - (rows + 1) * 16;
         figure.layout(headX, TOP, right, low - 4);
         talk = button("mce.editor.face.talk", headX, low, half, 14, () -> {
@@ -93,9 +93,9 @@ final class FaceScreen extends Screen {
                     m,
                     button(
                             "mce.editor.value." + m.id,
-                            headX + i % 2 * (half + 3),
-                            low + 16 + i / 2 * 16,
-                            half,
+                            headX + i % 3 * (third + 3),
+                            low + 16 + i / 3 * 16,
+                            third,
                             14,
                             () -> {
                                 mood = m;

@@ -1,0 +1,52 @@
+# The wardrobe: a skin put together of pieces (D260)
+size 1920 1009
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 400.5 120 404.5 180 0
+settle
+cmd fill 385 100 385 415 112 415 minecraft:air
+cmd fill 385 99 385 415 99 415 minecraft:grass_block
+cmd tp @s 400.5 100 404.5 180 0
+settle
+wait 60
+press key.mce.editor
+wait 40
+open npc gallery:mira
+wait 40
+shot 01_person
+button mce.person.dress
+wait 60
+shot 02_first
+button mce.wardrobe.hair
+wait 30
+shot 03_hair
+button mce.wardrobe.base
+wait 30
+shot 04_base
+button mce.wardrobe.hat
+wait 30
+mouse 420 200
+wait 20
+shot 05_hat
+button mce.wardrobe.cloak
+wait 30
+shot 06_back
+button mce.wardrobe.chance
+wait 20
+button mce.wardrobe.over
+wait 30
+shot 07_chance
+button mce.wardrobe.take
+wait 60
+shot 08_taken
+button mce.person.dress
+wait 50
+shot 09_again
+button mce.wardrobe.belt
+wait 30
+shot 10_belt
+key escape
+wait 10
+key escape

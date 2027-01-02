@@ -24,7 +24,7 @@ final class DocumentScreen extends Screen implements Side.On, TopBar.On, Told {
     private final NpcLook look;
     private final FaceSwitches moves;
     private FormView form;
-    private UiButton skin, face, move;
+    private UiButton skin, face, move, dress;
     private String wanted;
     private String message = "";
     private TopBar bar;
@@ -60,11 +60,17 @@ final class DocumentScreen extends Screen implements Side.On, TopBar.On, Told {
         form.spots.saves = this::save;
         form.values.forget(); // back from a document that may have got a name
         form.shows.file = () -> look.ask(told -> message = told);
+        if (look.shown()) form.shows.dresser = (model, then) -> look.dress(model, then, told -> message = told);
         skin = button("mce.person.open", width - 8 - NpcLook.WIDTH, height - 50, NpcLook.WIDTH, 16, () -> {
             form.enter();
             PersonScreen.ask(session, tree, false, () -> {});
         });
         skin.icon(Icon.NPC);
+        dress = button("mce.person.dress", width - 8 - NpcLook.WIDTH, height - 68, NpcLook.WIDTH, 16, () -> {
+            form.enter();
+            look.dress(null, null, told -> message = told);
+        });
+        dress.icon(Icon.PENCIL);
         face = button("mce.editor.face.open", width - 8 - NpcLook.WIDTH, height - 32, NpcLook.WIDTH, 16, () -> {
             form.enter();
             minecraft.setScreen(new FaceScreen(this, session, tree, locale));
@@ -181,12 +187,12 @@ final class DocumentScreen extends Screen implements Side.On, TopBar.On, Told {
     /** The figure of a character takes the right side while there is one. */
     private void arrange() {
         boolean shown = skin.visible = look.shown();
-        face.visible = shown && look.person();
+        face.visible = dress.visible = shown && look.person();
         move.visible = shown && !look.person();
         if (move.visible) move.setMessage(Component.literal(look.playing()));
         form.place(left() + 6, top(), width - 8 - (shown ? NpcLook.WIDTH + 4 : 0), height - 16);
         look.layout(width - 8 - NpcLook.WIDTH, top(), width - 8, bottom());
-        moves.layout(width - 8 - NpcLook.WIDTH, height - 69, NpcLook.WIDTH);
+        moves.layout(width - 8 - NpcLook.WIDTH, height - 87, NpcLook.WIDTH);
     }
 
     private int top() {
@@ -195,7 +201,7 @@ final class DocumentScreen extends Screen implements Side.On, TopBar.On, Told {
 
     /** Where the figure ends: a person has the switches of the face below. */
     private int bottom() {
-        return height - (face.visible ? 73 : 54);
+        return height - (face.visible ? 91 : 54);
     }
 
     /** A picture or a model pulled into the window becomes the look of this character. */

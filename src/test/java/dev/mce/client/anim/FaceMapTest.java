@@ -119,8 +119,9 @@ class FaceMapTest {
     @Test
     void theMouthHasFewShapes() {
         assertTrue(FaceMouth.Shape.of(new Vector3f(0.1f, 0.2f, 1)).rests());
-        assertEquals(new FaceMouth.Shape(1, 0), FaceMouth.Shape.of(new Vector3f(0.4f, 0, 0)));
-        assertEquals(new FaceMouth.Shape(2, -1), FaceMouth.Shape.of(new Vector3f(1, -0.5f, 0)));
+        assertEquals(new FaceMouth.Shape(1, 0, false), FaceMouth.Shape.of(new Vector3f(0.4f, 0, 0)));
+        assertEquals(new FaceMouth.Shape(2, -1, false), FaceMouth.Shape.of(new Vector3f(1, -0.5f, 0)));
+        assertTrue(FaceMouth.Shape.of(new Vector3f(0.4f, 0, 0.9f)).wide());
         assertEquals(0x808080, FaceMouth.mix(0, 0xFFFFFF, 0.5f));
     }
 

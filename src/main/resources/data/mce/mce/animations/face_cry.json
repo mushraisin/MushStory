@@ -1,6 +1,6 @@
 {"schemaVersion": 1, "length": 80, "loop": true,
   "keys": [
-    {"t": 0, "ease": "smooth", "face": {"look": [0, 0, 0], "lids": [0.79, 0.74, 0], "brows": [0.28, 0.3, -0.94], "mouth": [0.4, -0.88, 0.42]}},
+    {"t": 0, "ease": "smooth", "face": {"look": [0, 0, 0], "lids": [0.79, 0.74, 0], "brows": [0.28, 0.3, -0.94], "mouth": [0.4, -0.88, 0.42], "tears": [1, 0.75, 0.7], "skin": [0.4, 0, 0]}},
     {"t": 3, "ease": "smooth", "face": {"mouth": [0.21, -0.89, 0.26]}},
     {"t": 4, "ease": "smooth", "face": {"mouth": [0.16, -0.9, 0.3]}},
     {"t": 6, "ease": "smooth", "face": {"mouth": [0.22, -0.91, 0.43]}},
