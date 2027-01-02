@@ -1,0 +1,10 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "two_movers",
+ "repeat": "always",
+ "actions": [
+  {"type": "mover", "name": "lift", "anchor": "movers", "from": [4, -1, -1], "to": [6, 1, 1], "stops": [{"move": [0, 6, 0]}], "calls": [[5, 1, 1]], "speed": 2},
+  {"type": "mover", "name": "raft", "anchor": "movers", "from": [4, -1, 5], "to": [6, 0, 7], "stops": [{"move": [10, 0, 0], "turn": 1}], "go": "always", "rests": 2, "speed": 3, "sound": "wood"}
+ ]
+}

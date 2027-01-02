@@ -46,7 +46,11 @@ final class KitActions {
                 if (story.once().take(p, StoryOnce.key(where, b), b.often().orElseGet(() -> StoryOnce.usual(where))))
                     story.own(p, b, where);
             }
+            case dev.mce.data.model.Standing s -> {
+                if (story.once().take(p, StoryOnce.key(where, s), s.often().orElseGet(() -> StoryOnce.usual(where)))) story.folks().run(p, s);
+            }
             case Own o -> story.own(p, o, where);
+            case dev.mce.data.model.Mover m -> dev.mce.runtime.scene.Movers.run(p, m, where);
             case Play.Companion c -> story.companions().start(p, c, where);
             case Play.CompanionStop c -> story.companions().stop(p, c.npc());
             case Play.Duel d -> story.duels().start(p, d, where);

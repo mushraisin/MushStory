@@ -1,0 +1,21 @@
+# Player B, see moverA.txt
+wait 40
+signal b_in
+await begun
+wait 5
+press key.use
+wait 35
+state
+shot b1_lift
+wait 20
+state
+shot b2_lift
+wait 60
+state
+shot b3_above
+await over
+state
+shot b4_sees
+signal b_end
+wait 150
+quit

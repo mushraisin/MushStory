@@ -1,0 +1,7 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "wave_snow",
+ "repeat": "always",
+ "actions": [{"type": "land_wave", "anchor": "land", "at": [6, 0, 0], "height": 2, "radius": 30, "block": "minecraft:snow_block"}]
+}

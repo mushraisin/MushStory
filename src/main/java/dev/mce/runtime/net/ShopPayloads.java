@@ -37,13 +37,38 @@ public final class ShopPayloads {
     }
 
     /**
+     * Why the prices are not the usual ones: what those the trader belongs to think of the player (D281).
+     *
+     * @param prices in hundredths of the usual ones
+     */
+    public record Why(String folk, String step, int prices) {
+        public static final Why NOTHING = new Why("", "", 100);
+        static final StreamCodec<RegistryFriendlyByteBuf, Why> CODEC = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, Why::folk, ByteBufCodecs.STRING_UTF8, Why::step, ByteBufCodecs.VAR_INT, Why::prices, Why::new);
+    }
+
+    /** @param id the number of the body or the character, "" for nobody */
+    public record Trader(String id, Why why) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Trader> CODEC =
+                StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Trader::id, Why.CODEC, Trader::why, Trader::new);
+    }
+
+    /**
      * A shop (D67); the same token again after something was bought.
      *
      * @param corner blocks the author has built, "" for the place of the look; only told when it opens
-     * @param who trades there, "" for nobody; a villager is "@" and the number of the body
+     * @param trader who trades there, "" for nobody; a villager is "@" and the number of the body
      */
-    public record Shop(int token, String text, Places.ShopLook look, String corner, String who, List<Ware> goods)
+    public record Shop(int token, String text, Places.ShopLook look, String corner, Trader trader, List<Ware> goods)
             implements CustomPacketPayload {
+        public Shop(int token, String text, Places.ShopLook look, String corner, String who, List<Ware> goods) {
+            this(token, text, look, corner, new Trader(who, Why.NOTHING), goods);
+        }
+
+        public String who() {
+            return trader.id;
+        }
+
         public static final Type<Shop> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("mce", "shop"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Shop> CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT,
@@ -54,8 +79,8 @@ public final class ShopPayloads {
                 Shop::look,
                 ByteBufCodecs.stringUtf8(1 << 18),
                 Shop::corner,
-                ByteBufCodecs.STRING_UTF8,
-                Shop::who,
+                Trader.CODEC,
+                Shop::trader,
                 Ware.CODEC.apply(ByteBufCodecs.list(64)),
                 Shop::goods,
                 Shop::new);

@@ -61,6 +61,7 @@ public final class StoryProgress {
     private final Duels duels = new Duels();
     private final StoryOnce once = new StoryOnce();
     private final StoryTold told = new StoryTold();
+    private final dev.mce.runtime.folk.Folks folks = new dev.mce.runtime.folk.Folks();
     private final Map<String, OwnPart<?>> own = OwnParts.all();
     private final Map<String, StoryPart> parts = new LinkedHashMap<>(
             Map.of("fights", fights, "chases", chases, "defence", defence, "companions", companions, "duels", duels));
@@ -79,6 +80,7 @@ public final class StoryProgress {
         parts.putAll(own);
         parts.put("once", once);
         parts.put("told", told);
+        parts.put("folks", folks);
         saves();
     }
 
@@ -246,6 +248,11 @@ public final class StoryProgress {
         return told;
     }
 
+    /** What those who belong together think of the players. */
+    public dev.mce.runtime.folk.Folks folks() {
+        return folks;
+    }
+
     public Companions companions() {
         return companions;
     }
@@ -299,6 +306,7 @@ public final class StoryProgress {
     public void onLogin(ServerPlayer p) {
         defence.onLogin(p);
         send(p);
+        folks.send(p);
         pictures.onLogin(p);
         music.onLogin(p);
         hearts.onLogin(p);
@@ -316,6 +324,7 @@ public final class StoryProgress {
     public void onRebuild(MinecraftServer server, StoryRegistry ignored) {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             send(p);
+            folks.send(p);
             var on = own.get("style").of(p.getUUID(), "");
             for (ProjectDef s : registry.get().projects().values()) // its author has chosen another one
             if (begun.getOrDefault(p.getUUID(), Set.of()).contains(s.id())
@@ -350,6 +359,7 @@ public final class StoryProgress {
         dev.mce.MceServices.get().npcs().forget(p, namespace);
         dirty |= pictures.forget(p) | music.forget(p) | clothes.forget(p, namespace);
         dirty |= hearts.stop(p, 20);
+        folks.send(p);
         if (!any) return;
         dirty = true;
         send(p);
@@ -405,6 +415,7 @@ public final class StoryProgress {
             else return false;
             return true;
         });
+        server.getPlayerList().getPlayers().forEach(folks::send);
         dirty = true;
     }
 }

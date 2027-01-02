@@ -1,5 +1,6 @@
 package dev.mce.client.mixin;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import dev.mce.client.WorldDrawnEvent;
 import dev.mce.client.ui.Covers;
 import net.minecraft.client.DeltaTracker;
@@ -35,5 +36,20 @@ abstract class GameRendererMixin {
     @Inject(method = "renderLevel", at = @At("TAIL"))
     private void mce$drawn(DeltaTracker delta, CallbackInfo ci) {
         NeoForge.EVENT_BUS.post(new WorldDrawnEvent(delta.getGameTimeDeltaPartialTick(false)));
+    }
+
+    /**
+     * The blur behind a window counts on blending being off; on, whatever was drawn half transparent on the screen turns
+     * into a black spot.
+     */
+    @Inject(method = "processBlurEffect", at = @At("HEAD"))
+    private void mce$solid(float partial, CallbackInfo ci) {
+        RenderSystem.disableBlend();
+    }
+
+    @Inject(method = "processBlurEffect", at = @At("RETURN"))
+    private void mce$usual(float partial, CallbackInfo ci) {
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
     }
 }

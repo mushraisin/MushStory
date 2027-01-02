@@ -14,7 +14,7 @@ final class ActionCodecs {
     private ActionCodecs() {}
 
     static Codec<Action> make() {
-        return Paneled.add(Force.add(Ground.add(Chat.add(Errand.add(Handing.add(Lens.add(Endless.add(Glass.add(Unwatched.add(Handlight.add(Hunted.add(
+        return Standing.add(Power.add(Terrain.add(Mover.add(Happening.add(Defend.add(Paneled.add(Force.add(Ground.add(Chat.add(Errand.add(Handing.add(Lens.add(Endless.add(Glass.add(Unwatched.add(Handlight.add(Hunted.add(
                         Crossing.add(Roles.add(Journey.add(Money.add(Grow.add(Reel.add(Atlas.add(Far.add(Camp.add(ShowCodecs.add(HorrorCodecs.add(InnerCodecs.add(
                                 HeroCodecs.add(RealmCodecs.add(RiddleCodecs.add(SleuthCodecs.add(OwnCodecs.add(
                                         PlayCodecs.add(KitCodecs.add(DispatchCodec.<Action>builder("type", Action::type)
@@ -97,6 +97,6 @@ final class ActionCodecs {
                                                                         req("text", Primitives.TEXT_KEY)
                                                                                 .forGetter(Action.Message::text))
                                                                 .apply(i, Action.Message::new)))))))))))))))))))))))))))))))))
-                ).build();
+                ))))))).build();
     }
 }

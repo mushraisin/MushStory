@@ -44,7 +44,8 @@ float around(vec2 at, float r) {
     return max(m, covered(at + vec2(-d, d)));
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     vec2 at = floor(texCoord0);
     vec4 c = dot_(at);
     if (c.a > Near) { // not covered: only the shadow or the heat of what is beside it
@@ -52,7 +53,7 @@ void main() {
         if (a <= 0.0) discard;
         vec3 tint = Kind < 0.5 ? vec3(0.0, 0.0, 0.008) : Kind < 1.5 ? vec3(0.62, 0.17, 0.04) : vec3(0.016, 0.008, 0.04);
         fragColor = vec4(tint, a) * vertexColor;
-        return;
+        return 0;
     }
     vec3 rgb = c.rgb;
     if (Kind > 0.5 && Kind < 1.5) { // it burns where it goes on
@@ -68,4 +69,9 @@ void main() {
         rgb *= mix(0.35, 1.0, inside);
     }
     fragColor = vec4(rgb, 1.0) * vertexColor;
+    return 0;
+}
+
+void main() {
+    paint();
 }

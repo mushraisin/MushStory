@@ -1,5 +1,6 @@
 package dev.mce.runtime.npc;
 
+import dev.mce.MceServices;
 import dev.mce.data.model.Handing;
 import dev.mce.data.model.React;
 import dev.mce.data.model.React.On;
@@ -9,6 +10,7 @@ import dev.mce.runtime.play.WoundsRun;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
@@ -89,29 +91,32 @@ public final class ReactSigns {
         return (far < 1.5 || Math.abs(Mth.wrapDegrees(turned)) < 100) && npc.hasLineOfSight(p);
     }
 
-    private static void happens(ServerPlayer p, On what) {
+    /** @param about whom it was done to, or null */
+    private static void happens(ServerPlayer p, On what, Entity about) {
         for (NpcEntity n : p.serverLevel()
                 .getEntitiesOfClass(NpcEntity.class, p.getBoundingBox().inflate(24)))
             if (!n.sceneActor()) n.reacts.happens(what, p);
+        MceServices.get().progress().folks().seen(p, what, about instanceof NpcEntity n ? n : null, p.getMainHandItem());
     }
 
     /** What happens in a moment is heard from the game. */
     public static void listen(IEventBus bus) {
         bus.addListener(AttackEntityEvent.class, e -> {
-            if (e.getEntity() instanceof ServerPlayer p && e.getTarget() instanceof NpcEntity n)
-                n.reacts.happens(On.HIT, p);
+            if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getTarget() instanceof NpcEntity n)) return;
+            n.reacts.happens(On.HIT, p);
+            MceServices.get().progress().folks().seen(p, On.HIT, n, p.getMainHandItem());
         });
         bus.addListener(PlayerInteractEvent.RightClickBlock.class, e -> {
             if (e.getEntity() instanceof ServerPlayer p
                     && !p.isSecondaryUseActive()
-                    && e.getLevel().getBlockEntity(e.getPos()) instanceof Container) happens(p, On.STEALS);
+                    && e.getLevel().getBlockEntity(e.getPos()) instanceof Container) happens(p, On.STEALS, null);
         });
         bus.addListener(BlockEvent.BreakEvent.class, e -> {
-            if (e.getPlayer() instanceof ServerPlayer p) happens(p, On.BREAKS);
+            if (e.getPlayer() instanceof ServerPlayer p) happens(p, On.BREAKS, null);
         });
         bus.addListener(LivingDeathEvent.class, e -> {
             if (e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity())
-                happens(p, e.getEntity() instanceof Enemy ? On.HELPS : On.KILLS);
+                happens(p, e.getEntity() instanceof Enemy ? On.HELPS : On.KILLS, e.getEntity());
         });
     }
 }

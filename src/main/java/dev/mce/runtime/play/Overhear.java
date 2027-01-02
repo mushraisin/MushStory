@@ -1,5 +1,8 @@
 package dev.mce.runtime.play;
 
+import dev.mce.MceServices;
+import dev.mce.runtime.npc.NpcEntity;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
@@ -13,6 +16,13 @@ public final class Overhear {
     private static final double WALL = 1.7, QUIET = 0.5, ALL = 0.45;
 
     private Overhear() {}
+
+    /** The player speaks to one of those who talk among themselves (D274). @return whether that is for them */
+    public static boolean join(ServerPlayer p, NpcEntity n) {
+        boolean[] did = {false};
+        MceServices.get().progress().own("chat").each(p.getUUID(), r -> did[0] = did[0] || r instanceof ChatRun c && c.join(p, n));
+        return did[0];
+    }
 
     /** The way of the words, longer through a wall; whoever crouches still listens closer. */
     public static double far(Entity who, Entity ear, boolean quiet) {

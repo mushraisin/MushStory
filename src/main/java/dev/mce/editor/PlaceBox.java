@@ -4,6 +4,9 @@ import com.google.gson.JsonObject;
 import dev.mce.client.ScenePreviewEvent;
 import dev.mce.client.ui.Ui;
 import dev.mce.runtime.story.Builds;
+import dev.mce.runtime.terrain.WaveLand;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -17,6 +20,9 @@ import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -120,6 +126,52 @@ final class PlaceBox {
         if (e.isAttack()) one = at;
         else two = at;
         Minecraft.getInstance().player.playSound(SoundEvents.STONE_BUTTON_CLICK_ON, 0.4f, e.isAttack() ? 1.2f : 1);
+    }
+
+    /** The wheel lifts the top of the box, with Shift its floor: a roof is rarely in sight from below (D280). */
+    void onWheel(InputEvent.MouseScrollingEvent e) {
+        if (!running() || one == null || two == null || Minecraft.getInstance().screen != null) return;
+        e.setCanceled(true);
+        boolean high = one.getY() > two.getY(), by = high != Screen.hasShiftDown();
+        int up = (int) Math.signum(e.getScrollDeltaY());
+        if (by) one = one.above(up);
+        else two = two.above(up);
+        if (high != one.getY() > two.getY() && one.getY() != two.getY()) { // never turned inside out
+            if (by) one = one.below(up);
+            else two = two.below(up);
+        }
+    }
+
+    /** Before the game looks at its keys: it picks only blocks at hand. */
+    void before() {
+        if (running() && Minecraft.getInstance().screen == null && Minecraft.getInstance().player != null)
+            while (Minecraft.getInstance().options.keyPickItem.consumeClick()) whole();
+    }
+
+    /** The whole building at once: everything that touches the block in sight and was built by somebody. */
+    private void whole() {
+        var level = Minecraft.getInstance().level;
+        BlockPos at = aimed();
+        if (!built(level.getBlockState(at))) return;
+        ArrayDeque<BlockPos> next = new ArrayDeque<>(List.of(at));
+        LongOpenHashSet seen = new LongOpenHashSet(new long[] {at.asLong()});
+        BoundingBox b = new BoundingBox(at);
+        while (!next.isEmpty() && seen.size() < Builds.MOST) {
+            BlockPos p = next.poll();
+            b.encapsulate(p);
+            for (BlockPos n : BlockPos.betweenClosed(p.offset(-1, -1, -1), p.offset(1, 1, 1)))
+                if (!seen.contains(n.asLong()) && built(level.getBlockState(n))) {
+                    seen.add(n.asLong());
+                    next.add(n.immutable());
+                }
+        }
+        one = new BlockPos(b.minX(), b.minY(), b.minZ());
+        two = new BlockPos(b.maxX(), b.maxY(), b.maxZ());
+        Minecraft.getInstance().player.playSound(SoundEvents.STONE_BUTTON_CLICK_ON, 0.4f, 1.4f);
+    }
+
+    private static boolean built(BlockState s) {
+        return !s.isAir() && !s.liquid() && !s.is(BlockTags.LEAVES) && !WaveLand.natural(s) && !WaveLand.plant(s);
     }
 
     /** The block in sight, or the one the author stands or flies in when they look at the sky. */

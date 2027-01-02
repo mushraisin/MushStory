@@ -1,0 +1,63 @@
+# A ray from nothing (D282): what it strikes, from where, what it does, how it goes; it is in the picture
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 13000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 680 480 760 560
+cmd tp @s 720 121 500 0 15
+settle
+wait 40
+cmd fill 690 120 480 750 135 520 minecraft:air
+cmd fill 690 120 521 750 135 560 minecraft:air
+cmd fill 690 110 480 750 115 520 minecraft:stone
+cmd fill 690 110 521 750 115 560 minecraft:stone
+cmd fill 690 116 480 750 118 560 minecraft:dirt
+cmd fill 690 119 480 750 119 560 minecraft:grass_block
+cmd fill 706 120 520 706 125 520 minecraft:oak_log
+cmd fill 704 124 518 708 126 522 minecraft:oak_leaves keep
+cmd tp @s 720.5 120 498.5 0 12
+cmd clear @s
+cmd kill @e[type=!player,type=!mce:npc,distance=..60]
+wait 30
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 30
+button mce.editor.studio.more
+wait 10
+type промінь світла
+wait 10
+shot a1_found
+key enter
+wait 40
+shot a2_at
+click 120 190
+wait 20
+shot a3_put
+key right
+wait 20
+shot a4_from
+key right
+wait 20
+shot a5_does
+key right
+wait 20
+button mce.editor.ask.ray.goes.round
+wait 60
+shot a6_goes
+key right
+wait 20
+shot a7_time
+key right
+wait 20
+shot a8_hit
+quit

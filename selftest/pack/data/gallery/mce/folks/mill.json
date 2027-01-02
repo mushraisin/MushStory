@@ -1,0 +1,45 @@
+{
+ "schemaVersion": 1,
+ "name": "mce.story.gallery.mill.name",
+ "about": "mce.story.gallery.mill.about",
+ "item": "minecraft:wheat",
+ "color": "#8a7a3c",
+ "members": [
+  "gallery:mill_man",
+  "gallery:mill_maid",
+  "gallery:mill_boy"
+ ],
+ "deeds": [
+  {
+   "to": "hit",
+   "much": -20,
+   "says": "mce.story.gallery.mill.saw"
+  },
+  {
+   "to": "gift",
+   "item": "minecraft:bread",
+   "much": 10,
+   "says": "mce.story.gallery.mill.gift"
+  }
+ ],
+ "news": "by_word",
+ "late": 40,
+ "lines": [
+  {
+   "text": "mce.story.gallery.mill.cold",
+   "to": 40
+  },
+  {
+   "text": "mce.story.gallery.mill.warm",
+   "from": 40
+  }
+ ],
+ "chats": [
+  {
+   "says": [
+    "mce.story.gallery.mill.chat1",
+    "mce.story.gallery.mill.chat2"
+   ]
+  }
+ ]
+}

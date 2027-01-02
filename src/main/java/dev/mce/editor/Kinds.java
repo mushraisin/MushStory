@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 /** The kinds of documents, in the order of the tabs. */
 final class Kinds {
     static final String[] ALL = {
-        "project", "dialogue", "npc", "quest", "realm", "role", "panel", "note", "scene", "animation", "effect", "trigger", "variables"
+        "project", "dialogue", "npc", "quest", "realm", "role", "folk", "panel", "note", "scene", "animation", "effect", "trigger", "variables"
     };
 
     private Kinds() {}
@@ -24,6 +24,7 @@ final class Kinds {
         if (kind.equals("project")) return Icon.START;
         if (kind.equals("realm")) return Icon.WORLD;
         if (kind.equals("role")) return Icon.STAR;
+        if (kind.equals("folk")) return Icon.NPC;
         if (kind.equals("panel")) return Icon.FIELD;
         return kind.equals("dialogue") ? Icon.TALK : Icon.of(kind, Icon.GOAL);
     }

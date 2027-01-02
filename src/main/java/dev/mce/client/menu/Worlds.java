@@ -27,7 +27,9 @@ import net.neoforged.fml.loading.FMLPaths;
  */
 public final class Worlds {
     private static final Set<String> LEFT_OUT = Set.of("playerdata", "stats", "advancements");
-    private static final Set<String> FILES_LEFT_OUT = Set.of("session.lock", "level.dat_old", "mce_story.dat");
+    private static final Set<String> FILES_LEFT_OUT = Set.of("session.lock", "level.dat_old");
+    /** Deleted documents of an author are nobody else's. */
+    private static final Set<String> OWN = Set.of("workspace_backup", "exported");
 
     private Worlds() {}
 
@@ -94,23 +96,43 @@ public final class Worlds {
         return id;
     }
 
-    /** Copies a world without what belongs to its players. */
+    /** A folder with all that is in it. */
+    static void drop(Path dir) throws IOException {
+        List<Path> all;
+        try (java.util.stream.Stream<Path> s = Files.walk(dir)) {
+            all = s.sorted(Comparator.reverseOrder()).toList();
+        }
+        for (Path p : all) Files.deleteIfExists(p);
+    }
+
+    private static boolean out(Path dir, Path from) {
+        String name = dir.getFileName().toString();
+        if (from.equals(dir.getParent())) return LEFT_OUT.contains(name);
+        return from.resolve("mce").equals(dir.getParent()) && OWN.contains(name);
+    }
+
+    /**
+     * Copies a world without what belongs to its players. What its author has done there while playing goes back as soon as
+     * the copy is opened (D290): the save knows how all of it was, so it comes along.
+     */
     public static void clean(Path from, Path to) throws IOException {
         Files.walkFileTree(from, new SimpleFileVisitor<>() {
             @Override
             public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes a) throws IOException {
-                if (from.equals(dir.getParent())
-                        && LEFT_OUT.contains(dir.getFileName().toString())) return FileVisitResult.SKIP_SUBTREE;
+                if (out(dir, from)) return FileVisitResult.SKIP_SUBTREE;
                 Files.createDirectories(to.resolve(from.relativize(dir).toString()));
                 return FileVisitResult.CONTINUE;
             }
 
             @Override
             public FileVisitResult visitFile(Path file, BasicFileAttributes a) throws IOException {
-                if (!FILES_LEFT_OUT.contains(file.getFileName().toString()))
+                String name = file.getFileName().toString();
+                if (!FILES_LEFT_OUT.contains(name) && !name.startsWith("mce_story_backup_"))
                     Files.copy(file, to.resolve(from.relativize(file).toString()));
                 return FileVisitResult.CONTINUE;
             }
         });
+        Files.deleteIfExists(to.resolve("mce").resolve(dev.mce.runtime.save.TrialWorld.FILE));
+        dev.mce.runtime.save.Beginning.mark(to);
     }
 }

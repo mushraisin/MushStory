@@ -46,6 +46,7 @@ public final class MceEditor {
                             session.way.render(g, d);
                             session.box.render(g, d);
                             session.point.render(g, d);
+                            session.who.render(g, d);
                             session.spot.render(g, d);
                             session.trial.render(g);
                         }));
@@ -54,6 +55,7 @@ public final class MceEditor {
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre.class, e -> {
             boolean shows = session.way.running()
                     || session.point.running()
+                    || session.who.running()
                     || session.box.running()
                     || session.spot.running()
                     || session.recorder.running();
@@ -72,6 +74,8 @@ public final class MceEditor {
                 session.box::onClick);
         NeoForge.EVENT_BUS.addListener(
                 net.neoforged.neoforge.client.event.RenderLevelStageEvent.class, session.point::world);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderLevelStageEvent.class, session.who::world);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered.class, session.who::onClick);
         NeoForge.EVENT_BUS.addListener(
                 net.neoforged.neoforge.client.event.RenderLevelStageEvent.class, session.spot::world);
         NeoForge.EVENT_BUS.addListener(
@@ -82,6 +86,10 @@ public final class MceEditor {
                 session.spot::onClick);
         NeoForge.EVENT_BUS.addListener(
                 net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent.class, session.point::onWheel);
+        NeoForge.EVENT_BUS.addListener(
+                net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent.class, session.box::onWheel);
+        NeoForge.EVENT_BUS.addListener(
+                net.neoforged.neoforge.client.event.ClientTickEvent.Pre.class, e -> session.box.before());
         NeoForge.EVENT_BUS.addListener(
                 net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent.class, session.spot::onWheel);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Opening.class, this::onPause);
@@ -117,6 +125,7 @@ public final class MceEditor {
             session.way.tick();
             session.box.tick();
             session.point.tick();
+            session.who.tick();
             session.spot.tick();
             session.lessons.tick(mc.screen);
             if (mc.level == null) session.trial.forget();
@@ -132,6 +141,7 @@ public final class MceEditor {
         if (session.trial.running()) session.trial.end();
         else if (session.way.running()) session.way.stop();
         else if (session.point.running()) session.point.stop();
+        else if (session.who.running()) session.who.stop();
         else if (session.spot.running()) session.spot.stop();
         else if (session.box.running()) session.box.stop();
         else if (session.recorder.running()) session.recorder.stop();

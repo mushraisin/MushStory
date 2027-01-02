@@ -81,12 +81,35 @@ public record Glass(
         }
     }
 
-    /** @param frame the block the frame is made of */
-    public record Look(Pane glass, Border border, Optional<ResourceLocation> frame) {
+    /** What it does when somebody has looked into it for long enough (D287). */
+    public enum Does {
+        NOTHING("nothing"),
+        /** Words come on the glass, as if a finger wrote them from within. */
+        WRITES("writes"),
+        /** Who is in it reaches out of it. */
+        REACHES("reaches"),
+        BREAKS("breaks");
+
+        public static final Codec<Does> CODEC = Primitives.enumOf(values(), o -> o.id);
+        public final String id;
+
+        Does(String id) {
+            this.id = id;
+        }
+    }
+
+    /**
+     * @param frame the block the frame is made of
+     * @param does what it does before {@link Glass#then}
+     * @param words what is written on it, for {@link Does#WRITES}
+     */
+    public record Look(Pane glass, Border border, Optional<ResourceLocation> frame, Does does, Optional<String> words) {
         static final MapCodec<Look> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                         opt("glass", Pane.CODEC, Pane.OLD).forGetter(Look::glass),
                         opt("border", Border.CODEC, Border.CARVED).forGetter(Look::border),
-                        opt("frame", Primitives.ID).forGetter(Look::frame))
+                        opt("frame", Primitives.ID).forGetter(Look::frame),
+                        opt("does", Does.CODEC, Does.NOTHING).forGetter(Look::does),
+                        opt("words", Primitives.TEXT_KEY).forGetter(Look::words))
                 .apply(i, Look::new));
     }
 
@@ -119,6 +142,7 @@ public record Glass(
         guest.ifPresent(n -> s.npc("guest", n));
         look.frame.ifPresent(f -> s.item("frame", f));
         s.actions("then", then);
+        if (on && look.does == Does.WRITES && look.words.isEmpty()) s.error("words", "no_words", "nothing to write on it");
         if (kind == Kind.WINDOW && room.isEmpty() && on) s.error("room", "nowhere", "a window needs a place to show");
     }
 

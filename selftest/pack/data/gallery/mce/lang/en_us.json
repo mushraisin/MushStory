@@ -1,4 +1,5 @@
 {
+  "mce.story.gallery.glass_words": "You are not alone here",
  "mce.story.gallery.steve": "Steve",
  "mce.story.gallery.alex": "Alex",
  "mce.story.gallery.ari": "Ari",
@@ -376,5 +377,24 @@
  "mce.story.gallery.q_why": "Why is the bridge closed at night?",
  "mce.story.gallery.q_who": "Who left the lantern by the road?",
  "mce.story.gallery.q_who_a": "The guard left it.",
- "mce.story.gallery.q_later": "Should I go on?"
+ "mce.story.gallery.q_later": "Should I go on?",
+ "mce.story.gallery.happening.title": "The island in the sky",
+ "mce.story.gallery.happening.dig": "Break the stone that holds the island",
+ "mce.story.gallery.happening.fly": "Hold on",
+ "mce.story.gallery.happening.call": "Give a sign with the lanterns",
+ "mce.story.gallery.happening.wait": "A little longer",
+ "mce.story.gallery.happening.giant": "The giant",
+ "mce.story.gallery.happening.eyes": "Break its eyes",
+ "mce.story.gallery.mill.name": "Mill",
+ "mce.story.gallery.mill.about": "Three who keep the mill.",
+ "mce.story.gallery.mill.mill_man": "Miller",
+ "mce.story.gallery.mill.mill_maid": "Miller's wife",
+ "mce.story.gallery.mill.mill_boy": "Helper",
+ "mce.story.gallery.mill.hello": "Welcome to the mill.",
+ "mce.story.gallery.mill.saw": "I was hit!",
+ "mce.story.gallery.mill.gift": "I was given bread.",
+ "mce.story.gallery.mill.cold": "Go away.",
+ "mce.story.gallery.mill.warm": "Have a good day!",
+ "mce.story.gallery.mill.chat1": "Much flour today.",
+ "mce.story.gallery.mill.chat2": "Enough for a week."
 }

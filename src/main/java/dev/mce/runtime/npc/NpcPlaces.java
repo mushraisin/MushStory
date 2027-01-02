@@ -59,6 +59,8 @@ public final class NpcPlaces extends SavedData {
     private final Set<UUID> gone = new HashSet<>();
     /** Who has died, and where they lived (D182). */
     private final Map<ResourceLocation, Place> dead = new HashMap<>();
+    /** Of these the ones a story had put there. */
+    private final Set<ResourceLocation> guests = new HashSet<>();
 
     public static NpcPlaces get(MinecraftServer server) {
         return server.overworld()
@@ -69,7 +71,7 @@ public final class NpcPlaces extends SavedData {
     public static void listen(IEventBus bus) {
         bus.addListener((EntityJoinLevelEvent e) -> {
             if (e.getLevel() instanceof ServerLevel level && e.getEntity() instanceof NpcEntity npc)
-                if (get(level.getServer()).comes(level, npc)) e.setCanceled(true);
+                if (get(level.getServer()).comes(level, npc, e.loadedFromDisk())) e.setCanceled(true);
         });
         bus.addListener((EntityLeaveLevelEvent e) -> {
             if (!(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof NpcEntity npc)) return;
@@ -86,7 +88,11 @@ public final class NpcPlaces extends SavedData {
             if (!npc.shouldBeSaved() || npc.npcId().isEmpty()) return;
             NpcPlaces places = get(level.getServer());
             ResourceLocation id = npc.npcId().get();
-            places.dead.put(id, new Place(id, level.dimension(), npc.home()));
+            NpcEntity.Spot f = npc.first();
+            places.dead.put(id, f == null ? new Place(id, level.dimension(), npc.home()) : new Place(id, f.in(), f.at()));
+            // one whom a story has put there was not there in the beginning
+            if (MceServices.get().progress().world().made(npc)) places.guests.add(id);
+            else places.guests.remove(id);
             places.setDirty();
         });
     }
@@ -104,7 +110,7 @@ public final class NpcPlaces extends SavedData {
         NpcPlaces places = get(server);
         for (Place p : java.util.List.copyOf(places.dead.values())) {
             if (!p.npc.getNamespace().equals(story)) continue;
-            boolean missing = dead(server, p.npc);
+            boolean missing = dead(server, p.npc) && !places.guests.remove(p.npc);
             places.dead.remove(p.npc);
             places.setDirty();
             ServerLevel level = server.getLevel(p.in);
@@ -116,6 +122,23 @@ public final class NpcPlaces extends SavedData {
                                 java.util.List.of(new Reach.Spot(level, p.at)),
                                 () -> MceServices.get().npcs().spawn(level, p.npc, p.at, 0));
         }
+    }
+
+    /** Who has died. */
+    public static Set<ResourceLocation> dead(MinecraftServer server) {
+        return Set.copyOf(get(server).dead.keySet());
+    }
+
+    /** Whoever has died is not meant to be there. */
+    public static void forgetDead(MinecraftServer server) {
+        NpcPlaces places = get(server);
+        places.dead.clear();
+        places.guests.clear();
+        places.setDirty();
+    }
+
+    public static Set<UUID> everybody(MinecraftServer server) {
+        return Set.copyOf(get(server).all.keySet());
     }
 
     /** It lives somewhere else from now on. */
@@ -186,9 +209,18 @@ public final class NpcPlaces extends SavedData {
     }
 
     /** True: it was taken away and does not come back. */
-    private boolean comes(ServerLevel level, NpcEntity npc) {
+    private boolean comes(ServerLevel level, NpcEntity npc, boolean fromDisk) {
         if (gone.remove(npc.getUUID())) {
             setDirty();
+            return true;
+        }
+        var begins = dev.mce.runtime.save.Beginning.get(level.getServer());
+        // put there just now, by a command or with a building: nothing of an earlier time
+        if (!fromDisk && npc.begun() < begins.turn()) npc.begins(begins.turn(), npc.now());
+        if (npc.shouldBeSaved() && !begins.knows(npc)) {
+            all.remove(npc.getUUID());
+            setDirty();
+            level.getServer().execute(() -> begins.renew(level, npc));
             return true;
         }
         npc.npcId().ifPresent(id -> {
@@ -288,12 +320,20 @@ public final class NpcPlaces extends SavedData {
      */
     public static String put(ServerPlayer p, ResourceLocation npc, String how, String at) {
         NpcPlaces places = get(p.server);
+        MceServices.get().progress().world().placed(npc);
         if (!how.equals("more")) places.nearest(p, npc).ifPresent(who -> places.take(p.server, who));
         if (how.equals("away")) return "mce.editor.stands.gone";
         String[] n = at.split(" ");
         Vec3 to = new Vec3(Double.parseDouble(n[0]), Double.parseDouble(n[1]), Double.parseDouble(n[2]));
         stand(p, npc, to);
         return "mce.editor.stands.put";
+    }
+
+    /** The one there is moves there, or one appears. */
+    public static void put(ServerPlayer p, ResourceLocation npc, Vec3 to, float yaw) {
+        NpcPlaces places = get(p.server);
+        places.nearest(p, npc).ifPresent(who -> places.take(p.server, who));
+        MceServices.get().npcs().spawn(p.serverLevel(), npc, to, yaw);
     }
 
     /** It looks at whoever put it there. */
@@ -328,6 +368,7 @@ public final class NpcPlaces extends SavedData {
             Place.read((CompoundTag) t).ifPresent(p -> out.all.put(((CompoundTag) t).getUUID("who"), p));
         for (Tag t : tag.getList("dead", Tag.TAG_COMPOUND))
             Place.read((CompoundTag) t).ifPresent(p -> out.dead.put(p.npc, p));
+        for (String id : tag.getString("guests").split(" ")) if (!id.isEmpty()) out.guests.add(ResourceLocation.parse(id));
         for (Tag t : tag.getList("gone", Tag.TAG_COMPOUND)) out.gone.add(((CompoundTag) t).getUUID("who"));
         return out;
     }
@@ -345,6 +386,7 @@ public final class NpcPlaces extends SavedData {
         ListTag fallen = new ListTag();
         dead.values().forEach(p -> fallen.add(p.write()));
         tag.put("dead", fallen);
+        tag.putString("guests", String.join(" ", guests.stream().map(ResourceLocation::toString).toList()));
         for (UUID who : gone) {
             CompoundTag n = new CompoundTag();
             n.putUUID("who", who);

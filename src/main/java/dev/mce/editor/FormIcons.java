@@ -32,7 +32,7 @@ record FormIcons(FormView form) {
     private boolean has(Form.Line l, Does d) {
         boolean piece = l.sort() == Form.Sort.PIECE;
         return switch (d) {
-            case WINDOW -> piece && form.open != null && PartScreen.inner(form.tree, l.row()) != null;
+            case WINDOW -> piece && form.open != null && (PartScreen.inner(form.tree, l.row()) != null || Asks.has(l.row().value()));
             case LOOK -> piece && Trial.can(form.tree, l.row());
             case UP -> moves(l);
             case OPEN -> form.link(l) != null;

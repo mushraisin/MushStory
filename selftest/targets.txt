@@ -1,0 +1,57 @@
+# Things of a live scene that can be struck (D278): a giant of blocks that walks, its eyes ride on it
+size 1280 720
+cmd gamemode survival
+cmd time set 3000
+cmd weather clear
+quiet
+settle
+cmd forceload add -12 -28 52 42
+wait 60
+cmd fill -10 118 -24 50 118 40 smooth_stone
+cmd fill -10 119 -24 50 126 40 air
+cmd tp @s 8 119 8 -90 0
+wait 40
+cmd execute at @s run mce anchor set giant
+cmd fill 16 119 5 19 122 11 deepslate_tiles hollow
+cmd fill 16 123 5 19 125 11 deepslate_bricks
+cmd fill 17 126 6 18 128 10 chiseled_deepslate
+cmd give @s bow
+cmd give @s arrow 20
+cmd tp @s 5 119 8 -90 -14
+wait 20
+cmd mce dialogue start gallery:giant @s
+wait 30
+shot a1_walks
+cmd tp @s 13 119 8 -90 -38
+wait 50
+state
+press key.attack
+wait 2
+shot a2_struck
+wait 8
+press key.attack
+wait 2
+shot a3_broken
+wait 6
+shot a4_gone
+cmd summon arrow 11 127.5 7 {Motion:[1.2,0.1,0.0]}
+wait 3
+cmd tp @s 9 122 8 -90 -24
+wait 4
+shot b1_arrow
+wait 6
+cmd summon arrow 11 127.5 7 {Motion:[1.2,0.1,0.0]}
+wait 5
+shot b2_second
+wait 10
+state
+cmd tp @s 5 119 8 -90 -14
+wait 130
+shot b3_once_more
+cmd summon arrow 11 127.5 9 {Motion:[1.2,0.1,0.0]}
+wait 30
+cmd tp @s 13 119 8 -90 -38
+wait 6
+shot c1_what
+state
+quit

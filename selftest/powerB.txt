@@ -1,0 +1,26 @@
+# Player B (not an operator): floats and steers in what A has begun, strikes the shield, sees the ray
+wait 60
+signal b_in
+await ready
+wait 100
+shot b1_both
+hold w 30
+wait 40
+signal b_moved
+shot b2_moved
+await dome
+hold w 30
+wait 32
+press key.attack
+wait 4
+shot b3_strikes
+wait 6
+press key.attack
+wait 10
+signal b_struck
+await ray
+shot b4_ray
+wait 10
+signal b_end
+wait 20
+quit

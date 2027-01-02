@@ -1,0 +1,49 @@
+# Shadows of somebody who walks past a lamp, step by step (D288): no flicker, no jumps
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 18000
+cmd weather clear
+cmd forceload add 1880 880 1940 930
+cmd tp @s 1900.5 120 900.5 0 8
+wait 60
+cmd kill @e[type=!player,distance=..60]
+cmd fill 1890 119 894 1911 126 912 minecraft:air
+cmd fill 1890 119 894 1911 126 912 minecraft:stone_bricks hollow
+cmd fill 1891 119 895 1910 119 911 minecraft:spruce_planks
+cmd setblock 1900 120 907 minecraft:barrel[facing=up]
+cmd setblock 1900 121 907 minecraft:lantern
+cmd setblock 1894 120 909 minecraft:crafting_table
+cmd setblock 1906 120 909 minecraft:oak_fence
+settle
+cmd clear @s
+cmd kill @e[type=minecraft:iron_golem]
+cmd summon minecraft:armor_stand 1903.5 120 905.5 {ShowArms:1b,Rotation:[90f,0f]}
+cmd execute positioned 1897 120 904.5 run mce npc spawn gallery:steve
+wait 40
+hud off
+shot a01
+wait 1
+shot a02
+wait 1
+shot a03
+wait 1
+shot a04
+cmd tp @s 1900.5 120 909.5 180 10
+wait 30
+view third
+wait 10
+hold w 30
+wait 4
+shot b01
+wait 2
+shot b02
+wait 2
+shot b03
+wait 2
+shot b04
+wait 30
+view first
+quit

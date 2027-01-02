@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "glass_reaches",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "glass",
+   "name": "deed",
+   "does": "reaches",
+   "looks": 1,
+   "then": [
+    {
+     "type": "give",
+     "item": "minecraft:diamond",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

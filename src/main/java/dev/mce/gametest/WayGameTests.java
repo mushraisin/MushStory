@@ -103,6 +103,28 @@ public final class WayGameTests {
         });
     }
 
+    /** A cauldron in the gap of a wall is no step: the longer way leads round it. */
+    @GameTest(template = "house", timeoutTicks = 600)
+    public static void doesNotClimbIntoACauldron(GameTestHelper h) {
+        floor(h);
+        for (int x = 0; x <= 14; x++)
+            for (int y = 1; y <= 3; y++) if (x != 3 && x != 11) h.setBlock(new BlockPos(x, y, 6), Blocks.STONE);
+        h.setBlock(new BlockPos(3, 1, 6), Blocks.WATER_CAULDRON);
+        NpcEntity npc = npc(h, new Vec3(3.5, 1, 2.5));
+        Vec3 to = h.absoluteVec(new Vec3(3.5, 1, 10.5));
+        double floor = npc.getY();
+        h.onEachTick(() -> {
+            h.assertTrue(npc.getY() < floor + 0.1, "it climbs at " + h.relativeVec(npc.position()));
+            if (npc.position().distanceTo(to) > 0.7) {
+                npc.motion().walkTo(to, 1);
+                if (h.getTick() > 400) h.fail("stands at " + h.relativeVec(npc.position()));
+                return;
+            }
+            npc.discard();
+            h.succeed();
+        });
+    }
+
     @GameTest(template = "house", timeoutTicks = 2400)
     public static void saysThatAnIronDoorIsShut(GameTestHelper h) {
         house(h, Blocks.IRON_DOOR);

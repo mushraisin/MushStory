@@ -72,12 +72,27 @@ public record Deed(String id, String name, String kind, Does does, Optional<Stri
         /** Sits down on a horse, in a boat. */
         RIDE("ride"),
         /** Meets a moth that carries this memory; counted in minutes on the way until one comes. */
-        WANDER("wander");
+        WANDER("wander"),
+        /** Strikes a thing of a scene that can be struck, by its name (D278). */
+        TARGET("target"),
+        /** The story gives a signal with this name. */
+        SIGNAL("signal");
 
         public final String id;
 
         Does(String id) {
             this.id = id;
+        }
+
+        /** What it is about is a name of the author, no creature, block or item. */
+        public boolean named() {
+            return this == TARGET || this == SIGNAL;
+        }
+
+        /** Whether a name is the wanted one, or one of its numbered copies; nothing wanted is any target. */
+        public boolean fits(String name, java.util.Optional<String> of) {
+            if (of.isEmpty()) return this == TARGET;
+            return name.equals(of.get()) || this == TARGET && name.matches(java.util.regex.Pattern.quote(of.get()) + "_\\d+");
         }
 
         static final Codec<Does> CODEC = Primitives.enumOf(values(), o -> o.id);

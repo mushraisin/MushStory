@@ -59,6 +59,7 @@ public final class StoryWriter {
         each(out, base, "notes/", ns, r.notes(), FileKind.NOTE, NoteDef.CODEC);
         each(out, base, "realms/", ns, r.realms(), FileKind.REALM, RealmDef.CODEC);
         each(out, base, "roles/", ns, r.roles(), FileKind.ROLE, dev.mce.data.model.RoleDef.CODEC);
+        each(out, base, "folks/", ns, r.folks(), FileKind.FOLK, dev.mce.data.model.FolkDef.CODEC);
         each(out, base, "panels/", ns, r.panels(), FileKind.PANEL, dev.mce.data.model.PanelDef.CODEC);
         String prefix = "mce.story." + ns + ".";
         r.lang().forEach((locale, table) -> {

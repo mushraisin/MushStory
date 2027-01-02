@@ -50,7 +50,12 @@ final class SceneThings implements PropPath.Ties {
     /** Those of the scene and those its animations let out. */
     private List<TrackKey.Effect> effects = List.of();
 
-    SceneThings(Map<String, Touches.Body> bodies, ClientAnims anims, StoryLights lights) {
+    private final Lands lands;
+    private final Targets targets;
+
+    SceneThings(Map<String, Touches.Body> bodies, ClientAnims anims, StoryLights lights, Lands lands, Targets targets) {
+        this.targets = targets;
+        this.lands = lands;
         this.lights = lights;
         this.anims = anims;
         this.bodies = bodies;
@@ -63,8 +68,41 @@ final class SceneThings implements PropPath.Ties {
             effects.addAll(AnimEffects.of(now.timeline.extras().def, anims::def));
         }
         scene = now;
-        taken.follow(now.timeline.props().all(), now.frame);
+        taken.follow(now.instance, now.timeline.props().all(), now.frame, id -> lands.of(now.instance, id));
     }
+
+    /** The pieces one can stand on, each where it is and where it will be when this tick is over (D276). */
+    List<Deck> decks() {
+        List<Deck> out = new ArrayList<>();
+        if (scene == null || !scene.live) return out;
+        for (Prop p : scene.timeline.props().all()) {
+            Deck d = p.solid() ? taken.deck(p.id()).orElse(null) : null;
+            if (d == null) continue;
+            PropPath.Seen a = seen(p.id(), scene.time(0)).orElse(null), b = seen(p.id(), scene.time(1)).orElse(null);
+            if (a == null || b == null || !b.visible() || b.apart() > WHOLE) continue;
+            V3 origin = p.blocks().orElseThrow().origin();
+            d.from = DeckWay.of(scene.frame, origin, a);
+            d.to = DeckWay.of(scene.frame, origin, b);
+            out.add(d);
+        }
+        return out;
+    }
+
+    /** What can be struck, where it is now (D278). */
+    List<Targets.Seen> targets() {
+        List<Targets.Seen> out = new ArrayList<>();
+        if (scene == null || !scene.live) return out;
+        for (Prop p : scene.timeline.props().all()) {
+            PropPath.Seen s = p.target().isEmpty() ? null : seen(p.id(), scene.time(0)).orElse(null);
+            if (s == null || !s.visible()) continue;
+            V3 at = scene.frame.toWorld(s.origin().point(p.turnsAround()));
+            out.add(new Targets.Seen(p, new Vec3(at.x(), at.y(), at.z()), p.target().get().wide() * s.scale().x()));
+        }
+        return out;
+    }
+
+    /** Once more of it has gone to pieces nobody can stand on it. */
+    private static final double WHOLE = 0.12;
 
     /** It begins from the start: effects do not reach over from the end. */
     void again() {
@@ -171,7 +209,9 @@ final class SceneThings implements PropPath.Ties {
         for (Prop p : scene.timeline.props().all()) {
             PropPath.Seen s = seen(p.id(), time).orElse(null);
             if (s == null || !s.visible()) continue;
+            if (p.target().isPresent() && scene.live && targets.broken(p.id())) continue;
             V3 at = f.toWorld(s.origin().pos());
+            if (p.target().isPresent()) at = Targets.shaken(at, targets.shakes(p.id(), partial), scene.age + partial);
             s.light().ifPresent(l -> shine(p, s.origin(), l, eye));
             if (p.looks() == 0) continue; // only light
             int light = light(mc, f.toWorld(s.origin().point(p.turnsAround())));
@@ -197,6 +237,7 @@ final class SceneThings implements PropPath.Ties {
                 if (s.light().isPresent()) light = look.lit(light, s.light().get().power());
                 if (look.stack() != null) item(mc, look.stack(), s, pose, buffers, light);
                 else look.draw(at, scene.age, partial, pose, buffers, light);
+                if (p.target().isPresent() && scene.live) look.cracks(pose, targets.worn(p));
             }
             pose.popPose();
         }

@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "loose",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "loose",
+   "name": "lamp",
+   "from": [
+    -7,
+    5,
+    7
+   ],
+   "to": [
+    -5,
+    6,
+    9
+   ],
+   "holds": "rope",
+   "then": [
+    {
+     "type": "give",
+     "item": "minecraft:apple"
+    }
+   ]
+  },
+  {
+   "type": "loose",
+   "name": "gate",
+   "from": [
+    -2,
+    0,
+    9
+   ],
+   "to": [
+    1,
+    3,
+    9
+   ],
+   "holds": "door"
+  },
+  {
+   "type": "loose",
+   "name": "wheel",
+   "from": [
+    4,
+    2,
+    7
+   ],
+   "to": [
+    4,
+    6,
+    11
+   ],
+   "holds": "wheel"
+  },
+  {
+   "type": "loose",
+   "name": "isle",
+   "from": [
+    7,
+    3,
+    7
+   ],
+   "to": [
+    9,
+    3,
+    9
+   ],
+   "holds": "floats"
+  },
+  {
+   "type": "loose",
+   "name": "crate",
+   "from": [
+    0,
+    3,
+    4
+   ],
+   "to": [
+    0,
+    3,
+    4
+   ],
+   "goal": [
+    0,
+    0,
+    -4
+   ],
+   "harm": 4,
+   "then": [
+    {
+     "type": "give",
+     "item": "minecraft:diamond"
+    }
+   ]
+  },
+  {
+   "type": "loose",
+   "name": "heap",
+   "from": [
+    11,
+    6,
+    6
+   ],
+   "to": [
+    13,
+    8,
+    8
+   ],
+   "back": false,
+   "push": [
+    11,
+    6,
+    0
+   ],
+   "speed": 4,
+   "then": [
+    {
+     "type": "give",
+     "item": "minecraft:emerald"
+    }
+   ]
+  }
+ ]
+}

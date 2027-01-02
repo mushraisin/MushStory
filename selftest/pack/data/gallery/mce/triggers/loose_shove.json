@@ -1,0 +1,18 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "loose_shove",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "shove",
+   "at": [
+    0,
+    0,
+    3
+   ],
+   "radius": 14,
+   "speed": 6
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+# A ready recipe of what players take part in (D282): made in the editor with its blocks, then used
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 13200
+cmd weather clear
+cmd forceload add 1890 680 1940 740
+cmd tp @s 1900.5 121 700.5 -90 5
+wait 60
+cmd fill 1890 100 670 1935 118 690 minecraft:dirt
+cmd fill 1890 119 670 1935 119 690 minecraft:grass_block
+cmd fill 1890 120 670 1935 134 690 minecraft:air
+cmd fill 1890 100 691 1935 118 710 minecraft:dirt
+cmd fill 1890 119 691 1935 119 710 minecraft:grass_block
+cmd fill 1890 120 691 1935 134 710 minecraft:air
+cmd fill 1890 100 711 1935 118 730 minecraft:dirt
+cmd fill 1890 119 711 1935 119 730 minecraft:grass_block
+cmd fill 1890 120 711 1935 134 730 minecraft:air
+cmd kill @e[type=item]
+cmd tp @s 1900.5 120 700.5 -90 0
+cmd clear @s
+wait 30
+press key.mce.editor
+wait 12
+button mce.recipe.gate.title
+wait 5
+shot a0_list
+button mce.editor.home.make
+until window StudioScreen
+wait 30
+shot a1_made
+close
+wait 20
+cmd tp @s 1890 126 690 -50 18
+wait 30
+shot b1_place
+cmd gamemode survival
+cmd tp @s 1904.8 120 695.5 -90 0
+wait 20
+wait 70
+shot b2_hint
+cmd tp @s 1902.5 120 697.5 -50 0
+wait 10
+shot b2_guard
+cmd tp @s 1904.8 120 695.5 -90 0
+wait 10
+hold mouse.right 400
+wait 45
+shot b3_turns
+cmd tp @s 1904.3 120 695.5 -55 -5
+wait 25
+shot b4_half
+cmd tp @s 1904.8 120 695.5 -20 0
+wait 8
+shot b4_both
+wait 110
+cmd tp @s 1901.5 120 700.5 -90 0
+wait 30
+shot b5_open
+cmd tp @s 1919.5 120 700.5 90 0
+wait 20
+shot b6_inside
+quit

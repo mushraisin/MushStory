@@ -1,0 +1,58 @@
+# Rays (D282): one strikes, one lifts, one hunts
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 4000
+cmd weather clear
+cmd forceload add 560 980 640 1060
+cmd tp @s 600.5 121 1000.5 0 5
+settle
+cmd fill 570 120 980 630 135 1000 minecraft:air
+cmd fill 570 120 1001 630 135 1020 minecraft:air
+cmd fill 570 120 1021 630 135 1041 minecraft:air
+cmd fill 570 120 1042 630 135 1060 minecraft:air
+cmd fill 570 116 980 630 118 1060 minecraft:dirt
+cmd fill 570 119 980 630 119 1060 minecraft:grass_block
+cmd tp @s 600.5 120 1000.5 0 -12
+wait 40
+cmd mce trigger fire gallery:power_ray
+wait 12
+shot a0_comes
+wait 12
+shot a1_strikes
+wait 40
+shot a2_day
+cmd time set 18000
+wait 20
+shot a3_night
+cmd tp @s 600.5 120 1009.5 0 35
+wait 15
+shot a4_foot
+cmd mce trigger fire gallery:power_off
+wait 12
+shot a5_goes
+wait 40
+cmd gamemode survival
+cmd tp @s 600.5 120 1000.5 0 -5
+wait 5
+cmd mce trigger fire gallery:power_lift
+wait 40
+shot b0_lift
+cmd tp @s 600.5 120 1006.5 0 -5
+wait 40
+cmd data get entity @s Pos
+shot b1_up
+cmd mce trigger fire gallery:power_off
+wait 120
+cmd data get entity @s Pos
+cmd data get entity @s Health
+cmd tp @s 600.5 120 1000.5 0 20
+cmd mce trigger fire gallery:power_hunt
+wait 90
+shot c0_hunts
+wait 60
+cmd data get entity @s Health
+cmd mce trigger fire gallery:power_off
+quit

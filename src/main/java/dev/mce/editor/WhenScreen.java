@@ -46,6 +46,7 @@ final class WhenScreen extends Screen {
             Map.entry("edge", Items.TOTEM_OF_UNDYING),
             Map.entry("giant", Items.WITHER_SKELETON_SKULL),
             Map.entry("breed", Items.WHEAT),
+            Map.entry("target", Items.TARGET),
             Map.entry("tame", Items.BONE),
             Map.entry("trade", Items.EMERALD),
             Map.entry("treat", Items.GLISTERING_MELON_SLICE),

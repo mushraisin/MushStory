@@ -81,6 +81,28 @@ final class SpotLines {
         }
     }
 
+    /** What lies so many degrees to both sides of a way. */
+    void fan(Vec3 middle, double radius, double yaw, double sides, int color) {
+        java.util.List<Vec3> edge = new java.util.ArrayList<>(java.util.List.of(middle));
+        for (int n = -12; n <= 12; n++) edge.add(middle.add(Vec3.directionFromRotation(0, (float) (yaw + sides * n / 12)).scale(radius)));
+        edge.add(middle);
+        way(edge, 0, color);
+    }
+
+    /** From one point to the next, a little over the ground; {@code wide}: two lines so far beside it. */
+    void way(java.util.List<Vec3> points, double wide, int color) {
+        for (int i = 0; i < 2; i++) {
+            VertexConsumer to = buffers.getBuffer(BOTH[i]);
+            for (int n = 1; n < points.size(); n++) {
+                Vec3 a = points.get(n - 1).add(0, 0.08, 0), b = points.get(n).add(0, 0.08, 0), d = b.subtract(a);
+                if (d.lengthSqr() < 1e-4) continue;
+                Vec3 side = new Vec3(-d.z, 0, d.x).normalize().scale(wide);
+                line(to, a.add(side), b.add(side), color, SEEN[i]);
+                if (wide > 0) line(to, a.subtract(side), b.subtract(side), color, SEEN[i]);
+            }
+        }
+    }
+
     private static Vec3 on(Vec3 middle, double radius, int n) {
         double a = n * 2 * Math.PI / ROUND;
         return middle.add(Math.cos(a) * radius, 0.06, Math.sin(a) * radius);

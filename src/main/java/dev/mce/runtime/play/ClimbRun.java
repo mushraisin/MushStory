@@ -32,6 +32,11 @@ final class ClimbRun extends OwnRun<Own.Climb> {
     }
 
     @Override
+    protected boolean lifts() {
+        return true;
+    }
+
+    @Override
     protected boolean tick(ServerPlayer p) {
         if (hangs) p.resetFallDistance();
         return true;

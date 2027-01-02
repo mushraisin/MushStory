@@ -1,0 +1,113 @@
+# The ready village (D281): made in the editor with its blocks; one of them is struck, goes to tell, and is stopped
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 11000
+cmd weather clear
+cmd forceload add 1290 680 1340 740
+cmd tp @s 1300.5 121 700.5 -90 5
+wait 60
+cmd fill 1290 110 670 1335 118 700 minecraft:dirt
+cmd fill 1290 110 701 1335 118 730 minecraft:dirt
+cmd fill 1290 119 670 1335 119 730 minecraft:grass_block
+cmd fill 1290 120 670 1335 134 690 minecraft:air
+cmd fill 1290 120 691 1335 134 710 minecraft:air
+cmd fill 1290 120 711 1335 134 730 minecraft:air
+cmd kill @e[type=item]
+cmd kill @e[type=mce:npc]
+cmd tp @s 1300.5 120 700.5 -90 0
+cmd clear @s
+wait 30
+press key.mce.editor
+wait 12
+button mce.recipe.village.title
+wait 5
+shot a0_list
+button mce.editor.home.make
+until window StudioScreen
+wait 40
+shot a1_made
+click 320 300
+wait 20
+shot a2_who
+mouse 300 300
+scroll 300 290 -12
+wait 10
+shot a3_steps
+close
+wait 30
+cmd tp @s 1301.5 124 690.5 -50 20
+wait 40
+shot b1_square
+cmd tp @s 1308.5 120 703.2 0 8
+wait 30
+shot b2_smith
+cmd data get entity @e[type=mce:npc,limit=1,sort=nearest] Pos
+cmd tp @s 1308.5 120 704.2 0 8
+wait 5
+press key.attack
+wait 14
+shot c1_struck
+cmd data get entity @e[type=mce:npc,limit=1,sort=nearest] Pos
+cmd tp @s 1305.5 121 699.5 -25 14
+wait 22
+shot c2_goes
+wait 50
+shot c3_way
+wait 30
+shot c4_way
+cmd tp @s 1308.5 121 699.5 -150 8
+wait 30
+shot c5_tells
+wait 50
+shot c6_known
+wait 60
+shot c7_bar
+press key.mce.journal
+wait 15
+button mce.quest.tab.folks
+wait 10
+shot d1_people
+key escape
+wait 5
+note the next time the witness is caught on the way
+cmd tp @s 1308.5 120 704.2 0 8
+wait 200
+cmd data get entity @e[type=mce:npc,limit=1,sort=nearest] Pos
+shot e0_home
+press key.attack
+wait 20
+shot e1_goes
+wait 3
+press key.use
+wait 30
+shot e2_caught
+press key.mce.dialogue_continue
+wait 12
+press key.mce.dialogue_continue
+wait 20
+shot e3_choice
+key 2
+wait 40
+shot e4_after
+note the baker sells, and asks more of whoever is not trusted
+wait 60
+cmd tp @s 1308.3 120 693.8 -84 4
+wait 20
+shot f0_baker
+press key.use
+wait 30
+shot f1_hello
+press key.mce.dialogue_continue
+wait 12
+press key.mce.dialogue_continue
+wait 20
+shot f2_choice
+key 1
+wait 60
+shot f3_shop
+mouse 300 200
+wait 20
+shot f4_shop
+quit

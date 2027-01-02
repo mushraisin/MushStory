@@ -3,6 +3,7 @@ package dev.mce.client.mixin;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.mce.client.anim.Fold;
+import dev.mce.client.light.BodyBoxes;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +26,9 @@ abstract class ModelPartMixin implements Fold.Holder {
 
     @Shadow
     public boolean visible;
+
+    @Shadow
+    public boolean skipDraw;
 
     @Shadow
     public abstract void translateAndRotate(PoseStack pose);
@@ -77,11 +81,24 @@ abstract class ModelPartMixin implements Fold.Holder {
         return mce$bent ? mce$now : null;
     }
 
+    /** For the shadows: where its boxes are now. */
+    @Unique
+    private void mce$parts(PoseStack pose) {
+        pose.pushPose();
+        translateAndRotate(pose);
+        if (mce$bent) mce$halves(mce$form.upper()).boxes(pose);
+        else
+            for (ModelPart.Cube c : cubes)
+                BodyBoxes.part(pose.last().pose(), c.minX / 16, c.minY / 16, c.minZ / 16, c.maxX / 16, c.maxY / 16, c.maxZ / 16);
+        pose.popPose();
+    }
+
     @Inject(
             method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V",
             at = @At("HEAD"),
             cancellable = true)
     private void mce$render(PoseStack pose, VertexConsumer out, int light, int overlay, int color, CallbackInfo ci) {
+        if (BodyBoxes.looks() && visible && !skipDraw && !cubes.isEmpty()) mce$parts(pose);
         if (!mce$bent && mce$form.plain() || !visible || cubes.isEmpty()) return;
         Fold halves = mce$halves(mce$form.upper());
         if (halves == null) return;

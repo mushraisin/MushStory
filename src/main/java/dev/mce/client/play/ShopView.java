@@ -10,13 +10,15 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 /** Shows the place where things are sold (D166) for as long as its window is open. */
 final class ShopView extends PlayView {
     private final ShopStage stage;
+    private final PlayTools tools;
 
     ShopView(PlayTools tools) {
         stage = new ShopStage(tools);
+        this.tools = tools;
     }
 
     ShopScreen open(ShopPayloads.Shop shop, String text) {
-        return new ShopScreen(shop, text.isEmpty() ? ShopTrader.title(shop.who()) : text, stage);
+        return new ShopScreen(shop, text.isEmpty() ? ShopTrader.title(shop.who()) : text, stage, tools.text());
     }
 
     /** The picture belongs to it. */

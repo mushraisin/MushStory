@@ -114,17 +114,18 @@ final class Conditions {
     private static String step(JsonArray args, BinaryOperator<String> name) {
         String npc = bond(args), to = value(args.get(1));
         if (npc.isEmpty()) return to;
-        String called = name.apply("tie " + npc, to);
+        String called = name.apply(npc, to);
         return called.equals(to) ? to : called;
     }
 
-    /** With whom, when it is compared how close somebody is; else empty. */
+    /** Where the names of the steps are, when it is compared how close somebody is or what a group thinks; else empty. */
     static String bond(JsonArray args) {
-        return args.size() == 2
-                        && args.get(0) instanceof JsonObject o
-                        && text(o, "fn").equals("bond")
-                ? text(o, "npc")
-                : "";
+        if (args.size() != 2 || !(args.get(0) instanceof JsonObject o)) return "";
+        return switch (text(o, "fn")) {
+            case "bond" -> "tie " + text(o, "npc");
+            case "standing" -> "standing " + text(o, "folk");
+            default -> "";
+        };
     }
 
     /** The states of hide and seek are said as a whole (D110). */
@@ -161,6 +162,7 @@ final class Conditions {
             case "npc_does" -> not(I18n.get(IF + fn + "." + text(o, "is"), who), no);
             case "npc_holds" -> I18n.get(key, who, called(name, "item_or_tag", o, "item"));
             case "npc_at" -> I18n.get(key, who, place(o));
+            case "folk_news" -> I18n.get(key, called(name, "folk", o, "folk"));
             case "role_open" -> I18n.get(key, called(name, "role", o, "role"));
             case "realm_open", "realm_seen" -> I18n.get(key, called(name, "realm", o, "realm"));
             case "has_note" -> I18n.get(key, called(name, "note", o, "note"));
@@ -227,7 +229,7 @@ final class Conditions {
     static List<Suggest.Option> values(DocTree.Row r, Suggest.Known known) {
         if (!r.path().endsWith("args[1]") || !r.parent().isJsonArray()) return List.of();
         String npc = bond(r.parent().getAsJsonArray());
-        if (!npc.isEmpty()) return known.of("tie " + npc);
+        if (!npc.isEmpty()) return known.of(npc);
         JsonElement first = r.parent().getAsJsonArray().get(0);
         if (!first.isJsonObject() || !text(first.getAsJsonObject(), "fn").equals("quest_state")) return List.of();
         return Stream.of("not_started", "active", "completed", "failed")

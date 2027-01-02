@@ -25,6 +25,7 @@ final class Parts {
     private static final Map<ResourceLocation, StreamCodec<RegistryFriendlyByteBuf, ? extends CustomPacketPayload>>
             GROWING = Map.<ResourceLocation, StreamCodec<RegistryFriendlyByteBuf, ? extends CustomPacketPayload>>of(
                     ScenePayloads.Start.TYPE.id(), ScenePayloads.Start.CODEC,
+                    CarryPayloads.Land.TYPE.id(), CarryPayloads.Land.CODEC,
                     AnimPayloads.Table.TYPE.id(), AnimPayloads.Table.CODEC,
                     EffectPayloads.Table.TYPE.id(), EffectPayloads.Table.CODEC,
                     NpcPayloads.Table.TYPE.id(), NpcPayloads.Table.CODEC,

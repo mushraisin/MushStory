@@ -40,7 +40,9 @@ public final class StoryValidator {
             project(id, p);
         });
         reg.variables().values().forEach(this::variable);
+        c.them = true;
         reg.dialogues().forEach((id, d) -> new DialogueValidator(c, sink.file("dialogue " + id), id, d).run());
+        c.them = false;
         reg.scenes()
                 .forEach((id, s) -> new SceneValidator(
                                 c, sink.file("scene " + id), id, s, curves.getOrDefault(id.getNamespace(), Set.of()))
@@ -57,6 +59,7 @@ public final class StoryValidator {
         });
         reg.realms().forEach(this::realm);
         reg.roles().forEach((id, r) -> RoleChecks.look(c, reg, sink.file("role " + id), id, r));
+        reg.folks().forEach((id, r) -> FolkChecks.look(c, reg, sink.file("folk " + id), id, r));
         reg.panels().forEach((id, d) -> PanelChecks.of(c, sink.file("panel " + id), id.getNamespace(), d, reg));
         reg.animations().forEach((id, a) -> AnimChecks.file(c, sink.file("animation " + id), a, known));
         new LangValidator(reg, sink, c.keys, defaultLocales()).run();

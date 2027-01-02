@@ -13,6 +13,7 @@ public enum FileKind {
     NOTE("note", "notes/", false),
     REALM("realm", "realms/", false),
     ROLE("role", "roles/", false),
+    FOLK("folk", "folks/", false),
     PANEL("panel", "panels/", false),
     ANIMATION("animation", "animations/", false),
     EFFECT("effect", "effects/", false),

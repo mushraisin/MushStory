@@ -137,6 +137,7 @@ final class SceneCommands {
         float rot = yaw != null ? yaw : Math.round(src.getRotation().y / 15f) * 15f;
         AnchorStore.get(src.getServer())
                 .put(name, new AnchorStore.Anchor(src.getLevel().dimension(), x, y, z, rot));
+        dev.mce.runtime.save.TrialWorld.place(src.getServer(), name);
         src.sendSuccess(
                 () -> Component.translatable(
                         "mce.command.anchor.set", name, String.format("%.1f %.1f %.1f", x, y, z), rot),

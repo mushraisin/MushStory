@@ -43,7 +43,7 @@ final class AlwaysPlaying {
 
     void start(ScenePlayback s) {
         stop(s.instance);
-        all.put(s.instance, new One(s, new SceneThings(Map.of(), anims, lights)));
+        all.put(s.instance, new One(s, new SceneThings(Map.of(), anims, lights, new Lands(), new Targets())));
     }
 
     boolean stop(int instance) {

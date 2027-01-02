@@ -1,0 +1,66 @@
+# The author makes a riddle of beams in an event from nothing, with the mouse only
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 25
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+shot a1_when
+click 240 60
+wait 10
+shot a2_name
+shot a1_when
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 40
+shot a2_event
+button mce.editor.studio.more
+wait 10
+type промін
+wait 10
+key enter
+wait 30
+shot a1_beams
+button mce.editor.ask.beams.begin
+wait 20
+shot a2_begin
+button mce.editor.ask.beams.answer
+button mce.editor.ask.beams.mirror
+wait 5
+click 130 130
+wait 20
+shot a3_two
+button mce.editor.ask.beams.mix
+wait 20
+shot a4_mixed
+button mce.editor.ask.beams.answer
+wait 20
+shot a5_answer
+key right
+wait 15
+button mce.editor.ask.tone.blue
+wait 15
+shot a6_color
+button mce.editor.ask.try
+wait 60
+shot b1_try
+press key.mce.editor
+wait 20
+quit

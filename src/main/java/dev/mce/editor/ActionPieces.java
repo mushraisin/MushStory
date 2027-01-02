@@ -17,8 +17,8 @@ final class ActionPieces {
             p("realm_go", "{'type':'realm','realm':'@realm','be':'go'}"),
             p("realms", "{'type':'realms'}"),
             p("title", "{'type':'title','text':'@text'}"),
-            p("screen_text", "{'type':'screen_text','text':'@text','at':'lower'}"),
-            p("code", "{'type':'code','text':'@text','answer':'1234','right':[{'type':'message','text':'@text'}]}"),
+            p("screen_text", "{'type':'screen_text','text':'@say_words','at':'lower'}"),
+            p("code", "{'type':'code','text':'@say_code','answer':'1234','right':[{'type':'message','text':'@say_solved'}]}"),
             p(
                     "examine",
                     "{'type':'examine','item':'minecraft:clock','text':'@text','details':[{'side':'back','text':'@text'}]}"),
@@ -97,10 +97,12 @@ final class ActionPieces {
                     "{'type':'vision','traces':[{'path':[[1,0,0],[9,0,0]],'anchor':'@anchor','text':'@say_trace'}]}"),
             p(
                     "beams",
-                    "{'type':'beams','anchor':'@anchor','from':{'pos':[0,0,0],'turn':0},'mirrors':[{'pos':[0,0,6],'turn':0}],'crystals':[{'pos':[-6,0,6]}],'solved':[{'type':'message','text':'@say_light'}]}"),
+                    "{'type':'beams','anchor':'@anchor','from':{'pos':[4,0,3],'turn':270},'mirrors':[{'pos':[4,0,-3],'turn':270}],'crystals':[{'pos':[9,0,-3]}],'solved':[{'type':'message','text':'@say_light'}]}"),
             p("beams_off", "{'type':'beams','on':false}"),
             p("lock", "{'type':'lock','level':2,'picks':3,'solved':[{'type':'message','text':'@say_open'}]}"),
             p("melody", "{'type':'melody','notes':[1,3,5,3],'solved':[{'type':'message','text':'@say_music'}]}"),
+            p("unearth", "{'type':'unearth','item':'minecraft:clock','tags':[{'at':[0.5,0.45],'text':'@say_tag'}],'solved':[{'type':'message','text':'@say_solved'}]}"),
+            p("shadow", "{'type':'shadow','pictures':['key','moth'],'solved':[{'type':'message','text':'@say_solved'}]}"),
             p("rune", "{'type':'rune','shape':'triangle','solved':[{'type':'message','text':'@say_rune'}]}"),
             p(
                     "duel",
@@ -146,10 +148,18 @@ final class ActionPieces {
                     PanelPieces.ACTIONS,
                     GrowPieces.ACTIONS,
                     RolePieces.ACTIONS,
+                    FolkPieces.ACTIONS,
                     MoneyPieces.ACTIONS,
                     JourneyPieces.ACTIONS,
                     GroundPieces.ACTIONS,
-                    ForcePieces.ACTIONS)
+                    ForcePieces.ACTIONS,
+                    DefendPieces.ACTIONS,
+                    HappeningPieces.ACTIONS,
+                    MoverPieces.ACTIONS,
+                    TerrainPieces.ACTIONS,
+                    PowerPieces.ACTIONS,
+                    HorrorPieces.ACTIONS,
+                    LoosePieces.ACTIONS)
             .flatMap(List::stream)
             .toList();
 
@@ -157,6 +167,10 @@ final class ActionPieces {
     static final Map<String, List<Piece>> ITEMS = Map.ofEntries(
             Map.entry("chances", List.of(p("chance", "{'do':[{'type':'message','text':'@text'}]}"))),
             Map.entry("goods", List.of(p("ware", "{'item':'minecraft:bread','price':1}"))),
+            Map.entry("waves", DefendPieces.WAVES),
+            Map.entry("stages", HappeningPieces.STAGES),
+            Map.entry("stops", MoverPieces.STOPS),
+            Map.entry("foes", DefendPieces.FOES),
             Map.entry("phases", List.of(p("phase", "{'below':25,'pause':10,'moves':[{'kind':'rain'}]}"))),
             Map.entry("visions", List.of(p("vision", "{'kind':'eyes','from':40,'every':15}"))),
             Map.entry("sizes", List.of(p("sized", "{'item':'minecraft:book','width':1,'height':2}"))),
@@ -188,6 +202,7 @@ final class ActionPieces {
             Map.entry("moves", List.of(p("blow", "{'kind':'leap'}"))),
             Map.entry("changes", List.of(p("change", "{'require':{'fn':'flag','id':'@variable'},'state':'open'}"))),
             Map.entry("only", List.of(p("realm_one", "'@realm'"))),
+            Map.entry("tags", List.of(p("tag", "{'at':[0.5,0.5],'text':'@text'}"))),
             Map.entry("details", List.of(p("detail", "{'side':'back','text':'@text'}"))),
             Map.entry("links", List.of(p("link", "{'a':'knife','b':'coat'}"))),
             Map.entry(
@@ -363,6 +378,19 @@ final class ActionPieces {
                             p("tries", "3"),
                             p("solved", "[{'type':'message','text':'@text'}]"),
                             p("lost", "riddle_lost", "[{'type':'message','text':'@text'}]"))),
+            Map.entry(
+                    "action:unearth",
+                    List.of(
+                            p("cover", "unearth_cover", "'minecraft:sand'"),
+                            p("tags", "unearth_tags", "[{'at':[0.5,0.5],'text':'@text'}]"),
+                            p("solved", "[{'type':'message','text':'@text'}]"))),
+            Map.entry("tag", List.of(p("text", "'@text'"), p("do", "[{'type':'message','text':'@text'}]"))),
+            Map.entry(
+                    "action:shadow",
+                    List.of(
+                            p("block", "shadow_block", "'minecraft:oak_planks'"),
+                            p("hint", "shadow_hint", "false"),
+                            p("solved", "[{'type':'message','text':'@text'}]"))),
             Map.entry(
                     "action:rune",
                     List.of(

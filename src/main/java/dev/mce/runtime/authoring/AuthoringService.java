@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Stream;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -174,6 +175,9 @@ public final class AuthoringService {
         return save(server, id, kind, json, Map.of());
     }
 
+    /** One document on its way into the workspace. */
+    public record Doc(ResourceLocation id, FileKind kind, JsonObject json) {}
+
     /** Saves a document with its new text (locale -> key -> line); on errors nothing is written. */
     public List<Issue> save(
             MinecraftServer server,
@@ -182,15 +186,23 @@ public final class AuthoringService {
             JsonObject json,
             Map<String, Map<String, String>> text)
             throws IOException {
-        String rel = relative(id, kind);
-        RawFile candidate =
-                new RawFile(id, kind, RawFile.Origin.WORKSPACE, "editor", Optional.of(json), Optional.empty());
+        return save(server, id.getNamespace(), List.of(new Doc(id, kind, json)), text);
+    }
+
+    /** Several documents of one story at once: they are looked at together, and all of them are written or none. */
+    public List<Issue> save(MinecraftServer server, String ns, List<Doc> docs, Map<String, Map<String, String>> text)
+            throws IOException {
         List<RawFile> files = new ArrayList<>(stories.lastFiles(server));
-        files.removeIf(f -> f.id().equals(id) && f.kind() == kind);
-        files.add(candidate);
+        Set<String> names = new java.util.HashSet<>();
+        for (Doc d : docs) {
+            RawFile candidate = new RawFile(d.id, d.kind, RawFile.Origin.WORKSPACE, "editor", Optional.of(d.json), Optional.empty());
+            files.removeIf(f -> f.id().equals(d.id) && f.kind() == d.kind);
+            files.add(candidate);
+            names.add(candidate.display());
+        }
         for (var t : text.entrySet()) {
-            ResourceLocation lang = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), t.getKey());
-            JsonObject table = textTable(server, id.getNamespace(), t.getKey(), t.getValue());
+            ResourceLocation lang = ResourceLocation.fromNamespaceAndPath(ns, t.getKey());
+            JsonObject table = textTable(server, ns, t.getKey(), t.getValue());
             files.removeIf(f -> f.id().equals(lang) && f.kind() == FileKind.LANG);
             files.add(new RawFile(
                     lang, FileKind.LANG, RawFile.Origin.WORKSPACE, "editor", Optional.of(table), Optional.empty()));
@@ -198,20 +210,16 @@ public final class AuthoringService {
         StoryRegistry check = new StoryLoader(JsonMigrator.standard(), KnownIds.ANY).load(files, 0);
         List<Issue> mine = check.report().issues().stream()
                 .filter(i -> i.severity() == dev.mce.data.validate.Severity.ERROR)
-                .filter(i -> i.file().equals(candidate.display()))
+                .filter(i -> names.contains(i.file()))
                 .toList();
         if (!mine.isEmpty()) return mine;
-        for (var t : text.entrySet()) writeText(server, id.getNamespace(), t.getKey(), t.getValue());
-        Path target = project(server, id.getNamespace()).resolve(rel);
-        Files.createDirectories(target.getParent());
-        Files.writeString(
-                target,
-                new com.google.gson.GsonBuilder()
-                                .setPrettyPrinting()
-                                .disableHtmlEscaping()
-                                .create()
-                                .toJson(json) + "\n",
-                StandardCharsets.UTF_8);
+        for (var t : text.entrySet()) writeText(server, ns, t.getKey(), t.getValue());
+        var gson = new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+        for (Doc d : docs) {
+            Path target = project(server, ns).resolve(relative(d.id, d.kind));
+            Files.createDirectories(target.getParent());
+            Files.writeString(target, gson.toJson(d.json) + "\n", StandardCharsets.UTF_8);
+        }
         stories.rebuild(server);
         return List.of();
     }
@@ -272,6 +280,7 @@ public final class AuthoringService {
             case NOTE -> base + "notes/" + id.getPath() + ".json";
             case ROLE -> base + "roles/" + id.getPath() + ".json";
             case REALM -> base + "realms/" + id.getPath() + ".json";
+            case FOLK -> base + "folks/" + id.getPath() + ".json";
             case PANEL -> base + "panels/" + id.getPath() + ".json";
             case EFFECT -> base + "effects/" + id.getPath() + ".json";
             case TRIGGER -> base + "triggers/" + id.getPath() + ".json";

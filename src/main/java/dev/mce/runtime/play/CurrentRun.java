@@ -16,6 +16,11 @@ final class CurrentRun extends OwnRun<Own.Current> {
     }
 
     @Override
+    protected boolean lifts() {
+        return true;
+    }
+
+    @Override
     protected boolean tell(ServerPlayer p, JsonObject o, boolean first) {
         if (points.isEmpty()) {
             points = points(p, what.path(), what.anchor());

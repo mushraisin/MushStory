@@ -21,7 +21,7 @@ final class TriggerPieces {
     /** The usual ones first; without the moth, which only skills know. */
     static final String DOES = "sleep eat get craft mine build kill "
             + Arrays.stream(Deed.Does.values())
-                    .filter(d -> d != Deed.Does.WANDER && !"sleep eat get craft mine build kill".contains(d.id))
+                    .filter(d -> d != Deed.Does.WANDER && d != Deed.Does.SIGNAL && !"sleep eat get craft mine build kill".contains(d.id))
                     .map(d -> d.id)
                     .collect(Collectors.joining(" "));
 

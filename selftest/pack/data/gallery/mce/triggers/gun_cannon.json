@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "gun_cannon",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "gun",
+   "name": "cannon",
+   "look": "cannon",
+   "at": [
+    0,
+    0,
+    4
+   ],
+   "burst": 4,
+   "harm": 30,
+   "reload": 3,
+   "speed": 45
+  }
+ ]
+}

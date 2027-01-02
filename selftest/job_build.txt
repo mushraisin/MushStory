@@ -1,0 +1,75 @@
+# A building that comes together (D280): marked in the world, put away, and it comes in the picture
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 4000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 820 480 880 560
+cmd tp @s 850 121 500 0 15
+settle
+wait 40
+cmd fill 820 120 480 880 135 520 minecraft:air
+cmd fill 820 120 521 880 135 560 minecraft:air
+cmd fill 820 116 480 880 118 560 minecraft:dirt
+cmd fill 820 119 480 880 119 560 minecraft:grass_block
+cmd fill 846 120 508 854 120 516 minecraft:stone_bricks
+cmd fill 846 121 508 854 124 516 minecraft:oak_planks hollow
+cmd fill 846 125 508 854 125 516 minecraft:air
+cmd fill 845 125 507 855 125 517 minecraft:dark_oak_planks
+cmd fill 847 126 509 853 126 515 minecraft:dark_oak_planks
+cmd fill 849 127 511 851 127 513 minecraft:dark_oak_planks
+cmd fill 850 121 508 850 122 508 minecraft:air
+cmd setblock 848 122 508 minecraft:glass
+cmd setblock 852 122 508 minecraft:glass
+cmd setblock 850 121 512 minecraft:lantern
+cmd tp @s 850.5 120 498.5 0 5
+cmd clear @s
+wait 30
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 30
+button mce.editor.studio.more
+wait 10
+type споруда з'являється
+wait 10
+shot a1_found
+key enter
+wait 30
+shot a2_what
+button mce.editor.ask.build.mark
+wait 10
+cmd tp @s 850.5 122 498.5 0 12
+wait 10
+press key.pickItem
+wait 8
+shot a3_marked
+press key.mce.editor
+wait 40
+shot a4_made
+key right
+wait 24
+shot a5_comes
+wait 20
+shot a6_comes
+button mce.editor.ask.build.how.sweep
+wait 40
+shot a7_sweep
+button mce.editor.ask.build.goes
+wait 46
+shot a8_goes
+key right
+wait 20
+shot a9_before
+button mce.editor.ask.build.hide
+wait 30
+shot b0_hidden
+quit

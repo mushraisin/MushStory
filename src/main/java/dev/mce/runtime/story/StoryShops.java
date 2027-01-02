@@ -5,7 +5,9 @@ import dev.mce.MceServices;
 import dev.mce.data.expr.Evaluator;
 import dev.mce.data.model.Action;
 import dev.mce.data.model.Camp;
+import dev.mce.data.model.FolkDef;
 import dev.mce.data.model.IdOrTag;
+import dev.mce.runtime.folk.Folks;
 import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.ShopPayloads;
 import dev.mce.runtime.npc.NpcEntity;
@@ -108,7 +110,18 @@ public final class StoryShops {
         double friend = o.shop.friends() == 0 || o.who.isEmpty()
                 ? 0
                 : o.shop.friends() / 100.0 * BondRun.of(p.getUUID(), ResourceLocation.parse(o.who)) / Camp.CLOSE;
-        return (int) Math.max(1, Math.round(w.price() * (1 - friend) / (1 + GrowRun.more(p, "trade"))));
+        return (int) Math.max(1, Math.round(w.price() * (1 - friend) * why(p, o).prices() / 100.0 / (1 + GrowRun.more(p, "trade"))));
+    }
+
+    /** What those the trader belongs to think of the player (D281). */
+    private static ShopPayloads.Why why(ServerPlayer p, Open o) {
+        ResourceLocation npc = ResourceLocation.tryParse(o.who);
+        if (o.who.isEmpty() || npc == null) return ShopPayloads.Why.NOTHING;
+        Folks folks = MceServices.get().progress().folks();
+        return folks.prices(p, npc)
+                .map(id -> new ShopPayloads.Why(
+                        Folks.def(id).filter(FolkDef::shown).map(FolkDef::name).orElse(""), folks.step(p, id).name(), folks.step(p, id).prices()))
+                .orElse(ShopPayloads.Why.NOTHING);
     }
 
     /** The same thing stays the same when others are added before it. */
@@ -127,7 +140,7 @@ public final class StoryShops {
         for (Action.Ware w : o.goods)
             all.add(new ShopPayloads.Ware(
                     stack(w.item()), w.count(), stack(w.pay()), price(p, o, w), left(p.getUUID(), o, w), ItemStack.EMPTY));
-        MceNetwork.send(p, new ShopPayloads.Shop(o.token, o.shop.text(), o.shop.look(), corner, o.who, all));
+        MceNetwork.send(p, new ShopPayloads.Shop(o.token, o.shop.text(), o.shop.look(), corner, new ShopPayloads.Trader(o.who, why(p, o)), all));
     }
 
     private static ItemStack stack(ResourceLocation id) {

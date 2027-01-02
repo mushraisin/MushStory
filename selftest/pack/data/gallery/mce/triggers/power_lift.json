@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "power_lift",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "ray",
+   "name": "lift",
+   "color": "#FFC46A",
+   "at": [
+    0,
+    0,
+    6
+   ],
+   "from": [
+    0,
+    28,
+    6
+   ],
+   "width": 4,
+   "seconds": 1,
+   "lifts": true
+  }
+ ]
+}

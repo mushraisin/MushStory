@@ -54,6 +54,11 @@ public abstract class OwnRun<A extends Own> {
         return false;
     }
 
+    /** The player may hang over nothing for long while it goes on, and is not thrown out of the server for it. */
+    protected boolean lifts() {
+        return false;
+    }
+
     /** That of the world stays beside one of a story. */
     protected boolean goesOn() {
         return false;

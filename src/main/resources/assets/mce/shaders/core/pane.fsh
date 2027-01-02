@@ -15,7 +15,8 @@ in vec3 normal;
 
 out vec4 fragColor;
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     vec3 n = normalize(normal), look = normalize(Eye - place);
     if (dot(n, look) < 0.0) n = -n;
     vec3 lamp = vec3(-60.0, 90.0, 120.0) - place, heart = Heart.xyz - place;
@@ -30,7 +31,7 @@ void main() {
         float glint = pow(max(0.0, dot(n, half_)), 40.0);
         vec3 c = own.rgb * (0.42 + 0.62 * key + 0.70 * near + 0.12 * edge);
         fragColor = vec4((c + own.rgb * glint * 0.7) * Dim, 1.0);
-        return;
+        return 0;
     }
     // glass: each pane is set a little askew, so a glint goes over one after another while the wing moves
     vec2 lean = (color.rg - 0.5) * 0.5;
@@ -42,4 +43,9 @@ void main() {
     vec3 c = own.rgb * (0.72 + 0.55 * near + 0.26 * Shine);
     c += vec3(0.55, 0.75, 1.0) * (glint * (0.10 + 0.22 * floor(streak * 3.0) / 3.0) + rim * 0.16);
     fragColor = vec4(c * Dim, min(1.0, own.a + glint * 0.2));
+    return 0;
+}
+
+void main() {
+    paint();
 }

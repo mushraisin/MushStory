@@ -84,6 +84,7 @@ public final class SceneHeavens {
         NeoForge.EVENT_BUS.addListener(SkyEvent.Light.class, this::onLight);
         NeoForge.EVENT_BUS.addListener(SkyEvent.Clouds.class, this::onClouds);
         modBus.addListener(RegisterShadersEvent.class, PieceMesh::register);
+        modBus.addListener(RegisterShadersEvent.class, Swell::register);
         modBus.addListener(
                 RegisterClientReloadListenersEvent.class,
                 e -> e.registerReloadListener((ResourceManagerReloadListener) x -> LandPicture.forget()));

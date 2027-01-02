@@ -1,0 +1,58 @@
+# Player A (operator): watches a screen while B stands before the camera, then both have figures and a restless room (D284 to D286), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 18000
+cmd weather clear
+cmd gamemode survival @a
+cmd effect give @a minecraft:resistance infinite 4 true
+cmd fill -8 -61 -6 22 -61 8 minecraft:dark_oak_planks
+cmd fill -8 -61 -6 22 -55 8 minecraft:stone_bricks hollow
+cmd fill -8 -61 -6 22 -61 8 minecraft:dark_oak_planks
+cmd fill 9 -60 -5 9 -56 7 minecraft:stone_bricks
+cmd fill -1 -60 4 1 -60 4 minecraft:dark_oak_slab[type=top]
+cmd setblock -5 -56 1 minecraft:lantern[hanging=true]
+cmd setblock 15 -56 1 minecraft:lantern[hanging=true]
+cmd setblock 6 -60 6 minecraft:chest[facing=north]
+cmd setblock 0 -60 -6 minecraft:dark_oak_door[facing=south,half=lower]
+cmd setblock 0 -59 -6 minecraft:dark_oak_door[facing=south,half=upper]
+cmd tp DevA 0.5 -60 0.5 0 4
+cmd tp DevB 16 -60 2.5 90 4
+wait 60
+cmd execute as DevA at DevA run mce trigger fire gallery:tape_live
+signal ready
+await b_there
+wait 30
+shot a1_screen
+signal seen
+await b_moved
+wait 10
+shot a2_moved
+wait 70
+cmd tp DevB 2.5 -60 -1.5 -10 4
+wait 20
+signal together
+wait 30
+shot a3_both
+cmd fill -1 -60 4 1 -60 4 minecraft:air
+cmd execute as DevA at DevA run mce trigger fire gallery:dolls_head
+wait 10
+signal dolls
+wait 30
+shot a4_dolls
+cmd tp DevA 0.5 -60 1.5 180 4
+wait 30
+signal turned
+await b_dolls
+cmd execute as DevA at DevA run mce trigger fire gallery:haunt_once
+wait 10
+signal haunt
+wait 34
+shot a5_haunt
+wait 200
+shot a6_over
+cmd data get entity DevA Inventory
+cmd data get entity DevB Inventory
+await b_end
+cmd stop
+quit

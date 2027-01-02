@@ -1,0 +1,80 @@
+# The author makes a defence in an event from nothing, and plays it
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 25
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+shot a1_when
+click 240 60
+wait 10
+shot a2_name
+shot a1_when
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 40
+shot a2_event
+button mce.editor.studio.more
+wait 10
+type оборон
+wait 10
+key enter
+wait 30
+shot a1_guard
+key right
+wait 20
+shot a2_whole
+key right
+wait 20
+shot a3_ways
+click 200 100
+wait 15
+shot a3b_more
+key right
+wait 20
+shot a4_waves
+button mce.editor.ask.wave.more
+wait 10
+button mce.editor.ask.foe.more
+wait 10
+shot a5_third
+key right
+wait 15
+shot a6_held
+button mce.editor.ask.try
+wait 60
+shot b1_quiet
+wait 100
+shot b2_wave
+wait 70
+shot b3_fight
+cmd kill @e[type=minecraft:zombie]
+wait 60
+shot b4_next
+wait 200
+shot b5_second
+cmd tp @s ~ ~ ~ 180 10
+wait 30
+shot b6_behind
+wait 320
+shot b7_lost
+press key.mce.editor
+wait 20
+quit

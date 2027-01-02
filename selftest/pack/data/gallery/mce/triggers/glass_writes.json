@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "glass_writes",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "glass",
+   "name": "deed",
+   "does": "writes",
+   "looks": 1,
+   "then": [
+    {
+     "type": "give",
+     "item": "minecraft:diamond",
+     "count": 1
+    }
+   ],
+   "words": "mce.story.gallery.glass_words"
+  }
+ ]
+}

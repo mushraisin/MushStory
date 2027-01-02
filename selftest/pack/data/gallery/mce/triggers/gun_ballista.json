@@ -1,0 +1,18 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "gun_ballista",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "gun",
+   "name": "ballista",
+   "look": "ballista",
+   "at": [
+    0,
+    0,
+    4
+   ]
+  }
+ ]
+}

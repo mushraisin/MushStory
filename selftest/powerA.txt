@@ -1,0 +1,43 @@
+# Player A (operator): begins a place without weight, a shield and a ray (D282); B sees the same and is in it too, see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 13000
+cmd weather clear
+cmd gamemode survival @a
+cmd effect give @a minecraft:resistance infinite 4 true
+cmd fill -14 -61 -14 30 -61 20 minecraft:grass_block
+cmd tp DevA 0 -60 0 0 0
+cmd tp DevB 3 -60 2 130 0
+wait 60
+signal ready
+cmd execute as DevA at DevA run mce trigger fire gallery:power_float
+wait 100
+shot a1_both
+cmd data get entity DevB Pos
+await b_moved
+cmd data get entity DevB Pos
+shot a2_moved
+cmd mce trigger fire gallery:power_off
+wait 120
+cmd data get entity DevB Pos
+cmd data get entity DevB Health
+cmd tp DevA 0 -60 0 0 0
+cmd tp DevB 6 -60 3 -30 0
+wait 10
+cmd mce trigger fire gallery:power_dome
+wait 60
+signal dome
+await b_struck
+shot a3_struck
+cmd mce trigger fire gallery:power_off
+wait 40
+cmd mce trigger fire gallery:power_ray
+wait 50
+signal ray
+shot a4_ray
+wait 20
+cmd mce trigger fire gallery:power_off
+await b_end
+cmd stop
+quit

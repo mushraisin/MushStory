@@ -52,6 +52,26 @@ public final class WorldLamps {
         }
     }
 
+    private static WorldLamps shown;
+
+    public WorldLamps() {
+        shown = this;
+    }
+
+    /** What lamps give that go along with something that moves (D289), {@code many} of them as one; power 0 when the game lights alone. */
+    public static Lamp carried(BlockState b, int many) {
+        One o = one(BlockPos.ZERO, b, b.getLightEmission());
+        o.many = many;
+        o.there = 1;
+        return shown.lamp(o);
+    }
+
+    private Lamp lamp(One o) {
+        // in place of the light of the game they have to light a room alone
+        double alone = 1 + 2.4 * now;
+        return new Lamp(o.color, alone * o.power * much * o.there * Math.min(2, 1 + 0.2 * Math.log(o.many)), o.range, Optional.empty(), 0.2, 0.35, true, o.flicker);
+    }
+
     private final Map<BlockPos, One> all = new HashMap<>();
     private double much, soft, now;
     private ClientLevel level;
@@ -163,10 +183,7 @@ public final class WorldLamps {
             o.there = Mth.clamp(o.there + (o.wanted ? dt : -dt) * 2.5f, 0, 1);
             if (o.there <= 0) return !o.wanted;
             Vec3 at = Vec3.atCenterOf(o.at).subtract(eye);
-            // in place of the light of the game they have to light a room alone
-            double alone = 1 + 2.4 * this.now;
-            var lamp = new Lamp(o.color, alone * o.power * much * o.there * Math.min(2, 1 + 0.2 * Math.log(o.many)), o.range, Optional.empty(), 0.2, 0.35, true, o.flicker);
-            lights.add(o.key, at.toVector3f(), new org.joml.Vector3f(0, 1, 0), lamp);
+            lights.add(o.key, at.toVector3f(), new org.joml.Vector3f(0, 1, 0), lamp(o));
             return false;
         });
     }

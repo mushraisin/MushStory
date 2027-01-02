@@ -92,7 +92,11 @@ final class Checks implements TypeChecker.Vars {
         }
     }
 
+    /** A talk is looked at: it may name whoever the player speaks to. */
+    boolean them;
+
     void ref(IssueSink.FileScope f, String path, String what, Map<ResourceLocation, ?> map, ResourceLocation id) {
+        if (them && what.equals("npc") && id.equals(dev.mce.data.model.DialogueNode.THEM)) return;
         if (!map.containsKey(id)) f.error(path, "dangling_ref", "unknown " + what + " " + id);
     }
 
@@ -120,6 +124,11 @@ final class Checks implements TypeChecker.Vars {
             @Override
             public void item(String field, ResourceLocation id) {
                 c.item(f, join(p, field), id);
+            }
+
+            @Override
+            public void scene(String field, ResourceLocation id) {
+                c.ref(f, join(p, field), "scene", reg.scenes(), id);
             }
 
             @Override
@@ -270,6 +279,7 @@ final class Checks implements TypeChecker.Vars {
                 for (int i = 0; i < r.only().size(); i++) ref(f, join(p, "only[" + i + "]"), "role", reg.roles(), r.only().get(i));
                 r.at().ifPresent(x -> ref(f, join(p, "at"), "role", reg.roles(), x));
             }
+            case dev.mce.data.model.Standing s -> ref(f, join(p, "folk"), "folk", reg.folks(), s.folk());
             case Play x -> x.look(seen(f, p));
             case Action.Heart h -> {}
             case Action.HeartStop h -> {}

@@ -72,6 +72,18 @@ public final class ResetCommand {
                                 .executes(c -> signal(c, EntityArgument.getPlayers(c, "targets")))));
     }
 
+    /** {@code /mce event next|again|back}: whoever leads a large event on a server goes through its stages (D277). */
+    static LiteralArgumentBuilder<CommandSourceStack> event() {
+        var out = Commands.literal("event");
+        for (var way : List.of(java.util.Map.entry("next", 1), java.util.Map.entry("again", 0), java.util.Map.entry("back", -1)))
+            out.then(Commands.literal(way.getKey()).executes(c -> {
+                if (dev.mce.runtime.play.HappeningRun.go(c.getSource().getPlayerOrException(), way.getValue())) return 1;
+                c.getSource().sendFailure(Component.translatable("mce.command.event.none"));
+                return 0;
+            }));
+        return out;
+    }
+
     private static int signal(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> targets) {
         var s = new dev.mce.data.model.Journey.Signal(StringArgumentType.getString(c, "name"), false);
         targets.forEach(p -> MceServices.get().triggers().signal(p, s));
@@ -81,7 +93,7 @@ public final class ResetCommand {
     private static Set<String> stories() {
         StoryRegistry r = MceServices.get().stories().current();
         Set<String> out = new TreeSet<>();
-        Stream.of(r.dialogues(), r.quests(), r.scenes(), r.npcs(), r.triggers(), r.variables(), r.notes(), r.realms(), r.roles(), r.panels())
+        Stream.of(r.dialogues(), r.quests(), r.scenes(), r.npcs(), r.triggers(), r.variables(), r.notes(), r.realms(), r.roles(), r.folks(), r.panels())
                 .forEach(m -> m.keySet().forEach(id -> out.add(id.getNamespace())));
         return out;
     }

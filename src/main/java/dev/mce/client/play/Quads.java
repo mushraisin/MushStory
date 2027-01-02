@@ -52,6 +52,27 @@ final class Quads {
         out.addVertex(at, x + w * big, y, 0).setUv(u1, v0).setColor(c);
     }
 
+    /** A piece of the picture laid over more or less room than it has. */
+    void stretched(float x, float y, float w, float h, float u, float v, float pw, float ph) {
+        if (w <= 0 || h <= 0) return;
+        int c = Math.round(255 * Math.min(1, alpha)) << 24 | 0xFFFFFF;
+        float u0 = u / wide, u1 = (u + pw) / wide, v0 = v / high, v1 = (v + ph) / high;
+        out.addVertex(at, x, y, 0).setUv(u0, v0).setColor(c);
+        out.addVertex(at, x, y + h, 0).setUv(u0, v1).setColor(c);
+        out.addVertex(at, x + w, y + h, 0).setUv(u1, v1).setColor(c);
+        out.addVertex(at, x + w, y, 0).setUv(u1, v0).setColor(c);
+    }
+
+    /** The same seen in a mirror. */
+    void flipped(float x, float y, float w, float h, float u, float v) {
+        int c = Math.round(255 * Math.min(1, alpha)) << 24 | 0xFFFFFF;
+        float u0 = (u + w) / wide, u1 = u / wide, v0 = v / high, v1 = (v + h) / high;
+        out.addVertex(at, x, y, 0).setUv(u0, v0).setColor(c);
+        out.addVertex(at, x, y + h, 0).setUv(u0, v1).setColor(c);
+        out.addVertex(at, x + w, y + h, 0).setUv(u1, v1).setColor(c);
+        out.addVertex(at, x + w, y, 0).setUv(u1, v0).setColor(c);
+    }
+
     void add(float x, float y, float w, float h, float u, float v) {
         add(x, y, w, h, u, v, 0xFFFFFF, 1);
     }

@@ -19,10 +19,20 @@ import net.minecraft.world.level.saveddata.SavedData;
  * anchor block comes with the editor).
  */
 public final class AnchorStore extends SavedData {
-    static final String NAME = "mce_anchors";
+    public static final String NAME = "mce_anchors";
     static final int VERSION = 1;
 
     public record Anchor(ResourceKey<Level> dimension, double x, double y, double z, float yaw) {
+        public CompoundTag write() {
+            CompoundTag t = new CompoundTag();
+            t.putString("dimension", dimension.location().toString());
+            t.putDouble("x", x);
+            t.putDouble("y", y);
+            t.putDouble("z", z);
+            t.putFloat("yaw", yaw);
+            return t;
+        }
+
         public AnchorFrame frame() {
             return new AnchorFrame(x, y, z, yaw);
         }
@@ -85,15 +95,7 @@ public final class AnchorStore extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("schemaVersion", VERSION);
         CompoundTag list = new CompoundTag();
-        anchors.forEach((name, a) -> {
-            CompoundTag t = new CompoundTag();
-            t.putString("dimension", a.dimension().location().toString());
-            t.putDouble("x", a.x());
-            t.putDouble("y", a.y());
-            t.putDouble("z", a.z());
-            t.putFloat("yaw", a.yaw());
-            list.put(name, t);
-        });
+        anchors.forEach((name, a) -> list.put(name, a.write()));
         tag.put("anchors", list);
         return tag;
     }

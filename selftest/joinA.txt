@@ -1,0 +1,47 @@
+# Player A (operator): one of two listeners comes into the talk (D274), then both hold a place (D270), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode survival @a
+cmd difficulty normal
+cmd effect give @a minecraft:resistance infinite 4 true
+cmd tp DevA 13.5 -60 0.5 -91 8
+cmd tp DevB 10.5 -60 4.5 -110 4
+cmd execute positioned 16 -60 0 run mce npc spawn gallery:noor
+cmd execute positioned 16 -60 3 run mce npc spawn gallery:kai
+wait 30
+cmd mce dialogue start gallery:chat_join @a
+signal begun
+wait 70
+shot a1_hint
+press key.use
+wait 30
+signal joined
+shot a2_joined
+state
+await b_joined
+cmd mce reset gallery @a
+cmd kill @e[type=mce:npc]
+wait 20
+cmd execute positioned 30 -60 30 rotated -90 0 run mce anchor set defend
+cmd tp DevA 27.5 -60 28.5 -50 4
+cmd tp DevB 27.5 -60 32.5 -110 4
+wait 20
+cmd mce dialogue start gallery:defend @a
+signal wave
+wait 190
+shot a3_wave
+cmd kill @e[type=zombie]
+wait 25
+shot a4_next
+wait 60
+cmd kill @e[type=zombie]
+wait 25
+shot a5_won
+state
+signal won
+await b_end
+cmd stop
+quit

@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "next": "end",
+   "do": [
+    {
+     "type": "defend",
+     "name": "wall",
+     "anchor": "defend",
+     "at": [0, 0, 0],
+     "health": 60,
+     "from": [[7, 0, 0], [0, 0, 7]],
+     "waves": [
+      {"foes": [{"entity": "minecraft:zombie", "count": 2}]},
+      {"foes": [{"entity": "minecraft:zombie", "count": 2}], "wait": 40}
+     ],
+     "then": [{"type": "message", "text": "mce.story.gallery.chat.heard"}],
+     "lost": [{"type": "message", "text": "mce.story.gallery.chat.key"}]
+    }
+   ]
+  },
+  {"id": "end", "type": "end"}
+ ]
+}

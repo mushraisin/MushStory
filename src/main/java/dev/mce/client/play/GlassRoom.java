@@ -2,6 +2,7 @@ package dev.mce.client.play;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -97,6 +98,12 @@ final class GlassRoom implements BlockAndTintGetter, AutoCloseable {
         }
         for (; at < r.states.length; at++) r.states[at] = Blocks.AIR.defaultBlockState();
         return r;
+    }
+
+    /** The light at a place in it, as the game packs it. */
+    int light(Vec3 at) {
+        BlockPos b = BlockPos.containing(at);
+        return net.minecraft.client.renderer.LightTexture.pack(getBrightness(LightLayer.BLOCK, b), getBrightness(LightLayer.SKY, b));
     }
 
     /** The sky is over some of it. */
@@ -209,18 +216,22 @@ final class GlassRoom implements BlockAndTintGetter, AutoCloseable {
      * @param clear water and glass, which go last
      */
     void draw(Matrix4f turn, Vector3f shift, Matrix4f projection, boolean clear) {
+        draw(turn, shift, projection, clear, GlassView.target());
+    }
+
+    void draw(Matrix4f turn, Vector3f shift, Matrix4f projection, boolean clear, RenderTarget into) {
         meshes.forEach((type, mesh) -> {
             if (clear != (type == RenderType.translucent() || type == RenderType.tripwire())) return;
             // not through setupRenderState of the clear ones: they would go to a target of their own
             type.setupRenderState();
-            if (clear) GlassView.target().bindWrite(false);
+            if (clear) into.bindWrite(false);
             var shader = RenderSystem.getShader();
             if (shader.CHUNK_OFFSET != null) shader.CHUNK_OFFSET.set(shift);
             mesh.bind();
             mesh.drawWithShader(turn, projection, shader);
             VertexBuffer.unbind();
             type.clearRenderState();
-            if (clear) GlassView.target().bindWrite(false);
+            if (clear) into.bindWrite(false);
         });
     }
 

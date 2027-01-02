@@ -92,7 +92,8 @@ final class Steps {
 
         /** After every tick of the body. {@code runs}: whether it does, or null to judge by the pace. */
         void tick(LivingEntity who, Ways ways, Boolean runs) {
-            double x = who.getX() - who.xo, z = who.getZ() - who.zo;
+            var went = dev.mce.client.scene.Decks.went(who);
+            double x = went.x, z = went.z;
             double d = Math.hypot(x, z);
             if (d > 1.5) d = 0; // it was put somewhere else
             double face = Math.toRadians(who.yBodyRot);

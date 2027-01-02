@@ -50,7 +50,9 @@ final class PropPieces {
 
     static final Map<String, List<Piece>> FIELDS = Map.of(
             "scene_prop",
-            List.of(p("pivot", "[0,0.5,0]"), p("data", "'{}'"), p("light", "{'color':'#ffd9a0'}"), p("breaks", "'blast'")),
+            List.of(p("pivot", "[0,0.5,0]"), p("data", "'{}'"), p("light", "{'color':'#ffd9a0'}"), p("breaks", "'blast'"), p("solid", "true"), p("after", "'lands'"), p("target", "struck", "{'hits':3}")),
+            "struck",
+            List.of(p("hits", "3"), p("wide", "0.8")),
             "key:prop",
             List.of(
                     p("pos", "[2,1,0]"),

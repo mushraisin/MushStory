@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "power_hunt",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "ray",
+   "name": "hunt",
+   "color": "#FF5A4A",
+   "at": [
+    0,
+    0,
+    14
+   ],
+   "from": [
+    0,
+    50,
+    14
+   ],
+   "width": 2,
+   "wander": 20,
+   "pace": 4,
+   "seeks": true,
+   "harm": 4
+  }
+ ]
+}

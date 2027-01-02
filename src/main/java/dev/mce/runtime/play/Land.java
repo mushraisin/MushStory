@@ -39,6 +39,14 @@ final class Land extends SavedData {
         return level.getDataStorage().computeIfAbsent(FACTORY, "mce_land");
     }
 
+    /** Nobody has been anywhere. */
+    void forget() {
+        all.clear();
+        when.clear();
+        news++;
+        setDirty();
+    }
+
     private static Land read(CompoundTag tag, HolderLookup.Provider registries) {
         Land l = new Land();
         long[] at = tag.getLongArray("at");

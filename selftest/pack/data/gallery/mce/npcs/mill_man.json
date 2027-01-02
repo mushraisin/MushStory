@@ -1,0 +1,11 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.mill.mill_man",
+ "nameplate": "near",
+ "idle": "mce:work_saw",
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/wide/kai.png"
+ },
+ "dialogue": "gallery:mill_talk"
+}

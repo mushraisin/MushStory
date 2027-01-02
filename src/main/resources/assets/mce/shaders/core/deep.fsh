@@ -83,10 +83,11 @@ vec3 shards(vec2 uv) {
     return sum;
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     if (Lay > 0.5) {
         fragColor = vec4(texture(Deep, place * 0.5 + 0.5).rgb, 1.0);
-        return;
+        return 0;
     }
     ivec2 q = ivec2(gl_FragCoord.xy) & 3;
     int o = q.x ^ q.y, b = (o & 1) << 3 | (q.y & 1) << 2 | (o & 2) | (q.y & 2) >> 1;
@@ -130,4 +131,9 @@ void main() {
     vec3 tones = sqrt(max(c, 0.0)) * 34.0;
     tones = floor(tones + (float(b) + 0.5) / 16.0) / 34.0;
     fragColor = vec4(tones * tones, 1.0);
+    return 0;
+}
+
+void main() {
+    paint();
 }

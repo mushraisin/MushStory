@@ -69,7 +69,7 @@ public final class NpcRenderer extends EntityRenderer<NpcEntity> {
 
     @Override
     public net.minecraft.world.phys.Vec3 getRenderOffset(NpcEntity npc, float partial) {
-        return anims.aside(npc);
+        return anims.aside(npc, partial);
     }
 
     @Override

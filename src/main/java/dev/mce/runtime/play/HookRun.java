@@ -56,6 +56,11 @@ final class HookRun extends OwnRun<Own.Hook> {
     }
 
     @Override
+    protected boolean lifts() {
+        return true;
+    }
+
+    @Override
     protected boolean tick(ServerPlayer p) {
         if (soft > 0) soft--;
         if (holds || soft > 0) p.resetFallDistance();

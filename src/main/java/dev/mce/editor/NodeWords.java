@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 
 /** The parts of a talk in words: what they are, what they say or do, and which trouble they have. */
 final class NodeWords {
-    private static final List<String> NAMED = List.of("npc", "quest", "scene", "note", "realm", "role", "panel", "dialogue");
+    private static final List<String> NAMED = List.of("npc", "quest", "scene", "note", "realm", "role", "folk", "panel", "dialogue");
 
     private final DocTree tree;
     private final Known names;
@@ -127,6 +127,44 @@ final class NodeWords {
             case "act" -> Icon.ANIMATION;
             case "wait" -> Icon.PAUSE;
             case "until" -> Icon.WAIT;
+            case "do" -> n.get("do") instanceof JsonArray all && !all.isEmpty() ? icon(all.get(0).getAsJsonObject()) : Icon.GOAL;
+            case "boss", "duel", "summon", "kill" -> Icon.KILL;
+            case "chase", "move_player", "move", "journey", "climb" -> Icon.WALK;
+            case "hunt", "unseen", "eyes", "fear", "scare", "vision", "look", "focus", "lens" -> Icon.EYE;
+            case "beams", "code", "rune", "shadow", "board", "heart" -> Icon.RIDDLE;
+            case "unearth", "examine", "clue", "scatter", "inquiry" -> Icon.SEARCH;
+            case "defend" -> Icon.HOLD;
+            case "happening" -> Icon.STAR;
+            case "mover" -> Icon.UP;
+            case "land_wave" -> Icon.WAVE;
+            case "rift" -> Icon.BREAK;
+            case "build" -> Icon.FIELD;
+            case "weightless" -> Icon.UP;
+            case "ray" -> Icon.SPARK;
+            case "dome" -> Icon.HOLD;
+            case "gun" -> Icon.ARROW;
+            case "effort" -> Icon.PUSH;
+            case "haunt" -> Icon.ALERT;
+            case "loose" -> Icon.LINK;
+            case "shove" -> Icon.PUSH;
+            case "tape" -> Icon.CAMERA;
+            case "dolls" -> Icon.NPC;
+            case "melody", "music", "noise" -> Icon.SOUND;
+            case "screen_text", "message", "title", "chapter", "credits", "comic" -> Icon.TEXT;
+            case "chat", "dialogue", "call", "talk" -> Icon.TALK;
+            case "errand", "companion", "role", "roles", "twin", "standing" -> Icon.NPC;
+            case "offer", "ask", "item", "xp", "purse" -> Icon.GIVE;
+            case "stand" -> Icon.PUT;
+            case "door", "device" -> Icon.LOCK;
+            case "map", "map_place", "realm", "realms", "zone", "corridor" -> Icon.WORLD;
+            case "weather", "time", "disaster", "outdoors" -> Icon.SKY;
+            case "timer", "timer_stop", "later" -> Icon.WAIT;
+            case "lights", "handlight", "memory_moth" -> Icon.SPARK;
+            case "dress", "wear", "face" -> Icon.FACE;
+            case "together", "bond" -> Icon.HUG;
+            case "glass" -> Icon.MIRROR;
+            case "shop" -> Icon.COLLECT;
+            case "particle", "potion" -> Icon.EFFECT;
             default -> Icon.of(type, Icon.GOAL);
         };
     }

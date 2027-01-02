@@ -18,6 +18,9 @@ import net.minecraft.server.level.ServerPlayer;
 final class SceneStart {
     private SceneStart() {}
 
+    /** Where it plays, when no anchor says so. {@code keeper} looks after the land that flies in it. */
+    record Ground(ServerLevel level, AnchorFrame frame, CarriedLand.Keeper keeper) {}
+
     static SceneInstance make(
             SceneDirector director,
             int n,
@@ -25,6 +28,7 @@ final class SceneStart {
             SceneDef def,
             ServerPlayer origin,
             Collection<ServerPlayer> viewers,
+            Ground at,
             Predicate<ServerPlayer> free) {
         Optional<AnchorStore.Anchor> anchor =
                 def.anchor().flatMap(a -> AnchorStore.get(origin.server).find(a));
@@ -34,8 +38,8 @@ final class SceneStart {
                     "scene " + id + " uses anchor '" + def.anchor().get()
                             + "' which is not set in this world; playing at the player (/mce anchor set)");
         }
-        ServerLevel level = anchor.map(a -> origin.server.getLevel(a.dimension())).orElse(origin.serverLevel());
-        AnchorFrame frame = anchor.map(AnchorStore.Anchor::frame)
+        ServerLevel level = at != null ? at.level : anchor.map(a -> origin.server.getLevel(a.dimension())).orElse(origin.serverLevel());
+        AnchorFrame frame = at != null ? at.frame : anchor.map(AnchorStore.Anchor::frame)
                 .orElseGet(() ->
                         new AnchorFrame(origin.getX(), origin.getY(), origin.getZ(), Math.round(origin.getYRot())));
         if (def.mode() == Enums.SceneMode.GLOBAL) {
@@ -47,7 +51,7 @@ final class SceneStart {
         SceneTimeline timeline = new SceneTimeline(def, curves, SceneActions.places(def, frame, level, director.once::warn));
         Set<UUID> ids = new LinkedHashSet<>();
         viewers.forEach(v -> ids.add(v.getUUID()));
-        return new SceneInstance(
+        SceneInstance made = new SceneInstance(
                 n,
                 id,
                 timeline,
@@ -56,5 +60,7 @@ final class SceneStart {
                 ids,
                 origin.server.overworld().getGameTime() ^ id.hashCode(),
                 new WorldState(level, frame, director.once::warn));
+        if (at != null) made.land.keeper = at.keeper;
+        return made;
     }
 }

@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "participants": [
+  "gallery:mill_man"
+ ],
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "line",
+   "speaker": "mce:them",
+   "text": "mce.story.gallery.mill.hello",
+   "next": "end"
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

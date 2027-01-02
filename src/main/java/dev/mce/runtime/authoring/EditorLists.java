@@ -52,7 +52,14 @@ final class EditorLists {
         JsonArray variables = new JsonArray();
         new java.util.TreeMap<>(r.variables()).forEach((id, v) -> variables.add(named(id.toString(), v.type().id)));
         out.add("variables", variables);
-        SingleFiles.parts(out, r, (id, title) -> named(id, words.apply(title)));
+        SingleFiles.parts(out, r, (id, title) -> named(id, words.apply(title)), dev.mce.runtime.scene.Movers.names(p.server));
+        JsonObject folks = new JsonObject(); // who belongs to whom
+        r.folks().forEach((id, f) -> {
+            JsonArray members = new JsonArray();
+            f.members().forEach(m -> members.add(m.toString()));
+            folks.add(id.toString(), members);
+        });
+        out.add("folks", folks);
         out.add("anchors", SingleFiles.anchors(p.server));
         out.add("stands", NpcPlaces.list(p.server));
         out.add("stages", Stages.list(p.server));

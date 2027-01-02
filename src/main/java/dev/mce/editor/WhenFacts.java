@@ -68,6 +68,9 @@ final class WhenFacts {
                         new Fact("npc_holds", "lantern", "if_npc_holds"),
                         new Fact("dead", "skeleton_skull", "if_dead"),
                         new Fact("bond", "poppy", "if_bond"),
+                        new Fact("standing", "white_banner", "if_standing"),
+                        new Fact("standing_less", "black_banner", "if_standing_less"),
+                        new Fact("folk_news", "goat_horn", "if_folk_news"),
                         new Fact("heard", "bell", "if_heard"),
                         new Fact("chose", "oak_sign", "if_chose"),
                         new Fact(

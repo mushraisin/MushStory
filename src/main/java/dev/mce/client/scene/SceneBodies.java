@@ -50,16 +50,27 @@ final class SceneBodies {
     private final SceneControls controls;
     private List<SceneControls.Leaning> leans = List.of();
     private double posedAt = Double.NaN, pausedSince = Double.POSITIVE_INFINITY;
+    /** The viewer is not in the picture of the editor. */
+    private boolean away;
     /** Where the viewer stands when the camera decides it. */
     private Stance underCamera;
 
     private final UnaryOperator<String> texts;
 
-    SceneBodies(ClientAnims anims, UnaryOperator<String> texts, SceneControls controls, StoryLights lights) {
+    SceneBodies(
+            ClientAnims anims, UnaryOperator<String> texts, SceneControls controls, StoryLights lights, Lands lands, Targets targets) {
         this.controls = controls;
         this.texts = texts;
         this.anims = anims;
-        things = new SceneThings(posed, anims, lights);
+        things = new SceneThings(posed, anims, lights, lands, targets);
+    }
+
+    List<Targets.Seen> targets() {
+        return things.targets();
+    }
+
+    List<Deck> decks() {
+        return things.decks();
     }
 
     // --- who is in the picture ---
@@ -121,7 +132,8 @@ final class SceneBodies {
         anims.drawn = n -> false;
         Minecraft mc = Minecraft.getInstance();
         if (player != null) anims.unbind(player);
-        if (shown && mc.player != null) mc.player.setInvisible(hidden());
+        if ((shown || away) && mc.player != null) mc.player.setInvisible(hidden());
+        away = false;
         if (mc.player != null) anims.unbind(mc.player);
         actors.values().forEach(anims::unbind);
         actors.clear();
@@ -313,6 +325,10 @@ final class SceneBodies {
         underCamera = null;
         anims.headless = throughEyes.map(actors::get).orElse(null);
         actors.forEach((id, npc) -> stance(id, time).ifPresent(s -> put(npc, s)));
+        if (player == null && nobody()) { // no shadow either
+            Minecraft.getInstance().player.setInvisible(true);
+            away = true;
+        }
         if (player == null || scene.live) return camera; // there everybody is themselves
         boolean others =
                 throughEyes.filter(w -> !w.equals(SceneTimeline.PLAYER)).isPresent();
@@ -394,7 +410,7 @@ final class SceneBodies {
     }
 
     void onRenderPlayer(RenderPlayerEvent.Pre e) {
-        if (scene != null && player != null) ghosts.player(e, nobody() ? Enums.Others.NOBODY : scene.timeline.definition().others());
+        if (scene != null && (player != null || nobody())) ghosts.player(e, nobody() ? Enums.Others.NOBODY : scene.timeline.definition().others());
         if (e.getEntity() != player || !player.firstPerson) return;
         e.getRenderer().getModel().head.visible = false;
         e.getRenderer().getModel().hat.visible = false;

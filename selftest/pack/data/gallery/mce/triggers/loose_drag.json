@@ -1,0 +1,50 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "loose_drag",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "loose",
+   "name": "box",
+   "from": [
+    0,
+    0,
+    3
+   ],
+   "to": [
+    0,
+    0,
+    3
+   ],
+   "block": "minecraft:barrel",
+   "goal": [
+    0,
+    0,
+    -4
+   ],
+   "harm": 4,
+   "then": [
+    {
+     "type": "give",
+     "item": "minecraft:diamond"
+    }
+   ]
+  },
+  {
+   "type": "loose",
+   "name": "lamp",
+   "from": [
+    -7,
+    5,
+    7
+   ],
+   "to": [
+    -5,
+    6,
+    9
+   ],
+   "holds": "rope"
+  }
+ ]
+}

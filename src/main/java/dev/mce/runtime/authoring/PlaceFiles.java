@@ -2,6 +2,7 @@ package dev.mce.runtime.authoring;
 
 import dev.mce.data.model.Errand;
 import dev.mce.runtime.npc.Uses;
+import dev.mce.runtime.save.TrialWorld;
 import dev.mce.runtime.scene.AnchorStore;
 import dev.mce.runtime.story.Builds;
 import java.io.IOException;
@@ -30,6 +31,7 @@ public final class PlaceFiles {
                                 p.getY(),
                                 p.getBlockZ() + 0.5,
                                 Math.round(p.getYRot() / 90f) * 90f));
+        TrialWorld.place(p.server, name);
         return "mce.editor.anchor_set:" + name;
     }
 
@@ -40,6 +42,7 @@ public final class PlaceFiles {
         return all.find(like.substring(1))
                 .map(a -> {
                     all.put(name, a);
+                    TrialWorld.place(p.server, name);
                     return "mce.editor.anchor_set:" + name;
                 })
                 .orElse("mce.editor.stage.none");

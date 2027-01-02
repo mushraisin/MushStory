@@ -1,0 +1,32 @@
+# Player B, see eventA.txt: far away when it begins
+wait 40
+signal b_in
+await begun
+wait 60
+shot b0_far
+await came
+wait 30
+state
+shot b1_joined
+await struck
+wait 20
+shot b2_second
+state
+wait 130
+state
+shot b3_again
+signal near
+await put
+wait 20
+press key.attack
+wait 10
+press key.attack
+wait 8
+shot b4_struck
+signal b_struck
+await over
+wait 10
+shot b5_done
+signal b_end
+wait 150
+quit

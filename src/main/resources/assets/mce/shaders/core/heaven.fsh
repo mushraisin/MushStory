@@ -69,14 +69,15 @@ vec3 heap(vec2 c) {
     return vec3(4.0 - max(deep, 1.0), max(deep, 1.0) + ceil(min(much * 14.0, 3.0)), off);
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     vec3 d = normalize(way);
     if (Part < 0.5) {
         vec3 c = dome(d);
         if (Stars > 0.0) c += vec3(0.85, 0.9, 1.0) * star(d) * Stars * smoothstep(0.02, 0.35, d.y);
         c += (h2(gl_FragCoord.xy) - 0.5) / 255.0;
         fragColor = vec4(c, Much);
-        return;
+        return 0;
     }
     if (d.y < 0.025 || Clouds <= 0.0) discard;
     vec3 from = vec3(Eye.x + Time * 0.03, Eye.y, Eye.z);
@@ -103,7 +104,7 @@ void main() {
                 float a = (0.70 + 0.24 * min(h.y / 4.0, 1.0)) * exp(-far * 0.0006) * smoothstep(2200.0, 700.0, far);
                 col = mix(dome(d), col, exp(-far * 0.0006));
                 fragColor = vec4(col, Much * a);
-                return;
+                return 0;
             }
         }
         t = out_;
@@ -118,4 +119,9 @@ void main() {
         if (t0 + t > t1) break;
     }
     discard;
+    return 0;
+}
+
+void main() {
+    paint();
 }

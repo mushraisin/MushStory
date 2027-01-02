@@ -71,7 +71,8 @@ float cloud(vec2 p) {
     return a;
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     float unit = Cells / 128.0;
     vec3 n = normalize(normal);
     vec3 to = Moth - place;
@@ -89,7 +90,7 @@ void main() {
     mist += vec3(0.16, 0.27, 0.50) * glow * (0.35 + 0.9 * smoothstep(0.3, 0.8, c));
     if (color.a < 0.3) {
         fragColor = vec4(mist, 1.0);
-        return;
+        return 0;
     }
 
     vec2 soft = around(place.xz + n.xz * 0.4);
@@ -145,4 +146,9 @@ void main() {
     gone = max(gone, 0.75 * smoothstep(5.0, 0.0, place.y - c * 5.0) * (1.0 - soft.x));
     gone = max(gone, (1.0 - up) * 0.8);
     fragColor = vec4(mix(lit, mist, clamp(gone, 0.0, 1.0)), 1.0);
+    return 0;
+}
+
+void main() {
+    paint();
 }

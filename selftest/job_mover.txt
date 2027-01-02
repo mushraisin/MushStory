@@ -1,0 +1,92 @@
+# The author makes a lift from nothing (D279): the building, its stop, its lever; then rides it
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 4000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 480 480 540 540
+cmd tp @s 500 121 500 0 15
+settle
+wait 40
+cmd fill 485 120 485 520 135 525 minecraft:air
+cmd fill 485 119 485 520 119 525 minecraft:grass_block
+cmd fill 496 120 510 504 126 510 minecraft:stone_bricks
+cmd fill 496 126 511 504 126 514 minecraft:oak_planks
+cmd setblock 497 127 511 minecraft:lantern
+cmd setblock 503 127 511 minecraft:lantern
+cmd fill 499 119 507 501 119 509 minecraft:polished_andesite
+cmd setblock 499 120 509 minecraft:oak_fence
+cmd setblock 499 121 509 minecraft:lantern
+cmd setblock 501 120 509 minecraft:oak_fence
+cmd setblock 501 121 509 minecraft:lever[face=floor,facing=south]
+cmd tp @s 500.5 120 500.5 0 10
+cmd clear @s
+wait 30
+shot a0_place
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 30
+button mce.editor.studio.more
+wait 10
+type ліфт
+wait 10
+shot a1_found
+key enter
+wait 30
+shot a2_body
+click 189 187
+wait 6
+click 163 212
+wait 6
+scroll 575 60 1
+wait 4
+scroll 575 60 1
+wait 10
+shot a3_corners
+key right
+wait 20
+scroll 575 78 1
+wait 50
+shot a4_where
+wait 50
+shot a5_where
+key right
+wait 20
+shot a6_hinge
+key right
+wait 20
+click 221 166
+wait 10
+shot a7_go
+button mce.editor.ask.try
+wait 40
+shot b0_try
+cmd tp @s 500.5 120.0 507.5 -26.6 8
+cmd summon minecraft:pig 499.5 120 508.0 {NoAI:0b}
+wait 10
+cmd tp @s 500.5 120.0 507.5 -26.6 8
+wait 4
+press key.use
+wait 25
+shot b1_goes
+wait 20
+shot b2_goes
+state
+wait 40
+shot b3_there
+state
+wait 30
+cmd tp @s 500.5 127.0 512.5 180 30
+wait 10
+shot b4_from_above
+state
+quit

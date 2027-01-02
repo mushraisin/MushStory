@@ -11,6 +11,7 @@ import dev.mce.data.codec.IndexedListCodec;
 import dev.mce.data.codec.Primitives;
 import dev.mce.data.codec.StrictCodec;
 import java.util.List;
+import net.minecraft.resources.ResourceLocation;
 
 /** Codecs of {@link Riddle}. */
 final class RiddleCodecs {
@@ -21,6 +22,16 @@ final class RiddleCodecs {
 
     private static final Codec<Riddle.Beams.Crystal> CRYSTAL = StrictCodec.of(
             req("pos", V3.CODEC).<Riddle.Beams.Crystal>xmap(Riddle.Beams.Crystal::new, Riddle.Beams.Crystal::pos));
+
+    private static final Codec<String> SHADE = Codec.STRING.validate(s -> Shade.is(s)
+            ? com.mojang.serialization.DataResult.success(s)
+            : com.mojang.serialization.DataResult.error(() -> "no picture of a shadow: " + s));
+
+    private static final Codec<Riddle.Unearth.Tag> TAG = StrictCodec.of(RecordCodecBuilder.mapCodec(i -> i.group(
+                    req("at", IndexedListCodec.of(Primitives.doubleRange(0, 1), 2, 2)).forGetter(Riddle.Unearth.Tag::at),
+                    opt("text", Primitives.TEXT_KEY).forGetter(Riddle.Unearth.Tag::text),
+                    opt("do", NESTED, List.<Action>of()).forGetter(Riddle.Unearth.Tag::actions))
+            .apply(i, Riddle.Unearth.Tag::new)));
 
     private RiddleCodecs() {}
 
@@ -69,6 +80,22 @@ final class RiddleCodecs {
                                         opt("solved", NESTED, List.<Action>of()).forGetter(Riddle.Melody::solved),
                                         opt("lost", NESTED, List.<Action>of()).forGetter(Riddle.Melody::lost))
                                 .apply(i, Riddle.Melody::new)))
+                .add(
+                        "shadow",
+                        RecordCodecBuilder.<Riddle.Shadow>mapCodec(i -> i.group(
+                                        req("pictures", IndexedListCodec.of(SHADE, 1, 2)).forGetter(Riddle.Shadow::pictures),
+                                        opt("block", ResourceLocation.CODEC, Riddle.Shadow.PLANKS).forGetter(Riddle.Shadow::block),
+                                        opt("hint", Codec.BOOL, true).forGetter(Riddle.Shadow::hint),
+                                        opt("solved", NESTED, List.<Action>of()).forGetter(Riddle.Shadow::solved))
+                                .apply(i, Riddle.Shadow::new)))
+                .add(
+                        "unearth",
+                        RecordCodecBuilder.<Riddle.Unearth>mapCodec(i -> i.group(
+                                        req("item", Primitives.ID).forGetter(Riddle.Unearth::item),
+                                        opt("cover", ResourceLocation.CODEC, Riddle.Unearth.DIRT).forGetter(Riddle.Unearth::cover),
+                                        opt("tags", IndexedListCodec.of(TAG, 0, 6), List.<Riddle.Unearth.Tag>of()).forGetter(Riddle.Unearth::tags),
+                                        opt("solved", NESTED, List.<Action>of()).forGetter(Riddle.Unearth::solved))
+                                .apply(i, Riddle.Unearth::new)))
                 .add(
                         "rune",
                         RecordCodecBuilder.<Riddle.Rune>mapCodec(i -> i.group(

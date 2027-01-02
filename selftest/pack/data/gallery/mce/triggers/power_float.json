@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "power_float",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "weightless",
+   "name": "air",
+   "radius": 14,
+   "high": 12,
+   "rise": 1.2,
+   "seconds": 1.5,
+   "lasts": 30
+  }
+ ]
+}

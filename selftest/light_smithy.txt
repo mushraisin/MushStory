@@ -1,0 +1,75 @@
+# Lanterns in an open smithy by day, at dusk and at night: no burnt walls, even shadows that move with who throws them (D288)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1680 880 1740 930
+cmd tp @s 1700.5 120 900.5 0 0
+wait 60
+cmd kill @e[type=!player,distance=..60]
+cmd fill 1680 119 880 1730 119 925 minecraft:grass_block
+cmd fill 1680 120 880 1730 127 925 minecraft:air
+cmd fill 1695 119 898 1706 119 908 minecraft:smooth_sandstone
+cmd fill 1695 124 898 1706 124 908 minecraft:birch_planks
+cmd fill 1695 124 898 1706 124 898 minecraft:deepslate_tiles
+cmd fill 1695 124 908 1706 124 908 minecraft:deepslate_tiles
+cmd fill 1706 120 898 1706 123 908 minecraft:smooth_sandstone
+cmd fill 1700 120 908 1706 122 908 minecraft:smooth_sandstone
+cmd fill 1695 120 898 1695 123 898 minecraft:acacia_log
+cmd fill 1706 120 898 1706 123 898 minecraft:acacia_log
+cmd fill 1695 120 908 1695 123 908 minecraft:acacia_log
+cmd fill 1699 120 908 1699 123 908 minecraft:acacia_log
+cmd fill 1703 120 906 1703 123 906 minecraft:cobblestone
+cmd setblock 1703 120 906 minecraft:blast_furnace[facing=north,lit=true]
+cmd setblock 1705 120 905 minecraft:chest[facing=west]
+cmd setblock 1705 120 903 minecraft:barrel[facing=up]
+cmd setblock 1705 121 903 minecraft:lantern
+cmd setblock 1700 120 903 minecraft:smooth_quartz_slab
+cmd setblock 1698 120 905 minecraft:crafting_table
+cmd setblock 1698 121 905 minecraft:lantern
+settle
+cmd clear @s
+cmd execute positioned 1702 120 903.5 run mce npc spawn gallery:steve
+wait 30
+cmd tp @s 1697.5 120 900.5 -45 2
+wait 40
+shot a1_day
+wait 5
+shot a2_day
+wait 5
+shot a3_day
+cmd tp @s 1703.5 120 900 15 0
+wait 30
+shot a4_day
+cmd time set 12600
+wait 60
+shot b1_dusk
+cmd tp @s 1697.5 120 900.5 -45 2
+wait 30
+shot b2_dusk
+cmd time set 18000
+wait 60
+shot c1_night
+wait 5
+shot c2_night
+cmd tp @s 1703.5 120 900 15 0
+wait 30
+shot c3_night
+cmd tp @s 1697 120 890 -25 0
+wait 30
+shot c4_far
+view third
+cmd tp @s 1703.5 120 905 90 5
+wait 20
+shot d1_own
+cmd time set 3000
+wait 40
+shot d2_own
+cmd tp @s 1690 120 900 120 10
+wait 30
+shot d3_sun
+view first
+quit

@@ -1,0 +1,29 @@
+# Player B (not an operator): stands before the camera, then sees the screen, the figures and the room with A
+wait 60
+signal b_in
+await ready
+wait 20
+shot b1_room
+signal b_there
+await seen
+hold w 12
+wait 24
+signal b_moved
+await together
+wait 20
+shot b2_screen
+await dolls
+wait 20
+shot b3_dolls
+await turned
+wait 10
+shot b4_dolls
+signal b_dolls
+await haunt
+wait 30
+shot b5_haunt
+wait 200
+shot b6_over
+signal b_end
+wait 20
+quit

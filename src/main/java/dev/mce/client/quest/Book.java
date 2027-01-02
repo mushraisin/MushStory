@@ -62,11 +62,12 @@ record Book(int x, int right, int wide, int top, int bottom) {
     /** The parts of the journal; all of them show the bookmarks in the same place. */
     static List<GameButton> tabs(Screen of, ClientQuests quests, StoryKit kit, int now) {
         Minecraft mc = Minecraft.getInstance();
-        String[] names = {"tasks", "notes", "story"};
-        Sign[] signs = {Sign.QUEST, Sign.NOTE, Sign.STAR};
+        String[] names = {"tasks", "notes", "story", "folks"};
+        Sign[] signs = {Sign.QUEST, Sign.NOTE, Sign.STAR, Sign.NPC};
         List<GameButton> out = new ArrayList<>();
         int x = of.width / 2 - Math.min(HALF, of.width / 2 - 6) + 20;
-        for (int i = 0; i < names.length; i++) {
+        int many = kit.folks().isEmpty() && now != 3 ? 3 : 4;
+        for (int i = 0; i < many; i++) {
             int to = i;
             Component name = Component.translatable("mce.quest.tab." + names[i]);
             out.add(new GameButton(name, x + i * (TAB + 4), ABOVE - 15, TAB, 16, () -> {
@@ -74,7 +75,9 @@ record Book(int x, int right, int wide, int top, int bottom) {
                         mc.setScreen(
                                 to == 0
                                         ? new JournalScreen(quests, kit)
-                                        : to == 1 ? new NotesScreen(quests, kit) : new ProgressScreen(quests, kit));
+                                        : to == 1
+                                                ? new NotesScreen(quests, kit)
+                                                : to == 2 ? new ProgressScreen(quests, kit) : new FolksScreen(quests, kit));
                     })
                     .tab()
                     .sign(signs[i])

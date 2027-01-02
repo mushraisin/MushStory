@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "loose_off",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "loose",
+   "off": true
+  }
+ ]
+}

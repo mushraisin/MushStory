@@ -69,6 +69,10 @@ final class Templates {
             case "role" -> """
                     { "hero": "me" }
                     """;
+            case "folk" -> """
+                    { "name": "%s", "members": [], "news": "by_word", "deeds": [
+                      { "to": "hit", "much": -15, "says": "%s" } ] }
+                    """.formatted(key.make("name", first("folk", "New group")), key.make("says", first("told", "I saw it: he hit one of us.")));
             case "panel" -> """
                     { "window": false, "always": true, "hides": [], "parts": [] }
                     """;

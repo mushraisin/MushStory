@@ -63,6 +63,7 @@ final class Form {
     private final List<Line> out = new ArrayList<>();
 
     private Set<String> only;
+    private String root = "";
 
     private Form(DocTree tree) {
         this.tree = tree;
@@ -73,12 +74,13 @@ final class Form {
         return of(tree, root, null);
     }
 
-    /** @param only the fields of the document that are wanted, null for all of them */
+    /** @param only the fields of this part that are wanted, null for all of them */
     static List<Line> of(DocTree tree, String root, Set<String> only) {
         Form f = new Form(tree);
         f.only = only;
+        f.root = root;
         DocTree.Row r = row(tree, root);
-        if (r != null && !r.container()) f.add(Sort.FIELD, r, FormWords.field("doc:" + tree.kind, "text"), 0, false); // a page of a note
+        if (r != null && !r.container()) f.add(Sort.FIELD, r, FormWords.field("doc:" + tree.kind, r.path().startsWith("members[") ? "npc" : "text"), 0, false); // a page of a note
         else if (r != null) f.inside(r, 0);
         return f.out;
     }
@@ -143,7 +145,7 @@ final class Form {
             return;
         }
         boolean event = o.has("shape") && o.get("shape").isJsonObject(); // or an action with a place
-        boolean some = only != null && r.path().isEmpty();
+        boolean some = only != null && r.path().equals(root);
         for (String k : FormOrder.of(context, o, Offers.of(tree, r, context))) {
             if (some && !only.contains(k)) continue;
             if (k.equals(Offers.STANDS)) add(Sort.STANDS, in(r, k), I18n.get("mce.editor.stands"), depth, false);
@@ -151,7 +153,10 @@ final class Form {
             else if (event && k.equals("shape")) spot(in(r, k), context, depth);
             else if (!told(r, k) && !(event && k.equals("anchor"))) entry(in(r, k), context, depth);
         }
-        if (Pieces.fields(tree, r).stream().anyMatch(p -> !some || only.contains(p.name()))) add(Sort.MORE, r, I18n.get("mce.editor.key.more"), depth, false);
+        if (some && !root.isEmpty()) { // a question is about these: also what is not set has its line
+            for (Piece p : Pieces.fields(tree, r))
+                if (only.contains(p.name()) && !p.json().startsWith("[{")) add(Sort.OFFER, in(r, p.name()), FormWords.field(context, p.name()), depth, false);
+        } else if (Pieces.fields(tree, r).stream().anyMatch(p -> !some || only.contains(p.name()))) add(Sort.MORE, r, I18n.get("mce.editor.key.more"), depth, false);
     }
 
     /** The block or the place of an event; its corners and what they are counted from only for who unfolds them. */

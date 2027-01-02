@@ -1,0 +1,11 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.mill.mill_boy",
+ "nameplate": "near",
+ "idle": "mce:idle_easy",
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/wide/zuri.png"
+ },
+ "dialogue": "gallery:mill_talk"
+}

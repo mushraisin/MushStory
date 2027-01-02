@@ -1,0 +1,78 @@
+# A ready recipe of what players take part in (D289). With Sable: MODS=run/sable: made in the editor with its blocks, then used
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd forceload add 1090 680 1140 740
+cmd tp @s 1100.5 121 700.5 -90 5
+wait 60
+cmd fill 1090 100 670 1135 118 690 minecraft:dirt
+cmd fill 1090 119 670 1135 119 690 minecraft:grass_block
+cmd fill 1090 120 670 1135 134 690 minecraft:air
+cmd fill 1090 100 691 1135 118 710 minecraft:dirt
+cmd fill 1090 119 691 1135 119 710 minecraft:grass_block
+cmd fill 1090 120 691 1135 134 710 minecraft:air
+cmd fill 1090 100 711 1135 118 730 minecraft:dirt
+cmd fill 1090 119 711 1135 119 730 minecraft:grass_block
+cmd fill 1090 120 711 1135 134 730 minecraft:air
+cmd kill @e[type=item]
+cmd tp @s 1100.5 120 700.5 -90 0
+cmd clear @s
+wait 30
+press key.mce.editor
+wait 12
+button mce.recipe.cargo.title
+wait 5
+shot a0_list
+button mce.editor.home.make
+until window StudioScreen
+wait 30
+shot a1_made
+close
+wait 20
+cmd tp @s 1095.5 127 690.5 -50 14
+wait 30
+shot b1_before
+cmd gamemode adventure
+cmd tp @s 1104.5 120 700.5 -90 5
+wait 40
+shot b2_in
+cmd tp @s 1105.9 120 703 -90 20
+wait 10
+shot b3_crate
+hold mouse.right 190
+wait 20
+cmd tp @s 1107.5 120 701 -90 8
+wait 30
+shot b4_drag
+cmd tp @s 1110 120 701 -115 10
+wait 30
+shot b5_drag
+cmd tp @s 1112.5 120 700.7 -141 12
+wait 40
+shot b6_plate
+state
+wait 130
+cmd tp @s 1118.8 120 700.5 -90 5
+wait 20
+shot c1_gate
+hold mouse.right 30
+wait 10
+state
+press key.attack
+wait 3
+state
+wait 5
+cmd tp @s 1113 120 700.5 -90 5
+wait 10
+shot c2_opens
+wait 40
+shot c3_open
+cmd gamemode spectator
+cmd tp @s 1130 125 706 130 28
+wait 20
+shot c4_side
+state
+quit

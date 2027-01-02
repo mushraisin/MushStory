@@ -1,0 +1,7 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "rift_shuts",
+ "repeat": "always",
+ "actions": [{"type": "rift", "name": "big", "close": true, "seconds": 3}]
+}

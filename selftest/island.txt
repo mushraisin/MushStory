@@ -1,0 +1,60 @@
+# A piece of land flies, the player stands on it, walks, jumps, and it lands elsewhere (D276)
+size 1280 720
+cmd gamemode creative
+cmd time set 3000
+cmd weather clear
+quiet
+settle
+cmd tp @s 8 130 8 -90 0
+wait 40
+cmd execute at @s run mce anchor set island
+cmd fill 11 126 3 21 127 13 stone
+cmd fill 11 128 3 21 128 13 dirt
+cmd fill 11 129 3 21 129 13 grass_block
+cmd fill 13 125 5 19 125 11 stone
+cmd fill 17 130 9 21 133 13 oak_planks hollow
+cmd fill 17 130 10 17 131 10 air
+cmd setblock 19 131 11 lantern
+cmd fill 13 130 11 13 133 11 oak_log
+cmd fill 11 133 9 15 135 13 oak_leaves keep
+cmd setblock 15 130 4 chest[facing=west]
+cmd setblock 12 130 4 oak_fence
+cmd setblock 13 130 4 oak_fence
+cmd tp @s 15 130 7 -90 10
+wait 30
+cmd gamemode survival
+wait 10
+state
+cmd mce scene play gallery:island @s
+wait 25
+shot a1_rest
+wait 60
+state
+shot a2_rises
+wait 20
+hold w 8
+wait 12
+state
+shot a3_walked
+press key.jump
+wait 20
+state
+view third
+wait 30
+state
+shot a4_turns
+wait 40
+state
+shot a5_tilted
+hold s 10
+wait 20
+state
+shot a6_back
+view first
+wait 100
+state
+shot a7_low
+wait 110
+state
+shot a8_landed
+quit

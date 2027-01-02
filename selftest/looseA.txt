@@ -1,0 +1,41 @@
+# Player A (operator): a loose box is dragged by both, falls by itself and stands again in the end (D289), see tools/mptest.sh. With Sable: MODS=run/sable
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode survival @a
+cmd fill -8 -61 -8 12 -61 10 minecraft:stone_bricks
+cmd fill -8 -56 5 -3 -56 10 minecraft:dark_oak_planks
+cmd fill -7 -55 7 -5 -54 9 minecraft:spruce_planks
+cmd fill -7 -56 7 -5 -56 9 minecraft:lantern
+cmd tp DevA 0.5 -60 0.5 0 24
+cmd tp DevB 3.5 -60 3.5 90 24
+cmd clear @a
+wait 40
+cmd execute as DevA at DevA run mce trigger fire gallery:loose_drag
+wait 40
+signal ready
+shot a1_look
+await b_takes
+wait 20
+shot a2_b_holds
+hold mouse.right 160
+wait 20
+signal both
+shot a3_both
+cmd tp DevA 0.5 -60 0.5 180 10
+wait 40
+shot a4_pulled
+await b_off
+wait 20
+shot a5_alone
+cmd tp DevA 0.5 -60 -0.5 180 15
+wait 60
+shot a6_goal
+cmd data get entity DevA Inventory
+wait 80
+signal late
+await b_end
+cmd stop
+quit

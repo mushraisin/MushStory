@@ -106,7 +106,8 @@ final class Usual {
     /** Not for whoever has a way of their own in the air or on the ground. */
     private static float leaps(Player p, Manner m) {
         if (m.air().isPresent() || m.walk().isPresent() || m.run().isPresent()) return 0;
-        double x = p.getX() - p.xo, z = p.getZ() - p.zo, face = Math.toRadians(p.yBodyRot);
+        var went = dev.mce.client.scene.Decks.went(p);
+        double x = went.x, z = went.z, face = Math.toRadians(p.yBodyRot);
         double ahead = z * Math.cos(face) - x * Math.sin(face);
         return (float) Math.clamp((ahead - SLOW) / (FAST - SLOW), 0, 1);
     }

@@ -37,7 +37,6 @@ final class BoardStage extends BlockScene implements LitPaint.Place {
 
     static final int WORDS = 88;
     private static final Lamp COLD = far(0x3C62D8, 1.9), FAINT = far(0x7C90B4, 0.45);
-    private static final ResourceLocation FLAME = ResourceLocation.withDefaultNamespace("textures/particle/flame.png");
     /** The wool, and what it turns into when all is found. */
     /** The candles are out for so long, in seconds, and one after another is lit. */
     private static final double OUT = 0.75, EACH = 0.28;
@@ -288,24 +287,8 @@ final class BoardStage extends BlockScene implements LitPaint.Place {
     }
 
     private void candles(PoseStack pose, MultiBufferSource to) {
-        var render = Minecraft.getInstance().getBlockRenderer();
         for (int i = 0; i < wanted; i++) {
-            Vec3 at = candle(i);
-            boolean burns = i < lit;
-            BlockState s = Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.LIT, burns);
-            float tall = 1.25f + (i * 7 % 5) * 0.09f;
-            pose.pushPose();
-            pose.translate(at.x, at.y, at.z);
-            pose.scale(1.35f, tall, 1.35f);
-            pose.translate(-0.5, 0, -0.5);
-            render.renderSingleBlock(s, pose, to, LightTexture.pack(burns ? 7 : IsleLook.DIM, 0), OverlayTexture.NO_OVERLAY);
-            pose.popPose();
-            if (!burns) continue;
-            float beat = Mth.sin((float) clock * 9 + i * 2.1f), size = 0.105f + 0.008f * beat;
-            pose.pushPose();
-            pose.translate(at.x, at.y + 0.5 * tall + 0.055, at.z);
-            BoardArt.flat(pose, BoardArt.of(to, FLAME), new float[] {-size, -size, size, size * 1.15f}, 0, new float[] {0, 0, 1, 1}, LightTexture.FULL_BRIGHT);
-            pose.popPose();
+            BoardArt.candle(pose, to, candle(i), i < lit, 1.25f + (i * 7 % 5) * 0.09f, i, clock);
         }
     }
 

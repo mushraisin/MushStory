@@ -35,6 +35,8 @@ final class GrowView extends PlayView {
     private String title = "", line = "", fresh = "";
 
     private int left;
+    /** What a large event takes of the top of the screen. */
+    java.util.function.IntSupplier event = () -> 0;
     /** How far a memory is moved down, under the news. */
     private float down, downWas;
     private float fire, fireWas;
@@ -157,7 +159,7 @@ final class GrowView extends PlayView {
             left--;
         }
         downWas = down;
-        down += (tools.taken().getAsInt() - down) * (left == LONG || left == 0 ? 1 : 0.3f);
+        down += (Math.max(tools.taken().getAsInt(), event.getAsInt() - 14) - down) * (left == LONG || left == 0 ? 1 : 0.3f);
         fireWas = fire;
         fire = Math.clamp(fire + (free && at(mc, p) ? 0.15f : -0.2f), 0, 1);
     }

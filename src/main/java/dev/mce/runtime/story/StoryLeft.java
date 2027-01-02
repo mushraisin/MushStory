@@ -14,17 +14,59 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.TagParser;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 /** Things characters have put somewhere and lamps they have put out (D118): gone and lit again when the story begins anew. */
 final class StoryLeft {
     private record Thing(String story, boolean gone) {}
 
+    /** What an author has put there and a character has taken or emptied. */
+    private record Lost(String story, ResourceKey<Level> in, CompoundTag tag) {}
+
     private final Map<UUID, Thing> things = new HashMap<>();
     private final Map<GlobalPos, String> lamps = new HashMap<>();
+    private final Map<UUID, Lost> lost = new HashMap<>();
+
+    Set<String> stories() {
+        Set<String> out = new java.util.HashSet<>(lamps.values());
+        things.values().forEach(t -> out.add(t.story));
+        lost.values().forEach(l -> out.add(l.story));
+        return out;
+    }
+
+    int count() {
+        return (int) things.values().stream().filter(t -> !t.gone).count() + lost.size() + lamps.size();
+    }
+
+    /** Before somebody takes it, or what is in it. */
+    void takes(Entity thing, String story) {
+        CompoundTag tag = new CompoundTag();
+        if (!ours(thing) && thing.save(tag)) lost.putIfAbsent(thing.getUUID(), new Lost(story, thing.level().dimension(), tag));
+    }
+
+    private static void comes(MinecraftServer server, UUID id, Lost l) {
+        ServerLevel level = server.getLevel(l.in);
+        if (level == null) return;
+        var at = l.tag.getList("Pos", Tag.TAG_DOUBLE);
+        Vec3 v = new Vec3(at.getDouble(0), at.getDouble(1), at.getDouble(2));
+        MceServices.get().npcs().reach().then(List.of(new dev.mce.runtime.npc.Reach.Spot(level, v)), () -> {
+            if (level.getEntity(id) != null) level.getEntity(id).discard();
+            Entity e = EntityType.loadEntityRecursive(l.tag.copy(), level, x -> x);
+            if (e != null) level.addFreshEntity(e);
+        });
+    }
 
     void lies(Entity thing, String story) {
         things.put(thing.getUUID(), new Thing(story, false));
@@ -88,6 +130,11 @@ final class StoryLeft {
             if (level != null) lamp(level, e.getKey().pos(), story, false);
             else lamps.remove(e.getKey());
         }
+        for (var e : List.copyOf(lost.entrySet())) {
+            if (!e.getValue().story.equals(story)) continue;
+            lost.remove(e.getKey());
+            comes(server, e.getKey(), e.getValue());
+        }
         things.replaceAll((id, t) -> t.story.equals(story) ? new Thing(story, true) : t);
         for (ServerLevel level : server.getAllLevels())
             for (UUID id : List.copyOf(things.keySet())) {
@@ -109,6 +156,7 @@ final class StoryLeft {
         StoryLeft out = new StoryLeft();
         out.things.putAll(things);
         out.lamps.putAll(lamps);
+        out.lost.putAll(lost);
         return out;
     }
 
@@ -118,6 +166,9 @@ final class StoryLeft {
             if (things.containsKey(id)) return;
             things.put(id, new Thing(t.story, true));
             for (ServerLevel level : server.getAllLevels()) if (level.getEntity(id) != null) joins(level.getEntity(id));
+        });
+        was.lost.forEach((id, l) -> {
+            if (!lost.containsKey(id)) comes(server, id, l);
         });
         Map<GlobalPos, String> then = Map.copyOf(lamps);
         was.lamps.forEach((at, story) -> {
@@ -138,6 +189,7 @@ final class StoryLeft {
     void clear() {
         things.clear();
         lamps.clear();
+        lost.clear();
     }
 
     void save(JsonObject out) {
@@ -155,6 +207,16 @@ final class StoryLeft {
             o.addProperty("story", story);
             dark.add(o);
         });
+        JsonArray away = new JsonArray();
+        lost.forEach((id, l) -> {
+            JsonObject o = new JsonObject();
+            o.addProperty("id", id.toString());
+            o.addProperty("story", l.story);
+            o.addProperty("in", l.in.location().toString());
+            o.addProperty("is", l.tag.toString());
+            away.add(o);
+        });
+        out.add("lost", away);
         out.add("things", lie);
         out.add("lamps", dark);
     }
@@ -166,6 +228,20 @@ final class StoryLeft {
                 things.put(
                         UUID.fromString(o.get("id").getAsString()),
                         new Thing(o.get("story").getAsString(), o.get("gone").getAsBoolean()));
+            }
+        if (from.has("lost"))
+            for (JsonElement e : from.getAsJsonArray("lost")) {
+                JsonObject o = e.getAsJsonObject();
+                ResourceLocation in = ResourceLocation.tryParse(o.get("in").getAsString());
+                try {
+                    CompoundTag tag = TagParser.parseTag(o.get("is").getAsString());
+                    if (in != null)
+                        lost.put(
+                                UUID.fromString(o.get("id").getAsString()),
+                                new Lost(o.get("story").getAsString(), ResourceKey.create(Registries.DIMENSION, in), tag));
+                } catch (com.mojang.brigadier.exceptions.CommandSyntaxException broken) {
+                    // this one thing stays away
+                }
             }
         if (from.has("lamps"))
             for (JsonElement e : from.getAsJsonArray("lamps")) {

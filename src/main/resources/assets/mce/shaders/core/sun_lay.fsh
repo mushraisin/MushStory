@@ -96,13 +96,19 @@ void land() {
     fragColor = vec4(k * 0.5 + (h2(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     if (Part < 0.5) {
         land();
-        return;
+        return 0;
     }
     vec2 dot_ = 1.0 / vec2(textureSize(Rays, 0)), uv = gl_FragCoord.xy / vec2(textureSize(Depth, 0));
     float sum = 0.0;
     for (int x = -1; x <= 2; x++) for (int y = -1; y <= 2; y++) sum += texture(Rays, uv + (vec2(x, y) - 0.5) * dot_ * 1.1).r;
     fragColor = vec4(Beam * sum / 16.0 * Much, 0.0);
+    return 0;
+}
+
+void main() {
+    paint();
 }

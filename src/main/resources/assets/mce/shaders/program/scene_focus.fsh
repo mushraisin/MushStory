@@ -25,11 +25,12 @@ float blurOf(float depth) {
     return clamp(off / (depth < Focus ? Focus * 0.7 : Focus * 0.9 + 1.5), 0.0, 1.0);
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     vec4 own = texture(DiffuseSampler, texCoord);
     if (Power <= 0.001) {
         fragColor = own;
-        return;
+        return 0;
     }
     float depth = depthOf(texCoord);
     float mine = blurOf(depth);
@@ -48,4 +49,9 @@ void main() {
         all += w;
     }
     fragColor = vec4(sum / all, 1.0);
+    return 0;
+}
+
+void main() {
+    paint();
 }

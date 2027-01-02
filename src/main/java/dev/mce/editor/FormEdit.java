@@ -22,7 +22,7 @@ final class FormEdit {
 
     private static final String POINT = "+point";
 
-    private static final Set<String> MADE = Set.of("npc", "dialogue", "quest", "scene", "note", "realm", "role", "panel", "animation", "effect");
+    private static final Set<String> MADE = Set.of("npc", "dialogue", "quest", "scene", "note", "realm", "role", "folk", "panel", "animation", "effect");
     private static final Pattern OF_MANY = Pattern.compile("(.*)\\.(all|any)\\[(\\d+)]");
 
     private final DocTree tree;
@@ -317,6 +317,7 @@ final class FormEdit {
             out.sort(java.util.Comparator.comparing(o -> !o.value().startsWith(tree.ns + ":"))); // of this story first
             out.add(0, new Suggest.Option(NEW, "+ " + I18n.get("mce.editor.new_one." + Suggest.source(tree, r))));
         }
+        if (Suggest.source(tree, r).equals("npc") && WhoPick.near(out)) out.add(0, new Suggest.Option(POINT, I18n.get("mce.editor.point.npc")));
         PlaceBox.offer(tree, r, out);
         return out;
     }
@@ -340,6 +341,7 @@ final class FormEdit {
     void chosen(EditorSession session, DocTree.Row r, Suggest.Option o, Consumer<Suggest.Link> follow) {
         if (o.value().equals(NEW) && Suggest.source(tree, r).equals("build")) place(session, r);
         else if (o.value().equals(NEW)) fresh(r, follow);
+        else if (o.value().equals(POINT)) session.who.start(EditorText.named("npc", session.known.of("npc")), id -> choose(r, id));
         else choose(r, NewVariable.take(o.value(), NewVariable.type(tree, r), session.known));
     }
 

@@ -22,6 +22,12 @@ public interface ClientBridge {
 
     void onSceneStart(ScenePayloads.Start payload);
 
+    void onLand(CarryPayloads.Land payload);
+
+    void onAboard(CarryPayloads.Aboard payload);
+
+    void onStruck(CarryPayloads.Struck payload);
+
     void onSceneClock(ScenePayloads.Clock payload);
 
     void onSceneStop(ScenePayloads.Stop payload);

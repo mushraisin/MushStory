@@ -24,7 +24,7 @@ import net.minecraft.server.level.ServerPlayer;
 public final class StoryState {
     private StoryState() {}
 
-    /** @param how empty to look only, else what is changed: {@code var}, {@code bond}, {@code quest}, {@code event}, {@code people}, {@code reset}, {@code back} to a moment */
+    /** @param how empty to look only, else what is changed: {@code var}, {@code bond}, {@code folk}, {@code quest}, {@code event}, {@code people}, {@code reset}, {@code back} to a moment */
     public static JsonObject answer(ServerPlayer p, String how, String what) {
         int at = what.indexOf('=');
         String id = at < 0 ? what : what.substring(0, at);
@@ -49,6 +49,7 @@ public final class StoryState {
                         .set(id, p.getUUID(), v));
             case "bond" ->
                 Actions.run(p, List.of(new Camp.Bond(id, 0, Optional.of(Double.parseDouble(to)), true, Optional.empty())), id.getNamespace() + ":state");
+            case "folk" -> mce.progress().folks().run(p, new dev.mce.data.model.Standing(id, 0, Optional.of(Double.parseDouble(to)), true, false, Optional.empty()));
             case "quest" -> {
                 mce.quests().reset(p, id);
                 if (!to.equals("not_started")) mce.quests().start(p, id);
@@ -108,6 +109,9 @@ public final class StoryState {
         out.add("people", people);
         out.add("var", vars);
         out.add("bond", bonds);
+        JsonArray folks = new JsonArray();
+        for (ResourceLocation id : own(r.folks().keySet(), story)) folks.add(row(id, Long.toString(Math.round(mce.progress().folks().much(who, id)))));
+        out.add("folk", folks);
         out.add("quest", quests);
         out.add("event", events);
         return out;

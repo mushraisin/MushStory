@@ -1,0 +1,74 @@
+# A large event (D277): a clock of blocks, a goal for all, a scene as a stage, one that begins again when it is late
+size 1280 720
+cmd gamemode creative
+cmd time set 3000
+cmd weather clear
+quiet
+settle
+cmd fill 0 118 -20 50 118 40 smooth_stone
+cmd tp @s 8 119 8 -90 0
+wait 40
+cmd execute at @s run mce anchor set island
+cmd fill 11 115 3 21 117 13 dirt
+cmd fill 11 118 3 21 118 13 grass_block
+cmd fill 17 119 9 21 122 13 oak_planks hollow
+cmd fill 4 119 4 4 119 12 dirt
+cmd tp @s 2 119 8 -90 -14
+wait 20
+cmd mce dialogue start gallery:happening @s
+wait 40
+shot a1_clock
+state
+wait 64
+shot a2_change
+wait 10
+shot a3_ten
+wait 133
+shot a4_last
+wait 18
+shot a5_burst
+wait 14
+shot a6_stage
+
+cmd tp @s 2.5 119 6.5 -90 36
+wait 10
+press key.attack
+wait 8
+state
+shot a7_one
+cmd tp @s 2.5 119 7.5 -90 36
+wait 10
+press key.attack
+wait 8
+cmd tp @s 2.5 119 8.5 -90 36
+wait 10
+press key.attack
+wait 8
+shot a8_three
+cmd tp @s 2.5 119 9.5 -90 36
+wait 10
+press key.attack
+wait 8
+cmd tp @s 2 119 8 -90 -14
+wait 12
+state
+shot b1_flies
+wait 100
+shot b2_flies
+wait 330
+state
+shot b3_call
+wait 140
+state
+shot b4_again
+cmd mce signal lever @s
+wait 10
+shot b5_half
+cmd mce signal lever @s
+wait 16
+shot b6_wait
+wait 60
+shot b7_over
+wait 40
+state
+quit

@@ -1,0 +1,55 @@
+# A place without weight from nothing (D282): where, how it lifts, who comes in
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 5000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 680 480 760 560
+cmd tp @s 720 121 500 0 15
+settle
+wait 40
+cmd fill 690 120 480 750 135 520 minecraft:air
+cmd fill 690 120 521 750 135 560 minecraft:air
+cmd fill 690 110 480 750 115 520 minecraft:stone
+cmd fill 690 110 521 750 115 560 minecraft:stone
+cmd fill 690 116 480 750 118 560 minecraft:dirt
+cmd fill 690 119 480 750 119 560 minecraft:grass_block
+cmd fill 706 120 520 706 125 520 minecraft:oak_log
+cmd fill 704 124 518 708 126 522 minecraft:oak_leaves keep
+cmd tp @s 720.5 120 498.5 0 12
+cmd clear @s
+cmd kill @e[type=!player,type=!mce:npc,distance=..60]
+wait 30
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 30
+button mce.editor.studio.more
+wait 10
+type невагом
+wait 10
+shot a1_found
+key enter
+wait 80
+shot a2_at
+key right
+wait 40
+shot a3_how
+key right
+wait 20
+shot a4_time
+key right
+wait 20
+shot a5_entered
+key escape
+wait 20
+shot a6_lane
+quit

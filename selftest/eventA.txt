@@ -1,0 +1,51 @@
+# Player A (operator): a large event for two (D277, D278); B comes late, they break the eyes of a giant together
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 3000
+cmd weather clear
+cmd effect give @a minecraft:resistance infinite 4 true
+cmd fill 16 -60 5 19 -57 11 deepslate_tiles hollow
+cmd fill 16 -56 5 19 -54 11 deepslate_bricks
+cmd fill 17 -53 6 18 -51 10 chiseled_deepslate
+cmd execute positioned 8 -60 8 rotated -90 0 run mce anchor set giant
+cmd gamemode survival @a
+cmd tp DevB 8 -60 300 0 0
+cmd tp @s 13 -60 8 -90 -38
+wait 40
+cmd mce dialogue start gallery:giant @s
+signal begun
+wait 90
+press key.attack
+wait 10
+press key.attack
+wait 6
+state
+shot a1_alone
+cmd tp DevB 8 -60 12 -110 -14
+signal came
+wait 30
+shot a2_two
+cmd summon arrow 11 -51.5 7 {Motion:[1.2,0.1,0.0]}
+wait 10
+cmd summon arrow 11 -51.5 7 {Motion:[1.2,0.1,0.0]}
+wait 10
+shot a3_second
+signal struck
+await near
+cmd tp DevB 13 -60 8 -90 -38
+signal put
+await b_struck
+wait 20
+state
+shot a4_four
+cmd summon arrow 11 -51.5 9 {Motion:[1.2,0.1,0.0]}
+wait 10
+cmd summon arrow 11 -51.5 9 {Motion:[1.2,0.1,0.0]}
+wait 12
+shot a5_done
+state
+signal over
+await b_end
+cmd stop
+quit

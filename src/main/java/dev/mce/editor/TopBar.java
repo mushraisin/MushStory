@@ -69,8 +69,13 @@ final class TopBar {
 
     /** What all documents have. @param next null when nothing can follow */
     TopBar usual(Runnable save, Runnable tries, Runnable next, DocTree tree, Runnable changed) {
+        return usual(save, "mce.editor.test", tries, next, tree, changed);
+    }
+
+    /** @param test what trying it is called here */
+    TopBar usual(Runnable save, String test, Runnable tries, Runnable next, DocTree tree, Runnable changed) {
         add("mce.editor.save", Icon.SAVE, save).primary();
-        test = add("mce.editor.test", Icon.START, tries);
+        this.test = add(test, Icon.START, tries);
         if (next != null) add("mce.editor.next", Icon.REACH, next);
         x -= 6;
         redo = small("mce.editor.cut.redo", Icon.REDO, () -> {

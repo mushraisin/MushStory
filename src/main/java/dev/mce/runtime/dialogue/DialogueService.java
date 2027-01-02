@@ -52,6 +52,7 @@ public final class DialogueService implements SceneDirector.DialoguePort {
     final Map<UUID, List<DialogueRunner>> aside = new HashMap<>();
     final Map<UUID, ArrayDeque<ResourceLocation>> queued = new HashMap<>();
     private final PickedAnswers picked = new PickedAnswers();
+    public final Them them = new Them();
     private final Map<UUID, String> checkpoints = new HashMap<>();
     private final Map<UUID, Integer> rejects = new HashMap<>();
     private final Set<String> warned = new HashSet<>();
@@ -171,6 +172,7 @@ public final class DialogueService implements SceneDirector.DialoguePort {
         StoryRegistry r = registry.get();
         DialogueDef def = r.dialogues().get(id);
         if (def == null) return StartResult.UNKNOWN_DIALOGUE;
+        def = them.of(player, def);
         UUID uuid = player.getUUID();
         MceServices.get().scenes().rewind.point(player, "dialogue", id);
         aside(uuid, id, keep);

@@ -1,0 +1,31 @@
+# How long a frame takes with three weapons and three heavy things in the picture (D283); compare with the same without them
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 700.5 160 1100.5 0 10
+cmd forceload add 680 1080 730 1130
+wait 60
+cmd fill 685 159 1085 725 159 1125 minecraft:grass_block
+settle
+wait 40
+frames begin
+wait 60
+frames end
+cmd mce trigger fire gallery:gun_ballista
+cmd mce trigger fire gallery:effort
+cmd tp @s 706.5 160 1100.5 0 10
+cmd mce trigger fire gallery:gun_cannon
+cmd tp @s 694.5 160 1100.5 0 10
+cmd mce trigger fire gallery:gun_ray
+cmd tp @s 700.5 160 1100.5 0 10
+cmd mce trigger fire gallery:effort_lever
+cmd mce trigger fire gallery:effort_winch
+wait 60
+shot all
+frames begin
+wait 60
+frames end
+quit

@@ -1,7 +1,9 @@
 package dev.mce.client.play;
 
 import com.google.gson.JsonObject;
+import dev.mce.client.SightEvent;
 import dev.mce.client.anim.ClientAnims;
+import dev.mce.client.story.StoryKit;
 import dev.mce.client.ui.Game;
 import dev.mce.client.ui.Projection;
 import dev.mce.client.ui.Ui;
@@ -10,15 +12,20 @@ import dev.mce.data.model.Enums.Mood;
 import dev.mce.runtime.play.Overhear;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
 
 /** What characters say to each other, over their heads, as much as is heard from here (D122). */
 final class ChatView extends PlayView {
@@ -38,16 +45,20 @@ final class ChatView extends PlayView {
 
     private final PlayTools tools;
     private final List<Line> lines = new ArrayList<>();
+    /** Those the player may speak to in the middle of it (D274). */
+    private final Set<Integer> joins = new HashSet<>();
 
     ChatView(PlayTools tools) {
         this.tools = tools;
+        NeoForge.EVENT_BUS.addListener(SightEvent.Prompt.class, e -> e.hidden |= joins.contains(e.who.getId()));
     }
 
     @Override
     void on(JsonObject o) {
         if (!o.has("entity")) return; // only that it begins
         int who = o.get("entity").getAsInt();
-        for (Line l : lines) if (l.leaves < 0) l.leaves = 0;
+        Set<Integer> cast = cast(o);
+        for (Line l : lines) if (l.leaves < 0 && (cast.isEmpty() || cast.contains(l.entity))) l.leaves = 0;
         lines.removeIf(l -> l.entity == who);
         ClientAnims anims = tools.anims();
         anims.speakers.react(
@@ -58,6 +69,8 @@ final class ChatView extends PlayView {
                 false,
                 false,
                 Mood.named(o.get("mood").getAsString()).orElse(Mood.NEUTRAL));
+        joins.clear();
+        if (o.has("joins")) o.getAsJsonArray("joins").forEach(e -> joins.add(e.getAsInt()));
         if (!o.has("say")) return;
         String text = tools.text().apply(o.get("say").getAsString());
         Line l = new Line();
@@ -78,10 +91,20 @@ final class ChatView extends PlayView {
         lines.add(l);
     }
 
+    /** Those of one talk; others may go on beside them. */
+    private static Set<Integer> cast(JsonObject o) {
+        Set<Integer> out = new HashSet<>();
+        if (o.has("cast")) o.getAsJsonArray("cast").forEach(e -> out.add(e.getAsInt()));
+        return out;
+    }
+
     /** They fall silent. */
     @Override
     void off(JsonObject o) {
+        joins.clear();
+        Set<Integer> cast = cast(o);
         for (Line l : lines) {
+            if (!cast.isEmpty() && !cast.contains(l.entity)) continue;
             if (l.leaves < 0) l.leaves = 0;
             tools.anims().speakers.calm(l.entity);
         }
@@ -90,6 +113,7 @@ final class ChatView extends PlayView {
     @Override
     void reset() {
         lines.clear();
+        joins.clear();
     }
 
     @Override
@@ -116,6 +140,8 @@ final class ChatView extends PlayView {
     void render(GuiGraphics g, float partial) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.options.hideGui) return;
+        if (mc.screen == null && mc.hitResult instanceof EntityHitResult hit && joins.contains(hit.getEntity().getId()))
+            StoryKit.prompt(g, mc, I18n.get("mce.chat.join"));
         for (Line l : lines) {
             if (!(mc.level.getEntity(l.entity) instanceof LivingEntity who)) continue;
             float alpha = l.near * (l.leaves < 0 ? 1 : 1 - (l.leaves + partial) / LEAVES);
@@ -134,8 +160,9 @@ final class ChatView extends PlayView {
             x = at.x() > 0 ? 0 : w; // what is behind is mirrored
             y = h * 0.42f;
         }
+        int taken = tools.taken().getAsInt(); // news stands there
         float cx = Mth.clamp(x, half + 8, Math.max(half + 8, w - half - 8));
-        float cy = Mth.clamp(y, 10, h - 84 - high);
+        float cy = Mth.clamp(y, taken == 0 ? 10 : taken + 18, h - 84 - high);
         l.words.render(g, Projection.snap(cx), Projection.snap(cy), l.age + partial, alpha);
         if (aside) arrow(g, x < w / 2f ? 6 : w - 7, Math.round(cy) + high / 2, x < w / 2f ? 1 : -1, alpha);
     }

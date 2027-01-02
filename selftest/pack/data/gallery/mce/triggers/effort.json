@@ -1,0 +1,34 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "effort",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "effort",
+   "name": "gate",
+   "points": [
+    [
+     -3,
+     0,
+     4
+    ],
+    [
+     3,
+     0,
+     4
+    ]
+   ],
+   "turn": 180,
+   "look": "wheel",
+   "need": 2,
+   "holds": 4,
+   "then": [
+    {
+     "type": "give",
+     "item": "minecraft:diamond"
+    }
+   ]
+  }
+ ]
+}

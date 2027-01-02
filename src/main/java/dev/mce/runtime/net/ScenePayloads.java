@@ -31,9 +31,13 @@ public final class ScenePayloads {
     }
 
     public static byte[] gzip(String json) {
+        return gzip(json.getBytes(StandardCharsets.UTF_8));
+    }
+
+    public static byte[] gzip(byte[] data) {
         try (ByteArrayOutputStream out = new ByteArrayOutputStream();
                 GZIPOutputStream z = new GZIPOutputStream(out)) {
-            z.write(json.getBytes(StandardCharsets.UTF_8));
+            z.write(data);
             z.finish();
             return out.toByteArray();
         } catch (IOException e) {
@@ -42,8 +46,12 @@ public final class ScenePayloads {
     }
 
     public static String gunzip(byte[] data) {
+        return new String(unzip(data), StandardCharsets.UTF_8);
+    }
+
+    public static byte[] unzip(byte[] data) {
         try (GZIPInputStream z = new GZIPInputStream(new ByteArrayInputStream(data))) {
-            return new String(z.readNBytes(64 * 1024 * 1024), StandardCharsets.UTF_8);
+            return z.readNBytes(64 * 1024 * 1024);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

@@ -1,0 +1,53 @@
+# A ready recipe of the land (D280): made in the editor with its blocks, then used
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 5000
+cmd weather clear
+cmd forceload add 990 680 1040 740
+cmd tp @s 1000.5 121 700.5 -90 5
+wait 60
+cmd fill 990 100 670 1035 118 690 minecraft:dirt
+cmd fill 990 119 670 1035 119 690 minecraft:grass_block
+cmd fill 990 120 670 1035 134 690 minecraft:air
+cmd fill 990 100 691 1035 118 710 minecraft:dirt
+cmd fill 990 119 691 1035 119 710 minecraft:grass_block
+cmd fill 990 120 691 1035 134 710 minecraft:air
+cmd fill 990 100 711 1035 118 730 minecraft:dirt
+cmd fill 990 119 711 1035 119 730 minecraft:grass_block
+cmd fill 990 120 711 1035 134 730 minecraft:air
+cmd kill @e[type=item]
+cmd tp @s 1000.5 120 700.5 -90 0
+cmd clear @s
+wait 30
+press key.mce.editor
+wait 12
+button mce.recipe.bloom.title
+wait 5
+shot a0_list
+button mce.editor.home.make
+until window StudioScreen
+wait 30
+shot a1_made
+close
+wait 20
+cmd tp @s 998.5 126 688.5 -45 22
+wait 20
+shot b1_before
+cmd tp @s 1009.5 121 700.5 -90 4
+wait 20
+shot b2_prompt
+press key.use
+wait 20
+cmd tp @s 998.5 126 688.5 -45 22
+wait 20
+shot b3_wave
+wait 40
+shot b4_wave
+wait 70
+shot b5_after
+cmd tp @s 1003.5 120 703.5 -115 -4
+wait 20
+shot b6_after
+quit

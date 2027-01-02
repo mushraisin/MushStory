@@ -98,7 +98,7 @@ public final class ClientAnims {
                 .forEach(e -> AnimDef.CODEC
                         .parse(JsonOps.INSTANCE, e.getValue())
                         .resultOrPartial(error -> LOGGER.warn("Animation {}: {}", e.getKey(), error))
-                        .ifPresent(def -> next.put(ResourceLocation.parse(e.getKey()), def)));
+                        .ifPresent(def -> next.put(ResourceLocation.parse(e.getKey()), PlayList.still(def) ? PlayList.NOTHING : def)));
         defs = Map.copyOf(next);
         variants.clear();
         steps.forget();
@@ -119,7 +119,7 @@ public final class ClientAnims {
     }
 
     public void onPlayer(AnimPayloads.Player p) {
-        if (p.anim().matches("mce:(dodge_.*|guard|hang)")) ownHands.add(p.entityId());
+        if (p.anim().matches("mce:(dodge_.*|guard|hang|weightless|gunner|push)")) ownHands.add(p.entityId());
         else if (!p.anim().equals(AnimationService.NONE.toString())) ownHands.remove(p.entityId());
         start(p.entityId(), ResourceLocation.tryParse(p.anim()), p.loop(), p.speed(), p.start());
     }
@@ -221,8 +221,9 @@ public final class ClientAnims {
                 && l != null
                 && l.pace.now == 0
                 && npc.onGround();
-        living.computeIfAbsent(npc.getId(), k -> new Living())
-                .tick(npc.getId(), ticks, stands, speakers.busy(npc), this::def);
+        Living alive = living.computeIfAbsent(npc.getId(), k -> new Living());
+        alive.tick(npc.getId(), ticks, stands, speakers.busy(npc), this::def);
+        alive.aside.to(npc.called() && m.idle().filter(Living::work).isPresent() ? 1 : 0, 0.25f);
     }
 
     /** After everybody has moved: characters at somebody's hand take their places. */
@@ -295,9 +296,12 @@ public final class ClientAnims {
     }
 
     /** Where a character is drawn away from its place. */
-    public net.minecraft.world.phys.Vec3 aside(NpcEntity npc) {
-        return pairs.aside(npc);
+    public net.minecraft.world.phys.Vec3 aside(NpcEntity npc, float partial) {
+        return pairs.aside(npc).add(borne.apply(npc, partial));
     }
+
+    /** What bears a character up where nothing weighs (D282). */
+    public java.util.function.BiFunction<NpcEntity, Float, net.minecraft.world.phys.Vec3> borne = (npc, partial) -> net.minecraft.world.phys.Vec3.ZERO;
 
     /** Sounds and shakes of the animations that are on at the end of this step of a scene. */
     public void sceneEvents(List<List<TrackKey.Anim>> layers, double from, double to, Vec3 at) {
@@ -371,8 +375,10 @@ public final class ClientAnims {
         if (who instanceof NpcEntity npc) {
             // the place in the world shifts the start, so two guards do not breathe as one
             Play p = Play.inside(def(manner.apply(npc).idle().orElse(BREATHE)), -(npc.getId() % 40) * 7.0);
-            out.add(p.def(), p.time(now), 1);
             Living alive = living.get(npc.getId());
+            float aside = alive == null ? 0 : alive.aside.at(partial);
+            if (aside > 0) out.add(def(BREATHE), Play.inside(def(BREATHE), 0).time(now), 1);
+            out.add(p.def(), p.time(now), 1 - aside);
             if (alive != null) alive.pose(out, now);
             Steps.Legs l = legs.get(npc.getId());
             if (l != null && !gaits.containsKey(npc.getId())) l.pose(out, ways(npc, null), partial);

@@ -1,0 +1,36 @@
+# Player B (not an operator): takes the ballista, turns and shoots, leaves; then turns the second wheel
+wait 60
+signal b_in
+await ready
+press key.use
+wait 20
+signal b_takes
+await refused
+shot b1_at
+signal at
+await turned
+wait 10
+hold mouse.left 3
+wait 1
+signal b_shoots
+shot b2_shot
+wait 20
+hold left.shift 6
+wait 20
+shot b3_left
+signal b_left
+await wheels
+hold mouse.right 40
+wait 30
+shot b4_turns
+wait 20
+signal b_alone
+await again
+hold mouse.right 90
+wait 60
+shot b5_both
+wait 50
+shot b6_done
+signal b_end
+wait 20
+quit

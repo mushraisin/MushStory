@@ -18,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
 /** What hangs on the wall of {@link BoardStage}: things on string, photos, sheets, scraps, and the wool between them. */
 final class BoardArt {
     private static final ResourceLocation PAPER = ResourceLocation.withDefaultNamespace("textures/map/map_background.png");
+    private static final ResourceLocation FLAME = ResourceLocation.withDefaultNamespace("textures/particle/flame.png");
     static final ResourceLocation WOOL = ResourceLocation.withDefaultNamespace("textures/block/white_wool.png");
 
     private BoardArt() {}
@@ -112,6 +113,22 @@ final class BoardArt {
     }
 
     /** Wool that hangs a little between two places. */
+    static void candle(PoseStack pose, MultiBufferSource to, Vec3 at, boolean burns, float tall, int i, double clock) {
+        var s = net.minecraft.world.level.block.Blocks.CANDLE.defaultBlockState().setValue(net.minecraft.world.level.block.CandleBlock.LIT, burns);
+        pose.pushPose();
+        pose.translate(at.x, at.y, at.z);
+        pose.scale(1.35f, tall, 1.35f);
+        pose.translate(-0.5, 0, -0.5);
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(s, pose, to, LightTexture.pack(burns ? 7 : IsleLook.DIM, 0), net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+        pose.popPose();
+        if (!burns) return;
+        float beat = net.minecraft.util.Mth.sin((float) clock * 9 + i * 2.1f), size = 0.105f + 0.008f * beat;
+        pose.pushPose();
+        pose.translate(at.x, at.y + 0.5 * tall + 0.055, at.z);
+        flat(pose, of(to, FLAME), new float[] {-size, -size, size, size * 1.15f}, 0, new float[] {0, 0, 1, 1}, LightTexture.FULL_BRIGHT);
+        pose.popPose();
+    }
+
     static void rope(PoseStack pose, VertexConsumer v, Vec3 a, Vec3 b, float thick, int light, int color) {
         double far = a.distanceTo(b), sag = Math.min(0.3, far * 0.07);
         int n = Mth.clamp((int) (far * 9), 3, 40);

@@ -45,6 +45,6 @@ public final class Party {
     }
 
     private void needs(ResourceLocation id) {
-        if (id != null && !id.equals(DialogueNode.HERO) && !later.contains(id)) all.add(id);
+        if (id != null && !id.equals(DialogueNode.HERO) && !id.equals(DialogueNode.THEM) && !later.contains(id)) all.add(id);
     }
 }

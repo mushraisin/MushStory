@@ -26,6 +26,8 @@ final class NpcGround extends WalkNodeEvaluator {
     /** A block one can stand on although it is lower than a cube; a table has air between its legs. */
     private static final VoxelShape SOLID = Shapes.box(0.05, 0.05, 0.05, 0.95, 0.8, 0.95);
 
+    private static final VoxelShape LID = Shapes.box(0.3, 0.8, 0.3, 0.7, 1, 0.7);
+
     /** Blocks they could not get into although they should, until which tick. */
     private final Map<BlockPos, Long> shut = new HashMap<>();
 
@@ -68,7 +70,16 @@ final class NpcGround extends WalkNodeEvaluator {
                 if (top > 0.2) return PathType.BLOCKED;
             }
         }
-        return usual == PathType.OPEN && floor(context, x, y - 1, z) ? PathType.WALKABLE : usual;
+        if (usual == PathType.WALKABLE) return hollow(context, x, y - 1, z) ? PathType.BLOCKED : usual;
+        return floor(context, x, y - 1, z) ? PathType.WALKABLE : usual;
+    }
+
+    /** A cauldron, a hopper: as high as a cube, but whoever steps on it stands in it. */
+    private boolean hollow(PathfindingContext context, int x, int y, int z) {
+        BlockState s = context.getBlockState(at.set(x, y, z));
+        if (s.isAir() || Passage.is(s)) return false;
+        VoxelShape shape = s.getCollisionShape(context.level(), at);
+        return !shape.isEmpty() && shape.max(Direction.Axis.Y) > 0.9 && !Shapes.joinIsNotEmpty(shape, LID, BooleanOp.AND);
     }
 
     /** A block the game would let them fall through: low ones and those almost as high as a cube carry them. */

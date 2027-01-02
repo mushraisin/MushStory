@@ -41,6 +41,7 @@ abstract class Plan {
             case "trigger" -> new EventPlan(on);
             case "realm" -> new RealmPlan(on);
             case "role" -> new RolePlan(on);
+            case "folk" -> new FolkPlan(on);
             case "panel" -> new PanelPlan(on);
             case "note" -> new NotePlan(on);
             default -> new PersonPlan(on);
@@ -48,10 +49,13 @@ abstract class Plan {
     }
 
     static boolean has(String kind) {
-        return kind.matches("quest|trigger|npc|realm|role|panel|note");
+        return kind.matches("quest|trigger|npc|realm|role|folk|panel|note");
     }
 
     abstract List<Group> groups();
+
+    /** The page has just been opened. */
+    void begins() {}
 
     /** The tiles of what can be added. */
     abstract void tiles(Card c);
@@ -154,9 +158,10 @@ abstract class Plan {
 
     void put(String list, Piece p) {
         boolean shown = p.name().equals(ErrandPieces.FETCH) || p.name().equals(ErrandPieces.TAKE);
-        on.form.put(list, p, !shown ? on::added : path -> {
+        on.form.put(list, p, path -> {
             on.added(path);
-            lifted(path);
+            if (shown) lifted(path);
+            on.asks(path);
         });
     }
 

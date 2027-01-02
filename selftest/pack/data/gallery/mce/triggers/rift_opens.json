@@ -1,0 +1,7 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "rift_opens",
+ "repeat": "always",
+ "actions": [{"type": "rift", "name": "big", "anchor": "land", "points": [[6, 0, -14], [9, 0, -3], [7, 0, 5], [12, 0, 15]], "width": 6, "depth": 12, "seconds": 3.5, "inside": "minecraft:lava"}]
+}

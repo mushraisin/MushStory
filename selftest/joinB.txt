@@ -1,0 +1,20 @@
+# Player B (not an operator): looks on while the other one joins, and holds the place with them
+signal b_in
+await begun
+wait 60
+shot b1_listens
+await joined
+shot b2_silent
+state
+signal b_joined
+await wave
+wait 185
+shot b3_wave
+wait 30
+shot b4_next
+await won
+shot b5_won
+state
+signal b_end
+wait 150
+quit

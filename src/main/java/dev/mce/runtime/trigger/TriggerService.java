@@ -13,6 +13,7 @@ import dev.mce.data.model.IdOrTag;
 import dev.mce.data.model.Journey;
 import dev.mce.data.model.TriggerDef;
 import dev.mce.data.model.V3;
+import dev.mce.runtime.play.HappeningRun;
 import dev.mce.runtime.scene.AnchorStore;
 import dev.mce.runtime.story.Actions;
 import dev.mce.runtime.story.Inventories;
@@ -58,6 +59,8 @@ public final class TriggerService {
 
     private final Map<UUID, Stood> stood = new HashMap<>();
 
+    private final OnFoot ways = new OnFoot();
+
     private long lastDay = -1;
     private final Set<String> warned = new HashSet<>();
 
@@ -73,6 +76,7 @@ public final class TriggerService {
 
     public void tick(MinecraftServer server) {
         if (server.getTickCount() % PERIOD == 0) check(server);
+        ways.tick(server, this);
     }
 
     /** One pass over all triggers and players. */
@@ -192,11 +196,22 @@ public final class TriggerService {
      */
     public void did(ServerPlayer p, Deed.Does does, Holder<?> of, double much, boolean named) {
         if (p.isSpectator()) return;
+        HappeningRun.did(p, does, of, "", much, named);
+        did(p, does, much, def -> !(named && def.of().isEmpty()) && (def.of().isEmpty() || of != null && Deed.fits(of, def.of().get())));
+    }
+
+    /** The same with something that has only the name its author gave it. */
+    public void did(ServerPlayer p, Deed.Does does, String name) {
+        if (p.isSpectator()) return;
+        HappeningRun.did(p, does, null, name, 1, false);
+        did(p, does, 1, def -> does.fits(name, def.of()));
+    }
+
+    private void did(ServerPlayer p, Deed.Does does, double much, Predicate<TriggerDef> wanted) {
         for (var e : registry.get().triggers().entrySet()) {
             TriggerDef def = e.getValue();
             if (def.when() != Enums.TriggerWhen.DOES || def.does().orElse(null) != does) continue;
-            if (named && def.of().isEmpty()) continue;
-            if (def.of().isPresent() && (of == null || !Deed.fits(of, def.of().get()))) continue;
+            if (!wanted.test(def)) continue;
             if (!ready(p, e.getKey(), def, p.server.overworld().getGameTime())) continue;
             if (def.shape().isPresent()) {
                 var at = place(AnchorStore.get(p.server), e.getKey(), def);
@@ -215,6 +230,7 @@ public final class TriggerService {
     }
 
     public void signal(ServerPlayer p, Journey.Signal s) {
+        did(p, Deed.Does.SIGNAL, s.name());
         call(
                 Enums.TriggerWhen.SIGNAL,
                 s.all() ? p.server.getPlayerList().getPlayers() : List.of(p),

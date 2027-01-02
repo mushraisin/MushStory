@@ -1,0 +1,126 @@
+{
+ "left": -7,
+ "back": -4,
+ "floor": -1,
+ "eye": [
+  0.95,
+  2.1,
+  5.7
+ ],
+ "aim": [
+  0.1,
+  1.85,
+  -2.0
+ ],
+ "wide": 41,
+ "thing": [
+  -1.7,
+  1.95,
+  0.0
+ ],
+ "size": 2.0,
+ "lamp": [
+  -7.4,
+  2.1,
+  10.2
+ ],
+ "power": 7.6,
+ "color": "#ffc98c",
+ "cone": 19,
+ "candles": [
+  3.5,
+  0.5,
+  -3.0
+ ],
+ "palette": {
+  "a": "minecraft:spruce_planks",
+  "b": "minecraft:stripped_spruce_log[axis=z]",
+  "c": "minecraft:stripped_dark_oak_log[axis=x]",
+  "d": "minecraft:stripped_dark_oak_log[axis=y]",
+  "e": "minecraft:white_terracotta",
+  "f": "minecraft:dark_oak_planks",
+  "g": "minecraft:bookshelf",
+  "h": "minecraft:chiseled_bookshelf[facing=south,slot_0_occupied=true,slot_1_occupied=true,slot_4_occupied=true]",
+  "i": "minecraft:dark_oak_slab[type=bottom]",
+  "j": "minecraft:spruce_stairs[facing=west]",
+  "k": "minecraft:barrel[facing=south]",
+  "l": "minecraft:chest[facing=east]",
+  "m": "minecraft:barrel[facing=west]",
+  "n": "minecraft:barrel[facing=up]",
+  "o": "minecraft:brown_carpet",
+  "p": "minecraft:red_carpet",
+  "q": "minecraft:loom[facing=west]",
+  "r": "minecraft:lantern[hanging=false]",
+  "s": "minecraft:flower_pot",
+  "t": "minecraft:decorated_pot[facing=south]",
+  "u": "minecraft:potted_dead_bush",
+  "v": "minecraft:chain[axis=y]",
+  "w": "minecraft:cobweb",
+  "x": "minecraft:stripped_dark_oak_log[axis=z]"
+ },
+ "layers": [
+  [
+   "aaabaaabaaabaaa",
+   "aaabaaabaaabaaa",
+   "aaabaaabaaabaaa",
+   "aaabaaabaaabaaa",
+   "aaabaaabaaabaaa",
+   "aaabaaabaaabaaa",
+   "aaabaaabaaabaaa"
+  ],
+  [
+   "ccccdeeeeeeedcc",
+   "fggh      iijkf",
+   "fl           mf",
+   "fn  opppo    qf",
+   "f   ppppp     f",
+   "f   opppo     f",
+   "f             f"
+  ],
+  [
+   "ffffdeeeeeeedff",
+   "fghg         nf",
+   "f             f",
+   "fr            f",
+   "f             f",
+   "f             f",
+   "f             f"
+  ],
+  [
+   "ffffdeeeeeeedff",
+   "fhgg         sf",
+   "f             f",
+   "f             f",
+   "f             f",
+   "f             f",
+   "f             f"
+  ],
+  [
+   "ffffdeeeeeeedff",
+   "ftiu          f",
+   "f             f",
+   "f             f",
+   "f    v        f",
+   "f             f",
+   "f             f"
+  ],
+  [
+   "ffffdcccccccdff",
+   "fwx    x    xwf",
+   "f x    x    x f",
+   "f x    x    x f",
+   "f x  c x    x f",
+   "f x    x    x f",
+   "f x    x    x f"
+  ],
+  [
+   "fffffffffffffff",
+   "fffffffffffffff",
+   "fffffffffffffff",
+   "fffffffffffffff",
+   "fffffffffffffff",
+   "fffffffffffffff",
+   "fffffffffffffff"
+  ]
+ ]
+}

@@ -294,6 +294,7 @@ final class Picture {
         } else {
             if (eye.free()) marks.render(s, g, font, s.shot() == null ? null : s.picks.last(), x, y);
             lands.render(g, x, y);
+            thing.struck.render(g, screen);
             handles.render(s, g, font, track, s.height, x, y);
             answers.marks.render(s, g, x, y);
             spot.render(s, g, x, y);

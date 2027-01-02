@@ -38,6 +38,9 @@ final class PersonPlan extends Plan {
         who.add(hand.isEmpty() ? look : look.shows(thing(hand)));
         String speed = d.has("speed") ? "\n" + say("npc.speed", FormValues.number(d.get("speed").getAsDouble())) : "";
         who.add(Block.own(Icon.WALK, GOLD, say("npc.way"), (d.has("idle") ? name("animation", Suggest.text(d, "idle")) : say("npc.usual")) + speed, WAY));
+        List<String> folks = session.known.folks(tree.id);
+        for (String f : folks) who.add(Block.empty(Icon.STAR, say("npc.folk", name("folk", f)), () -> folk(f)));
+        if (folks.isEmpty() && !session.known.of("folk").isEmpty()) who.add(Block.empty(Icon.STAR, say("npc.to_folk"), this::join));
         if (d.has("dialogue")) talks.add(Block.own(Icon.TALK, BLUE, say("npc.talk"), name("dialogue", Suggest.text(d, "dialogue")), TALK));
         else talks.add(Block.empty(Icon.TALK, say("npc.talk"), () -> on.offer("dialogue")));
         each(talks, "talks", Icon.TALK, BLUE, say("npc.talk_if"));
@@ -77,6 +80,18 @@ final class PersonPlan extends Plan {
             String path = list + "[" + i + "]", said = text(o, "text");
             out.add(Block.of(icon, color, head, said.isBlank() ? values.gist(o, path) : said, path));
         }
+    }
+
+    private void folk(String id) {
+        new SideWays(session, () -> {}).open(on, "folk", id);
+    }
+
+    /** Into a group: it is opened with this one among the others, and saved there. */
+    private void join() {
+        on.ask(EditorText.named("folk", session.known.of("folk")), id -> {
+            session.joins = tree.id;
+            folk(id);
+        });
     }
 
     /** One more hour: at first where they stand anyway, then a click in the picture moves it. */

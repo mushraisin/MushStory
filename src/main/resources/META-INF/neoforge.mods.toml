@@ -46,3 +46,11 @@ type = "required"
 versionRange = "${player_anim_version_range}"
 ordering = "NONE"
 side = "BOTH"
+
+# D289: only for things that fall, swing and are dragged; all else works without
+[[dependencies.${mod_id}]]
+modId = "sable"
+type = "optional"
+versionRange = "${sable_version_range}"
+ordering = "NONE"
+side = "BOTH"

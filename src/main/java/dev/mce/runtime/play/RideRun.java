@@ -36,6 +36,11 @@ final class RideRun extends OwnRun<Own.Ride> {
     }
 
     @Override
+    protected boolean lifts() {
+        return true;
+    }
+
+    @Override
     protected boolean tick(ServerPlayer p) {
         if (way == null || p.isDeadOrDying()) return true;
         if (carrier == null || carrier.isRemoved()) {

@@ -1,0 +1,36 @@
+# Player A (operator): strikes one of a group (D281); what they think of A is not what they think of B, see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode survival @a
+cmd difficulty peaceful
+cmd fill 0 -61 -10 30 -61 10 minecraft:oak_planks
+cmd tp DevA 11 -60 0 -90 8
+cmd tp DevB 11 -60 5 -110 8
+cmd execute positioned 13.6 -60 0 rotated 90 0 run mce npc spawn gallery:mill_man
+cmd execute positioned 21 -60 -4 rotated 90 0 run mce npc spawn gallery:mill_maid
+cmd execute positioned 22 -60 6 rotated 180 0 run mce npc spawn gallery:mill_boy
+wait 60
+signal ready
+shot a1_before
+press key.attack
+wait 16
+shot a2_struck
+signal struck
+wait 40
+shot a3_goes
+wait 60
+shot a4_told
+wait 30
+shot a5_plate
+press key.mce.journal
+wait 12
+button mce.quest.tab.folks
+wait 8
+shot a6_journal
+close
+await b_end
+cmd stop
+quit

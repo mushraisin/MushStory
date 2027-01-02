@@ -19,6 +19,9 @@ import net.minecraft.resources.ResourceLocation;
  * @param light it shines (D76); with nothing else said it is only light, a lamp nobody sees
  * @param pivot what it turns around, from its origin: forward, up, right
  * @param breaks how a piece of the world goes when the keys take it {@code apart}
+ * @param solid in a live scene the piece really leaves its place, and players stand on it and go with it (D276)
+ * @param after where its blocks are when that scene is over
+ * @param target in a live scene players can strike it until it breaks (D278)
  */
 public record Prop(
         String id,
@@ -29,7 +32,23 @@ public record Prop(
         Optional<String> data,
         Optional<V3> pivot,
         Optional<Lamp> light,
-        Breaks breaks) {
+        Breaks breaks,
+        boolean solid,
+        After after,
+        Optional<Mark> target) {
+    /**
+     * What can be struck is a ball around the point it turns around.
+     *
+     * @param hits how many blows it bears, by all players together
+     * @param wide how far it reaches from its middle
+     */
+    public record Mark(int hits, double wide) {
+        static final Codec<Mark> CODEC = StrictCodec.of(RecordCodecBuilder.<Mark>mapCodec(i -> i.group(
+                        opt("hits", Primitives.intRange(1, 10000), 3).forGetter(Mark::hits),
+                        opt("wide", Primitives.doubleRange(0.1, 64), 0.8).forGetter(Mark::wide))
+                .apply(i, Mark::new)));
+    }
+
     /** Letters of {@link #data} at most: a scene is sent to every player. */
     public static final int MOST_DATA = 16000;
 
@@ -49,6 +68,24 @@ public record Prop(
         }
 
         public static final Codec<Breaks> CODEC = Primitives.enumOf(values(), o -> o.id);
+    }
+
+    /** What becomes of a solid piece of the world. */
+    public enum After {
+        /** It is where it was before. */
+        BACK("back"),
+        /** It stays where the scene has brought it, turned by whole quarters. */
+        LANDS("lands"),
+        /** It is no more. */
+        GONE("gone");
+
+        public final String id;
+
+        After(String id) {
+            this.id = id;
+        }
+
+        public static final Codec<After> CODEC = Primitives.enumOf(values(), o -> o.id);
     }
 
     /** Places in a piece of the world at most, air among them. */
@@ -80,7 +117,10 @@ public record Prop(
                     opt("data", Codec.STRING).forGetter(Prop::data),
                     opt("pivot", V3.CODEC).forGetter(Prop::pivot),
                     opt("light", Lamp.CODEC).forGetter(Prop::light),
-                    opt("breaks", Breaks.CODEC, Breaks.UP).forGetter(Prop::breaks))
+                    opt("breaks", Breaks.CODEC, Breaks.UP).forGetter(Prop::breaks),
+                    opt("solid", Codec.BOOL, false).forGetter(Prop::solid),
+                    opt("after", After.CODEC, After.BACK).forGetter(Prop::after),
+                    opt("target", Mark.CODEC).forGetter(Prop::target))
             .apply(i, Prop::new)));
 
     /** How many of the four ways to say what it is are used; one is right. */

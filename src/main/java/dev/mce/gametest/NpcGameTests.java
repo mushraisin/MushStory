@@ -31,7 +31,8 @@ public final class NpcGameTests {
 
     private NpcGameTests() {}
 
-    @GameTest(template = "lead", timeoutTicks = 2400)
+    // not among others: who begins the story anew there sends this one back, too
+    @GameTest(batch = "npc_leads", template = "lead", timeoutTicks = 2400)
     public static void npcLeadsAndArrives(GameTestHelper helper) {
         lead(helper);
     }

@@ -24,6 +24,7 @@ final class Closed {
         String world = r.path().equals(r.key()) ? WorldPieces.closed(tree, r.key()) : "";
         if (!world.isEmpty()) return world;
         String role = RolePieces.closed(tree, r.key());
+        if (role.isEmpty()) role = FolkPieces.closed(tree, r);
         if (!role.isEmpty()) return role;
         return switch (r.key()) {
             case "action" -> owner.has("quest") ? "start advance complete fail" : "";
@@ -32,6 +33,8 @@ final class Closed {
                         ? text(owner, "op").matches("[-+*/]") ? "+ - * /" : "== != >= > <= <"
                         : text(owner, "type").equals("set") ? "= += -= toggle" : "== != > >= < <=";
             case "breaks" -> "up fall blast";
+            case "after" -> owner.has("blocks") ? "back lands gone" : "";
+            case "late" -> "on again lost";
             case "as" -> look(r) ? "light wall carved world band" : "";
             case "style" -> comic(r) ? "night ink noir paper plain" : "";
             case "size" -> r.path().contains("panels[") ? "small wide row page" : "";
@@ -66,12 +69,17 @@ final class Closed {
             case "shows" ->
                 text(owner, "type").equals("lens") ? "night spirits living" : "same nobody other late still back";
             case "roll" -> "night leather cloth";
+            case "holds" -> text(owner, "type").equals("loose") ? "falls rope door wheel floats" : "";
             case "body" -> "camcorder spirit scanner none";
             case "glass" -> "clean old cracked";
             case "border" -> "carved plain none";
+            case "turns" -> text(owner, "type").equals("dolls") ? "head body not" : "";
             case "does" ->
+                glass(owner) ? "nothing writes reaches breaks"
+                        : text(owner, "type").equals("haunt") ? "doors chests pictures things lamps knocks steps whispers" :
                 tree.kind.equals("trigger") && r.path().equals("does")
                         ? TriggerPieces.DOES
+                        : r.path().endsWith(".goal.does") ? GOALS
                         : r.path().contains("deeds[") ? GrowPieces.DOES : "nothing shut open move turn swap";
             case "weak" -> "nothing contact wind";
             case "lamp" -> "dark always";
@@ -107,7 +115,7 @@ final class Closed {
             case "mood" -> "neutral happy sad angry afraid surprised sly tired asking lively tearful crying touched embarrassed nervous horrified exhausted";
             case "key" -> tree.kind.equals("scene") ? CONTROL_KEYS : tree.kind.equals("panel") ? PanelPieces.KEYS : "";
             case "of" -> tree.kind.equals("trigger") && text(owner, "when").equals("key") ? PanelPieces.KEYS : "";
-            case "tone" -> text(owner, "type").equals("outdoors") ? "film warm cold rich soft dark old game" : "";
+            case "tone" -> text(owner, "type").equals("tape") ? "grey green color" : text(owner, "type").equals("outdoors") ? "film warm cold rich soft dark old game" : "";
             case "look" -> tree.kind.equals("panel") && r.path().startsWith("parts[") ? dev.mce.data.model.PanelDef.LOOKS : looks(tree, r, text(owner, "type"));
             case "shape" ->
                 text(owner, "type").equals("handlight")
@@ -176,6 +184,9 @@ final class Closed {
     private static boolean glass(JsonObject owner) {
         return text(owner, "type").equals("glass");
     }
+
+    /** What a large event counts: the usual things first. */
+    private static final String GOALS = TriggerPieces.DOES + " signal";
 
     private static final String BODY = "head body arm_right arm_left leg_right leg_left limbs all";
 

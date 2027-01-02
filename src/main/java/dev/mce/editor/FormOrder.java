@@ -31,6 +31,13 @@ final class FormOrder {
             Map.entry("role_task", List.of("quest", "points", "require")),
             Map.entry("role_talk", List.of("dialogue", "name", "with", "points", "again", "require")),
             Map.entry("role_change", List.of("require", "state", "name", "about", "room", "shut")),
+            Map.entry("doc:folk", List.of("name", "about", "item", "color", "shown", "common", "members", "start", "steps", "deeds", "news", "late", "caught", "others", "lines", "chats")),
+            Map.entry("folk_step", List.of("name", "from", "talks", "says", "prices", "then")),
+            Map.entry("folk_deed", List.of("to", "much", "item", "says", "often", "require")),
+            Map.entry("folk_other", List.of("folk", "share")),
+            Map.entry("folk_line", List.of("text", "from", "to", "require")),
+            Map.entry("folk_chat", List.of("says", "from", "to", "require")),
+            Map.entry("action:standing", List.of("folk", "add", "set", "hush", "quiet", "often")),
             Map.entry("doc:panel", List.of("name", "window", "dim", "always", "key", "hides", "require", "parts")),
             Map.entry("drawn:p_text", List.of("text", "of", "most", "color", "look", "back", "actions", "require", "side", "at", "size")),
             Map.entry("drawn:p_bar", List.of("of", "most", "color", "back", "look", "way", "picture", "require", "side", "at", "size")),
@@ -200,7 +207,7 @@ final class FormOrder {
             Map.entry("action:errand", List.of("npc", "anchor", "steps", "speed", "again", "then")),
             Map.entry(
                     "action:chat",
-                    List.of("speech moves path anchor speed hear notice trace pause again heard noticed then"
+                    List.of("speech moves path anchor speed hear notice trace pause again heard noticed joined then"
                             .split(" "))),
             Map.entry("chat_line", List.of("npc say mood anim item quiet seconds do".split(" "))),
             Map.entry(
@@ -214,7 +221,7 @@ final class FormOrder {
             Map.entry(
                     "action:glass",
                     List.of(
-                            "name kind shows npc late guest room anchor pos turn wide tall glass border frame looks then"
+                            "name kind shows npc late guest room anchor pos turn wide tall glass border frame looks does words then"
                                     .split(" "))),
             Map.entry(
                     "action:statue",
@@ -267,9 +274,30 @@ final class FormOrder {
             Map.entry("action:device", List.of("by", "look", "contacts")),
             Map.entry("action:call", List.of("npc", "name", "talk", "by", "look", "at", "seconds", "missed", "then")),
             Map.entry("action:map", List.of("look", "places", "from", "open", "time", "show", "size", "map")),
+            Map.entry("action:defend", List.of("npc at anchor title health mends grows from waves then lost name on".split(" "))),
+            Map.entry("action:happening", List.of("title anchor at reach joins start clock stages then lost name on".split(" "))),
+            Map.entry("stage", List.of("text goal seconds late scene loops once do".split(" "))),
+            Map.entry("shared_goal", List.of("does", "of", "count", "grows")),
+            Map.entry("sky_clock", List.of("block", "high", "up")),
+            Map.entry("wave", List.of("foes", "wait", "do")),
+            Map.entry("foe", List.of("entity", "count", "item")),
             Map.entry("action:boss", List.of("npc name look health damage speed room item phases won lost".split(" "))),
             Map.entry("action:board", List.of("title", "look", "anchor", "clues", "links", "solved")),
             Map.entry("action:shop", List.of("text", "npc", "look", "anchor", "friends", "goods")),
+            Map.entry("action:land_wave", List.of("at", "radius", "height", "speed", "times", "gap", "inward", "block", "plants", "thick", "throws", "harm", "then")),
+            Map.entry("action:rift", List.of("name", "points", "width", "depth", "seconds", "inside", "fill", "open", "close", "fell", "then")),
+            Map.entry("action:weightless", List.of("name", "self", "at", "radius", "high", "rise", "crumbs", "seconds", "lasts", "entered", "then", "off")),
+            Map.entry("action:ray", List.of("name at from width color harm lifts wander pace seeks seconds lasts hit then off".split(" "))),
+            Map.entry("action:dome", List.of("name at radius color strength heals monsters players shots inward seconds lasts broken then off".split(" "))),
+            Map.entry("action:gun", List.of("name look at turn sweep harm reload speed burst item seconds lasts used then off".split(" "))),
+            Map.entry("action:effort", List.of("name look points turn text need strict npc holds falls mover lasts lost then off".split(" "))),
+            Map.entry("action:haunt", List.of("name at radius does every grows things harm lasts then off".split(" "))),
+            Map.entry("action:loose", List.of("name from to block holds hook push speed harm drag goal then lasts back off".split(" "))),
+            Map.entry("action:shove", List.of("name at radius pull speed lift puff".split(" "))),
+            Map.entry("action:tape", List.of("name look at turn eye aim live length tone npc way anim looks then off".split(" "))),
+            Map.entry("action:dolls", List.of("name npc material points turn poses turns shifts near count lasts then off".split(" "))),
+            Map.entry("action:build", List.of("build", "gone", "how", "seconds", "anchor", "pos", "air", "then")),
+            Map.entry("action:mover", List.of("name", "from", "to", "hinge", "stops", "go", "calls", "rests", "stop", "speed", "sound", "round", "then", "back")),
             Map.entry("action:duel", List.of("npc", "look", "lives", "foe", "time", "item", "won", "lost")),
             Map.entry("action:code", List.of("text", "answer", "look", "tries", "right", "wrong")),
             Map.entry("action:screen_text", List.of("text", "at", "size", "color", "comes", "ticks", "fadeIn", "fadeOut", "align", "gap", "wide", "bold", "shade")),

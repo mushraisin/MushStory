@@ -14,7 +14,8 @@ uniform float Much, Far, Part, Before;
 in vec3 way;
 out vec4 fragColor;
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     ivec2 at = ivec2(gl_FragCoord.xy);
     float depth = texelFetch(Depth, at, 0).r;
     if (depth >= 1.0) discard;
@@ -25,7 +26,7 @@ void main() {
         vec3 tint = Light / max(max(Light.r, Light.g), max(Light.b, 0.01));
         tint = mix(vec3(1.0), tint, clamp((Light.r - Light.b) * 4.0, 0.0, 1.0));
         fragColor = vec4(mix(vec3(1.0), Light * tint, Much), 1.0);
-        return;
+        return 0;
     }
     vec2 uv = (vec2(at) + 0.5) / vec2(textureSize(Depth, 0));
     vec4 p = Back * vec4(vec3(uv, depth) * 2.0 - 1.0, 1.0);
@@ -39,4 +40,9 @@ void main() {
     // as many clouds as there are up there, without their edges
     vec3 c = mix(dome(d), Cloud * 0.86, Clouds * 0.75 * smoothstep(0.04, 0.30, d.y));
     fragColor = vec4(stored(held(c)), mist * Much);
+    return 0;
+}
+
+void main() {
+    paint();
 }

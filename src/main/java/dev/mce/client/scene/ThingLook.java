@@ -1,6 +1,7 @@
 package dev.mce.client.scene;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.mce.data.model.Prop;
 import dev.mce.data.model.V3;
@@ -19,11 +20,15 @@ import net.minecraft.nbt.TagParser;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -93,6 +98,23 @@ final class ThingLook {
         });
     }
 
+    /** Cracks of the game over a block that is being struck; the game paints them after all that is solid. */
+    void cracks(PoseStack pose, float worn) {
+        if (worn <= 0 || !(what instanceof Built b)) return;
+        pose.pushPose();
+        pose.translate(-0.5, 0, -0.5);
+        Minecraft mc = Minecraft.getInstance();
+        var type = ModelBakery.DESTROY_TYPES.get(Math.min(8, 1 + (int) (worn * 8)));
+        guard(() -> mc.getBlockRenderer()
+                .renderBreakingTexture(
+                        b.state,
+                        new BlockPos(0, mc.level.getMaxBuildHeight() + 8, 0), // nothing beside it hides a side
+                        mc.level,
+                        pose,
+                        new SheetedDecalTextureGenerator(mc.renderBuffers().crumblingBufferSource().getBuffer(type), pose.last(), 1)));
+        pose.popPose();
+    }
+
     private void step(LivingEntity who, V3 at, int age) {
         int ticks = age - stepped;
         if (ticks == 0 && before != null) return;
@@ -136,10 +158,21 @@ final class ThingLook {
         int plain = OverlayTexture.NO_OVERLAY;
         var renderer = data == null ? null : mc.getBlockEntityRenderDispatcher().getRenderer(data);
         if (state.getRenderShape() == RenderShape.MODEL || renderer == null) {
+            int own = state.getLightEmission();
+            if (own > 0) { // what shines by itself has no dark side
+                light = LightTexture.pack(Math.max(LightTexture.block(light), own), LightTexture.sky(light));
+                if (own >= 10) pose.last().normal().set(shining(pose.last().pose()));
+            }
             ModelData model = data == null ? ModelData.EMPTY : data.getModelData();
             mc.getBlockRenderer().renderSingleBlock(state, pose, buffers, light, plain, model, null);
         }
         if (renderer != null) renderer.render(data, partial, pose, buffers, light, plain);
+    }
+
+    /** Every side that can be seen is lit as the upper one. */
+    private static Matrix3f shining(Matrix4f pose) {
+        Vector3f eye = new Matrix4f(pose).invert().transformPosition(new Vector3f()).sub(0.5f, 0.5f, 0.5f);
+        return new Matrix3f(0, Math.signum(eye.x), 0, 0, Math.signum(eye.y), 0, 0, Math.signum(eye.z), 0);
     }
 
     /** Only what the block draws by itself. */

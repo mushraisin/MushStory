@@ -9,6 +9,8 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -30,11 +32,14 @@ final class TakenBlocks {
 
     record Cell(BlockPos pos, BlockState state, BlockEntity data) {}
 
-    private record Piece(Prop.Region region, AnchorFrame frame, ClientLevel level, List<Cell> cells, PieceMesh mesh) {}
+    /** @param deck for a piece the server has really taken out of the world (D276), else null */
+    private record Piece(
+            Prop.Region region, AnchorFrame frame, ClientLevel level, List<Cell> cells, PieceMesh mesh, Deck deck) {}
 
     private final Map<String, Piece> pieces = new HashMap<>();
 
-    void follow(Collection<Prop> props, AnchorFrame frame) {
+    /** @param sent the blocks the server has sent for a thing, if any */
+    void follow(int scene, Collection<Prop> props, AnchorFrame frame, Function<String, Optional<List<Cell>>> sent) {
         ClientLevel level = Minecraft.getInstance().level;
         Map<String, Prop.Region> now = new HashMap<>();
         props.forEach(p -> p.blocks().ifPresent(b -> now.put(p.id(), b)));
@@ -46,12 +51,28 @@ final class TakenBlocks {
                             && p.region.equals(e.getValue())
                             && p.frame.equals(frame)
                             && p.level == level
-                            && level.getBlockState(p.cells.getFirst().pos).isAir(); // else it was loaded anew
+                            && (p.deck != null && p.deck.scene == scene
+                                    || level.getBlockState(p.cells.getFirst().pos).isAir()); // else it was loaded anew
                 });
         if (same) return;
         release();
         // the scene may put them there in its first tick, so it looks again until something is there
-        now.forEach((id, region) -> pieces.put(id, take(level, region, frame)));
+        now.forEach((id, region) -> pieces.put(
+                id,
+                sent.apply(id)
+                        .map(cells -> given(level, region, frame, cells, new Deck(scene, id, cells)))
+                        .orElseGet(() -> take(level, region, frame))));
+    }
+
+    /** The server has already taken it; it only has to be drawn. */
+    private static Piece given(ClientLevel level, Prop.Region region, AnchorFrame frame, List<Cell> cells, Deck deck) {
+        BlockPos a = block(frame.toWorld(region.from())), b = block(frame.toWorld(region.to()));
+        PieceMesh mesh = PieceMesh.of(level, cells, BlockPos.min(a, b), BlockPos.max(a, b));
+        return new Piece(region, frame, level, cells, mesh, deck);
+    }
+
+    Optional<Deck> deck(String id) {
+        return Optional.ofNullable(pieces.get(id)).map(p -> p.deck);
     }
 
     private static Piece take(ClientLevel level, Prop.Region region, AnchorFrame frame) {
@@ -64,7 +85,7 @@ final class TakenBlocks {
         }
         PieceMesh mesh = PieceMesh.of(level, cells, BlockPos.min(a, b), BlockPos.max(a, b)); // with the light they had there
         for (Cell c : cells) level.setBlock(c.pos, Blocks.AIR.defaultBlockState(), QUIET);
-        return new Piece(region, frame, level, cells, mesh);
+        return new Piece(region, frame, level, cells, mesh, null);
     }
 
     private static BlockPos block(V3 w) {
@@ -75,7 +96,7 @@ final class TakenBlocks {
     void release() {
         for (Piece p : pieces.values()) {
             p.mesh.close();
-            if (p.level != Minecraft.getInstance().level) continue;
+            if (p.deck != null || p.level != Minecraft.getInstance().level) continue;
             for (Cell c : p.cells) {
                 if (!p.level.getBlockState(c.pos).isAir()) continue;
                 p.level.setBlock(c.pos, c.state, QUIET);

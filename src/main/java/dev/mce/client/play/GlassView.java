@@ -60,6 +60,13 @@ final class GlassView extends PlayView {
         int looks, looked, age;
 
         String name;
+        GlassDeed deed;
+    }
+
+    private final PlayTools tools;
+
+    GlassView(PlayTools tools) {
+        this.tools = tools;
     }
 
     private final Map<String, One> all = new HashMap<>();
@@ -88,10 +95,12 @@ final class GlassView extends PlayView {
 
     @Override
     void on(JsonObject o) {
-        if (!o.has("of") || !o.get("first").getAsBoolean()) return;
+        if (!o.has("of")) return;
         String key = o.get("of").getAsString() + " " + o.get("name").getAsString();
+        if (o.has("deed") && all.get(key) instanceof One one) one.deed.begins();
+        if (!o.get("first").getAsBoolean()) return;
         One was = all.remove(key);
-        if (was != null && was.room != null) was.room.close();
+        close(was);
         One one = new One();
         one.name = o.get("name").getAsString();
         one.pane = new GlassPane(o);
@@ -100,6 +109,7 @@ final class GlassView extends PlayView {
                 text(o, "npc"),
                 o.get("late").getAsDouble(),
                 text(o, "guest"));
+        one.deed = new GlassDeed(tools, one.pane, one.figure, text(o, "does"), tools.text().apply(text(o, "words")), o.has("did") && o.get("did").getAsBoolean());
         one.looks = (int) Math.ceil(o.get("looks").getAsDouble() * 20);
         if (o.has("room")) {
             one.room = GlassRoom.of(o.getAsJsonObject("room")).made();
@@ -109,6 +119,12 @@ final class GlassView extends PlayView {
         all.put(key, one);
     }
 
+    private static void close(One one) {
+        if (one == null) return;
+        one.deed.close();
+        if (one.room != null) one.room.close();
+    }
+
     private static String text(JsonObject o, String field) {
         return o.has(field) ? o.get(field).getAsString() : "";
     }
@@ -116,15 +132,12 @@ final class GlassView extends PlayView {
     @Override
     void off(JsonObject o) {
         if (!o.has("of")) return;
-        One one = all.remove(o.get("of").getAsString() + " " + o.get("name").getAsString());
-        if (one != null && one.room != null) one.room.close();
+        close(all.remove(o.get("of").getAsString() + " " + o.get("name").getAsString()));
     }
 
     @Override
     void reset() {
-        all.values().forEach(one -> {
-            if (one.room != null) one.room.close();
-        });
+        all.values().forEach(GlassView::close);
         all.clear();
     }
 
@@ -142,6 +155,7 @@ final class GlassView extends PlayView {
             if (far > SEEN) continue;
             boolean looks = g.seenFrom(p.getEyePosition()) && looks(p, g);
             if (g.mirror) one.figure.tick(p, g.out, looks);
+            one.deed.tick(p);
             if (!one.fixed && one.age++ % 10 == 0) fresh(one);
             if (one.looks == 0) continue;
             one.looked = looks ? one.looked + 1 : 0;
@@ -190,6 +204,7 @@ final class GlassView extends PlayView {
             if (one.pane.seenFrom(eye)) {
                 behind(one, e, eye, buffers);
                 glass(one.pane, eye);
+                one.deed.draw(e, eye, buffers);
             } else one.pane.back(new PoseStack(), wood(buffers), eye);
             one.pane.frame(new PoseStack(), wood(buffers), eye);
             buffers.endBatch();
@@ -230,7 +245,8 @@ final class GlassView extends PlayView {
         for (Entity x : mc.level.entitiesForRendering())
             if (x != mc.player && box.contains(x.position())) figure(x, g, eye, false, partial, to);
         if (g.mirror && mc.player != null && !mc.player.isSpectator()) {
-            if (one.figure.real()) figure(mc.player, g, eye, true, partial, to);
+            if (one.deed.out()) {} // it is not behind the glass now
+            else if (one.figure.real()) figure(mc.player, g, eye, true, partial, to);
             else if (one.figure.body != null) figure(one.figure.body, g, eye, true, partial, to);
             if (one.figure.guest()) figure(one.figure.guest, g, eye, true, 1, to);
             if (one.fixed)

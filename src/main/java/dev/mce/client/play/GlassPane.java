@@ -31,7 +31,7 @@ final class GlassPane {
     private final TextureAtlasSprite frame;
     private final String border;
     /** 0 clean, 1 old, 2 cracked. */
-    final int glass;
+    int glass;
 
     GlassPane(JsonObject o) {
         mirror = o.get("mirror").getAsBoolean();

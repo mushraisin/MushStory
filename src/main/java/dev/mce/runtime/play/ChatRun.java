@@ -1,11 +1,10 @@
 package dev.mce.runtime.play;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mce.MceServices;
 import dev.mce.data.model.Action;
 import dev.mce.data.model.Chat;
-import dev.mce.data.model.Enums.Mood;
-import dev.mce.runtime.anim.Speech;
 import dev.mce.runtime.net.MceNetwork;
 import dev.mce.runtime.net.PlayPayloads;
 import dev.mce.runtime.npc.Company;
@@ -38,6 +37,10 @@ final class ChatRun extends OwnRun<Chat> {
         int line = -1, age, ticks, spoken, hush, way;
         boolean told;
         ServerPlayer by;
+        /** Who has come into it, and for how long they have been with them. */
+        ServerPlayer joiner;
+
+        int joins;
     }
 
     private Talk talk = new Talk();
@@ -45,7 +48,7 @@ final class ChatRun extends OwnRun<Chat> {
     private int seen, heard, sought;
     private float got;
     private int gotTicks;
-    private boolean understood, noticed, over;
+    private boolean understood, noticed, joined, over;
 
     ChatRun(Chat what) {
         super(what);
@@ -68,7 +71,7 @@ final class ChatRun extends OwnRun<Chat> {
 
     @Override
     protected boolean tick(ServerPlayer p) {
-        if (what.speech().isEmpty()) return false;
+        if (what.speech().isEmpty() || joined && talk.joiner == null) return false; // it was broken off
         if (!find(p)) return true;
         last = talk.cast.get(0).position();
         if (lead instanceof ChatRun l && l.what.equals(what)) {
@@ -76,6 +79,7 @@ final class ChatRun extends OwnRun<Chat> {
             listen(p);
             return !l.over;
         }
+        if (talk.joiner != null) return with();
         if (talk.cast.stream().anyMatch(n -> n.talkingTo != null || n.directed != null || n.pair().isPresent() || n.sceneActor())) {
             silent();
             return true;
@@ -97,6 +101,29 @@ final class ChatRun extends OwnRun<Chat> {
         turn();
         if (there || talk.line >= 0) speak(p);
         listen(p);
+        return !over;
+    }
+
+    // --- who comes into it ---
+
+    /** @return whether this was somebody who talks here, and may be spoken to */
+    boolean join(ServerPlayer p, NpcEntity n) {
+        if (what.joined().isEmpty() || over || talk.joiner != null || !talk.cast.contains(n)) return false;
+        joined = true;
+        talk.joiner = p;
+        talk.joins = 0;
+        silent();
+        talk.company.stop();
+        Actions.run(p, what.joined(), where);
+        return true;
+    }
+
+    /** They stand there and look at the player until all has been said. */
+    private boolean with() {
+        ServerPlayer p = talk.joiner;
+        boolean here = !p.isRemoved() && p.level() == talk.cast.get(0).level();
+        if (!here || ++talk.joins > 15 && !busy(p) && !MceServices.get().dialogues().inDialogue(p.getUUID())) over = true;
+        else for (NpcEntity n : talk.cast) if (n.talkingTo == null && n.directed == null) Company.look(n, p.getEyePosition());
         return !over;
     }
 
@@ -196,7 +223,7 @@ final class ChatRun extends OwnRun<Chat> {
         talk.told = true;
         talk.ticks = l.seconds()
                 .map(s -> (int) (s * 20))
-                .orElse(l.say().map(ChatRun::reads).orElse(40));
+                .orElse(l.say().map(Whisper::reads).orElse(40));
         JsonObject o = new JsonObject();
         o.addProperty("entity", n.getId());
         l.say().ifPresent(t -> o.addProperty("say", t));
@@ -205,24 +232,18 @@ final class ChatRun extends OwnRun<Chat> {
         o.addProperty("quiet", l.quiet());
         o.addProperty("trace", what.trace().id);
         o.addProperty("mood", l.mood().id);
+        o.add("cast", Whisper.cast(talk.cast));
+        if (!what.joined().isEmpty()) {
+            JsonArray all = new JsonArray();
+            talk.cast.forEach(x -> all.add(x.getId()));
+            o.add("joins", all);
+        }
         o.addProperty("anim", l.anim().map(ResourceLocation::toString).orElse(usual(l)));
         MceNetwork.near(n, new PlayPayloads.Told("chat", true, o.toString()));
     }
 
-    /** As long as it is read in the longest language of the story. */
-    private static int reads(String key) {
-        int most = 0;
-        for (var table : MceServices.get().stories().current().lang().values())
-            most = Math.max(most, Speech.reads(table.getOrDefault(key, "")));
-        return Math.max(most, 30);
-    }
-
     private static String usual(Chat.Line l) {
-        if (l.item().isPresent()) return "mce:reach";
-        if (l.mood() == Mood.ANGRY) return "mce:angry";
-        if (l.mood() == Mood.SURPRISED) return "mce:surprised";
-        if (l.mood() == Mood.AFRAID) return "mce:worry";
-        return "mce:talk";
+        return l.item().isPresent() ? "mce:reach" : Whisper.usual(l.mood());
     }
 
     /** The thing goes from hand to hand. */
@@ -245,6 +266,7 @@ final class ChatRun extends OwnRun<Chat> {
         talk.ticks = 10;
         JsonObject o = new JsonObject();
         for (NpcEntity n : talk.cast) o.addProperty("entity", n.getId());
+        o.add("cast", Whisper.cast(talk.cast));
         MceNetwork.near(
                 talk.cast.get(0), new PlayPayloads.Told("chat", false, o.toString()));
     }
@@ -287,7 +309,7 @@ final class ChatRun extends OwnRun<Chat> {
 
     @Override
     protected List<Action> over() {
-        return what.then();
+        return talk.joiner != null || joined ? List.of() : what.then();
     }
 
     /** They are free again, or go away if they came only for this. */
@@ -323,6 +345,7 @@ final class ChatRun extends OwnRun<Chat> {
         o.addProperty("heard", heard);
         o.addProperty("understood", understood);
         o.addProperty("noticed", noticed);
+        o.addProperty("joined", joined);
         if (last != null) o.add("last", json(List.of(last)).get(0));
     }
 
@@ -334,6 +357,7 @@ final class ChatRun extends OwnRun<Chat> {
         heard = o.get("heard").getAsInt();
         understood = o.get("understood").getAsBoolean();
         noticed = o.get("noticed").getAsBoolean();
+        joined = o.has("joined") && o.get("joined").getAsBoolean();
         if (o.has("last")) last = vec(o.getAsJsonArray("last"));
     }
 }

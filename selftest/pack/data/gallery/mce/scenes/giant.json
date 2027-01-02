@@ -1,0 +1,185 @@
+{
+ "schemaVersion": 1,
+ "mode": "live",
+ "duration": 300,
+ "anchor": "giant",
+ "reach": 120,
+ "props": [
+  {
+   "id": "giant",
+   "blocks": {
+    "from": [
+     8,
+     0,
+     -3
+    ],
+    "to": [
+     11,
+     9,
+     3
+    ]
+   }
+  },
+  {
+   "id": "eye",
+   "block": "minecraft:shroomlight",
+   "target": {
+    "hits": 2,
+    "wide": 1.0
+   }
+  },
+  {
+   "id": "eye_2",
+   "block": "minecraft:shroomlight",
+   "target": {
+    "hits": 2,
+    "wide": 1.0
+   }
+  },
+  {
+   "id": "eye_3",
+   "block": "minecraft:shroomlight",
+   "target": {
+    "hits": 2,
+    "wide": 1.0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "type": "prop",
+   "target": "giant",
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "smooth": true
+    },
+    {
+     "t": 40,
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "rot": [
+      0,
+      8,
+      0
+     ],
+     "smooth": true
+    },
+    {
+     "t": 70,
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "smooth": true
+    },
+    {
+     "t": 230,
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "smooth": true
+    },
+    {
+     "t": 260,
+     "pos": [
+      0,
+      1,
+      -3
+     ],
+     "rot": [
+      0,
+      -8,
+      0
+     ],
+     "smooth": true
+    },
+    {
+     "t": 299,
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "eye",
+   "keys": [
+    {
+     "t": 0,
+     "on": "giant",
+     "pos": [
+      -2.1,
+      7,
+      -1
+     ]
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "eye_2",
+   "keys": [
+    {
+     "t": 0,
+     "on": "giant",
+     "pos": [
+      -2.1,
+      7,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "type": "prop",
+   "target": "eye_3",
+   "keys": [
+    {
+     "t": 0,
+     "on": "giant",
+     "pos": [
+      -2.1,
+      2,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

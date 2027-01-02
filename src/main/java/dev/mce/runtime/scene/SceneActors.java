@@ -71,12 +71,15 @@ final class SceneActors {
     }
 
     /** Removes actors marked {@code despawnAtEnd}; the others stay as normal NPCs where they stand. */
-    void finish() {
+    void finish(String where) {
         for (SceneDef.ActorBinding b : timeline.definition().actors()) {
             NpcEntity npc = actors.get(b.id());
             if (npc == null || npc.isRemoved()) continue;
             if (b.despawnAtEnd()) npc.discard();
-            else npc.releaseFromScene();
+            else {
+                npc.releaseFromScene();
+                dev.mce.MceServices.get().progress().world().lies(npc, where);
+            }
         }
         actors.clear();
     }

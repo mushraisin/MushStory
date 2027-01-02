@@ -62,7 +62,8 @@ vec3 seen(float depth) {
     return p.xyz / p.w;
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     vec3 d = normalize(way);
     if (Part < 0.5) {
         vec3 c = dome(d);
@@ -72,7 +73,7 @@ void main() {
         c += hung(MoonPic, d, -SunAt, 0.20, Phase, vec2(0.25, 0.5)) * up * (1.0 - Mist) * 0.95;
         c += (h2(gl_FragCoord.xy) - 0.5) / 255.0;
         fragColor = vec4(c, Much);
-        return;
+        return 0;
     }
     if (Part > 2.5) {
         vec2 size = vec2(textureSize(Depth, 0)), uv = gl_FragCoord.xy / size, to = Spot - uv;
@@ -94,7 +95,7 @@ void main() {
             c += mix(Beam, Beam.bgr, 0.25 * f) * in_ * glass * 0.05;
         }
         fragColor = vec4(c * Much, 0.0);
-        return;
+        return 0;
     }
     float depth = texelFetch(Depth, ivec2(gl_FragCoord.xy), 0).r;
     float stands = depth >= 1.0 ? 1e6 : length(seen(depth));
@@ -142,4 +143,9 @@ void main() {
     }
     if (over.a <= 0.0) discard;
     fragColor = vec4(over.rgb, over.a * Much);
+    return 0;
+}
+
+void main() {
+    paint();
 }

@@ -28,6 +28,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Ids for suggestions: the story's own from the server list, items and the rest from the game. */
 final class EditorKnown implements Suggest.Known {
+    /** The groups a character belongs to (D281). */
+    List<String> folks(String npc) {
+        if (!(list.get("folks") instanceof JsonObject all)) return List.of();
+        return all.keySet().stream().filter(f -> all.getAsJsonArray(f).contains(new com.google.gson.JsonPrimitive(npc))).sorted().toList();
+    }
+
     /** Where the game keeps its nine standard player skins. */
     static final String SKINS = "minecraft:textures/entity/player/";
     /** Those the mod brings along (D217). */
@@ -93,6 +99,14 @@ final class EditorKnown implements Suggest.Known {
                         .map(o -> new Suggest.Option(o.value().substring(quest.length()), o.label()))
                         .toList();
             }
+            case String near
+            when near.startsWith("standing ") -> { // what it is called when a group thinks so much of somebody
+                String folk = near.substring(9) + "#";
+                yield options(list.getAsJsonArray("standings")).stream()
+                        .filter(o -> o.value().startsWith(folk))
+                        .map(o -> new Suggest.Option(o.value().substring(folk.length()), o.label()))
+                        .toList();
+            }
             case String tie
             when tie.startsWith("tie ") -> { // what it is called to be so close to somebody
                 String npc = tie.substring(4) + "#";
@@ -143,8 +157,9 @@ final class EditorKnown implements Suggest.Known {
                         .sorted()
                         .map(l -> new Suggest.Option(l, Called.of(what, l).orElse("")))
                         .toList();
+            case "machine" -> dev.mce.client.play.Machine.names().stream().map(n -> new Suggest.Option(n, net.minecraft.client.resources.language.I18n.exists("mce.editor.ask.look." + n) ? net.minecraft.client.resources.language.I18n.get("mce.editor.ask.look." + n) : "")).toList();
             case "anchor" -> Places.all(options(list.getAsJsonArray("anchors")));
-            case "answer", "signal", "variable", "chapter", "ending" -> options(list.getAsJsonArray(what + "s"));
+            case "answer", "signal", "target", "mover", "weightless", "ray", "dome", "gun", "effort", "haunt", "tape", "dolls", "loose", "variable", "chapter", "ending" -> options(list.getAsJsonArray(what + "s"));
             default -> options(list.has("kinds") ? list.getAsJsonObject("kinds").getAsJsonArray(what) : null);
         };
     }

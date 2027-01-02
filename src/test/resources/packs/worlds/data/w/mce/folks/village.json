@@ -1,0 +1,24 @@
+{
+  "name": "mce.story.w.village",
+  "about": "mce.story.w.village.about",
+  "color": "#7d8f3f",
+  "item": "minecraft:bread",
+  "members": ["w:smith", "w:baker"],
+  "start": 40,
+  "steps": [
+    {"name": "mce.story.w.village.enemy", "talks": false, "says": "mce.story.w.village.away"},
+    {"from": 50, "name": "mce.story.w.village.friend", "then": [{"type": "message", "text": "mce.story.w.village.now"}]}
+  ],
+  "deeds": [
+    {"to": "hit", "much": -15, "says": "mce.story.w.village.hit"},
+    {"to": "gift", "item": "minecraft:bread", "much": 5, "often": "once"}
+  ],
+  "news": "by_word",
+  "late": 30,
+  "caught": [{"type": "standing", "folk": "w:village", "hush": true}],
+  "others": [{"folk": "w:robbers", "share": -0.5}],
+  "lines": [{"text": "mce.story.w.village.line", "from": 50}],
+  "chats": [{"says": ["mce.story.w.village.a", "mce.story.w.village.b"], "to": 50}],
+  "common": true,
+  "shown": false
+}

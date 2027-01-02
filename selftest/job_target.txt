@@ -1,0 +1,42 @@
+# The author makes a thing of a live scene one that can be struck (D278)
+size 1280 720
+cmd gamemode creative
+cmd time set 3000
+cmd weather clear
+quiet
+settle
+cmd forceload add -12 -28 52 42
+wait 60
+cmd fill -10 118 -24 50 118 40 smooth_stone
+cmd fill -10 119 -24 50 126 40 air
+cmd tp @s 8 119 8 -90 0
+wait 40
+cmd execute at @s run mce anchor set giant
+cmd fill 16 119 5 19 122 11 deepslate_tiles hollow
+cmd fill 16 123 5 19 125 11 deepslate_bricks
+cmd fill 17 126 6 18 128 10 chiseled_deepslate
+wait 20
+press key.mce.editor
+wait 20
+button mce.editor.home.all
+wait 20
+button mce.editor.kind.scene
+wait 5
+key ctrl+f
+type giant
+wait 6
+click 60 38
+wait 4
+click 60 38
+wait 30
+screen
+wait 60
+shot a1_scene
+click 20 300
+wait 15
+shot a2_picked
+click 20 311
+wait 15
+shot a3_picked
+press key.mce.editor
+quit

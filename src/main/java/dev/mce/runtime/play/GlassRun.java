@@ -24,6 +24,8 @@ final class GlassRun extends OwnRun<Glass> {
     private JsonObject room;
     private int age;
     private boolean looked;
+    /** Ticks until what comes after its deed. */
+    private int after = -1;
     /** Where it has hung the last time: it does not follow the player. */
     private Vec3 hangs;
 
@@ -52,6 +54,7 @@ final class GlassRun extends OwnRun<Glass> {
 
     @Override
     protected boolean tick(ServerPlayer p) {
+        if (after >= 0 && after-- == 0) Actions.run(p, what.then(), where);
         if (age++ % AGAIN != 0) return true;
         if (here == null && !find(p)) return true;
         know.removeIf(id -> {
@@ -92,11 +95,15 @@ final class GlassRun extends OwnRun<Glass> {
         o.addProperty("tall", what.tall());
         o.addProperty(
                 "frame", what.look().frame().map(ResourceLocation::toString).orElse(""));
-        o.addProperty("glass", what.look().glass().ordinal());
+        boolean broken = looked && what.look().does() == Glass.Does.BREAKS;
+        o.addProperty("glass", broken ? Glass.Pane.CRACKED.ordinal() : what.look().glass().ordinal());
+        o.addProperty("does", what.look().does().id);
+        o.addProperty("did", looked);
+        what.look().words().ifPresent(w -> o.addProperty("words", w));
         o.addProperty("border", what.look().border().id);
         o.addProperty("shows", what.shows().id);
         o.addProperty("late", what.late());
-        o.addProperty("looks", looked || what.then().isEmpty() ? 0 : Math.max(0.05, what.looks()));
+        o.addProperty("looks", looked || what.then().isEmpty() && what.look().does() == Glass.Does.NOTHING ? 0 : Math.max(0.05, what.looks()));
         what.npc().ifPresent(n -> o.addProperty("npc", n.toString()));
         what.guest().ifPresent(n -> o.addProperty("guest", n.toString()));
         if (there == null) return o;
@@ -115,7 +122,21 @@ final class GlassRun extends OwnRun<Glass> {
     protected void done(ServerPlayer p, JsonObject o) {
         if (looked || !o.has("looked")) return;
         looked = true;
-        Actions.run(p, what.then(), where);
+        after = switch (what.look().does()) {
+            case NOTHING -> 0;
+            case BREAKS -> 10;
+            case REACHES -> 50;
+            case WRITES -> 60;
+        };
+        if (after == 0) {
+            after = -1;
+            Actions.run(p, what.then(), where);
+            return;
+        }
+        if (here == null) return;
+        JsonObject now = about(p, false);
+        now.addProperty("deed", true);
+        for (ServerPlayer x : here.level().players()) if (know.contains(x.getUUID())) MceNetwork.send(x, new PlayPayloads.Told("glass", true, now.toString()));
     }
 
     /** The same one with something else in it hangs where it was. */
@@ -149,6 +170,7 @@ final class GlassRun extends OwnRun<Glass> {
     @Override
     protected void save(JsonObject o) {
         o.addProperty("looked", looked);
+        o.addProperty("after", after);
         o.addProperty("look", looks);
         if (hangs != null) o.add("at", vec(hangs));
     }
@@ -156,6 +178,7 @@ final class GlassRun extends OwnRun<Glass> {
     @Override
     protected void load(JsonObject o) {
         looked = o.has("looked") && o.get("looked").getAsBoolean();
+        after = o.has("after") ? o.get("after").getAsInt() : -1;
         looks = o.has("look") ? o.get("look").getAsInt() : 0;
         hangs = o.has("at") ? vec(o.getAsJsonArray("at")) : null;
     }

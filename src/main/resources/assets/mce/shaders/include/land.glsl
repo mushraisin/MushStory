@@ -39,7 +39,8 @@ vec2 id() { // the same number for the whole lot
     return floor((vec2(C) + 0.5) / float(LOT)) + float(Side) * 77.0;
 }
 
-void column() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int column() {
     int n = int(N);
     ivec2 at = ivec2(Side % 3, Side / 3) * 2 * n + C + n;
     ivec4 v = ivec4(texelFetch(Land, at, 0) * 255.0 + 0.5);
@@ -70,7 +71,7 @@ void column() {
             Top = max(LAVA, Top - 1 - int(-Gap * 6.0));
             Crown = Top - 1;
             Form = 0;
-            return;
+            return 0;
         }
     }
     if (Form > 0) {
@@ -84,6 +85,7 @@ void column() {
         High = 5 + k / 25;
         Crown = Top + High;
     }
+    return 0;
 }
 
 int tree(int y) {

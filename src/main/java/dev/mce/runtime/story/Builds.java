@@ -24,6 +24,7 @@ import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -54,6 +55,33 @@ public final class Builds {
                 default -> Rotation.NONE;
             };
         }
+    }
+
+    /** One of its blocks where it comes in the world. */
+    public record At(BlockPos pos, BlockState state, Optional<CompoundTag> inside) {}
+
+    /** @param all its empty space as well */
+    public record Placed(ServerLevel level, List<At> all) {
+        public List<At> solid() {
+            return all.stream().filter(a -> !a.state.isAir()).toList();
+        }
+    }
+
+    /** Where all of it comes; nothing when the file, the anchor or the world is not there. */
+    public static Optional<Placed> placed(MinecraftServer server, ResourceLocation id, Optional<String> by, V3 offset) {
+        Plan plan = read(server, id).orElse(null);
+        AnchorStore.Anchor a = by.flatMap(AnchorStore.get(server)::find).orElse(null);
+        if (plan == null || by.isPresent() && a == null) return Optional.empty();
+        ServerLevel level = server.getLevel(a == null ? ResourceKey.create(Registries.DIMENSION, plan.level()) : a.dimension());
+        if (level == null) return Optional.empty();
+        AnchorFrame f = a == null ? plan.home() : straight(a.frame());
+        Rotation turn = plan.turned(f.yaw());
+        List<At> out = new ArrayList<>();
+        for (Put b : plan.blocks()) {
+            V3 w = f.toWorld(b.at().add(offset));
+            out.add(new At(BlockPos.containing(w.x(), w.y(), w.z()), b.state().rotate(turn), b.inside()));
+        }
+        return Optional.of(new Placed(level, out));
     }
 
     private Builds() {}

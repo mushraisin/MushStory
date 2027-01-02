@@ -1,0 +1,43 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "dolls_near",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "dolls",
+   "name": "dolls",
+   "npc": "gallery:keeper",
+   "points": [
+    [
+     -3,
+     0,
+     5
+    ],
+    [
+     -1,
+     0,
+     6
+    ],
+    [
+     1,
+     0,
+     5.5
+    ],
+    [
+     3,
+     0,
+     6.2
+    ],
+    [
+     0,
+     0,
+     8
+    ]
+   ],
+   "turns": "body",
+   "shifts": true,
+   "near": 6
+  }
+ ]
+}

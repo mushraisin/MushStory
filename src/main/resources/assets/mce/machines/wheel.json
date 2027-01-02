@@ -1,0 +1,15 @@
+{"done": {"sound": "minecraft:block.iron_door.open", "pitch": 0.6}, "goes": {"sound": "minecraft:block.wooden_button.click_on", "pitch": 0.6}, "groups": [
+ {"name": "foot", "pivot": [0, 0, 0], "boxes": [["polished_deepslate", -7, 0, -7, 14, 3, 11], ["polished_deepslate", -5, 3, -5, 10, 2, 7], ["dark_oak_log", -3.5, 5, -4, 7, 17, 5], ["iron_block", -4.2, 14, -4.6, 8.4, 2, 6.2], ["iron_block", -4.2, 21, -4.6, 8.4, 2, 6.2], ["dark_oak_planks", -4.6, 23, -5, 9.2, 2, 7], ["iron_block", -1.4, 17.1, 1, 2.8, 2.8, 4]]}, 
+ {"name": "wheel", "pivot": [0, 18.5, 5.4], "boxes": [["gold_block", -2.6, 15.9, 3.6, 5.2, 5.2, 3.5999999999999996]], "moves": [{"by": "done", "turn": [0, 0, -900]}]}, 
+ {"name": "wheel_0", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -4.556349186104045, 26.9, 4.2, 9.11269837220809, 2.6, 2.4], ["spruce_planks", -0.9, 20.0, 4.5, 1.8, 8.5, 1.8]], "in": "wheel", "rot": [0, 0, 0.0]}, 
+ {"name": "wheel_1", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -4.556349186104045, 26.9, 4.22, 9.11269837220809, 2.6, 2.4]], "in": "wheel", "rot": [0, 0, 45.0]}, 
+ {"name": "wheel_2", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -4.556349186104045, 26.9, 4.2, 9.11269837220809, 2.6, 2.4], ["spruce_planks", -0.9, 20.0, 4.5, 1.8, 8.5, 1.8]], "in": "wheel", "rot": [0, 0, 90.0]}, 
+ {"name": "wheel_3", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -4.556349186104045, 26.9, 4.22, 9.11269837220809, 2.6, 2.4]], "in": "wheel", "rot": [0, 0, 135.0]}, 
+ {"name": "wheel_4", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -4.556349186104045, 26.9, 4.2, 9.11269837220809, 2.6, 2.4], ["spruce_planks", -0.9, 20.0, 4.5, 1.8, 8.5, 1.8]], "in": "wheel", "rot": [0, 0, 180.0]}, 
+ {"name": "wheel_5", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -4.556349186104045, 26.9, 4.22, 9.11269837220809, 2.6, 2.4]], "in": "wheel", "rot": [0, 0, 225.0]}, 
+ {"name": "wheel_6", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -4.556349186104045, 26.9, 4.2, 9.11269837220809, 2.6, 2.4], ["spruce_planks", -0.9, 20.0, 4.5, 1.8, 8.5, 1.8]], "in": "wheel", "rot": [0, 0, 270.0]}, 
+ {"name": "wheel_7", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -4.556349186104045, 26.9, 4.22, 9.11269837220809, 2.6, 2.4]], "in": "wheel", "rot": [0, 0, 315.0]}, 
+ {"name": "grip_0", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -1.1, 28.5, 4.3, 2.2, 5, 2.2], ["brown_wool", -1.4, 32, 4, 2.8, 2.6, 2.8]], "in": "wheel", "rot": [0, 0, 0]}, 
+ {"name": "grip_1", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -1.1, 28.5, 4.3, 2.2, 5, 2.2], ["brown_wool", -1.4, 32, 4, 2.8, 2.6, 2.8]], "in": "wheel", "rot": [0, 0, 90]}, 
+ {"name": "grip_2", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -1.1, 28.5, 4.3, 2.2, 5, 2.2], ["brown_wool", -1.4, 32, 4, 2.8, 2.6, 2.8]], "in": "wheel", "rot": [0, 0, 180]}, 
+ {"name": "grip_3", "pivot": [0, 18.5, 5.4], "boxes": [["stripped_spruce_log", -1.1, 28.5, 4.3, 2.2, 5, 2.2], ["brown_wool", -1.4, 32, 4, 2.8, 2.6, 2.8]], "in": "wheel", "rot": [0, 0, 270]}]}

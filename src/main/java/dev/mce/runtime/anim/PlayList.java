@@ -44,7 +44,12 @@ public final class PlayList {
 
     private static boolean moves(AnimDef def) {
         return def.keys().stream()
-                .anyMatch(k -> !k.rot().isEmpty() || !k.pos().isEmpty() || !k.face().isEmpty());
+                .anyMatch(k -> !k.rot().isEmpty() || !k.pos().isEmpty() || !k.face().isEmpty() || !k.facePos().isEmpty() || !k.faceSize().isEmpty());
+    }
+
+    /** It has keys, but none of them moves anything: the hands in the own eyes of the player are then those of the game. */
+    public static boolean still(AnimDef def) {
+        return !moves(def) && def.binds().isEmpty() && def.events().isEmpty() && !def.hold();
     }
 
     /** Out of a pose the body goes the way it came, only quicker (D149); null when it was not in one. */

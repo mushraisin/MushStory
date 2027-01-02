@@ -1,0 +1,21 @@
+# Player B, see landA.txt
+wait 40
+signal b_in
+await begun
+wait 14
+shot b1_wave
+wait 30
+state
+shot b2_wave
+wait 60
+shot b3_snow
+wait 40
+shot b4_rift
+wait 50
+shot b5_rift
+await over
+shot b6_shut
+state
+signal b_end
+wait 150
+quit

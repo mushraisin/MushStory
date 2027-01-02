@@ -54,7 +54,13 @@ public final class ClientScenes {
     final SkipKey skip;
     private final SceneBodies bodies;
     private final AlwaysPlaying always;
+    private final MoversPlaying movers;
     public final SceneSounds sounds = new SceneSounds();
+    /** Pieces of the world that are in the air, and who stands on them. */
+    public final Lands lands = new Lands();
+
+    public final Decks decks = new Decks();
+    public final Targets targets = new Targets();
     public final SceneWind wind = new SceneWind();
     private final SceneControls controls;
     private final ScenePicture picture = new ScenePicture();
@@ -98,8 +104,10 @@ public final class ClientScenes {
         this.effects = effects;
         this.locale = locale;
         this.skip = new SkipKey(skipKey);
-        this.bodies = new SceneBodies(anims, locale::text, controls, lights);
+        this.bodies = new SceneBodies(anims, locale::text, controls, lights, lands, targets);
         always = new AlwaysPlaying(anims, lights);
+        movers = new MoversPlaying(anims, lights, lands);
+        new MoverLook(net.neoforged.neoforge.common.NeoForge.EVENT_BUS, anims, lights);
         heavens = new SceneHeavens(this, always);
     }
 
@@ -113,7 +121,7 @@ public final class ClientScenes {
 
     /** What is playing, for the self-test report. */
     public String describe() {
-        return current == null ? "no scene" : current.describe();
+        return (current == null ? "no scene" : current.describe()) + movers.describe() + decks.describe();
     }
 
     private String now() {
@@ -155,6 +163,10 @@ public final class ClientScenes {
                 p.skippable(),
                 speakers,
                 p.tick());
+        if (MoversPlaying.is(p.sceneId())) {
+            movers.start(next);
+            return;
+        }
         if (!p.lockInput() && p.instance() >= STAND) {
             always.start(next);
             return;
@@ -173,6 +185,7 @@ public final class ClientScenes {
     }
 
     public void onClock(ScenePayloads.Clock p) {
+        movers.sync(p);
         if (current == null || current.instance != p.instance()) return;
         current.sync(p);
         if (sounds.hold(p.held())) sounds.enter(current.timeline, current.tick, current.frame);
@@ -183,6 +196,8 @@ public final class ClientScenes {
     }
 
     public void onStop(ScenePayloads.Stop p) {
+        if (movers.stop(p.instance())) return;
+        lands.over(p.instance());
         if (always.stop(p.instance()) || current == null || current.instance != p.instance()) return;
         current.closing = 0;
         sounds.hold(false);
@@ -192,7 +207,10 @@ public final class ClientScenes {
     }
 
     public void reset() {
+        lands.clear();
+        decks.clear();
         always.clear();
+        movers.clear();
         leave();
     }
 
@@ -202,7 +220,7 @@ public final class ClientScenes {
         exitCamera();
         bodies.clear();
         picture.close();
-        locale.draft(Map.of());
+        locale.drop(words);
         current = null;
     }
 
@@ -210,6 +228,8 @@ public final class ClientScenes {
 
     private static final int PREVIEW = -1; // the server counts scenes from 0
     private String tried = "";
+    /** The words that came with the picture; they go with it, and no others. */
+    private Map<String, String> words = Map.of();
 
     /** Shows a draft from the editor; a real scene always wins. */
     public void onPreview(ScenePreviewEvent e) {
@@ -227,7 +247,8 @@ public final class ClientScenes {
         boolean starts = s.running() && (!previewing || current.paused);
         if (!s.running()) sounds.cut();
         current = new ScenePlayback(PREVIEW, "preview", timeline, s.frame(), 0, false, Map.of(), s.tick());
-        locale.draft(s.texts());
+        words = s.texts();
+        locale.draft(words);
         current.shows(s);
         current.age = SLIDE;
         current.paused = !s.running();
@@ -243,6 +264,11 @@ public final class ClientScenes {
         if (!mc.isPaused()) shake.tick();
         if (current != null && (mc.level == null || mc.player == null)) reset();
         always.tick(now());
+        movers.tick();
+        if (current == null || current.closing >= 0) {
+            decks.set(movers.with(List.of()));
+            targets.clear();
+        }
         if (current == null) return;
         if (current.closing >= 0) {
             if (++current.closing > SLIDE) current = null;
@@ -255,6 +281,8 @@ public final class ClientScenes {
             for (SceneTimeline.Fired f : current.advance())
                 if (f.key() instanceof TrackKey.Audio a) sounds.play(a, current.frame);
         bodies.tick(prev, current.tick);
+        decks.set(movers.with(bodies.decks()));
+        targets.tick(current.instance, bodies.targets());
         skip.tick();
         if (!current.live) lockInput(mc);
     }
@@ -306,6 +334,7 @@ public final class ClientScenes {
         // a player who comes back to life takes the camera
         Minecraft mc = Minecraft.getInstance();
         if (playing() && savedCameraType != null && mc.getCameraEntity() != camera) enterCamera();
+        if (!mc.isPaused()) decks.look(e.getPartialTick().getGameTimeDeltaPartialTick(false));
         if (showing()) placeCamera(e.getPartialTick().getGameTimeDeltaPartialTick(false));
     }
 
@@ -373,6 +402,7 @@ public final class ClientScenes {
     public void onRenderLevel(RenderLevelStageEvent e) {
         bodies.render(e);
         always.render(e, now());
+        movers.render(e);
         boolean filters = showing() && current.from == null && effects.getAsBoolean();
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || !filters) return;
         picture.scene(

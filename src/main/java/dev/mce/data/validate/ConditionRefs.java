@@ -51,6 +51,7 @@ record ConditionRefs(StoryRegistry reg, IssueSink.FileScope f) {
                     case "event" -> reg.triggers();
                     case "realm" -> reg.realms();
                     case "role" -> reg.roles();
+                    case "folk" -> reg.folks();
                     case "dialogue" -> reg.dialogues();
                     default -> null;
                 };

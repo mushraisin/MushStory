@@ -169,6 +169,7 @@ public final class MceMod {
                 dev.mce.runtime.story.StoryOpen.left(p);
                 dev.mce.runtime.story.Titles.left(p);
             }
+            dialogues.them.left(e.getEntity().getUUID());
             dev.mce.runtime.story.StoryPause.left(e.getEntity().getUUID());
             dev.mce.runtime.play.RoleGifts.left(e.getEntity().getUUID());
         });
@@ -222,6 +223,11 @@ public final class MceMod {
             }
         });
         NeoForge.EVENT_BUS.addListener(save::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(
+                net.neoforged.neoforge.event.server.ServerStartedEvent.class,
+                e -> dev.mce.runtime.scene.Afloat.begins(e.getServer()));
+        dev.mce.runtime.save.Beginning.listen(NeoForge.EVENT_BUS); // after the progress is there
+        dev.mce.runtime.save.PlayedWatch.listen(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(save::onServerTick);
         NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, e -> save.onServerStopping());
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, e -> {
@@ -238,9 +244,15 @@ public final class MceMod {
         });
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, e -> {
             scenes.tick(e.getServer());
+            dev.mce.runtime.scene.Movers.tick(e.getServer());
+            dev.mce.runtime.terrain.Rifts.tick(e.getServer());
+            dev.mce.runtime.power.Powers.tick(e.getServer());
             always.tick(e.getServer());
             sight.tick(e.getServer());
         });
+        NeoForge.EVENT_BUS.addListener(dev.mce.runtime.scene.Movers::onUse);
+        dev.mce.runtime.power.Floating.listen(NeoForge.EVENT_BUS);
+        dev.mce.runtime.power.Domes.listen(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(sight::onClone);
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, e -> sight.clear());
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, e -> {

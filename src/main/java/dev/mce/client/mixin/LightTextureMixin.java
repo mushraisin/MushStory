@@ -59,7 +59,7 @@ abstract class LightTextureMixin {
     private void mce$softer(ClientLevel level, float block, Vector3f out) {
         float green = block * ((block * 0.6f + 0.4f) * 0.6f + 0.4f), blue = block * (block * block * 0.6f + 0.4f);
         float k = mce$sky.soft * (level.effects().forceBrightLightmap() ? 0.25f : 0.96f); // so much of it is left in the mix of the game
-        float least = 0.04f + 0.09f * block; // what comes back from the walls, it knows the way round them
+        float least = 0.035f + 0.045f * block; // what comes back from the walls, it knows the way round them
         out.set(
                 Math.max(out.x - block * k, Math.min(out.x, least)),
                 Math.max(out.y - green * k, Math.min(out.y, least * 0.85f)),

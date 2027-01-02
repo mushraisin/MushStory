@@ -3,6 +3,7 @@ package dev.mce.editor;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mce.client.SceneTrialEvent;
+import dev.mce.client.menu.Trial;
 import dev.mce.client.ui.Icon;
 import dev.mce.client.ui.Ui;
 import dev.mce.client.ui.UiButton;
@@ -21,8 +22,8 @@ import org.lwjgl.glfw.GLFW;
 
 /** How far the story is for the author: what it remembers can be seen and changed, to try any part of it (D180). */
 final class StateScreen extends Screen implements Side.On, TopBar.On {
-    private static final String[] GROUPS = {"back", "people", "var", "bond", "quest", "event"};
-    private static final Icon[] ICONS = {Icon.LOOP, Icon.NPC, Icon.PENCIL, Icon.FACE, Icon.STAR, Icon.BRANCH};
+    private static final String[] GROUPS = {"back", "people", "var", "bond", "folk", "quest", "event"};
+    private static final Icon[] ICONS = {Icon.LOOP, Icon.NPC, Icon.PENCIL, Icon.FACE, Icon.NPC, Icon.STAR, Icon.BRANCH};
     private static final int TOP = 27, ROW = 20;
     /** So often it is asked for what has changed meanwhile, in ticks. */
     private static final int AGAIN = 20;
@@ -87,10 +88,20 @@ final class StateScreen extends Screen implements Side.On, TopBar.On {
         addRenderableWidget(find);
         if (find.getValue().length() > 0 && field == null) setInitialFocus(find);
         String zero = sure ? "mce.editor.state.sure" : "mce.editor.state.zero";
-        addRenderableWidget(
-                new UiButton(Component.translatable(zero), left() + 10, height - 26, 170, 18, this::zero).icon(Icon.PLAY));
+        boolean here = minecraft.hasSingleplayerServer(), trial = here && Trial.here(); // else the world is on another computer
+        int wide = Math.min(176, (width - left() - 20) / (here ? 3 : 2) - 6), x = left() + 10;
+        addRenderableWidget(new UiButton(Component.translatable(zero), x, height - 26, wide, 18, this::zero).icon(Icon.PLAY));
+        if (here) {
+            UiButton play = new UiButton(Component.translatable(trial ? "mce.trial.end" : "mce.editor.begin.play"), x + 2 * (wide + 6), height - 26, wide, 18, () -> {
+                        if (trial) Trial.end();
+                        else Trial.begin(null);
+                    })
+                    .icon(trial ? Icon.BACK : Icon.FACE);
+            play.setTooltip(Tooltip.create(Component.translatable("mce.editor.begin.play.tip")));
+            addRenderableWidget(play);
+        }
         boolean winds = NeoForge.EVENT_BUS.post(SceneTrialEvent.Always.ask()).on();
-        UiButton wind = new UiButton(Component.translatable("mce.editor.state.wind"), left() + 186, height - 26, Math.min(170, width - left() - 196), 18, () -> {
+        UiButton wind = new UiButton(Component.translatable("mce.editor.state.wind"), x + wide + 6, height - 26, wide, 18, () -> {
             NeoForge.EVENT_BUS.post(SceneTrialEvent.Always.set(!winds));
             again();
         });
@@ -154,7 +165,7 @@ final class StateScreen extends Screen implements Side.On, TopBar.On {
     private String step(Row r) {
         double much = Double.parseDouble(now(r)), best = -1;
         String called = "";
-        for (Suggest.Option o : session.known.of("tie " + id(r))) {
+        for (Suggest.Option o : session.known.of((r.group.equals("folk") ? "standing " : "tie ") + id(r))) {
             double from = Double.parseDouble(o.value());
             if (from > much || from < best) continue;
             best = from;
@@ -180,7 +191,7 @@ final class StateScreen extends Screen implements Side.On, TopBar.On {
                 put(Component.translatable("mce.editor.state.people.to"), right - 116, y, 56, () -> meet(r, "to")).active = r.o.has("far");
                 return;
             }
-            case "bond" -> {
+            case "bond", "folk" -> {
                 number(r, y, right, 0, 100, 5);
                 return;
             }
@@ -378,7 +389,7 @@ final class StateScreen extends Screen implements Side.On, TopBar.On {
                 g.fill(left() + 10, y - 1, width - 10, y + ROW - 2, Ui.HOVER);
             g.drawString(font, Ui.fit(font, name(r), (width - left()) / 2 - 40), left() + 30, y + 5, Ui.text());
             String step = switch (r.group) {
-                case "bond" -> step(r);
+                case "bond", "folk" -> step(r);
                 case "back" -> before(r);
                 case "people" -> StateWords.does(r.o, now(r));
                 case "event" -> StateWords.waits(r.o, session);

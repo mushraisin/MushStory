@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "gun_ray",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "gun",
+   "name": "ray",
+   "look": "ray",
+   "at": [
+    0,
+    0,
+    4
+   ],
+   "speed": 0,
+   "harm": 12,
+   "reload": 1.2
+  }
+ ]
+}

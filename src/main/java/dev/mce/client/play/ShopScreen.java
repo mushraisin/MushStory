@@ -8,6 +8,7 @@ import dev.mce.runtime.net.ShopPayloads;
 import dev.mce.runtime.play.Fragments;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.UnaryOperator;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
@@ -28,6 +29,7 @@ public final class ShopScreen extends Screen {
 
     private final String text;
     private final ShopStage stage;
+    private final UnaryOperator<String> words;
     private ShopPayloads.Shop shop;
     /** The first thing that is seen. */
     private int first;
@@ -36,11 +38,12 @@ public final class ShopScreen extends Screen {
     private boolean leaves, begun;
     private double last;
 
-    ShopScreen(ShopPayloads.Shop shop, String text, ShopStage stage) {
+    ShopScreen(ShopPayloads.Shop shop, String text, ShopStage stage, UnaryOperator<String> words) {
         super(Component.literal(text));
         this.text = text;
         this.shop = shop;
         this.stage = stage;
+        this.words = words;
     }
 
     @Override
@@ -136,11 +139,21 @@ public final class ShopScreen extends Screen {
             String s = Ui.fit(font, text, width - 120);
             Game.heading(g, font, s, width / 2, 12, Math.max(90, font.width(s) / 2 + 44), Ui.fade(Game.text(), a));
         }
+        why(g, a);
         arrows(g, a);
         purse(g, p, a);
         if (over < 0 || shop.goods().get(over).left() == 0) return;
         ShopPayloads.Ware w = shop.goods().get(over);
         about(g, stage.sells(w) ? w.pay() : w.item(), stage.box(over));
+    }
+
+    /** What those the trader belongs to think of the player, when it changes the prices. */
+    private void why(GuiGraphics g, float a) {
+        ShopPayloads.Why w = shop.trader().why();
+        if (w.folk().isEmpty() || w.prices() == 100) return;
+        int more = w.prices() - 100;
+        String s = I18n.get("mce.shop.why", words.apply(w.folk()), words.apply(w.step()), (more > 0 ? "+" : "-") + Math.abs(more));
+        Game.words(g, font, s, (width - font.width(s)) / 2, text.isEmpty() ? 12 : 26, Ui.fade(more > 0 ? 0xFFFF8A78 : 0xFF9BE08A, a));
     }
 
     /** What else is known about it, under its price: beside the mouse it would cover the names of the others. */

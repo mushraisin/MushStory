@@ -1,0 +1,69 @@
+# The author makes a riddle of a shadow on the wall, draws a picture of it, and solves it
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 25
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+shot a1_when
+click 240 60
+wait 10
+shot a2_name
+shot a1_when
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 40
+shot a2_event
+button mce.editor.studio.more
+wait 10
+type тінь на
+wait 10
+key enter
+wait 50
+shot a1_pictures
+drag 200 100 280 120
+wait 10
+shot a2_turned
+click 468 55
+wait 15
+shot a3_draw
+button mce.editor.shade.cat
+wait 5
+button gui.done
+wait 30
+shot a4_cat
+key right
+wait 15
+shot a5_thing
+key right
+wait 10
+shot a6_solved
+button mce.editor.ask.try
+wait 60
+shot b1_game
+drag 300 180 260 150
+wait 5
+shot b2_turned
+drag 300 180 275 170
+wait 30
+shot b3_near
+wait 60
+shot b4_next
+quit

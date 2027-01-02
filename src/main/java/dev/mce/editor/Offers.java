@@ -16,6 +16,7 @@ final class Offers {
     static final String STANDS = "@stands";
 
     private static final Map<String, List<String>> MAIN = Map.of(
+            "doc:folk", List.of("about", "item", "color", "start", "news", "late", "shown", "common"),
             "doc:role", List.of("hero", "name", "about", "room", "state", "require", "shut", "price", "anchor", "health", "speed", "power", "doing"),
             "doc:npc", List.of(STANDS, "dialogue", "talks", "day", "routine", "mainhand", "wears", "looks", "idle", "speed"),
             "model", List.of("skin"),
@@ -59,6 +60,10 @@ final class Offers {
     /** What stands in the line: how it is now. */
     static String words(DocTree tree, DocTree.Row r) {
         String key = "mce.editor.offer." + tree.kind + "." + r.key();
+        if (r.parent() instanceof JsonObject o && o.has("type")) { // one of an action
+            String own = "mce.editor.offer.action." + o.get("type").getAsString() + "." + r.key();
+            if (I18n.exists(own)) return I18n.get(own);
+        }
         if (tree.kind.equals("project") && !dev.mce.core.Ready.here() && r.key().matches("sky|moves|face")) return I18n.get("mce.editor.offer.as_game");
         return I18n.get(I18n.exists(key) ? key : "mce.editor.offer");
     }

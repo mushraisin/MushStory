@@ -99,7 +99,7 @@ public final class GameFile {
             return new Done(out, mods.containsValue(own()), button);
         } finally {
             Files.deleteIfExists(part);
-            drop(room);
+            Worlds.drop(room);
         }
     }
 
@@ -197,13 +197,5 @@ public final class GameFile {
         zip.putNextEntry(new ZipEntry(to));
         zip.write(what.toString().getBytes(StandardCharsets.UTF_8));
         zip.closeEntry();
-    }
-
-    private static void drop(Path dir) throws IOException {
-        List<Path> all;
-        try (Stream<Path> s = Files.walk(dir)) {
-            all = s.sorted(java.util.Comparator.reverseOrder()).toList();
-        }
-        for (Path p : all) Files.deleteIfExists(p);
     }
 }

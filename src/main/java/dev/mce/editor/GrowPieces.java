@@ -120,13 +120,14 @@ final class GrowPieces {
 
     // --- what can be picked ---
 
-    static final String DOES = Arrays.stream(Deed.Does.values()).map(d -> d.id).collect(Collectors.joining(" "));
+    static final String DOES = Arrays.stream(Deed.Does.values()).filter(d -> !d.named()).map(d -> d.id).collect(Collectors.joining(" "));
 
     /** What a deed can be limited to, by what is done. */
     static String of(String does) {
         return switch (does) {
             case "kill", "edge", "giant", "breed", "tame", "lose", "hit", "ride" -> "entity";
             case "mine", "harvest", "build" -> "block";
+            case "target", "signal" -> does;
             case "craft", "fish", "break", "eat", "get", "use", "drop", "smelt" -> "item_or_tag";
             default -> "";
         };

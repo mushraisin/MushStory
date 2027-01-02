@@ -3,6 +3,7 @@ package dev.mce.client.anim;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.mce.data.model.Figure;
+import dev.mce.client.light.BodyBoxes;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.model.geom.ModelPart;
@@ -173,6 +174,24 @@ public final class Fold {
                 matrix.transformPosition(at);
                 out.addVertex(at.x, at.y, at.z, color, p.u, p.v, overlay, light, normal.x, normal.y, normal.z);
             }
+        }
+    }
+
+    /** Its two halves as they are now, for the shadows. */
+    public void boxes(PoseStack pose) {
+        for (boolean moves : new boolean[] {false, true}) {
+            Vector3f low = new Vector3f(Float.MAX_VALUE), high = new Vector3f(-Float.MAX_VALUE);
+            for (Side s : sides)
+                if (s.moves == moves)
+                    for (Point p : s.points) {
+                        low.min(at.set(p.x, p.y, p.z));
+                        high.max(at);
+                    }
+            if (low.x > high.x) continue;
+            pose.pushPose();
+            if (moves) follow(pose);
+            BodyBoxes.part(pose.last().pose(), low.x * PIXEL, low.y * PIXEL, low.z * PIXEL, high.x * PIXEL, high.y * PIXEL, high.z * PIXEL);
+            pose.popPose();
         }
     }
 

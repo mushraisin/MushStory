@@ -1,0 +1,63 @@
+# A rift in the ground from nothing (D280): its line by clicks, size, floor; it opens in the picture
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 13000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 680 480 760 560
+cmd tp @s 720 121 500 0 15
+settle
+wait 40
+cmd fill 690 120 480 750 135 520 minecraft:air
+cmd fill 690 120 521 750 135 560 minecraft:air
+cmd fill 690 104 480 750 115 520 minecraft:stone
+cmd fill 690 104 521 750 115 560 minecraft:stone
+cmd fill 690 116 480 750 118 560 minecraft:dirt
+cmd fill 690 119 480 750 119 560 minecraft:grass_block
+cmd fill 706 120 520 706 125 520 minecraft:oak_log
+cmd fill 704 124 518 708 126 522 minecraft:oak_leaves keep
+cmd tp @s 720.5 120 498.5 0 12
+cmd clear @s
+wait 30
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 30
+button mce.editor.studio.more
+wait 10
+type розлом
+wait 10
+shot a1_found
+key enter
+wait 30
+shot a2_line
+click 120 190
+wait 8
+shot a3_point
+key right
+wait 50
+shot a4_size
+wait 50
+shot a5_size
+key right
+wait 20
+click 540 50
+wait 70
+shot a6_lava
+wait 50
+shot a7_lava
+key right
+wait 20
+shot a8_closes
+key right
+wait 20
+shot a9_fell
+quit

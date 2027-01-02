@@ -36,6 +36,7 @@ public record StoryRegistry(
         Map<ResourceLocation, NoteDef> notes,
         Map<ResourceLocation, RealmDef> realms,
         Map<ResourceLocation, dev.mce.data.model.RoleDef> roles,
+        Map<ResourceLocation, dev.mce.data.model.FolkDef> folks,
         Map<ResourceLocation, dev.mce.data.model.PanelDef> panels,
         Map<ResourceLocation, EffectDef> effects,
         Map<String, Map<String, String>> lang,
@@ -43,6 +44,7 @@ public record StoryRegistry(
         int revision) {
 
     public static final StoryRegistry EMPTY = new StoryRegistry(
+            Map.of(),
             Map.of(),
             Map.of(),
             Map.of(),
@@ -71,6 +73,8 @@ public record StoryRegistry(
         animations = Map.copyOf(animations);
         notes = Map.copyOf(notes);
         realms = Map.copyOf(realms);
+        roles = Map.copyOf(roles);
+        folks = Map.copyOf(folks);
         panels = Map.copyOf(panels);
         effects = Map.copyOf(effects);
         // Deep copy: the loader builds per-locale tables in mutable maps.

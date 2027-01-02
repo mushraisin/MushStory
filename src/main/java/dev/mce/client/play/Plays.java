@@ -36,6 +36,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Every {@link PlayView} by its name; they hear the game through here (D84). */
 public final class Plays {
+    private final PowerView power;
     private final KeyHints hints = new KeyHints();
     private final Map<String, PlayView> all = new LinkedHashMap<>();
     private final ScareView scare;
@@ -44,18 +45,21 @@ public final class Plays {
     private final LensView lens;
     private final OfferView offers;
     private final StatueView statues;
-    private final GlassView glass = new GlassView();
+    private final GlassView glass;
     private final CorridorView corridor = new CorridorView();
     private final BooleanSupplier film;
     private final PhotoView camera;
     private final HeroesView night;
     private final BeltView belt;
+    public final FolksView folks;
     private final CampView camp;
     private final GrowView grow;
     private final TitleView titles;
     private final ShopView shop;
     private final BoardView clues;
     private final RealmsView realms;
+    private final ShadowView shadow;
+    private final UnearthView unearth;
     private final SkipView skip;
     private final PanelView panels;
     private final RolesView roles;
@@ -68,6 +72,7 @@ public final class Plays {
         KeyMapping photo = key(modBus, "photo", GLFW.GLFW_KEY_B), vision = key(modBus, "vision", GLFW.GLFW_KEY_V);
         KeyMapping twin = key(modBus, "twin", GLFW.GLFW_KEY_H);
         KeyMapping heroes = key(modBus, "heroes", GLFW.GLFW_KEY_Z);
+        bus.addListener(dev.mce.client.TryPlayEvent.class, this::onTry);
         HungerView hunger = new HungerView();
         all.put("hunger", hunger);
         hands = new HandlightView(tools);
@@ -99,6 +104,8 @@ public final class Plays {
         all.put("clue", book);
         all.put("board", clues = new BoardView(tools, book, board, hints));
         all.put("realms", realms = new RealmsView(tools));
+        all.put("shadow", shadow = new ShadowView(tools));
+        all.put("unearth", unearth = new UnearthView(tools));
         all.put("roles", roles = new RolesView(tools, key(modBus, "roles", InputConstants.UNKNOWN.getValue())));
         all.put("inquiry", new InquiryView(tools, book));
         all.put("photo", camera);
@@ -120,7 +127,13 @@ public final class Plays {
         all.put("time", new ClockView(false));
         all.put("loop", new ClockView(true));
         all.put("twin", new TwinView(tools, twin, hints));
-        all.put("build", new BuildView());
+        BuildView build = new BuildView();
+        all.put("build", build);
+        all.put("land_wave", new WaveView());
+        all.put("rift", new RiftView(build));
+        power = new PowerView(tools);
+        power.listen(modBus, bus);
+        all.put("power", power);
         ZoneView zones = new ZoneView();
         zones.listen(bus);
         all.put("zone", zones);
@@ -136,6 +149,9 @@ public final class Plays {
         camp.listen(bus);
         all.put("camp", camp);
         all.put("bond", new BondView(tools, camp));
+        folks = new FolksView(tools);
+        all.put("standing", folks);
+        all.put("folk_news", new FolkNewsView(tools));
         FarView far = new FarView(tools, hints);
         all.put("device", far);
         all.put("call", far.calls());
@@ -169,7 +185,10 @@ public final class Plays {
         modBus.addListener(
                 net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent.class,
                 e -> e.registerReloadListener(
-                        (net.minecraft.server.packs.resources.ResourceManagerReloadListener) x -> Slab.forget()));
+                        (net.minecraft.server.packs.resources.ResourceManagerReloadListener) x -> {
+                            Slab.forget();
+                            Machine.forget();
+                        }));
         modBus.addListener(RegisterShadersEvent.class, PrintsScreen::register);
         modBus.addListener(RegisterShadersEvent.class, ComicPage::register);
         all.put("wounds", wounds);
@@ -193,8 +212,13 @@ public final class Plays {
         all.put("hide", hide = new HideView(tools));
         HideTint.listen(modBus);
         all.put("hunt", new HuntView(hide));
+        all.put("defend", new DefendView(tools));
+        HappeningView event = new HappeningView(tools);
+        grow.event = event::low;
+        all.put("happening", event);
         statues = new StatueView(tools);
         modBus.addListener(RegisterShadersEvent.class, GlassView::register);
+        glass = new GlassView(tools);
         all.put("glass", glass);
         all.put("corridor", corridor);
         all.put("statue", statues);
@@ -268,6 +292,8 @@ public final class Plays {
                 || shop.busy()
                 || clues.busy()
                 || realms.busy()
+                || shadow.busy()
+                || unearth.busy()
                 || roles.busy()
                 || grow.busy()
                 || Minecraft.getInstance().screen instanceof CareScreen;
@@ -297,7 +323,12 @@ public final class Plays {
 
     /** Neither the hand of the player is to be seen. */
     public boolean bare() {
-        return alone() || scare.on();
+        return alone() || scare.on() || power.full();
+    }
+
+    /** Something is shown while the author makes it (D269). */
+    private void onTry(dev.mce.client.TryPlayEvent e) {
+        on(new PlayPayloads.Told(e.part(), e.on(), e.json()));
     }
 
     public void on(PlayPayloads.Told t) {
@@ -326,13 +357,15 @@ public final class Plays {
 
     public void render(GuiGraphics g, DeltaTracker delta) {
         boolean hidden =
-                Minecraft.getInstance().options.hideGui && !night.busy() && !shop.busy() && !clues.busy() && !realms.busy() && !roles.busy(); // these are windows: F1 leaves them
+                Minecraft.getInstance().options.hideGui && !night.busy() && !shop.busy() && !clues.busy() && !realms.busy() && !shadow.busy() && !unearth.busy() && !roles.busy(); // these are windows: F1 leaves them
         if (hidden || filmed()) return;
         float partial = delta.getGameTimeDeltaPartialTick(false);
         if (night.busy()) night.render(g, partial);
         else if (shop.busy()) shop.render(g, partial);
         else if (clues.busy()) clues.render(g, partial);
         else if (realms.busy()) realms.render(g, partial);
+        else if (shadow.busy()) shadow.render(g, partial);
+        else if (unearth.busy()) unearth.render(g, partial);
         else if (roles.busy()) roles.render(g, partial);
         else
             all.values().forEach(v -> {
@@ -349,6 +382,7 @@ public final class Plays {
                 + offers.describe()
                 + statues.describe()
                 + glass.describe()
+                + power.describe()
                 + corridor.describe()
                 + clues.describe();
     }

@@ -1,0 +1,81 @@
+# A ready recipe of what players take part in (D282): made in the editor with its blocks, then used
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 9500
+cmd weather clear
+cmd forceload add 1490 680 1540 740
+cmd tp @s 1500.5 121 700.5 -90 5
+wait 60
+cmd fill 1490 100 670 1535 118 690 minecraft:dirt
+cmd fill 1490 119 670 1535 119 690 minecraft:grass_block
+cmd fill 1490 120 670 1535 134 690 minecraft:air
+cmd fill 1490 100 691 1535 118 710 minecraft:dirt
+cmd fill 1490 119 691 1535 119 710 minecraft:grass_block
+cmd fill 1490 120 691 1535 134 710 minecraft:air
+cmd fill 1490 100 711 1535 118 730 minecraft:dirt
+cmd fill 1490 119 711 1535 119 730 minecraft:grass_block
+cmd fill 1490 120 711 1535 134 730 minecraft:air
+cmd kill @e[type=item]
+cmd tp @s 1500.5 120 700.5 -90 0
+cmd clear @s
+wait 30
+press key.mce.editor
+wait 12
+button mce.recipe.skyship.title
+wait 5
+shot a0_list
+button mce.editor.home.make
+until window StudioScreen
+wait 30
+shot a1_made
+close
+wait 20
+cmd tp @s 1492 134 690 -45 28
+wait 30
+shot b1_place
+cmd tp @s 1512 128 712 150 30
+wait 20
+shot b2_behind
+cmd gamemode survival
+cmd tp @s 1509.5 124 700.5 -90 0
+wait 130
+shot b3_comes
+wait 90
+shot b4_there
+wait 60
+cmd tp @s 1512.3 124 700.5 -90 -5
+wait 10
+press key.use
+wait 15
+shot c1_cannon
+cmd tp @s 1512.5 124 700.5 -90 -21
+wait 10
+hold mouse.left 4
+wait 6
+shot c2_shot
+wait 12
+shot c3_hit
+wait 50
+press key.togglePerspective
+wait 4
+shot c4_third
+press key.togglePerspective
+press key.togglePerspective
+hold left.shift 6
+wait 10
+cmd tp @s 1508.5 124 700.5 -84 -18
+cmd mce event next
+wait 20
+shot d1_falls
+cmd tp @s 1508.5 124 700.5 -84 -8
+wait 50
+shot d2_falls
+wait 42
+shot d3_crash
+wait 150
+shot d4_over
+hold left.shift 6
+wait 10
+quit

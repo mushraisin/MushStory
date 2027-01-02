@@ -1,0 +1,38 @@
+# Player A (operator): a wave, a rift with A in it and a chest, all seen by both (D280), see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 4000
+cmd weather clear
+cmd fill -10 -56 -10 40 -50 40 air
+cmd fill -10 -60 -10 40 -58 40 dirt
+cmd fill -10 -57 -10 40 -57 40 grass_block
+cmd setblock 16 -56 8 chest[facing=west]{Items:[{Slot:3b,id:"minecraft:diamond",count:5}]}
+cmd fill 11 -56 14 13 -54 16 oak_planks
+cmd execute positioned 8 -56 8 rotated -90 0 run mce anchor set land
+cmd gamemode survival DevB
+cmd tp DevA 2.5 -56 8.5 -90 10
+cmd tp DevB 4.5 -56 12.5 -80 14
+wait 40
+signal begun
+cmd mce signal wave_snow
+wait 14
+shot a1_wave
+wait 30
+state
+shot a2_wave
+wait 60
+shot a3_snow
+cmd mce signal rift_opens
+wait 40
+shot a4_rift
+wait 50
+shot a5_rift
+cmd mce signal rift_shuts
+wait 110
+shot a6_shut
+cmd data get block 16 -56 8 Items
+signal over
+await b_end
+cmd stop
+quit

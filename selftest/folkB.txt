@@ -1,0 +1,21 @@
+# Player B (not an operator): sees the witness go and hears it, is not blamed for it
+wait 60
+signal b_in
+await ready
+shot b1_before
+await struck
+shot b2_struck
+wait 40
+shot b3_goes
+wait 60
+shot b4_told
+wait 30
+shot b5_plate
+press key.mce.journal
+wait 12
+shot b6_journal
+close
+wait 10
+signal b_end
+wait 20
+quit

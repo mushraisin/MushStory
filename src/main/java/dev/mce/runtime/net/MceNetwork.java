@@ -87,6 +87,18 @@ public final class MceNetwork {
                 ScenePayloads.Start.CODEC,
                 (p, c) -> client.get().ifPresent(b -> b.onSceneStart(p)));
         r.playToClient(
+                CarryPayloads.Land.TYPE,
+                CarryPayloads.Land.CODEC,
+                (p, c) -> client.get().ifPresent(b -> b.onLand(p)));
+        r.playBidirectional(CarryPayloads.Aboard.TYPE, CarryPayloads.Aboard.CODEC, (p, c) -> {
+            if (c.flow().isClientbound()) client.get().ifPresent(b -> b.onAboard(p));
+            else server(c).ifPresent(sp -> scenes.aboard(sp, p));
+        });
+        r.playBidirectional(CarryPayloads.Struck.TYPE, CarryPayloads.Struck.CODEC, (p, c) -> {
+            if (c.flow().isClientbound()) client.get().ifPresent(b -> b.onStruck(p));
+            else server(c).ifPresent(sp -> scenes.strikes(sp, p));
+        });
+        r.playToClient(
                 ScenePayloads.Clock.TYPE,
                 ScenePayloads.Clock.CODEC,
                 (p, c) -> client.get().ifPresent(b -> b.onSceneClock(p)));
@@ -240,6 +252,7 @@ public final class MceNetwork {
                     }
                     var part = MceServices.get().progress().own(p.part());
                     if (part != null) part.onDone(sp, p.json());
+                    else if (p.part().equals(dev.mce.runtime.power.Powers.PART)) dev.mce.runtime.power.Powers.told(sp, p.json());
                     else if (p.part().equals("roles_open")) dev.mce.runtime.play.RoleGifts.look(sp);
                     else if (p.part().equals(dev.mce.runtime.play.Panels.KEYS)) dev.mce.runtime.play.Panels.pressed(sp, p.json());
                 }));
@@ -366,6 +379,7 @@ public final class MceNetwork {
     private static void joined(CustomPacketPayload whole, ClientBridge b) {
         switch (whole) {
             case ScenePayloads.Start p -> b.onSceneStart(p);
+            case CarryPayloads.Land p -> b.onLand(p);
             case AnimPayloads.Table p -> b.onAnimTable(p);
             case EffectPayloads.Table p -> b.onEffectTable(p);
             case NpcPayloads.Table p -> b.onNpcTable(p);

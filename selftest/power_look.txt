@@ -1,0 +1,66 @@
+# Without weight, rays, a shield (D282): how they look and what they do to a player
+size 1280 720
+cmd gamemode survival
+quiet
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 4000
+cmd weather clear
+cmd forceload add 560 880 640 960
+cmd tp @s 600.5 121 900.5 0 5
+settle
+cmd fill 570 120 880 630 135 900 minecraft:air
+cmd fill 570 120 901 630 135 920 minecraft:air
+cmd fill 570 120 921 630 135 941 minecraft:air
+cmd fill 570 120 942 630 135 960 minecraft:air
+cmd fill 570 116 880 630 118 960 minecraft:dirt
+cmd fill 570 119 880 630 119 960 minecraft:grass_block
+cmd fill 596 120 912 604 120 912 minecraft:cobblestone_wall
+cmd fill 606 120 916 606 124 916 minecraft:oak_log
+cmd fill 604 124 914 608 126 918 minecraft:oak_leaves keep
+cmd kill @e[type=item]
+cmd tp @s 600.5 120 900.5 0 -5
+wait 40
+cmd mce trigger fire gallery:power_dome
+wait 20
+shot a0_rises
+wait 50
+shot a1_dome
+cmd summon minecraft:zombie 600 120 903 {PersistenceRequired:0b}
+cmd summon minecraft:arrow 600.5 122 901 {Motion:[0.0d,0.1d,2.0d]}
+wait 4
+shot a2_hit
+wait 30
+cmd data get entity @e[type=arrow,limit=1,sort=nearest] Pos
+cmd kill @e[type=zombie]
+cmd time set 18000
+wait 20
+shot a3_night
+cmd tp @s 600.5 120 903.5 0 -5
+hold w 30
+shot a4_at
+cmd data get entity @s Pos
+press key.attack
+wait 8
+shot a5_struck
+cmd gamemode creative
+cmd tp @s 600.5 120 914.5 180 -12
+wait 20
+shot a6_inside
+cmd tp @s 600.5 120 898.5 0 -3
+cmd give @s minecraft:netherite_sword
+wait 5
+cmd summon minecraft:tnt 600.5 120 903 {fuse:1}
+wait 10
+shot a7_blast
+cmd summon minecraft:tnt 600.5 120 903 {fuse:1}
+cmd summon minecraft:tnt 600.5 120 903 {fuse:1}
+cmd summon minecraft:tnt 600.5 120 903 {fuse:1}
+wait 8
+cmd summon minecraft:tnt 600.5 120 903 {fuse:1}
+wait 8
+shot a8_breaks
+wait 12
+shot a9_gone
+wait 30
+quit

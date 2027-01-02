@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "power_dome",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "dome",
+   "name": "dome",
+   "at": [
+    0,
+    0,
+    14
+   ],
+   "radius": 9,
+   "strength": 40,
+   "players": true,
+   "broken": [
+    {
+     "type": "give",
+     "item": "minecraft:diamond"
+    }
+   ]
+  }
+ ]
+}

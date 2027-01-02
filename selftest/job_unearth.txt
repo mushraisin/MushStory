@@ -1,0 +1,105 @@
+# The author makes a find under earth with tags, and cleans it with the brush
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 25
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+shot a1_when
+click 240 60
+wait 10
+shot a2_name
+shot a1_when
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 40
+shot a2_event
+button mce.editor.studio.more
+wait 10
+type знахідк
+wait 10
+key enter
+wait 50
+shot a1_find
+key right
+wait 30
+shot a2_tags
+button mce.editor.ask.unearth.more
+wait 20
+drag 200 120 230 100
+wait 20
+shot a3_two
+button mce.editor.ask.try
+wait 60
+shot b1_covered
+drag 215 80 425 80
+wait 1
+drag 425 89 215 89
+wait 1
+drag 215 98 425 98
+wait 1
+drag 425 107 215 107
+wait 1
+drag 215 116 425 116
+wait 1
+drag 425 125 215 125
+wait 1
+drag 215 134 425 134
+wait 1
+drag 425 143 215 143
+wait 1
+drag 215 152 425 152
+wait 1
+drag 425 161 215 161
+wait 1
+drag 215 170 425 170
+wait 1
+drag 425 179 215 179
+wait 5
+shot b2_half
+drag 215 170 425 170
+wait 1
+drag 425 179 215 179
+wait 1
+drag 215 188 425 188
+wait 1
+drag 425 197 215 197
+wait 1
+drag 215 206 425 206
+wait 1
+drag 425 215 215 215
+wait 1
+wait 10
+shot b3_more
+drag 215 224 425 224
+wait 1
+drag 425 233 215 233
+wait 1
+drag 215 242 425 242
+wait 1
+wait 12
+shot b4_clean
+wait 30
+click 320 180
+wait 18
+shot b5_taken
+wait 34
+shot b6_after
+quit

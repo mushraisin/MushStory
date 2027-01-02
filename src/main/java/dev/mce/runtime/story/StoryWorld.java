@@ -8,6 +8,8 @@ import com.mojang.serialization.JsonOps;
 import dev.mce.MceServices;
 import dev.mce.runtime.npc.NpcEntity;
 import dev.mce.runtime.npc.NpcPlaces;
+import dev.mce.runtime.save.Played;
+import dev.mce.runtime.save.PlayedWatch;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -70,7 +72,7 @@ public final class StoryWorld {
         String inside = holder == null
                 ? ""
                 : holder.saveWithFullMetadata(level.registryAccess()).toString();
-        change.run();
+        PlayedWatch.story(at.pos(), change);
         BlockState after = level.getBlockState(pos);
         if (before == after) return;
         Was was = blocks.get(at);
@@ -82,6 +84,69 @@ public final class StoryWorld {
                         ? new Was(story(where), before, inside, after)
                         : new Was(was.story, was.before, was.inside, after));
         dirty = true;
+    }
+
+    /** What stood there before a story has made it what it is now, or null. */
+    public Played.Was before(ServerLevel level, BlockPos pos, BlockState now) {
+        Was w = blocks.get(GlobalPos.of(level.dimension(), pos));
+        if (w == null || w.after != now) return null;
+        try {
+            return new Played.Was(w.before, w.inside.isEmpty() ? null : TagParser.parseTag(w.inside), false);
+        } catch (CommandSyntaxException e) {
+            return new Played.Was(w.before, null, false);
+        }
+    }
+
+    /** All stories that have changed something here, also those that are gone. */
+    public Set<String> stories() {
+        Set<String> out = new HashSet<>(left.stories());
+        blocks.values().forEach(w -> out.add(w.story));
+        npcs.values().forEach(s -> out.add(s.story));
+        gone.forEach(g -> out.add(g.story));
+        return out;
+    }
+
+    /** Where characters stood before a story has sent them away. */
+    public Map<UUID, Vec3> stood() {
+        Map<UUID, Vec3> out = new HashMap<>();
+        npcs.forEach((id, s) -> out.put(id, s.at));
+        return out;
+    }
+
+    public int people() {
+        return npcs.size() + gone.size();
+    }
+
+    public int things() {
+        return left.count();
+    }
+
+    /** All stories have been put back and every character is a new one. */
+    public void begun() {
+        npcs.clear();
+        gone.clear();
+        blocks.clear();
+        dirty = true;
+    }
+
+    public int changed() {
+        return blocks.size();
+    }
+
+    /** How it is now is how it is meant: nothing of it comes back any more. */
+    public void keep() {
+        clear();
+        dirty = true;
+    }
+
+    /** A story has put it there, so it was not here in the beginning. */
+    public boolean made(Entity thing) {
+        return left.ours(thing);
+    }
+
+    /** An author has given this character a place, whatever a story had done with it. */
+    public void placed(ResourceLocation npc) {
+        dirty |= gone.removeIf(g -> g.npc.equals(npc));
     }
 
     /** Some of the blocks become again what they were. */
@@ -105,6 +170,12 @@ public final class StoryWorld {
     /** Somebody has put this there. */
     public void lies(Entity thing, String where) {
         left.lies(thing, story(where));
+        dirty = true;
+    }
+
+    /** Before somebody takes what an author has put there, or what is in it. */
+    public void takes(Entity thing, String where) {
+        left.takes(thing, story(where));
         dirty = true;
     }
 
@@ -150,6 +221,9 @@ public final class StoryWorld {
     }
 
     public void restore(MinecraftServer server, String story) {
+        dev.mce.runtime.scene.Movers.forget(server, story);
+        dev.mce.runtime.terrain.Rifts.forget(server, story);
+        dev.mce.runtime.power.Powers.forget(server, story);
         comeBack(server, story);
         blocks.entrySet().removeIf(e -> {
             Was w = e.getValue();
@@ -171,7 +245,15 @@ public final class StoryWorld {
         dirty = true;
     }
 
+    /** A chest that a scene has brought here: what is in it is in the one that comes back as well. */
+    public static final String LANDED = "mce_landed";
+
     private static void put(ServerLevel level, BlockPos pos, Was w) {
+        PlayedWatch.quietly(() -> put(level, pos, w, level.getBlockEntity(pos)));
+    }
+
+    private static void put(ServerLevel level, BlockPos pos, Was w, BlockEntity now) {
+        if (now != null && now.getPersistentData().getBoolean(LANDED)) net.minecraft.world.Clearable.tryClear(now);
         level.setBlock(pos, w.before, Block.UPDATE_ALL);
         BlockEntity holder = level.getBlockEntity(pos);
         if (holder == null || w.inside.isEmpty()) return;

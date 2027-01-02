@@ -51,6 +51,7 @@ public final class EditorService {
             FileKind.NOTE,
             FileKind.REALM,
             FileKind.ROLE,
+            FileKind.FOLK,
             FileKind.PANEL,
             FileKind.SCENE,
             FileKind.ANIMATION,
@@ -105,6 +106,16 @@ public final class EditorService {
                 case "close" -> authoring.leases().release(r.id(), p.getUUID());
                 case "land" -> reply(p, "land", LandLook.answer(lands, p, r.id()));
                 case "anchor" -> result(p, PlaceFiles.anchor(p, r.id(), r.kind()), List.of());
+                case "build" -> reply(p, "build", BuildLook.answer(p, r.id()));
+                case "build_turn" -> {
+                    result(p, BuildLook.turn(p, r.id()), List.of());
+                    reply(p, "build", BuildLook.answer(p, r.id()));
+                }
+                case "blocks" -> result(p, RecipeBlocks.put(p, r.id(), r.kind()), List.of());
+                case "people" -> {
+                    result(p, RecipeBlocks.people(p, r.id(), r.kind()), List.of());
+                    reply(p, "list", EditorLists.list(p));
+                }
                 case "go" -> PlaceFiles.go(p, r.id());
                 case "stage" -> {
                     result(p, Stages.answer(p, r.kind(), r.id()), List.of());
@@ -208,15 +219,29 @@ public final class EditorService {
                 if (!lines.isEmpty() && e.getKey().matches("[a-z]{2,3}_[a-z]{2,4}")) text.put(e.getKey(), lines);
             }
         }
+        List<AuthoringService.Doc> docs = new java.util.ArrayList<>();
+        docs.add(new AuthoringService.Doc(id, k, versioned(k, body.getAsJsonObject("doc"))));
+        if (body.get("more") instanceof JsonArray more) // a ready recipe: all of it at once
+            for (var e : more) {
+                JsonObject o = e.getAsJsonObject();
+                FileKind of = kind(o.get("kind").getAsString()).orElseThrow();
+                ResourceLocation its = ResourceLocation.parse(o.get("id").getAsString());
+                if (!its.getNamespace().equals(id.getNamespace())) throw new IOException("another story: " + its);
+                docs.add(new AuthoringService.Doc(its, of, versioned(of, o.getAsJsonObject("doc"))));
+            }
+        List<Issue> issues = authoring.save(p.server, id.getNamespace(), docs, text);
+        if (issues.isEmpty())
+            for (var d : docs) if (d.kind() == FileKind.TRIGGER) MceServices.get().triggers().written(p, d.id());
+        result(p, issues.isEmpty() ? "mce.editor.saved:" + id : "mce.editor.invalid:" + issues.size(), issues);
+    }
+
+    private static JsonObject versioned(FileKind k, JsonObject from) {
         JsonObject doc = new JsonObject();
         doc.addProperty("schemaVersion", JsonMigrator.CURRENT.getOrDefault(k, 1));
-        body.getAsJsonObject("doc").entrySet().forEach(e -> {
+        from.entrySet().forEach(e -> {
             if (!e.getKey().equals("schemaVersion")) doc.add(e.getKey(), e.getValue());
         });
-        List<Issue> issues = authoring.save(p.server, id, k, doc, text);
-        if (k == FileKind.TRIGGER && issues.isEmpty())
-            MceServices.get().triggers().written(p, id);
-        result(p, issues.isEmpty() ? "mce.editor.saved:" + id : "mce.editor.invalid:" + issues.size(), issues);
+        return doc;
     }
 
     private String play(ServerPlayer p, FileKind k, String what) {
@@ -228,7 +253,7 @@ public final class EditorService {
         switch (k) {
             case DIALOGUE -> {
                 var talk = registry().dialogues().get(id);
-                if (talk != null) TryOut.talk(p, talk);
+                if (talk != null) TryOut.talk(p, s.dialogues().them.tried(p, registry(), id, talk));
                 s.dialogues().start(p, id, at[1]);
                 s.dialogues().turns.voice(p.getUUID()); // to hear it, nobody has to be looked for
             }
@@ -243,6 +268,7 @@ public final class EditorService {
             case NOTE -> s.notes().give(p, id, true);
             case REALM -> s.progress().own(p, new dev.mce.data.model.Crossing.Realm(id, dev.mce.data.model.Crossing.How.GO, false), "try " + id);
             case ROLE -> s.progress().own(p, new dev.mce.data.model.Roles.Look(List.of(), Optional.of(id)), "try " + id);
+            case FOLK -> s.progress().folks().show(p, id);
             case PANEL -> s.progress().own(p, new dev.mce.data.model.Paneled.Panel(id, true), "try " + id);
             case EFFECT -> s.effects().inFront(p, id);
             case PROJECT -> {
@@ -291,6 +317,7 @@ public final class EditorService {
             case NOTE -> r.notes();
             case REALM -> r.realms();
             case ROLE -> r.roles();
+            case FOLK -> r.folks();
             case PANEL -> r.panels();
             case EFFECT -> r.effects();
             case VARIABLES -> SingleFiles.variables(r);
@@ -312,6 +339,7 @@ public final class EditorService {
                     case NOTE -> NoteDef.CODEC;
                     case REALM -> dev.mce.data.model.RealmDef.CODEC;
                     case ROLE -> dev.mce.data.model.RoleDef.CODEC;
+                    case FOLK -> dev.mce.data.model.FolkDef.CODEC;
                     case PANEL -> dev.mce.data.model.PanelDef.CODEC;
                     case EFFECT -> dev.mce.data.model.EffectDef.CODEC;
                     case VARIABLES -> VariableDecl.File.CODEC;

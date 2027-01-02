@@ -22,6 +22,10 @@ public final class SceneInstance {
     final WorldState world;
     final SceneActors actors;
     final SceneClock clock;
+    final CarriedLand land = new CarriedLand(this);
+    Targets targets;
+    /** Somebody waits for its end, to go on in the same tick; gets what its things still bear. */
+    java.util.function.Consumer<java.util.Map<String, Integer>> then;
     /** It goes on where it was broken off: what was done before is not done again (D258). */
     boolean goesOn;
     /** A talk in the scene is on, or an author has stopped it. */
@@ -40,10 +44,17 @@ public final class SceneInstance {
     Rewind.Point before;
     Rewind.Over earlier, over;
     String checkpoint;
+    /** Ticks since something has moved it, when it is driven; and the moment that was heard last. */
+    int still, heard = -1;
 
     /** The players keep their bodies and their eyes. */
     boolean live() {
         return timeline.definition().mode() == dev.mce.data.model.Enums.SceneMode.LIVE;
+    }
+
+    /** A building on its way (D279): the client has it beside whatever else it plays. */
+    boolean apart() {
+        return sceneId.getNamespace().equals(Movers.SCENES);
     }
 
     SceneInstance(

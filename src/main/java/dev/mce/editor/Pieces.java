@@ -126,6 +126,7 @@ final class Pieces {
 
     private static List<Piece> known(DocTree tree, String path) {
         List<Piece> mine = RolePieces.elements(tree, path);
+        if (mine == null) mine = FolkPieces.elements(tree, path);
         if (mine != null) return mine;
         String list = path.substring(path.lastIndexOf('.') + 1);
         if (path.matches("nodes\\[\\d+]\\.says")) return NodePieces.WORDS;
@@ -160,7 +161,7 @@ final class Pieces {
                 ComicPieces.FIELDS,
                 GrowPieces.FIELDS,
                 MoneyPieces.FIELDS,
-                JourneyPieces.FIELDS, GroundPieces.FIELDS, ForcePieces.FIELDS,
+                JourneyPieces.FIELDS, GroundPieces.FIELDS, ForcePieces.FIELDS, DefendPieces.FIELDS, HappeningPieces.FIELDS, MoverPieces.FIELDS, TerrainPieces.FIELDS, PowerPieces.FIELDS, HorrorPieces.FIELDS, LoosePieces.FIELDS,
                 HuntPieces.FIELDS,
                 UnseenPieces.FIELDS,
                 GlassPieces.FIELDS,
@@ -169,7 +170,7 @@ final class Pieces {
                 ErrandPieces.FIELDS,
                 ReactPieces.FIELDS,
                 ChatPieces.FIELDS,
-                RealmPieces.FIELDS, RolePieces.FIELDS,
+                RealmPieces.FIELDS, RolePieces.FIELDS, FolkPieces.FIELDS,
                 PanelPieces.FIELDS,
                 InnerPieces.FIELDS,
                 MovePieces.FIELDS,
@@ -207,12 +208,12 @@ final class Pieces {
 
     /** Lists named after what is in them. */
     private static final Set<String> PLURAL = Set.of(
-            ("chapters endings options barks variables links claims subjects traces mirrors crystals visions cures harms packs contacts places rounds wants steps reacts swaps")
+            ("chapters endings options barks variables links claims subjects traces mirrors crystals visions cures harms packs contacts places rounds wants steps reacts swaps waves foes stages")
                     .split(" "));
 
     /** Lists of what happens. */
     private static final Set<String> ACTS = Set.of(
-            ("actions do revived right wrong then else found solved won lost again full healed empty hungry slept missed can caught first enter onComplete onFail consequences taken refused other last heard noticed fine")
+            ("actions do revived right wrong then else found solved won lost again full healed empty hungry slept missed can caught first enter onComplete onFail consequences taken refused other last heard noticed joined fine once back fell entered hit broken used")
                     .split(" "));
 
     /** What kind of object lives at a path: doc:npc, node:line, option, objective, ... */
@@ -220,11 +221,14 @@ final class Pieces {
         if (o.has("fn")) return "fn:" + o.get("fn").getAsString();
         if (path.isEmpty()) return "doc:" + tree.kind;
         String role = tree.kind.equals("role") ? RolePieces.context(path) : null;
+        if (role == null) role = FolkPieces.context(tree, path);
         if (role != null) return role;
         if (path.matches(Form.MODEL) && o.has("kind"))
             return o.get("kind").getAsString().equals("player") ? "model" : "model:geckolib";
         if (tree.kind.equals("scene") && (path.endsWith(".then") || path.endsWith(".else"))) return "outcome";
         if (path.endsWith(".vote")) return "vote";
+        if (path.matches(".*stages\\[\\d+]\\.goal")) return "shared_goal";
+        if (path.endsWith(".clock")) return "sky_clock";
         if (path.equals("model.face")) return "face";
         if (tree.kind.equals("project") && path.equals("face")) return "mien";
         if (tree.kind.equals("project") && path.matches(Form.STORY_REF)) return "start";
@@ -233,6 +237,7 @@ final class Pieces {
         if (path.matches("patrol|interaction|lookAt|settings|flies|titles|senses|routine|moves")) return path;
         if (path.equals("bond") && tree.kind.equals("npc")) return "ties";
         if (path.matches("(props\\[\\d+]\\.)?light")) return "light";
+        if (path.matches("props\\[\\d+]\\.target")) return "struck";
         if (path.equals("rest") && tree.kind.equals("animation")) return "anim_rest";
         if (path.endsWith(".look")) return "wall_look";
         if (path.endsWith(".from")) return "beam_from";
@@ -264,6 +269,7 @@ final class Pieces {
             case "looks" -> "npc_look";
             case "night" -> "night";
             case "chances" -> "chance";
+            case "stops" -> "mover_stop";
             case "goods" -> "ware";
             case "sizes" -> "sized";
             case "belts" -> "girdle";
@@ -273,6 +279,7 @@ final class Pieces {
             case "items" -> "thing";
             case "phases" -> "phase";
             case "moves" -> "blow";
+            case "tags" -> "tag";
             case "details" -> "detail";
             case "rewards" -> "reward:" + (o.has("item") ? "item" : o.has("xp") ? "xp" : "set");
             case "objectives" -> "objective:" + (o.has("kind") ? o.get("kind").getAsString() : "");

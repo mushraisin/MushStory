@@ -1,0 +1,96 @@
+{
+ "left": -5,
+ "back": -4,
+ "floor": -1,
+ "eye": [
+  0,
+  3.75,
+  2.75
+ ],
+ "aim": [
+  0,
+  1.0,
+  0.05
+ ],
+ "wide": 50,
+ "table": 1.0,
+ "size": 2.0,
+ "power": 3.4,
+ "color": "#ffbf7a",
+ "palette": {
+  "a": "minecraft:spruce_planks",
+  "b": "minecraft:stone_bricks",
+  "c": "minecraft:cracked_stone_bricks",
+  "d": "minecraft:dark_oak_planks",
+  "e": "minecraft:chest[facing=south]",
+  "f": "minecraft:barrel[facing=up]",
+  "g": "minecraft:smithing_table",
+  "h": "minecraft:chiseled_bookshelf[facing=south,slot_0_occupied=true,slot_2_occupied=true,slot_3_occupied=true]",
+  "i": "minecraft:bookshelf",
+  "j": "minecraft:barrel[facing=south]",
+  "k": "minecraft:cartography_table",
+  "l": "minecraft:stripped_dark_oak_log[axis=z]",
+  "m": "minecraft:stripped_spruce_log[axis=x]",
+  "n": "minecraft:flower_pot",
+  "o": "minecraft:potted_fern",
+  "p": "minecraft:candle[candles=3,lit=false]",
+  "q": "minecraft:lantern[hanging=false]",
+  "r": "minecraft:decorated_pot[facing=south]"
+ },
+ "layers": [
+  [
+   "aaaaaaaaaaa",
+   "aaaaaaaaaaa",
+   "aaaaaaaaaaa",
+   "aaaaaaaaaaa",
+   "aaaaaaaaaaa",
+   "aaaaaaaaaaa",
+   "aaaaaaaaaaa"
+  ],
+  [
+   "bbbbbcbbbbb",
+   "d efghijk d",
+   "d         d",
+   "dlmmmmmmmld",
+   "dlmmmmmmmld",
+   "dlmmmmmmmld",
+   "d         d"
+  ],
+  [
+   "bcbbbbbbcbb",
+   "d  n  o p d",
+   "d         d",
+   "d q     r d",
+   "d         d",
+   "d         d",
+   "d         d"
+  ],
+  [
+   "bbbbcbbbbbb",
+   "d         d",
+   "d         d",
+   "d         d",
+   "d         d",
+   "d         d",
+   "d         d"
+  ],
+  [
+   "cbbbbbbcbbb",
+   "d         d",
+   "d         d",
+   "d         d",
+   "d         d",
+   "d         d",
+   "d         d"
+  ],
+  [
+   "bbbcbbbbbbc",
+   "d         d",
+   "d         d",
+   "d         d",
+   "d         d",
+   "d         d",
+   "d         d"
+  ]
+ ]
+}

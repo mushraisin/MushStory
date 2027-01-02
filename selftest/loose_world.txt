@@ -1,0 +1,43 @@
+# Loose things after the world was left, and a new beginning (D289, D290). With Sable: MODS=run/sable
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 900.5 120 1000.5 0 0
+cmd forceload add 870 970 930 1040
+wait 60
+cmd fill 880 119 980 925 119 1030 minecraft:stone_bricks
+cmd fill 880 120 980 925 130 1030 minecraft:air
+cmd fill 890 130 1005 900 130 1012 minecraft:dark_oak_planks
+cmd fill 893 125 1007 895 125 1009 minecraft:spruce_planks
+cmd fill 893 126 1007 895 126 1009 minecraft:lantern
+settle
+cmd clear @s
+cmd mce trigger fire gallery:loose_drag
+wait 40
+cmd mce trigger fire gallery:loose_shove
+wait 30
+cmd tp @s 890.5 124 1001 -30 -10
+wait 20
+shot a1_before
+state
+leave
+wait 60
+world
+wait 60
+settle
+wait 60
+shot a2_after
+state
+cmd mce trigger fire gallery:loose_shove
+wait 14
+shot a3_swings
+cmd mce anew
+wait 50
+cmd tp @s 890.5 124 1001 -30 -10
+wait 20
+shot a4_anew
+state
+quit

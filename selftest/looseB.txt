@@ -1,0 +1,22 @@
+# Player B (not an operator): takes the box first, then drags it together with A
+wait 60
+signal b_in
+await ready
+wait 10
+shot b1_look
+hold mouse.right 120
+wait 30
+shot b2_holds
+signal b_takes
+await both
+wait 10
+shot b3_both
+wait 90
+signal b_off
+wait 40
+shot b4_after
+await late
+shot b5_end
+signal b_end
+wait 20
+quit

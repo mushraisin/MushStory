@@ -1,0 +1,56 @@
+# The ready bridge (D279): made in the editor with its blocks, then used
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 11500
+cmd weather clear
+cmd forceload add 900 680 950 740
+cmd tp @s 900.5 121 700.5 -90 5
+wait 60
+cmd fill 890 116 680 930 118 720 minecraft:dirt
+cmd fill 890 119 680 930 119 720 minecraft:grass_block
+cmd fill 890 120 680 930 134 699 minecraft:air
+cmd fill 890 120 700 930 134 720 minecraft:air
+cmd kill @e[type=item]
+cmd tp @s 900.5 120 700.5 -90 0
+cmd clear @s
+wait 30
+press key.mce.editor
+wait 12
+button mce.recipe.bridge.title
+wait 5
+button mce.editor.home.make
+until window StudioScreen
+wait 30
+shot a1_made
+close
+wait 20
+cmd tp @s 893.5 125 691.5 -50 14
+wait 20
+shot b1_down
+cmd tp @s 902.5 120 700.5 -90 0
+wait 30
+shot b2_rises
+wait 40
+cmd tp @s 896.5 124 692.5 -55 10
+wait 10
+shot b3_up
+cmd tp @s 901.5 120 703.5 -90 12
+wait 8
+shot b3_aim
+press key.use
+wait 6
+shot b3_used
+state
+wait 24
+cmd tp @s 898.5 122 696.5 -60 8
+wait 4
+shot b4_falls
+wait 50
+shot b5_down
+state
+cmd tp @s 907.5 120 700.5 -90 0
+wait 20
+shot b6_on_it
+quit

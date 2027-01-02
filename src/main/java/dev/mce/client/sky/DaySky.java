@@ -6,6 +6,7 @@ import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
 import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import dev.mce.client.light.BodyBoxes;
 import dev.mce.client.ClearAirEvent;
 import dev.mce.client.SkyEvent;
 import java.io.IOException;
@@ -151,7 +152,7 @@ public final class DaySky {
             asks = true; // the others say whether there may be clouds, this one does not
             on = begin(e);
             asks = false;
-            SunBodies.strong(on && wish.shadows > 0 && light != null ? 1 - air.shade().x : 0);
+            BodyBoxes.strong(on && wish.shadows > 0 && light != null ? 1 - air.shade().x : 0);
             if (on && wish.sky) dome(e);
         } else if (!on) return;
         else if (e.getStage() == Stage.AFTER_BLOCK_ENTITIES) land(e);
@@ -232,7 +233,7 @@ public final class DaySky {
         if (wish.sky || air.clouds() > 0) {
             common(e, 2);
             if (!wish.sky) shader.safeGetUniform("Far").set(1e7f); // the haze has the colour of this sky
-            RenderSystem.defaultBlendFunc();
+            RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ZERO, DestFactor.ONE); // what shines by itself keeps its mark
             SkyPainter.over(shader);
         }
         done();
@@ -250,7 +251,7 @@ public final class DaySky {
         shader.safeGetUniform("Spot").set(x, y);
         shader.safeGetUniform("Aspect").set(deep.width / (float) deep.height);
         shader.safeGetUniform("Much").set(much * near);
-        RenderSystem.blendFunc(SourceFactor.ONE, DestFactor.ONE);
+        RenderSystem.blendFuncSeparate(SourceFactor.ONE, DestFactor.ONE, SourceFactor.ZERO, DestFactor.ONE);
         SkyPainter.over(shader);
         done();
     }

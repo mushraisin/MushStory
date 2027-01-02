@@ -61,9 +61,15 @@ final class PartScreen extends Screen {
 
     /** The window for a part; some have one of their own. */
     static Screen of(Screen back, EditorSession session, DocTree tree, String locale, String path, FormView from) {
+        if (Asks.has(Form.row(tree, path).value())) return new AskScreen(back, session, tree, locale, path, from);
         return ComicEditScreen.is(tree, path)
                 ? new ComicEditScreen(back, session, tree, locale, path)
                 : new PartScreen(back, session, tree, locale, path, from);
+    }
+
+    /** All the fields of it, also where there are questions about it. */
+    static Screen plain(Screen back, EditorSession session, DocTree tree, String locale, String path, FormView from) {
+        return new PartScreen(back, session, tree, locale, path, from);
     }
 
     /** The list this part consists of, or null when it has none worth a window. */

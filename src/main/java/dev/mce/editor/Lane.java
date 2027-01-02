@@ -25,6 +25,9 @@ final class Lane {
     private final DocTree tree;
     private List<Put> puts = List.of();
     private List<Name> names = List.of();
+    /** Of one card. */
+    int card = WIDE;
+
     private int left, top, right, wide, scroll;
     /** What is chosen, by what it is about: cards are made anew all the time. */
     Block picked;
@@ -49,7 +52,7 @@ final class Lane {
         for (Group g : groups) {
             int from = x;
             for (Block b : g.blocks()) {
-                int w = b.empty() ? Math.max(EMPTY, Math.min(110, font.width(b.head()) + 14)) : WIDE;
+                int w = b.empty() ? Math.max(EMPTY, Math.min(110, font.width(b.head()) + 14)) : card;
                 out.add(new Put(b, g, x, w));
                 x += w + GAP;
             }

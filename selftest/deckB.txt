@@ -1,0 +1,23 @@
+# Player B, see deckA.txt
+wait 40
+signal b_in
+await begun
+wait 90
+state
+shot b1_rises
+hold a 8
+wait 60
+state
+shot b2_turns
+wait 60
+view third
+wait 2
+state
+shot b3_third
+wait 180
+state
+shot b4_landed
+await over
+signal b_end
+wait 150
+quit

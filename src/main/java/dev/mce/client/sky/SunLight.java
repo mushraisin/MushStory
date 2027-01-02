@@ -6,6 +6,7 @@ import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
 import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import dev.mce.client.light.BodyBoxes;
 import dev.mce.client.light.SunGrid;
 import java.io.IOException;
 import net.minecraft.client.Minecraft;
@@ -27,7 +28,7 @@ import org.lwjgl.opengl.GL11;
 public final class SunLight {
     private static ShaderInstance shader, lay;
     private final SunGrid grid = new SunGrid();
-    private final SunBodies bodies = new SunBodies();
+    private final BodyBoxes bodies = BodyBoxes.get();
     private final DayMaps maps;
     private RenderTarget rays, half;
 
@@ -51,7 +52,7 @@ public final class SunLight {
 
     /** Whether this one has a shadow of its own form, so the round spot under it is not wanted. */
     public static boolean throwsOwn(Entity e) {
-        return SunBodies.has(e);
+        return BodyBoxes.has(e);
     }
 
     /** Whether there may be water to be seen: some around, or the eye is high over the sea. */
@@ -132,11 +133,11 @@ public final class SunLight {
         SkyPainter.over(s);
         main.bindWrite(true);
         s = common(e, air, deep, drift, much, 0);
-        RenderSystem.blendFunc(SourceFactor.DST_COLOR, DestFactor.SRC_COLOR);
+        RenderSystem.blendFuncSeparate(SourceFactor.DST_COLOR, DestFactor.SRC_COLOR, SourceFactor.ZERO, DestFactor.ONE);
         SkyPainter.over(s);
         if (!beams) return;
         s = common(e, air, deep, drift, much, 2);
-        RenderSystem.blendFunc(SourceFactor.ONE, DestFactor.ONE);
+        RenderSystem.blendFuncSeparate(SourceFactor.ONE, DestFactor.ONE, SourceFactor.ZERO, DestFactor.ONE);
         SkyPainter.over(s);
     }
 }

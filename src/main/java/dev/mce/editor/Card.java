@@ -29,6 +29,7 @@ final class Card {
             double part,
             Runnable does,
             DoubleConsumer pulls,
+            double step,
             int x,
             int y,
             int w,
@@ -85,9 +86,9 @@ final class Card {
     }
 
     private void part(
-            String kind, String words, Icon i, String value, boolean on, double p, Runnable r, DoubleConsumer d, int h) {
+            String kind, String words, Icon i, String value, boolean on, double p, Runnable r, DoubleConsumer d, double step, int h) {
         rows();
-        next.add(new Part(kind, words, i, value, on, p, r, d, left + 4, at, wide - 8, h));
+        next.add(new Part(kind, words, i, value, on, p, r, d, step, left + 4, at, wide - 8, h));
         at += h;
     }
 
@@ -98,7 +99,7 @@ final class Card {
 
     void tile(Icon i, String words, boolean on, Runnable does) {
         int w = (wide - 12) / 3, x = left + 5 + tiles % 3 * (w + 1);
-        next.add(new Part("tile", words, i, "", on, 0, does, null, x, at, w - 1, TILE));
+        next.add(new Part("tile", words, i, "", on, 0, does, null, 0, x, at, w - 1, TILE));
         if (++tiles % 3 == 0) at += TILE + 2;
     }
 
@@ -106,13 +107,13 @@ final class Card {
     void colors(int[] tones, String words, boolean on, Runnable does) {
         int w = (wide - 12) / 3, x = left + 5 + tiles % 3 * (w + 1);
         String all = tones[0] + " " + tones[1] + " " + tones[2] + " " + tones[3];
-        next.add(new Part("colors", words, null, all, on, 0, does, null, x, at, w - 1, TILE));
+        next.add(new Part("colors", words, null, all, on, 0, does, null, 0, x, at, w - 1, TILE));
         if (++tiles % 3 == 0) at += TILE + 2;
     }
 
     void mark(Icon i, String words, Runnable does) {
         int n = marks.size() + 1;
-        marks.add(new Part("mark", words, i, "", false, 0, does, null, left + wide - 2 - n * MARK, top + 1, MARK, HEAD - 2));
+        marks.add(new Part("mark", words, i, "", false, 0, does, null, 0, left + wide - 2 - n * MARK, top + 1, MARK, HEAD - 2));
     }
 
     /** Where the tile or the mark with these words is, or null. */
@@ -129,21 +130,26 @@ final class Card {
     }
 
     void line(String words) {
-        part("line", words, null, "", false, 0, null, null, 12);
+        part("line", words, null, "", false, 0, null, null, 0, 12);
     }
 
     /** A value picked from a list. */
     void choice(String words, String value, Runnable opens) {
-        part("choice", words, null, value, false, 0, opens, null, ROW);
+        part("choice", words, null, value, false, 0, opens, null, 0, ROW);
     }
 
     /** A value pulled between two ends; {@code part} from 0 to 1. */
     void slider(String words, String value, double part, DoubleConsumer pulls) {
-        part("slider", words, null, value, false, Math.clamp(part, 0, 1), null, pulls, ROW);
+        slider(words, value, part, 1.0 / SLIDE, pulls);
+    }
+
+    /** @param step the smallest part of the way it can go: that far the wheel takes it */
+    void slider(String words, String value, double part, double step, DoubleConsumer pulls) {
+        part("slider", words, null, value, false, Math.clamp(part, 0, 1), null, pulls, step, ROW);
     }
 
     void button(Icon i, String words, Runnable does) {
-        part("button", words, i, "", false, 0, does, null, ROW);
+        part("button", words, i, "", false, 0, does, null, 0, ROW);
     }
 
     /** All parts are there. */
@@ -198,6 +204,22 @@ final class Card {
     void release() {
         held = null;
     }
+
+    /** The wheel over a slider: one step at a time, for what the hand is too coarse for. */
+    boolean scroll(double mx, double my, double dy) {
+        if (held != null || !over(mx, my)) return false;
+        for (Part p : parts) {
+            if (p.pulls == null || !p.has(mx, my)) continue;
+            long now = System.currentTimeMillis();
+            if (now - wheel > 1000) remember.run(); // one turn of the wheel is undone at once
+            wheel = now;
+            p.pulls.accept(Math.clamp(p.part + Math.signum(dy) * p.step, 0, 1));
+            return true;
+        }
+        return false;
+    }
+
+    private long wheel;
 
     static String number(double v) {
         return v == Math.rint(v) ? String.valueOf((int) v) : String.format(Locale.ROOT, "%.1f", v);
@@ -254,9 +276,9 @@ final class Card {
                 Icon.OPEN.draw(g, x1 - 11, p.y + 3, hot ? Ui.gold() : Ui.muted());
             }
             case "slider" -> {
-                int x = track(p), k = x + (int) Math.round(p.part * SLIDE);
+                int x = track(p), end = Math.min(x + SLIDE, x1 - font.width(p.value) - 5), k = Math.min(x + (int) Math.round(p.part * SLIDE), Math.max(x, end - 2)); // long words have room
                 g.drawString(font, Ui.fit(font, p.words, x - p.x - 6), p.x + 2, p.y + 4, Ui.soft(), false);
-                g.fill(x, p.y + 6, x + SLIDE, p.y + 8, 0xFF3A435E);
+                g.fill(x, p.y + 6, end, p.y + 8, 0xFF3A435E);
                 g.fill(x, p.y + 6, k, p.y + 8, Ui.gold());
                 g.fill(k - 2, p.y + 2, k + 2, p.y + 12, hot ? 0xFFFFFFFF : Ui.text());
                 g.drawString(font, p.value, x1 - font.width(p.value) - 1, p.y + 4, Ui.text(), false);

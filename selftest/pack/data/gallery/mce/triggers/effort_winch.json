@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "effort_winch",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "effort",
+   "name": "winch",
+   "points": [
+    [
+     13,
+     0,
+     4
+    ]
+   ],
+   "turn": 180,
+   "look": "winch",
+   "holds": 4
+  }
+ ]
+}

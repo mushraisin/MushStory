@@ -75,7 +75,7 @@ final class WorldState {
             return;
         }
         var w = frame.toWorld(p.pos());
-        level.sendParticles(simple, w.x(), w.y(), w.z(), p.count(), p.spread(), p.spread(), p.spread(), 0.0);
+        dev.mce.runtime.stage.Puffs.send(level, simple, new net.minecraft.world.phys.Vec3(w.x(), w.y(), w.z()), p.count(), p.spread(), p.spread(), 0);
     }
 
     private int[] snapshotWeather() {

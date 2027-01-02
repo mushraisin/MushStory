@@ -25,8 +25,12 @@ final class RecipeMaker {
         all = recipe.documents(id, I18n::get);
         for (DocTree t : all) // others have a title
             if (t.id.equals(id) && List.of("scene", "dialogue", "trigger").contains(t.kind)) t.call(name);
-        recipe.place(id).ifPresent(p -> left.add(() -> session.request("anchor", "scene", p)));
-        for (DocTree t : all) left.add(() -> session.save(t.kind, t.id, t.doc, t.textPayload(locale)));
+        recipe.place(id).ifPresent(p -> left.add(() -> {
+            if (recipe.body().has("builds")) session.request("blocks", recipe.name(), id.substring(0, id.indexOf(':') + 1) + p);
+            else session.request("anchor", "scene", p);
+        }));
+        left.add(() -> session.saveAll(all, locale));
+        if (recipe.body().has("stands")) left.add(() -> session.request("people", recipe.name(), id));
         steps = left.size();
     }
 
@@ -47,6 +51,7 @@ final class RecipeMaker {
             DocTree main = recipe.main(all, id);
             main.saved();
             Opened.show(back, session, main, locale);
+            if (I18n.exists(recipe.key("done"))) mc.gui.getChat().addMessage(Component.translatable(recipe.key("done")));
             return;
         }
         session.remember("npc", who.get());

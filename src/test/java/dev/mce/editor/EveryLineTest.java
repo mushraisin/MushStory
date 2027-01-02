@@ -15,9 +15,19 @@ import org.junit.jupiter.api.Test;
 
 /** What a form asks about a line that is clicked, for every line of all sample stories: no line may break the window. */
 class EveryLineTest {
-    private static final Map<String, String> KINDS = Map.of(
-            "scenes", "scene", "dialogues", "dialogue", "npcs", "npc", "quests", "quest", "notes", "note", "realms", "realm",
-            "panels", "panel", "effects", "effect", "triggers", "trigger", "animations", "animation");
+    private static final Map<String, String> KINDS = Map.ofEntries(
+            Map.entry("scenes", "scene"),
+            Map.entry("dialogues", "dialogue"),
+            Map.entry("npcs", "npc"),
+            Map.entry("quests", "quest"),
+            Map.entry("notes", "note"),
+            Map.entry("realms", "realm"),
+            Map.entry("panels", "panel"),
+            Map.entry("effects", "effect"),
+            Map.entry("triggers", "trigger"),
+            Map.entry("animations", "animation"),
+            Map.entry("roles", "role"),
+            Map.entry("folks", "folk"));
 
     private static final Suggest.Known KNOWN = kind -> List.of(new Suggest.Option("some:one", "One"));
 

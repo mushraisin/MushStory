@@ -317,6 +317,21 @@ final class ClientRouter implements ClientBridge {
     }
 
     @Override
+    public void onLand(dev.mce.runtime.net.CarryPayloads.Land payload) {
+        scenes.lands.onLand(payload);
+    }
+
+    @Override
+    public void onAboard(dev.mce.runtime.net.CarryPayloads.Aboard payload) {
+        scenes.decks.onAboard(payload);
+    }
+
+    @Override
+    public void onStruck(dev.mce.runtime.net.CarryPayloads.Struck payload) {
+        scenes.targets.onStruck(payload);
+    }
+
+    @Override
     public void onSceneClock(ScenePayloads.Clock payload) {
         scenes.onClock(payload);
     }

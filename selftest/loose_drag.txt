@@ -1,0 +1,51 @@
+# A box is dragged to its place and pushed away (D289). With Sable: MODS=run/sable
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 900.5 120 1000.5 0 0
+cmd forceload add 870 970 930 1040
+wait 60
+cmd fill 880 119 980 925 119 1030 minecraft:stone_bricks
+cmd fill 880 120 980 925 130 1030 minecraft:air
+cmd fill 890 130 1005 900 130 1012 minecraft:dark_oak_planks
+cmd fill 893 125 1007 895 125 1009 minecraft:spruce_planks
+cmd fill 893 126 1007 895 126 1009 minecraft:lantern
+settle
+cmd clear @s
+cmd mce trigger fire gallery:loose_drag
+wait 40
+cmd gamemode survival
+cmd tp @s 900.5 120 1001 0 24
+wait 20
+shot a1_look
+state
+hold mouse.right 200
+wait 30
+shot a2_taken
+state
+cmd tp @s 900.5 120 1001 90 10
+wait 30
+shot a3_turned
+cmd tp @s 900.5 120 1001 180 10
+wait 30
+shot a4_round
+cmd tp @s 900.5 120 1000 180 15
+wait 30
+shot a5_goal
+state
+press key.attack
+wait 10
+shot a6_pushed
+wait 60
+shot a7_lies
+state
+cmd gamemode creative
+cmd tp @s 890.5 124 1001 -30 -10
+wait 20
+shot b1_chain
+cmd mce trigger fire gallery:loose_shove
+wait 12
+shot b2_swings

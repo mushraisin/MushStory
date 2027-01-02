@@ -107,6 +107,10 @@ abstract class BlockScene {
         wanted = true;
     }
 
+    protected boolean stays() {
+        return wanted;
+    }
+
     void leave() {
         wanted = false;
     }

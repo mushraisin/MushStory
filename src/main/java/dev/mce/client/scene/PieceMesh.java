@@ -150,6 +150,23 @@ final class PieceMesh implements AutoCloseable {
         OwnPaint.draw(s, () -> paint(s, seen));
     }
 
+    /** With a shader that moves its blocks in another way. */
+    void draw(ShaderInstance s, Runnable numbers, Vec3 from, PoseStack pose) {
+        if (buffer == null || s == null) return;
+        pose.pushPose();
+        pose.translate(low.getX() - from.x, low.getY() - from.y, low.getZ() - from.z);
+        Matrix4f seen = new Matrix4f(RenderSystem.getModelViewMatrix()).mul(pose.last().pose());
+        pose.popPose();
+        OwnPaint.draw(s, () -> {
+            numbers.run(); // it may be drawn later than others with the same shader
+            paint(s, seen);
+        });
+    }
+
+    BlockPos low() {
+        return low;
+    }
+
     private void paint(ShaderInstance s, Matrix4f seen) {
         RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_BLOCKS);
         GameRenderer game = Minecraft.getInstance().gameRenderer;

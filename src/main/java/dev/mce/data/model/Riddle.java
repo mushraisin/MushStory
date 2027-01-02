@@ -84,6 +84,59 @@ public sealed interface Riddle extends Own {
     }
 
     /**
+     * A thing of blocks whose shadow is a picture when it is turned right (D272).
+     *
+     * @param pictures one, or two: from the front and from the side; each is a name or a drawing, see {@link Shade}
+     * @param block what it is made of
+     * @param hint the picture is drawn on the wall with chalk
+     */
+    record Shadow(List<String> pictures, ResourceLocation block, boolean hint, List<Action> solved) implements Window {
+        public static final ResourceLocation PLANKS = ResourceLocation.withDefaultNamespace("oak_planks");
+
+        public String type() {
+            return "shadow";
+        }
+
+        @Override
+        public List<Action> lost() {
+            return List.of();
+        }
+    }
+
+    /**
+     * A find is cleaned with a brush on a bench (D273).
+     *
+     * @param cover the block it lies under
+     * @param tags what can be noticed on it
+     */
+    record Unearth(ResourceLocation item, ResourceLocation cover, List<Tag> tags, List<Action> solved) implements Window {
+        public static final ResourceLocation DIRT = ResourceLocation.withDefaultNamespace("dirt");
+
+        /** @param at a place on the find, 0 to 1 from the left and from the top */
+        public record Tag(List<Double> at, Optional<String> text, List<Action> actions) {}
+
+        public String type() {
+            return "unearth";
+        }
+
+        @Override
+        public List<Action> lost() {
+            return List.of();
+        }
+
+        @Override
+        public void look(Seen s) {
+            Window.super.look(s);
+            s.item("item", item);
+            for (int i = 0; i < tags.size(); i++) {
+                String at = "tags[" + i + "].";
+                tags.get(i).text().ifPresent(t -> s.text(at + "text", t));
+                s.actions(at + "do", tags.get(i).actions());
+            }
+        }
+    }
+
+    /**
      * A sign drawn with the mouse.
      *
      * @param drawing an own sign instead of a known one: x and y by turns, 0 to 1

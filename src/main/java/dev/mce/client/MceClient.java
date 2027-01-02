@@ -199,10 +199,14 @@ public final class MceClient {
                 modBus,
                 NeoForge.EVENT_BUS);
         kit.shops(plays::shop);
+        kit.folks(plays.folks::all);
         plays.journal(new dev.mce.client.play.InventoryDoors.Journal(journalKey, quests::any, quests::open));
         modBus.addListener(
                 EntityRenderersEvent.RegisterRenderers.class,
-                e -> e.registerEntityRenderer(MceServices.get().npcs().types().carrier(), RideView.Look::new));
+                e -> {
+                    e.registerEntityRenderer(MceServices.get().npcs().types().carrier(), RideView.Look::new);
+                    e.registerEntityRenderer(MceServices.get().npcs().types().shot(), dev.mce.client.play.ShotLook::new);
+                });
         NeoForge.EVENT_BUS.addListener(RenderHandEvent.class, e -> {
             if (plays.bare()) e.setCanceled(true);
         });
@@ -265,6 +269,11 @@ public final class MceClient {
             quests.tick();
             kit.tick();
         });
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.PlayerTickEvent.Pre.class, e -> {
+            if (e.getEntity() instanceof net.minecraft.client.player.LocalPlayer p) scenes.decks.carry(p);
+        });
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> scenes.decks.place());
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered.class, scenes.targets::onClick);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Opening.class, e -> WatchScreen.onOpen(e, scenes::onlyShows));
         NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, scenes::onRenderFrame);
         NeoForge.EVENT_BUS.addListener(ViewportEvent.ComputeCameraAngles.class, scenes::onCameraAngles);
@@ -329,6 +338,7 @@ public final class MceClient {
         ClientMusic music = new ClientMusic(scenes.sounds::music, config::storyMusic);
         NeoForge.EVENT_BUS.addListener(SoundLevelEvent.class, music::onLevel);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, e -> MusicSlider.onInit(e, config));
+        dev.mce.client.menu.Trial.listen(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(StorySoundEvent.Find.class, sounds::onFind);
         NeoForge.EVENT_BUS.addListener(StorySoundEvent.Open.class, sounds::onOpen);
         NeoForge.EVENT_BUS.addListener(SelectMusicEvent.class, music::onSelect);

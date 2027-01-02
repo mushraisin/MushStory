@@ -31,7 +31,7 @@ final class LiveScenes {
             if (sees == in) continue;
             if (sees) {
                 s.viewers.add(p.getUUID());
-                if (director.watching(p.getUUID()).isEmpty()) show.accept(s, p);
+                if (s.apart() || director.watching(p.getUUID()).isEmpty()) show.accept(s, p);
             } else {
                 s.viewers.remove(p.getUUID());
                 MceNetwork.send(p, new ScenePayloads.Stop(s.id));

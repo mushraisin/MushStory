@@ -41,6 +41,7 @@ final class SceneSender {
                     NpcService.skin(n)));
         }
         AnchorFrame f = s.frame;
+        s.land.send(p);
         MceNetwork.send(
                 p,
                 new ScenePayloads.Start(

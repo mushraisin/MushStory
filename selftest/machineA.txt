@@ -1,0 +1,63 @@
+# Player A (operator): begins a ballista and two wheels (D283); sees B shoot, cannot take it meanwhile, then both turn, see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 5000
+cmd weather clear
+cmd gamemode survival @a
+cmd effect give @a minecraft:resistance infinite 4 true
+cmd fill -14 -61 -14 30 -61 30 minecraft:grass_block
+cmd fill -14 -60 -14 30 -50 30 minecraft:air
+cmd tp DevA 0.5 -60 0.5 0 0
+cmd tp DevB -4.5 -60 0.5 0 0
+wait 60
+cmd execute as DevA at DevA run mce trigger fire gallery:gun_ballista
+wait 20
+cmd tp DevB 0.5 -60 2 0 8
+cmd tp DevA 4.5 -60 1.5 50 8
+wait 20
+signal ready
+await b_takes
+shot a1_taken
+press key.use
+wait 10
+shot a2_refused
+signal refused
+await at
+cmd tp DevB 0.5 -60 2.05 30 -5
+wait 10
+signal turned
+await b_shoots
+shot a3_shot
+wait 6
+shot a4_shot
+await b_left
+cmd tp DevA 20.5 -60 0.5 0 5
+wait 10
+cmd execute as DevA at DevA run mce trigger fire gallery:effort
+wait 20
+cmd tp DevA 17.5 -60 3 0 10
+cmd tp DevB 23.5 -60 3 0 10
+wait 20
+signal wheels
+hold mouse.right 50
+wait 8
+shot a5_turns
+await b_alone
+wait 10
+shot a6_waits
+signal again
+hold mouse.right 90
+wait 60
+press key.togglePerspective
+wait 4
+shot a7_both
+press key.togglePerspective
+press key.togglePerspective
+wait 50
+shot a8_done
+cmd data get entity DevA Inventory
+cmd data get entity DevB Inventory
+await b_end
+cmd stop
+quit

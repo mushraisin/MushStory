@@ -44,6 +44,7 @@ public final class StoryKit {
     private final ClockHud clocks;
     private final FightHud fight;
     private final FightMarks marks = new FightMarks();
+    private java.util.function.Supplier<List<dev.mce.client.play.FolksView.Folk>> folks = List::of;
     private String prompt;
     private Screen waiting;
     private KitPayloads.Title title;
@@ -55,6 +56,15 @@ public final class StoryKit {
         this.news = news;
         clocks = new ClockHud(locale);
         fight = new FightHud(locale);
+    }
+
+    /** Those who belong together, for the journal. */
+    public void folks(java.util.function.Supplier<List<dev.mce.client.play.FolksView.Folk>> from) {
+        folks = from;
+    }
+
+    public List<dev.mce.client.play.FolksView.Folk> folks() {
+        return folks.get();
     }
 
     // --- payloads ---

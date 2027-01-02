@@ -2,8 +2,10 @@ package dev.mce.client.play;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.mojang.serialization.JsonOps;
 import dev.mce.client.CameraPlacedEvent;
 import dev.mce.client.SkyEvent;
+import dev.mce.data.model.Action;
 import dev.mce.runtime.net.PlayPayloads;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +63,13 @@ abstract class PlayView {
 
     /** The same for a shader pack, which does not ask the game for its fog; not asked while a scene has its own air. */
     void haze(SkyEvent.Haze e) {}
+
+    /** The action that is told of, without what was added for the client; null when it is not one. */
+    static Action action(JsonObject o, String... added) {
+        JsonObject own = o.deepCopy();
+        for (String s : added) own.remove(s);
+        return Action.CODEC.parse(JsonOps.INSTANCE, own).result().orElse(null);
+    }
 
     static void send(String part, JsonObject o) {
         PacketDistributor.sendToServer(new PlayPayloads.Done(part, o.toString()));

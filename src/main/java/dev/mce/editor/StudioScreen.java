@@ -16,7 +16,7 @@ import org.lwjgl.glfw.GLFW;
  * The editor of quests, events and characters, laid out like that of cutscenes (D232): the world in the middle, below it all
  * the document is made of as cards, at the right what can be added and the settings of the chosen card.
  */
-final class StudioScreen extends StageScreen implements TopBar.On, Told {
+final class StudioScreen extends StageScreen implements TopBar.On, Told, StudioStage.Host {
     private static final int LINE = 13, SOON = 10; // ticks between looks at who stands where
 
     final FormView form;
@@ -79,6 +79,7 @@ final class StudioScreen extends StageScreen implements TopBar.On, Told {
             form.reveal(begun, true);
             begun = null;
         }
+        plan.begins();
     }
 
     /** The card that has a field of the document. */
@@ -118,6 +119,7 @@ final class StudioScreen extends StageScreen implements TopBar.On, Told {
             boolean one = b.index() >= 0;
             head.keep(one ? this::copy : null, one || single(b) ? this::remove : null, () -> {});
             if (one && Trial.can(tree, Form.row(tree, b.path()))) head.button(Icon.PLAY, Plan.say("try"), this::look);
+            if (one && Asks.has(Form.row(tree, b.path()).value())) head.button(Icon.PENCIL, Asks.say("open"), () -> asks(b.path()));
         }
         head.end();
         form.root = b == null ? "" : b.path();
@@ -148,8 +150,34 @@ final class StudioScreen extends StageScreen implements TopBar.On, Told {
         return lane == null || lane.picked == null ? "" : lane.picked.only();
     }
 
-    boolean placing() {
+    @Override
+    public boolean placing() {
         return lane.picked != null && !plan.hint(lane.picked).isEmpty();
+    }
+
+    @Override
+    public EditorSession session() {
+        return session;
+    }
+
+    @Override
+    public DocTree tree() {
+        return tree;
+    }
+
+    @Override
+    public StudioScreen screen() {
+        return this;
+    }
+
+    @Override
+    public boolean eyes() {
+        return plan.eyes();
+    }
+
+    @Override
+    public boolean blocks() {
+        return plan.blocks();
     }
 
     void pick(Block b) {
@@ -189,6 +217,31 @@ final class StudioScreen extends StageScreen implements TopBar.On, Told {
         Block b = lane.find(path);
         if (b != null) pick(b);
         form.reveal(path, true);
+    }
+
+    /** The same when nothing of it has to be written. */
+    void chosen(String path) {
+        lane.layout(plan.groups(), 0, low(), width);
+        Block b = lane.find(path);
+        if (b != null) pick(b);
+    }
+
+    /** One more of a list, whose kind is chosen now; then the words of it are written. */
+    void list(String list, String words) {
+        form.enter();
+        form.more(list, mouseX, mouseY, path -> {
+            chosen(path);
+            form.reveal(path + "." + words, true);
+        });
+    }
+
+    /** A mechanic is made step by step in a window of its own (D269). */
+    void asks(String path) {
+        if (!Asks.has(Form.row(tree, path).value())) return;
+        form.enter();
+        form.box.close();
+        form.reveal(path, false); // the questions are there, not here
+        part(path);
     }
 
     /** Asks for the value of a field, also of one that is not set yet. */

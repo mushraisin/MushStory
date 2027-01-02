@@ -17,6 +17,7 @@ final class ChatPieces {
                     "chat_secret",
                     "{'type':'chat'," + TWO
                             + ",'notice':5,'heard':[{'type':'message','text':'@text'}],'noticed':[{'type':'message','text':'@text'}]}"),
+            p("chat_join", "{'type':'chat'," + TWO + ",'joined':[{'type':'dialogue','dialogue':'@dialogue'}]}"),
             p("chat_walk", "{'type':'chat','moves':'walk','anchor':'@anchor','path':[[0,0,0],[6,0,0]]," + TWO + "}"),
             p(
                     "chat_trade",
@@ -48,6 +49,7 @@ final class ChatPieces {
                     p("again", "true"),
                     p("heard", "[{'type':'message','text':'@text'}]"),
                     p("noticed", "[{'type':'message','text':'@text'}]"),
+                    p("joined", "[{'type':'dialogue','dialogue':'@dialogue'}]"),
                     p("then", "[{'type':'message','text':'@text'}]")),
             "chat_line",
             List.of(

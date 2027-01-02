@@ -134,6 +134,7 @@ public final class NpcService {
         npc.setYHeadRot(yaw);
         npc.setYBodyRot(yaw);
         npc.setHome(pos);
+        npc.begins(dev.mce.runtime.save.Beginning.get(level.getServer()).turn(), new NpcEntity.Spot(level.dimension(), pos, yaw));
         level.addFreshEntity(npc);
         return npc;
     }
@@ -213,6 +214,8 @@ public final class NpcService {
         if (taken == Gifts.Taken.SOME) return true;
         if (dialogues.speaksWith(player.getUUID(), npc)) return taken != Gifts.Taken.NO;
         if (taken != Gifts.Taken.NO) return talk(npc, def.get(), player) || true;
+        if (dev.mce.runtime.play.Overhear.join(player, npc)) return true;
+        if (dev.mce.MceServices.get().progress().folks().caught(player, npc)) return true;
         if (Gifts.given(npc, def.get(), player)) return true;
         return talk(npc, def.get(), player);
     }
@@ -220,6 +223,12 @@ public final class NpcService {
     private boolean talk(NpcEntity npc, NpcDef def, ServerPlayer player) {
         Optional<ResourceLocation> talk = NpcTurns.talk(player, def, Optional.of(npc));
         if (talk.isEmpty()) return false;
+        var shuns = npc.npcId().flatMap(id -> dev.mce.MceServices.get().progress().folks().shuns(player, id));
+        if (shuns.isPresent()) {
+            shuns.get().says().ifPresent(t -> MceNetwork.send(player, new NpcPayloads.Bark(npc.getId(), t, BARK_TICKS)));
+            npc.getLookControl().setLookAt(player);
+            return true;
+        }
         Optional<NpcDef.Interaction> in = def.interaction();
         if (in.isPresent()) {
             double r = in.get().range() + 1.0; // a little slack over the prompt range
@@ -228,6 +237,7 @@ public final class NpcService {
                     && !(Evaluator.eval(in.get().require().get(), context(player)) instanceof Value.Bool(boolean ok)
                             && ok)) return false;
         }
+        dialogues.them.meet(player, npc);
         if (dialogues.start(player, talk.get()) != DialogueService.StartResult.STARTED) {
             return false;
         }

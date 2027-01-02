@@ -67,7 +67,7 @@ final class CompanionRun {
             return;
         }
         boolean told = npc.directed != null && npc.directed.holds();
-        if (npc.talkingTo != null || npc.motion().leading() || told) return;
+        if (npc.talkingTo != null || npc.motion().leading() || told || npc.helps) return;
         if (MceServices.get().npcs().busy(p.getUUID())) {
             npc.getNavigation().stop();
             return;

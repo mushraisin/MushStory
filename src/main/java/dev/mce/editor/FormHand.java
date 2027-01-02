@@ -31,7 +31,7 @@ final class FormHand {
             case STANDS -> on.spots.stands(on.box);
             case OFFER ->
                 on.edits.offer(r, now -> change(new Form.Line(Form.Sort.FIELD, now, l.label(), 0, false), mx, my), then);
-            case MORE -> on.edits.more(on.session, on.box, r, r.path().isEmpty() ? on.only : null, then);
+            case MORE -> on.edits.more(on.session, on.box, r, r.path().equals(on.root) ? on.only : null, then);
             case ADD -> on.edits.add(on.session, on.box, r, then);
             case NOT, ANY, AND, SWAP -> on.edits.condition(l.sort(), on.session, on.box, r, then);
         }

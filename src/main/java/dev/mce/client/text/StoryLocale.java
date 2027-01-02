@@ -37,6 +37,11 @@ public final class StoryLocale {
         draft = words;
     }
 
+    /** Ends these words, unless others have come since. */
+    public void drop(Map<String, String> words) {
+        if (draft == words) draft = Map.of();
+    }
+
     /** Names and numbers that stand in the texts, see {@link Slots}. */
     public void values(Map<String, String> fresh) {
         values.putAll(fresh);

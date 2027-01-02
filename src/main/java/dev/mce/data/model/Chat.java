@@ -23,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
  * @param pause seconds between two lines
  * @param heard for a player who has understood most of it
  * @param noticed for a player who was seen
+ * @param joined for a player who speaks to one of them (D274): they turn to them, and the talk is over
  */
 public record Chat(
         boolean on,
@@ -39,6 +40,7 @@ public record Chat(
         boolean again,
         List<Action> heard,
         List<Action> noticed,
+        List<Action> joined,
         List<Action> then)
         implements Own {
 
@@ -127,6 +129,7 @@ public record Chat(
         }
         s.actions("heard", heard);
         s.actions("noticed", noticed);
+        s.actions("joined", joined);
         s.actions("then", then);
     }
 
@@ -154,6 +157,8 @@ public record Chat(
                                         .forGetter(Chat::heard),
                                 opt("noticed", KitCodecs.NESTED, List.<Action>of())
                                         .forGetter(Chat::noticed),
+                                opt("joined", KitCodecs.NESTED, List.<Action>of())
+                                        .forGetter(Chat::joined),
                                 opt("then", KitCodecs.NESTED, List.<Action>of()).forGetter(Chat::then))
                         .apply(i, Chat::new)));
     }

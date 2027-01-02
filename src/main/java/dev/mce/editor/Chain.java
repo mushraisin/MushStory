@@ -12,8 +12,8 @@ final class Chain {
     /** What can come after a document of this kind. */
     static List<String> after(String kind) {
         return switch (kind) {
-            case "trigger", "dialogue", "scene" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "role", "panel");
-            case "quest" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "role", "panel", "trigger");
+            case "trigger", "dialogue", "scene" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "role", "folk", "panel");
+            case "quest" -> List.of("play", "dialogue", "quest", "scene", "note", "realm", "role", "folk", "panel", "trigger");
             case "npc" -> List.of("dialogue");
             default -> List.of();
         };
@@ -79,6 +79,10 @@ final class Chain {
         o.addProperty(to, id);
         if (to.equals("quest")) o.addProperty("action", "start");
         if (to.equals("realm")) o.addProperty("be", "open");
+        if (to.equals("folk")) {
+            o.addProperty("type", "standing");
+            o.addProperty("add", 10);
+        }
         return o;
     }
 

@@ -97,7 +97,8 @@ final class SingleFiles {
     }
 
     /** Chapters, endings and goals of all stories, for the lists of the editor. */
-    static void parts(JsonObject to, StoryRegistry r, BiFunction<String, String, JsonObject> named) {
+    /** @param going names of the buildings that move in this world now */
+    static void parts(JsonObject to, StoryRegistry r, BiFunction<String, String, JsonObject> named, java.util.Collection<String> going) {
         JsonArray chapters = new JsonArray(), endings = new JsonArray(), goals = new JsonArray();
         for (var p : new TreeMap<>(r.projects()).values()) {
             String ns = p.id().getNamespace() + ":";
@@ -116,19 +117,44 @@ final class SingleFiles {
                 .sorted(java.util.Comparator.comparingDouble(dev.mce.data.model.Ties.Step::from))
                 .forEach(s -> ties.add(named.apply(id + "#" + Math.round(s.from()), s.name()))));
         to.add("ties", ties);
+        JsonArray standings = new JsonArray();
+        r.folks().forEach((id, f) -> f.names().stream()
+                .sorted(java.util.Comparator.comparingDouble(dev.mce.data.model.FolkDef.Step::from))
+                .forEach(s -> standings.add(named.apply(id + "#" + Math.round(s.from()), s.name()))));
+        to.add("standings", standings);
         JsonArray answers = new JsonArray(), signals = new JsonArray();
         new TreeMap<>(r.dialogues()).values().forEach(d -> d.nodes().forEach(n -> {
             if (n instanceof DialogueNode.Choice c)
                 c.options().forEach(o -> answers.add(named.apply(StoryTold.answer(o.words()), o.words())));
         }));
-        r.triggers().values().stream()
-                .filter(t -> t.when() == Enums.TriggerWhen.SIGNAL)
-                .flatMap(t -> t.of().stream())
-                .distinct()
-                .sorted()
-                .forEach(s -> signals.add(named.apply(s, "")));
+        // what triggers wait for, and what stages of large events do
+        java.util.TreeSet<String> names = new java.util.TreeSet<>(), struck = new java.util.TreeSet<>(), moving = new java.util.TreeSet<>(going);
+        for (var t : r.triggers().values()) {
+            if (t.when() == Enums.TriggerWhen.SIGNAL) t.of().ifPresent(names::add);
+            t.actions().forEach(a -> {
+                if (a instanceof dev.mce.data.model.Mover m && m.whole() && !m.called().isEmpty()) moving.add(m.called());
+                if (a instanceof dev.mce.data.model.Happening h)
+                    h.stages().forEach(s -> s.goal().filter(g -> g.does() == dev.mce.data.model.Deed.Does.SIGNAL).flatMap(g -> g.of()).ifPresent(names::add));
+            });
+        }
+        for (String kind : List.of("weightless", "ray", "dome", "gun", "effort", "haunt", "tape", "dolls", "loose")) { // what an action may end by its name
+            java.util.TreeSet<String> begun = new java.util.TreeSet<>();
+            for (var t : r.triggers().values())
+                for (var a : t.actions()) if (a instanceof dev.mce.data.model.Power p && p.type().equals(kind) && !p.off() && !p.called().isEmpty()) begun.add(p.called());
+            JsonArray powers = new JsonArray();
+            begun.forEach(s -> powers.add(named.apply(s, "")));
+            to.add(kind + "s", powers);
+        }
+        names.forEach(s -> signals.add(named.apply(s, "")));
+        JsonArray targets = new JsonArray();
+        r.scenes().values().forEach(s -> s.props().stream().filter(p -> p.target().isPresent()).forEach(p -> struck.add(p.id())));
+        struck.forEach(s -> targets.add(named.apply(s, "")));
         to.add("answers", answers);
         to.add("signals", signals);
+        to.add("targets", targets);
+        JsonArray movers = new JsonArray();
+        moving.forEach(s -> movers.add(named.apply(s, "")));
+        to.add("movers", movers);
     }
 
     /** Every string in the document that is a story text key. */

@@ -85,7 +85,9 @@ public final class StoryManager {
     }
 
     public static Path workspaceRoot(MinecraftServer server) {
-        return server.getWorldPath(LevelResource.ROOT).resolve("mce").resolve("workspace");
+        // in a trial one works on the stories of the real world (D290)
+        Path world = dev.mce.runtime.save.TrialWorld.of(server).orElseGet(() -> server.getWorldPath(LevelResource.ROOT));
+        return world.resolve("mce").resolve("workspace");
     }
 
     private static List<RawFile> readWorkspace(Path root) {

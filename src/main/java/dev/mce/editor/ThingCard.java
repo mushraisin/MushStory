@@ -13,9 +13,11 @@ import net.minecraft.client.resources.language.I18n;
 final class ThingCard {
     private final TimelineScreen s;
     final Card card = new Card();
+    final StruckCard struck;
 
     ThingCard(TimelineScreen s) {
         this.s = s;
+        struck = new StruckCard(s);
     }
 
     private static String t(String key, Object... with) {
@@ -58,10 +60,16 @@ final class ThingCard {
         else card.tile(Icon.PUT, t("free"), false, () -> free(id, holds));
         card.tile(Icon.EYE, t(hidden ? "show" : "hide"), hidden, () -> hide(track, id, !hidden));
         JsonObject prop = prop(id);
-        if (prop != null && prop.has("blocks")) breaks(track, id, prop);
+        boolean live = text(doc(), "mode").equals("live");
+        if (prop != null && live) struck.tile(card, prop);
+        if (prop != null && prop.has("blocks")) {
+            if (live) solid(prop);
+            breaks(track, id, prop);
+        }
         if (!holds.isEmpty()) card.line(t("holds", Script.who(s.tree, holds)));
         double size = size(now);
         card.slider(t("size"), Card.number(size), Math.sqrt(size / 4), p -> size(track, id, Math.max(0.1, p * p * 4)));
+        if (prop != null && live) struck.sliders(card, prop);
         card.end();
     }
 
@@ -76,6 +84,27 @@ final class ThingCard {
         for (var e : doc().getAsJsonArray("props"))
             if (text(e.getAsJsonObject(), "id").equals(id)) return e.getAsJsonObject();
         return null;
+    }
+
+    /** In a live event it may really leave its place, and players stand on it (D276). */
+    private void solid(JsonObject prop) {
+        boolean on = prop.has("solid") && prop.get("solid").getAsBoolean();
+        card.tile(Icon.WALK, t("solid"), on, () -> {
+            s.history.remember(s.tree);
+            if (on) prop.remove("solid");
+            else prop.addProperty("solid", true);
+            s.edited();
+            s.told.say(t(on ? "solid.off" : "solid.on"));
+        });
+        if (!on) return;
+        String after = prop.has("after") ? text(prop, "after") : "back";
+        card.choice(t("after"), EditorText.value("after", after), () -> s.box.open(
+                List.of("back", "lands", "gone").stream().map(w -> new Suggest.Option(w, EditorText.value("after", w))).toList(),
+                o -> {
+                    s.history.remember(s.tree);
+                    prop.addProperty("after", o.value());
+                    s.edited();
+                }));
     }
 
     /** A piece of the world goes to pieces (D186): how, and how far it has come at the time mark. */

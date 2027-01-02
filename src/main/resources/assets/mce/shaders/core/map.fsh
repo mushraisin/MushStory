@@ -28,12 +28,13 @@ vec3 flame(vec3 at, float seed, vec3 n) {
     return vec3(3.4, 1.75, 0.7) * beat * (0.45 + 0.55 * max(0.0, dot(n, normalize(way)))) / (1.0 + d * d * d * 2.0 + d);
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     vec3 base = color.rgb;
     if (uv.x >= 0.0) base *= texture(Sampler0, uv).rgb;
     if (dot(normal, normal) < 0.1) { // it gives light itself
         fragColor = vec4(base * color.a, 1.0);
-        return;
+        return 0;
     }
     vec3 n = normalize(normal);
     if (color.a < 0.99 && n.y > 0.5) { // water
@@ -53,4 +54,9 @@ void main() {
     // the table ends in the dark
     float far = max(0.0, length((place - Middle).xz) / Middle.x - 1.15);
     fragColor = vec4(base * light * exp(-far * 1.9), 1.0);
+    return 0;
+}
+
+void main() {
+    paint();
 }

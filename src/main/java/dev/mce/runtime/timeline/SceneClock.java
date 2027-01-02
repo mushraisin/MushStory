@@ -33,6 +33,9 @@ public final class SceneClock {
     /** Controls up to this moment are done. */
     private double passed = -1;
 
+    /** Something else says where it is (D283); less than 0 when nothing does. */
+    private double driven = -1;
+
     private int active = -1;
     private int spent;
     private int picked = -1;
@@ -112,7 +115,21 @@ public final class SceneClock {
         held.clear();
     }
 
+    /** From now on it is where it is told to be, and may go back. */
+    public void drive(double to) {
+        driven = Math.clamp(to, 0, line.duration());
+    }
+
+    public boolean driven() {
+        return driven >= 0;
+    }
+
     public Step advance() {
+        if (driven >= 0) {
+            rate = driven - time;
+            time = passed = driven;
+            return new Step(fire(), Optional.empty());
+        }
         if (active < 0) {
             rate = approach(rate, extras.speed(time));
             enter(Math.min(line.duration(), time + rate));

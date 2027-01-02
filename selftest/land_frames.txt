@@ -1,0 +1,49 @@
+# How much a wave, a rift and a building that comes cost (D280)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 4000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 560 480 640 560
+cmd tp @s 600 121 500 0 15
+settle
+wait 40
+cmd fill 570 120 480 630 135 520 minecraft:air
+cmd fill 570 120 521 630 135 560 minecraft:air
+cmd fill 570 104 480 630 115 520 minecraft:stone
+cmd fill 570 104 521 630 115 560 minecraft:stone
+cmd fill 570 116 480 630 118 560 minecraft:dirt
+cmd fill 570 119 480 630 119 560 minecraft:grass_block
+cmd fill 606 120 520 606 125 520 minecraft:oak_log
+cmd fill 604 124 518 608 126 522 minecraft:oak_leaves keep
+cmd summon minecraft:pig 602 120 508
+cmd tp @s 600.5 120 498.5 0 14
+cmd clear @s
+cmd effect give @s minecraft:regeneration 60 4
+wait 30
+cmd gamemode survival
+cmd mce anchor set land
+frames begin
+wait 80
+frames end
+cmd mce signal wave_snow
+frames begin
+wait 60
+frames end
+wait 30
+cmd mce signal wave_bloom
+frames begin
+wait 100
+frames end
+wait 60
+cmd mce signal rift_opens
+frames begin
+wait 80
+frames end
+cmd mce signal rift_shuts
+frames begin
+wait 70
+frames end
+quit

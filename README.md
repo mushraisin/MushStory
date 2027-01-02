@@ -16,7 +16,17 @@ editor inside the game. No code is needed.
 - **Cutscenes** on a timeline: camera, movements, things, sound, sky. About 500 movements are in the mod, own ones are made in the pose
   editor.
 - **Quests, triggers and conditions**, notes, maps, a journal, saved places of a story.
-- **Mechanics**, each with a switch and settings: wounds, hunger, bag, skills, map, locks, inquiry, boss, duel, chase, trade, horror.
+- **Groups of characters**: a village or a guard has one opinion of each player. Who has seen a deed goes and tells the others; prices,
+  lines and talks change with it.
+- **Large events** of several stages for all players at once: lands and giants of the author's own blocks in the sky, waves through the
+  ground, rifts, buildings that come together, rays, shields, places where nothing weighs, weapons to stand at, wheels that are turned together.
+- **Buildings that move**: lifts, ferries, drawbridges, secret walls.
+- **Physical objects** with the mod [Sable](https://modrinth.com/mod/sable), which is optional: blocks fall, swing on a chain, turn as a gate,
+  and players drag them.
+- **A clean beginning**: a finished game starts for others as it was made, however much the author has tried out in the same world.
+- **Mechanics**, each with a switch and settings: wounds, hunger, bag, skills, map, locks, inquiry, boss, duel, chase, trade.
+- **Horror**: a restless house, screens with a camera, figures that turn, mirrors that do something by themselves, somebody who looks for
+  the player, hiding, fear, lamps that go out.
 - **Panels**: an own hotbar, inventory, bars and windows with buttons, put together with the mouse.
 - **Characters of the player**: a house where each has a room, own upgrades, quests and talks; the story opens, locks and hides them.
 - **Worlds**: a gate where the player chooses where to go; the story opens, locks and hides worlds. Each can have own rules of death, coming

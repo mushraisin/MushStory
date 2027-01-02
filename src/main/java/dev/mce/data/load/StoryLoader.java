@@ -60,6 +60,7 @@ public final class StoryLoader {
         Map<ResourceLocation, NoteDef> notes = new HashMap<>();
         Map<ResourceLocation, RealmDef> realms = new HashMap<>();
         Map<ResourceLocation, dev.mce.data.model.RoleDef> roles = new HashMap<>();
+        Map<ResourceLocation, dev.mce.data.model.FolkDef> folks = new HashMap<>();
         Map<ResourceLocation, dev.mce.data.model.PanelDef> panels = new HashMap<>();
         Map<ResourceLocation, EffectDef> effects = new HashMap<>();
         Map<String, Map<String, String>> lang = new HashMap<>();
@@ -97,6 +98,8 @@ public final class StoryLoader {
                     decodeVersioned(file, json, RealmDef.CODEC, scope, true).ifPresent(r -> realms.put(file.id(), r));
                 case ROLE ->
                     decodeVersioned(file, json, dev.mce.data.model.RoleDef.CODEC, scope, true).ifPresent(r -> roles.put(file.id(), r));
+                case FOLK ->
+                    decodeVersioned(file, json, dev.mce.data.model.FolkDef.CODEC, scope, true).ifPresent(r -> folks.put(file.id(), r));
                 case PANEL ->
                     decodeVersioned(file, json, dev.mce.data.model.PanelDef.CODEC, scope, true).ifPresent(r -> panels.put(file.id(), r));
                 case EFFECT ->
@@ -119,6 +122,7 @@ public final class StoryLoader {
                 notes,
                 realms,
                 roles,
+                folks,
                 panels,
                 effects,
                 lang,
@@ -139,6 +143,7 @@ public final class StoryLoader {
                 notes,
                 realms,
                 roles,
+                folks,
                 panels,
                 effects,
                 lang,

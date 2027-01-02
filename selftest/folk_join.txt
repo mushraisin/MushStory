@@ -1,0 +1,31 @@
+# A character goes into a group from its own page, its group is a click away; a step of the opinion has prices (D281)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd tp @s 600.5 120 900.5 0 0
+settle
+press key.mce.editor
+wait 20
+open npc gallery:mill_man
+wait 30
+button mce.editor.studio
+wait 30
+shot a1_in_one
+open npc gallery:kai
+wait 30
+button mce.editor.studio
+wait 30
+shot b1_in_none
+click 547 310
+wait 8
+shot b2_which
+key down
+key enter
+wait 40
+shot b3_joined
+open folk gallery:mill
+wait 30
+shot c1_mill
+quit

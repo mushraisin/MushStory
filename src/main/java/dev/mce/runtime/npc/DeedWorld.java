@@ -159,6 +159,7 @@ final class DeedWorld {
         sound(level, at, SoundEvents.ITEM_PICKUP, 0.4f);
         if (e != null) {
             ItemStack s = of(e).copyWithCount(1);
+            world().takes(e, where);
             if (e instanceof ItemFrame f) f.setItem(ItemStack.EMPTY);
             else world().taken(e);
             return s;

@@ -45,6 +45,7 @@ final class FormValues {
         "note",
         "realm",
         "role",
+        "folk",
         "panel",
         "of",
         "var",
@@ -68,7 +69,7 @@ final class FormValues {
     }
 
     private static final java.util.Set<String> DOCS =
-            java.util.Set.of("npc", "dialogue", "scene", "quest", "trigger", "note", "effect", "realm", "role", "panel");
+            java.util.Set.of("npc", "dialogue", "scene", "quest", "trigger", "note", "effect", "realm", "role", "folk", "panel");
 
     /** It names a document that is not there any more. */
     boolean gone(DocTree.Row r) {
@@ -134,7 +135,8 @@ final class FormValues {
     }
 
     private String find(String source, String id) {
-        if (source.startsWith("tie ")) return step(known.of(source), Double.parseDouble(id), id);
+        if (source.equals("npc") && id.equals(Cast.THEM)) return TalkWords.them();
+        if (source.startsWith("tie ") || source.startsWith("standing ")) return step(known.of(source), Double.parseDouble(id), id);
         if (!source.equals("variable") && !source.equals("anchor"))
             for (Suggest.Option o : known.of(source))
                 if (o.value().equals(id) && !o.label().isBlank()) return o.label();
@@ -210,6 +212,8 @@ final class FormValues {
             if (k.equals("id") && !tree.kind.equals("variables")) continue;
             all.add(text(new DocTree.Row(path + "." + k, 0, o.get(k), o, k, -1)));
         }
+        if (Suggest.text(o, "type").equals("mover")) all.clear(); // its sound and speed say nothing about it
+        if (Asks.has(o)) Asks.gist(o).ifPresent(all::add);
         if (o.has("if")) all.add(0, condition(o.get("if")));
         if (o.has("require") && path.matches("(talks|looks)\\[.*")) all.add(condition(o.get("require")));
         return String.join(" - ", all).replace('\n', ' ');

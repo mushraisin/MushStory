@@ -96,6 +96,7 @@ public sealed interface Realm extends Own {
      * @param build a file of the story made by "Save a place"
      * @param anchor it comes to the same spot of this one; without it where it was saved
      * @param how the way its blocks come
+     * @param gone the other way round: what stands there goes away
      */
     record Build(
             ResourceLocation build,
@@ -104,10 +105,17 @@ public sealed interface Realm extends Own {
             double seconds,
             How how,
             boolean air,
+            boolean gone,
             List<Action> then)
             implements Realm {
         public String type() {
             return "build";
+        }
+
+        /** Several places change side by side. */
+        @Override
+        public String name() {
+            return build + anchor.orElse("");
         }
 
         @Override
@@ -121,6 +129,8 @@ public sealed interface Realm extends Own {
         RISE("rise"),
         FALL("fall"),
         SPREAD("spread"),
+        /** From the side where the player stands. */
+        SWEEP("sweep"),
         RANDOM("random"),
         ONCE("once"),
         /** Each block when nobody looks at it. */

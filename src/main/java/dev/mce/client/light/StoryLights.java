@@ -45,11 +45,12 @@ public final class StoryLights {
     /** The strongest that light may fall on something, of what a lamp of power 1 gives one block away. */
     private static final float FULL = 2.5f;
 
+    private static final Vector4f NO_DAY = new Vector4f(-1, 0, 0, 0);
     private static final int MOST = 72;
     /** So many lamps at once make shadows, the nearest first. */
     private static final int MOST_SHADOWS = 72;
     /** And so many of them quite soft ones. */
-    private static final int FINE_SHADOWS = 2, SOFT_SHADOWS = 6;
+    private static final int FINE_SHADOWS = 3, SOFT_SHADOWS = 12;
     /** So many blocks of the world get their surroundings read in one picture. */
     private static final int FRESH = 2;
 
@@ -135,6 +136,11 @@ public final class StoryLights {
         add(who, fromCamera, new Vector3f(0, 1, 0), lamp, null, room, false);
     }
 
+    /** One that shines one way, in a place of its own. */
+    public void add(Object who, Vector3f fromCamera, Vector3f way, Lamp lamp, Room room) {
+        add(who, fromCamera, way, lamp, null, room, false);
+    }
+
     /** What falls on all of a place from far away. */
     public void faint(Object who, Vector3f fromCamera, Lamp lamp) {
         add(who, fromCamera, new Vector3f(0, 1, 0), lamp, null, null, true);
@@ -155,9 +161,11 @@ public final class StoryLights {
 
     public void onRender(RenderLevelStageEvent e) {
         if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
+            BodyBoxes.open(true);
             open = true; // windows draw characters too, but not those of the world
             lamps.clear();
         } else if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+            BodyBoxes.open(false);
             open = false;
             if (!lamps.isEmpty() && shader != null && lay != null) draw(e); // of a window over the world
             night = 0;
@@ -214,6 +222,14 @@ public final class StoryLights {
         SkyEvent.Light over = net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new SkyEvent.Light());
         float brightest = Math.max(over.color.x, Math.max(over.color.y, over.color.z));
         float day = over.much > 0 ? 1 - over.much * (1 - Math.min(1, brightest)) : 1; // a scene may have made it night
+        BodyBoxes bodies = BodyBoxes.get();
+        bodies.look(mc.level, eye, e.getPartialTick().getGameTimeDeltaPartialTick(false));
+        shader.setSampler("Bodies", bodies.texture());
+        // how light a place is without the lamps, as the game counts it
+        float sky = mc.level.getSkyDarken(1) * 0.95f + 0.05f;
+        Vector4f light = new Vector4f(1, over.soft * 0.96f, mc.level.dimensionType().ambientLight(), mc.options.gamma().get().floatValue());
+        float blue = sky * day, others = blue * (0.35f + 0.65f * sky); // the night is blue
+        shader.safeGetUniform("Sky").set(others, others, blue);
         int shadows = 0, fresh = 0;
         shader.setSampler("Faces", shapes.texture()); // it is written now, so it cannot be read
         shader.safeGetUniform("Part").set(3f);
@@ -238,12 +254,17 @@ public final class StoryLights {
                 shader.setSampler("Shapes", shapes.texture());
                 shader.safeGetUniform("Rays").set(shadows <= FINE_SHADOWS ? 4f : shadows <= SOFT_SHADOWS ? 2f : 1f);
             }
+            boolean world = l.room == null && !l.faint && night <= 0 && l.lamp.shadow() && shadows <= MOST_SHADOWS;
+            shader.safeGetUniform("Day").set(world ? light : NO_DAY);
+            shader.setSampler("Bodies", bodies.texture());
+            before(l, l.room == null ? bodies.balls() : List.of(), block);
             lamp(l, one.getKey().hashCode(), night > 0 ? night : 1 / daylight(mc.level, cell, day, block ? over.soft : 0));
             falls.bindWrite(true);
             shader.safeGetUniform("Part").set(0f);
             // light adds up; beside it is kept how much of a place the lamps light already
             if (l.faint) blend(SourceFactor.ONE_MINUS_DST_ALPHA, DestFactor.ONE, SourceFactor.ZERO, DestFactor.ONE);
-            else blend(SourceFactor.ONE, DestFactor.ONE, SourceFactor.ONE, DestFactor.ONE_MINUS_SRC_ALPHA);
+            // two lamps together do not make a thing lighter than the day would
+            else blend(world ? SourceFactor.ONE_MINUS_DST_ALPHA : SourceFactor.ONE, DestFactor.ONE, SourceFactor.ONE, DestFactor.ONE_MINUS_SRC_ALPHA);
             quad();
             if (l.lamp.haze() <= 0) continue;
             air.bindWrite(true);
@@ -267,11 +288,27 @@ public final class StoryLights {
         lay.setSampler("Falls", falls.getColorTextureId());
         lay.setSampler("Air", air.getColorTextureId());
         lay.safeGetUniform("Back").set(new Matrix4f(there).invert());
+        lay.safeGetUniform("Calm").set(night > 0 ? 1.5f : 0.6f);
         lay.safeGetUniform("Clock").set((float) (Util.getMillis() % 100_000 / 1000.0));
         quad();
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(true);
         RenderSystem.enableDepthTest();
+    }
+
+    /** Who may stand between the lamp and something, the nearest first; not who holds it. */
+    private void before(Shine l, List<BodyBoxes.Ball> all, boolean block) {
+        float[] who = {-1, -1, -1, -1, -1, -1, -1, -1};
+        int n = 0;
+        for (int i = 0; i < all.size() && n < who.length; i++) {
+            BodyBoxes.Ball b = all.get(i);
+            Vector3f to = new Vector3f(b.at()).sub(l.at);
+            if (to.length() > l.lamp.range() + b.radius()) continue;
+            if (!block && Math.abs(to.y) < b.high() / 2 + 0.3f && Math.hypot(to.x, to.z) < b.wide() / 2 + 0.55f) continue;
+            who[n++] = i;
+        }
+        shader.safeGetUniform("WhoA").set(who[0], who[1], who[2], who[3]);
+        shader.safeGetUniform("WhoB").set(who[4], who[5], who[6], who[7]);
     }
 
     private static void blend(SourceFactor from, DestFactor to, SourceFactor fromBeside, DestFactor toBeside) {
@@ -304,7 +341,7 @@ public final class StoryLights {
         Lamp k = l.lamp;
         int c = k.color();
         double t = Util.getMillis() / 1000.0 + (seed & 1023);
-        double restless = Math.sin(t * 11.3) * 0.4 + Math.sin(t * 17.9 + 1) * 0.35 + Math.sin(t * 29.7 + 2) * 0.25;
+        double restless = Math.sin(t * 2.3) * 0.5 + Math.sin(t * 5.1 + 1) * 0.3 + Math.sin(t * 8.7 + 2) * 0.2;
         float power = (float) (k.power() * (1 - k.flicker() * (0.35 + 0.35 * restless)));
         shader.safeGetUniform("At").set(l.at.x, l.at.y, l.at.z);
         shader.safeGetUniform("Way").set(l.way.x, l.way.y, l.way.z);

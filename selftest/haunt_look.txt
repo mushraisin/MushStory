@@ -1,0 +1,67 @@
+# A place that is not at rest (D284)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 18000
+cmd weather clear
+cmd forceload add 1480 880 1540 930
+cmd tp @s 1500.5 120 900.5 0 0
+wait 60
+cmd kill @e[type=!player,distance=..60]
+cmd fill 1492 119 894 1522 126 910 minecraft:air
+cmd fill 1493 119 895 1521 119 909 minecraft:dark_oak_planks
+cmd fill 1493 119 895 1507 124 909 minecraft:stone_bricks hollow
+cmd fill 1509 119 895 1521 124 907 minecraft:spruce_planks hollow
+cmd fill 1493 119 895 1521 119 909 minecraft:dark_oak_planks
+cmd fill 1499 120 904 1501 120 904 minecraft:dark_oak_slab[type=top]
+cmd setblock 1495 123 898 minecraft:lantern[hanging=true]
+cmd setblock 1505 123 906 minecraft:lantern[hanging=true]
+cmd setblock 1519 123 900 minecraft:soul_lantern[hanging=true]
+cmd setblock 1512 120 905 minecraft:red_bed[facing=south,part=head]
+cmd setblock 1512 120 904 minecraft:red_bed[facing=south,part=foot]
+cmd fill 1520 120 902 1520 122 904 minecraft:bookshelf
+cmd setblock 1518 120 906 minecraft:chest[facing=north]
+cmd setblock 1515 120 906 minecraft:crafting_table
+cmd setblock 1494 120 901 minecraft:chest[facing=east]
+cmd setblock 1494 120 903 minecraft:barrel[facing=up]
+cmd fill 1506 120 898 1506 122 900 minecraft:bookshelf
+cmd setblock 1500 120 895 minecraft:dark_oak_door[facing=south,half=lower]
+cmd setblock 1500 121 895 minecraft:dark_oak_door[facing=south,half=upper]
+settle
+cmd clear @s
+cmd fill 1499 120 904 1501 120 904 minecraft:air
+cmd summon minecraft:painting 1500 122 908 {facing:2b,variant:"minecraft:pool"}
+cmd summon minecraft:painting 1497 122 908 {facing:2b,variant:"minecraft:wanderer"}
+cmd summon minecraft:item_frame 1503 122 908 {Facing:2b,Item:{id:"minecraft:clock",count:1}}
+cmd tp @s 1500.5 120 901.5 0 0
+wait 20
+shot a1_still
+cmd mce trigger fire gallery:haunt_pictures
+wait 50
+shot a2_askew
+wait 20
+shot a3
+wait 20
+shot a4
+wait 20
+shot a5
+wait 60
+shot a6_fallen
+wait 40
+shot a7
+cmd mce trigger fire gallery:haunt_all
+cmd tp @s 1501.5 120 904.5 150 10
+wait 100
+shot b1
+wait 60
+shot b2
+wait 60
+shot b3
+state
+cmd mce trigger fire gallery:haunt_once
+wait 200
+state
+shot c1_done
+quit

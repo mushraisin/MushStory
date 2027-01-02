@@ -1,0 +1,38 @@
+# Player A (operator): two buildings move at once (D279); A is on the lift, B calls it, see tools/mptest.sh
+await b_in
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 3000
+cmd weather clear
+cmd fill 12 -56 7 14 -56 9 polished_andesite
+cmd setblock 13 -55 9 oak_fence
+cmd setblock 13 -54 9 lever[face=floor,facing=east]
+cmd fill 12 -56 13 14 -56 15 oak_planks
+cmd setblock 13 -55 15 lantern
+cmd execute positioned 8 -55 8 rotated -90 0 run mce anchor set movers
+cmd tp DevA 12.5 -55 7.7 180 0
+cmd tp DevB 13.5 -55 8.0 0 14
+wait 40
+cmd mce signal two_movers
+wait 10
+signal begun
+wait 60
+state
+shot a1_goes
+wait 60
+state
+shot a2_above
+cmd tp DevA 13.5 -49 11.5 0 25
+wait 50
+state
+shot a3_raft
+wait 60
+state
+shot a4_raft
+wait 60
+state
+shot a5_raft
+signal over
+await b_end
+cmd stop
+quit

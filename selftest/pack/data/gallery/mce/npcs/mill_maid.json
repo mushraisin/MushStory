@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 2,
+ "name": "mce.story.gallery.mill.mill_maid",
+ "nameplate": "near",
+ "idle": "mce:work_sweep",
+ "model": {
+  "kind": "player",
+  "skin": "minecraft:textures/entity/player/slim/sunny.png",
+  "slim": true
+ },
+ "dialogue": "gallery:mill_talk"
+}

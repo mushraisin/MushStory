@@ -31,6 +31,11 @@ repositories {
         url = 'https://maven.kosmx.dev/'
         content { includeGroup 'dev.kosmx.player-anim' }
     }
+    maven {
+        name = 'RyanHCode'
+        url = 'https://maven.ryanhcode.dev/releases'
+        content { includeGroupByRegex 'dev\\.ryanhcode\\..*' }
+    }
 }
 
 // A small mod of its own, "gizmos": the self-tests check that things of other mods work (D48).
@@ -185,6 +190,9 @@ neoForge {
 dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
     implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_anim_version}"
+    // Physical things (D289): never needed to play, never part of the jar
+    compileOnly("dev.ryanhcode.sable:sable-common-1.21.1:${sable_version}") { transitive = false }
+    compileOnly("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:${sable_companion_version}") { transitive = false }
 
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -199,6 +207,7 @@ def metadataProps = [
         loader_version_range     : loader_version_range,
         geckolib_version_range   : geckolib_version_range,
         player_anim_version_range: player_anim_version_range,
+        sable_version_range      : sable_version_range,
         mod_id                   : mod_id,
         mod_name                 : mod_name,
         mod_license              : mod_license,

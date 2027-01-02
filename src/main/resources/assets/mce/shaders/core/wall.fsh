@@ -53,7 +53,8 @@ vec3 lamp(vec3 p, vec3 n, vec4 l, vec3 tone, float wide) {
     return tone * much * (0.12 + 0.88 * turned * open(p + n * 0.04, l.xyz));
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     vec4 tex = texture(Sampler0, uv);
     if (tex.a < 0.1) discard;
     if (Bare > 0.5) {
@@ -81,7 +82,7 @@ void main() {
         float grey = dot(base, vec3(0.3, 0.59, 0.11));
         base = mix(vec3(grey) * vec3(0.75, 0.9, 1.25), base, clamp(Shown * 1.2, 0.0, 1.0));
         fragColor = vec4(base * (l * shade + Shown), 1.0);
-        return;
+        return 0;
     }
     vec3 light = Air * (0.7 + 0.3 * n.y + 0.3 * n.z);
     light += lamp(p, n, Moth, vec3(0.70, 0.88, 1.15), 19.0);
@@ -102,4 +103,9 @@ void main() {
         light += (vec3(0.95) * on + (Shines.rgb * 0.9 + 0.35) * flash) * face * Shines.a;
     }
     fragColor = vec4(base * light, 1.0);
+    return 0;
+}
+
+void main() {
+    paint();
 }

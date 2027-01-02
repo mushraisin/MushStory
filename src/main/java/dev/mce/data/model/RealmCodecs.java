@@ -68,6 +68,7 @@ final class RealmCodecs {
                                         opt("how", Realm.How.CODEC, Realm.How.RISE)
                                                 .forGetter(Realm.Build::how),
                                         opt("air", Codec.BOOL, true).forGetter(Realm.Build::air),
+                                        opt("gone", Codec.BOOL, false).forGetter(Realm.Build::gone),
                                         opt("then", NESTED, List.<Action>of()).forGetter(Realm.Build::then))
                                 .apply(i, Realm.Build::new)))
                 .add(

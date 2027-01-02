@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.mce.client.ui.Icon;
+import dev.mce.runtime.story.Builds;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -32,6 +33,19 @@ record Recipe(String name, JsonObject body) {
             "things",
             "skies",
             "event",
+            "giant",
+            "skyship",
+            "gate",
+            "lift",
+            "bridge",
+            "secret",
+            "bloom",
+            "rift",
+            "rebuilt",
+            "skyray",
+            "shield",
+            "ruins",
+            "village",
             "story",
             "talk",
             "evening",
@@ -84,6 +98,11 @@ record Recipe(String name, JsonObject body) {
             "longhall",
             "camera",
             "corridor",
+            "restless",
+            "watch",
+            "figures",
+            "chandelier",
+            "cargo",
             "light");
 
     private static final Pattern WORDS = Pattern.compile("\"@(\\w+)\"");
@@ -134,7 +153,8 @@ record Recipe(String name, JsonObject body) {
 
     private static String fill(String s, String id) {
         String path = id.substring(id.indexOf(':') + 1);
-        return s.replace("NS:ID", id).replace("\"ID\"", "\"" + path + "\"").replaceAll("^ID$", path);
+        return s.replace("NS:BUILD", id.substring(0, id.indexOf(':') + 1) + Builds.DIR + path + Builds.END) // what "waits" is kept as
+                .replace("NS:ID", id).replace("\"ID\"", "\"" + path + "\"").replaceAll("^ID$", path);
     }
 
     /**
@@ -159,6 +179,12 @@ record Recipe(String name, JsonObject body) {
                 again.add(whole);
                 tree.doc.remove("dialogue");
                 tree.doc.remove("day");
+            }
+            if (tree.kind.equals("folk") && doc.has("caught")) { // the same with what is said to a witness
+                DocTree whole = new DocTree(tree.kind, tree.id, doc);
+                whole.text.putAll(tree.text);
+                again.add(whole);
+                tree.doc.remove("caught");
             }
             out.add(tree);
         }

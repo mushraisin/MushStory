@@ -52,12 +52,12 @@ public final class SkyHaze {
         if (pack) {
             s.safeGetUniform("Part").set(0f);
             s.safeGetUniform("Much").set(a.much * (before ? 0.4f : 0.8f));
-            RenderSystem.blendFunc(SourceFactor.DST_COLOR, DestFactor.ZERO);
+            RenderSystem.blendFuncSeparate(SourceFactor.DST_COLOR, DestFactor.ZERO, SourceFactor.ZERO, DestFactor.ONE);
             SkyPainter.over(s);
         }
         s.safeGetUniform("Part").set(1f);
         s.safeGetUniform("Much").set(a.much);
-        RenderSystem.defaultBlendFunc();
+        RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ZERO, DestFactor.ONE); // what shines by itself keeps its mark
         SkyPainter.over(s);
         RenderSystem.disableBlend();
         RenderSystem.enableCull();

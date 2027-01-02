@@ -18,6 +18,9 @@ final class GlassPieces {
             p("glass_late", "{'type':'glass','name':'mirror','shows':'late','late':1.5}"),
             p("glass_nobody", "{'type':'glass','name':'mirror','shows':'nobody'}"),
             p("glass_cracked", "{'type':'glass','name':'mirror','glass':'cracked'}"),
+            p("glass_breaks", "{'type':'glass','name':'mirror','does':'breaks','looks':3}"),
+            p("glass_writes", "{'type':'glass','name':'mirror','does':'writes','words':'@text','looks':3}"),
+            p("glass_reaches", "{'type':'glass','name':'mirror','guest':'@npc','does':'reaches','looks':3}"),
             p("glass_room", "{'type':'glass','name':'mirror','room':'@anchor'}"),
             p(
                     "glass_window",
@@ -59,6 +62,8 @@ final class GlassPieces {
                     p("border", "'plain'"),
                     p("frame", "'minecraft:dark_oak_planks'"),
                     p("looks", "2"),
+                    p("does", "glass_does", "'breaks'"),
+                    p("words", "glass_words", "'@text'"),
                     p("then", "[{'type':'message','text':'@text'}]")),
             "action:corridor",
             List.of(

@@ -1,0 +1,73 @@
+# The author makes a chase in an event from nothing, with the mouse only
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 25
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+shot a1_when
+click 240 60
+wait 10
+shot a2_name
+shot a1_when
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 40
+shot a2_event
+button mce.editor.studio.more
+wait 10
+type погон
+wait 10
+key enter
+wait 30
+shot a1_behind
+button mce.editor.ask.kind.fire
+key right
+wait 20
+shot a2_path
+click 120 130
+wait 5
+click 250 150
+wait 20
+shot a3_points
+drag 120 130 160 190
+wait 20
+shot a4_pulled
+right 250 150
+wait 15
+shot a5_away
+key right
+wait 20
+shot a6_pace
+button mce.editor.ask.hard
+wait 5
+key right
+wait 15
+shot a7_saved
+button mce.editor.ask.try
+wait 60
+shot b1_try
+press key.mce.editor
+wait 20
+shot b2_back
+button gui.back
+wait 20
+shot b3_event
+quit

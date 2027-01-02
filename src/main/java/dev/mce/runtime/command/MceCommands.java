@@ -32,6 +32,11 @@ public final class MceCommands {
                 .then(Commands.literal("version").executes(MceCommands::version))
                 .then(Commands.literal("help").executes(MceCommands::help))
                 .then(Commands.literal("status").requires(MceCommands::admin).executes(MceCommands::status))
+                .then(Commands.literal("anew").requires(s -> s.hasPermission(3)).executes(c -> {
+                    dev.mce.runtime.save.Beginning.anew(c.getSource().getServer());
+                    c.getSource().sendSuccess(() -> Component.translatable("mce.command.anew"), true);
+                    return 1;
+                }))
                 .then(Commands.literal("validate").requires(MceCommands::admin).executes(MceCommands::validate))
                 .then(DialogueCommands.node().requires(MceCommands::admin))
                 .then(SceneCommands.scene().requires(MceCommands::admin))
@@ -47,6 +52,7 @@ public final class MceCommands {
                 .then(ResetCommand.node().requires(MceCommands::admin))
                 .then(ResetCommand.start().requires(MceCommands::admin))
                 .then(ResetCommand.signal().requires(MceCommands::admin))
+                .then(ResetCommand.event().requires(MceCommands::admin))
                 .then(AuthoringCommands.pack().requires(MceCommands::admin))
                 .then(AuthoringCommands.create().requires(MceCommands::admin)));
     }

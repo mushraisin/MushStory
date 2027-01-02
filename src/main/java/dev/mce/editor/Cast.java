@@ -19,6 +19,9 @@ final class Cast {
                 && r.path().matches(".*acts\\[\\d+]\\.(who|to)|nodes\\[\\d+]\\.(to|speaker)");
     }
 
+    /** Whoever the player speaks to, in a talk that many share. */
+    static final String THEM = dev.mce.data.model.DialogueNode.THEM.toString();
+
     /** The characters, in the order they come up. */
     static List<String> of(JsonObject doc) {
         Set<String> out = new LinkedHashSet<>();
@@ -40,11 +43,11 @@ final class Cast {
     }
 
     static List<Suggest.Option> options(DocTree tree, DocTree.Row r, Suggest.Known known) {
-        List<Suggest.Option> out = new ArrayList<>(List.of(new Suggest.Option(Cue.PLAYER, "")));
+        List<Suggest.Option> out = new ArrayList<>(List.of(new Suggest.Option(Cue.PLAYER, ""), new Suggest.Option(THEM, TalkWords.them())));
         List<Suggest.Option> all = known.of("npc");
         List<String> here = of(tree.doc);
         for (String id : here)
-            out.add(all.stream()
+            if (!id.equals(THEM)) out.add(all.stream()
                     .filter(o -> o.value().equals(id))
                     .findFirst()
                     .orElse(new Suggest.Option(id, "")));

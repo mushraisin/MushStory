@@ -1,10 +1,12 @@
 package dev.mce.editor;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.mce.client.SceneTrialEvent;
 import dev.mce.runtime.net.EditorPayloads;
 import dev.mce.runtime.net.ScenePayloads;
+import java.util.List;
 import java.util.Arrays;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
@@ -23,6 +25,8 @@ final class EditorSession {
     Consumer<JsonObject> onMap = j -> {};
     /** The answer to "land", while the places of a map are moved on it. */
     Consumer<JsonObject> onLand = j -> {};
+    /** The answer to "build", while a saved place is looked at. */
+    Consumer<JsonObject> onBuild = j -> {};
     /** The answer to "state", while the state of the story is looked at. */
     Consumer<JsonObject> onState = j -> {};
     /** The answer to "packs", while the files of stories are looked at. */
@@ -50,6 +54,7 @@ final class EditorSession {
     final Lessons lessons = new Lessons(side);
     final WayWalk way = new WayWalk();
     final PointOut point = new PointOut();
+    final WhoPick who = new WhoPick();
     final PlaceBox box = new PlaceBox(this);
     /** The world picture of the open quest, event or character. */
     StudioStage studio;
@@ -132,6 +137,8 @@ final class EditorSession {
 
     /** Answers to what was saved without the author asking for it. */
     private final java.util.ArrayDeque<Consumer<JsonObject>> aside = new java.util.ArrayDeque<>();
+    /** This character comes into the group that is opened next, null without one. */
+    String joins;
     /** A talk was tried: those who came for it go when the editor is opened again. */
     boolean tried;
 
@@ -147,6 +154,27 @@ final class EditorSession {
         somebody(ns, kind, doc);
         names.put(ns, Minecraft.getInstance().getLanguageManager().getSelected(), text);
         put(kind, id, doc, text);
+    }
+
+    /** All documents of something ready at once, so that the story is read anew only one time. */
+    void saveAll(List<DocTree> all, String locale) {
+        JsonObject body = new JsonObject(), text = new JsonObject();
+        JsonArray more = new JsonArray();
+        for (DocTree t : all) {
+            JsonObject words = t.textPayload(locale), o = body.has("id") ? new JsonObject() : body;
+            names.put(t.ns, Minecraft.getInstance().getLanguageManager().getSelected(), words);
+            o.addProperty("kind", t.kind);
+            o.addProperty("id", t.id);
+            o.add("doc", t.doc);
+            if (o != body) more.add(o);
+            words.entrySet().forEach(e -> {
+                if (!text.has(e.getKey())) text.add(e.getKey(), new JsonObject());
+                e.getValue().getAsJsonObject().entrySet().forEach(w -> text.getAsJsonObject(e.getKey()).add(w.getKey(), w.getValue()));
+            });
+        }
+        body.add("more", more);
+        body.add("text", text);
+        send(body);
     }
 
     /** Saves something that is not in front of the author now; only {@code then} gets the answer. */
@@ -278,6 +306,7 @@ final class EditorSession {
             }
             case "land" -> onLand.accept(body);
             case "state" -> onState.accept(body);
+            case "build" -> onBuild.accept(body);
             case "packs" -> onPacks.accept(body);
             case "gate" -> Minecraft.getInstance().setScreen(new GateScreen(this, body));
             case "light" -> Minecraft.getInstance().setScreen(new LightScreen(this, body));

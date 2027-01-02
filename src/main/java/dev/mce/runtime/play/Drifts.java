@@ -1,5 +1,6 @@
 package dev.mce.runtime.play;
 
+import dev.mce.runtime.save.PlayedWatch;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import java.util.EnumMap;
@@ -156,7 +157,10 @@ final class Drifts extends SavedData {
         Was was = all.get(key);
         if (was == null && !stays && all.size() >= MOST) return;
         BlockState old = was == null ? level.getBlockState(at) : was.old;
-        if (!level.setBlock(at, put, QUIET)) return;
+        if (stays && was == null) PlayedWatch.remember(level, at);
+        boolean[] did = {false};
+        PlayedWatch.quietly(() -> did[0] = level.setBlock(at, put, QUIET));
+        if (!did[0]) return;
         if (stays && was == null) return;
         if (was == null) order.add(key);
         all.put(key, new Was(old, put, of));
@@ -186,7 +190,7 @@ final class Drifts extends SavedData {
                     least = was.old.is(now.getBlock()) ? was.old.getValue(SnowLayerBlock.LAYERS) : 0;
             if (high - 1 > least) {
                 BlockState lower = now.setValue(SnowLayerBlock.LAYERS, high - 1);
-                level.setBlock(at, lower, QUIET);
+                PlayedWatch.quietly(() -> level.setBlock(at, lower, QUIET));
                 all.put(at.asLong(), new Was(was.old, lower, was.of));
                 setDirty();
                 return false;
@@ -196,8 +200,21 @@ final class Drifts extends SavedData {
         if (was.old.getBlock() instanceof DoublePlantBlock
                 && all.get(at.below().asLong()) instanceof Was low
                 && low.old.is(was.old.getBlock())) return false;
-        level.setBlock(at, was.old, QUIET);
+        PlayedWatch.quietly(() -> level.setBlock(at, was.old, QUIET));
         return true;
+    }
+
+    /** All of it at once: the game begins anew. */
+    static void end(ServerLevel level) {
+        Drifts d = of(level);
+        for (long key : d.order.toLongArray()) {
+            Was was = d.all.get(key);
+            BlockPos at = BlockPos.of(key);
+            if (was != null && level.getBlockState(at) == was.put) PlayedWatch.quietly(() -> level.setBlock(at, was.old, QUIET));
+        }
+        d.all.clear();
+        d.order.clear();
+        d.setDirty();
     }
 
     private void forget(int k, long key) {

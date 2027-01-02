@@ -156,6 +156,10 @@ public final class ClientNpcs {
     public void onBark(NpcPayloads.Bark p) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        if (p.textKey().isEmpty()) { // it breaks off
+            bubbles.remove(p.entityId());
+            return;
+        }
         if (config.npcSpeech() == NpcSpeech.OFF) return;
         Optional<NpcPayloads.Entry> e =
                 mc.level.getEntity(p.entityId()) instanceof NpcEntity npc ? entry(npc) : Optional.empty();

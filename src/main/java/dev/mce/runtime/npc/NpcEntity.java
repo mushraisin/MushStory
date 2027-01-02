@@ -54,6 +54,13 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     /** What is on its face: see {@link NpcFace}. */
     private static final EntityDataAccessor<String> FACE = data(EntityDataSerializers.STRING);
 
+    /** Somebody needs it now, so its work waits. */
+    private static final EntityDataAccessor<Boolean> CALLED = data(EntityDataSerializers.BOOLEAN);
+
+    public boolean called() {
+        return entityData.get(CALLED);
+    }
+
     private static <T> EntityDataAccessor<T> data(EntityDataSerializer<T> of) {
         return SynchedEntityData.defineId(NpcEntity.class, of);
     }
@@ -146,6 +153,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         builder.define(PAIR, "");
         builder.define(LED, false);
         builder.define(FACE, "");
+        builder.define(CALLED, false);
     }
 
     @Override
@@ -195,6 +203,33 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
     @Override
     public boolean broadcastToPlayer(ServerPlayer player) {
         return super.broadcastToPlayer(player) && seenBy(player);
+    }
+
+    /** A place in some world. */
+    public record Spot(net.minecraft.resources.ResourceKey<Level> in, Vec3 at, float yaw) {}
+
+    /** Where somebody has put it, whatever has happened since (D290); null for one of an older version. */
+    private Spot first;
+
+    private int begun;
+
+    public Spot first() {
+        return first;
+    }
+
+    /** How many beginnings of the world it has seen. */
+    public int begun() {
+        return begun;
+    }
+
+    /** @param at it belongs there from now on, or null when that stays as it was */
+    public void begins(int turn, Spot at) {
+        begun = turn;
+        if (at != null) first = at;
+    }
+
+    public Spot now() {
+        return new Spot(level().dimension(), home(), getYRot());
     }
 
     public Vec3 home() {
@@ -251,7 +286,10 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
             if (!sceneActor()) def().ifPresent(d -> held.wears(d.held()));
             def().map(MceServices.get().npcs()::size).ifPresent(s -> measure(s.width(), s.height()));
         }
-        if (!level().isClientSide()) face.tick();
+        if (!level().isClientSide()) {
+            face.tick();
+            entityData.set(CALLED, talkingTo != null || companion);
+        }
         if (level().isClientSide() || sceneActor()) return;
         doors.tick();
         var def = def();
@@ -293,6 +331,7 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         return MceServices.get().npcs().interact(this, sp) ? InteractionResult.CONSUME : InteractionResult.PASS;
     }
 
+    public boolean helps; // it is at a wheel with a player (D283)
     public UUID talkingTo; // it stops walking and faces them meanwhile
     public Directed directed; // a talk says what it does (D147)
 
@@ -310,8 +349,18 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         return errand != null && tickCount - errandAt < 5 ? errand : null;
     }
 
-    boolean fighting() {
+    public boolean fighting() {
         return fighting;
+    }
+
+    /** It sits, lies or works at its place. */
+    public boolean rests() {
+        return motion.rests();
+    }
+
+    /** A talk or a story says what it does now; only to lean on something does not count. */
+    public boolean told() {
+        return directed != null && !(directed instanceof Leaning);
     }
 
     /** Goes with a player (D82); a fight comes before it. */
@@ -412,6 +461,14 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         tag.putString("mce_npc", entityData.get(NPC_ID));
         Vec3 h = home();
         for (var a : net.minecraft.core.Direction.Axis.values()) tag.putDouble("mce_home_" + a.getName(), h.get(a));
+        tag.putInt("mce_begun", begun);
+        if (first != null) {
+            CompoundTag f = new CompoundTag();
+            f.putString("in", first.in.location().toString());
+            for (var a : net.minecraft.core.Direction.Axis.values()) f.putDouble(a.getName(), first.at.get(a));
+            f.putFloat("yaw", first.yaw);
+            tag.put("mce_first", f);
+        }
         if (directed != null) directed.saved(tag);
         held.save(tag);
         face.save(tag);
@@ -425,6 +482,14 @@ public class NpcEntity extends NpcFrame implements GeoEntity {
         held.load(tag);
         face.load(tag);
         motion.round.load(tag);
+        begun = tag.getInt("mce_begun");
+        CompoundTag f = tag.getCompound("mce_first");
+        ResourceLocation in = ResourceLocation.tryParse(f.getString("in"));
+        if (f.contains("x") && in != null)
+            first = new Spot(
+                    net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, in),
+                    new Vec3(f.getDouble("x"), f.getDouble("y"), f.getDouble("z")),
+                    f.getFloat("yaw"));
         if (tag.contains("mce_home_x"))
             home = new Vec3(tag.getDouble("mce_home_x"), tag.getDouble("mce_home_y"), tag.getDouble("mce_home_z"));
     }

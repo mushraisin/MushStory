@@ -1,0 +1,70 @@
+# The ready large event with a giant of blocks (D277, D278): made in the editor, played to its end
+size 1280 720
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd time set 3000
+cmd weather clear
+cmd forceload add 380 370 460 440
+cmd tp @s 400 101 400 -90 5
+wait 60
+cmd fill 385 99 375 450 99 425 minecraft:grass_block
+cmd fill 385 96 375 450 98 425 minecraft:dirt
+cmd fill 385 100 375 450 112 399 minecraft:air
+cmd fill 385 100 400 450 112 425 minecraft:air
+cmd fill 385 113 375 450 125 399 minecraft:air
+cmd fill 385 113 400 450 125 425 minecraft:air
+cmd tp @s 400 100 400 -90 0
+cmd clear @s
+wait 30
+press key.mce.editor
+wait 12
+button mce.recipe.giant.title
+wait 5
+button mce.editor.home.make
+until window StudioScreen
+wait 30
+shot a1_made
+close
+wait 20
+cmd tp @s 406 100 400 -90 -8
+wait 100
+shot b1_clock
+cmd tp @s 401 100 409 -112 -8
+wait 130
+shot b2_rises
+wait 30
+shot b3_rises
+wait 50
+shot b4_stands
+wait 30
+cmd tp @s 412 100 412 -150 -6
+wait 20
+wait 7
+shot c1_blow
+wait 7
+shot c2_blow
+wait 7
+shot c3_blow
+wait 7
+shot c4_blow
+wait 7
+shot c5_blow
+wait 7
+shot c6_blow
+wait 7
+shot c7_blow
+wait 7
+shot c8_blow
+cmd tp @s 401 100 409 -112 -8
+cmd mce event next
+wait 24
+shot d1_falls
+wait 14
+shot d2_falls
+wait 20
+shot d3_falls
+wait 70
+shot d4_lies
+wait 120
+shot d5_over
+quit

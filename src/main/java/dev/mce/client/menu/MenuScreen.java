@@ -65,7 +65,7 @@ public final class MenuScreen extends Screen {
                 .thenAcceptAsync(
                         l -> {
                             last = l.stream()
-                                    .filter(s -> !s.isLocked())
+                                    .filter(s -> !s.isLocked() && !Trial.is(minecraft.getLevelSource().getBaseDir().resolve(s.getLevelId())))
                                     .findFirst()
                                     .map(LevelSummary::getLevelId)
                                     .orElse(null);

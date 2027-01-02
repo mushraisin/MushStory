@@ -1,0 +1,25 @@
+# How long a frame takes with a shield, a ray and a place without weight at once (D282); compare with the same without them
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 18000
+cmd weather clear
+cmd mce trigger fire gallery:power_off
+cmd tp @s 600.5 120 900.5 0 -5
+settle
+wait 60
+frames begin
+wait 60
+frames end
+cmd mce trigger fire gallery:power_float
+cmd mce trigger fire gallery:power_dome
+cmd mce trigger fire gallery:power_ray
+wait 80
+shot all
+frames begin
+wait 60
+frames end
+cmd mce trigger fire gallery:power_off
+wait 40
+quit

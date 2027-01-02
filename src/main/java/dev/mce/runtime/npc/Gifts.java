@@ -40,6 +40,7 @@ final class Gifts {
         List<String> out = new ArrayList<>();
         MceServices.get().quests().wants(p, id).forEach(i -> out.add("!" + i));
         out.addAll(presents(p, id, d));
+        out.addAll(MceServices.get().progress().folks().presents(p, id));
         return out;
     }
 
@@ -80,23 +81,30 @@ final class Gifts {
         ItemStack held = p.getMainHandItem();
         ResourceLocation id = npc.npcId().orElse(null);
         if (id == null || held.isEmpty() || p.isSecondaryUseActive()) return false;
+        var folk = MceServices.get().progress().folks();
         for (int i = 0; i < d.reacts().size(); i++) {
             React r = d.reacts().get(i);
             Optional<IdOrTag> item = r.item();
             if (r.to() != On.GIFT || item.isEmpty() || !Handing.is(item.get(), held) || !open(p, id, r)) continue;
             MceServices.get().progress().once().take(p, key(id, r), r.usual());
-            ResourceLocation what = BuiltInRegistries.ITEM.getKey(held.getItem());
-            // the hands of both show it; when there is no room for that, the thing only changes its owner
-            if (!MceServices.get()
-                    .npcs()
-                    .pairs()
-                    .start(p, new Action.Pair(Optional.of(id), Together.TAKE, Optional.of(what), 1, true)))
-                held.shrink(1);
+            folk.seen(p, On.GIFT, npc, held);
+            over(id, p, held);
             npc.reacts.given(i, p);
             MceServices.get().npcs().sendTable(p); // it is not asked for any more today
             return true;
         }
-        return false;
+        if (!folk.present(p, id, held)) return false;
+        folk.seen(p, On.GIFT, npc, held);
+        over(id, p, held);
+        MceServices.get().npcs().sendTable(p);
+        return true;
+    }
+
+    /** The hands of both show it; when there is no room for that, the thing only changes its owner. */
+    private static void over(ResourceLocation id, ServerPlayer p, ItemStack held) {
+        ResourceLocation what = BuiltInRegistries.ITEM.getKey(held.getItem());
+        var pair = new Action.Pair(Optional.of(id), Together.TAKE, Optional.of(what), 1, true);
+        if (!MceServices.get().npcs().pairs().start(p, pair)) held.shrink(1);
     }
 
     /** The feelings change as the author has said; presents were counted when they were given. */

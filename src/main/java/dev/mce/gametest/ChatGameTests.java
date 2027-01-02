@@ -6,6 +6,7 @@ import dev.mce.MceServices;
 import dev.mce.data.model.Action;
 import dev.mce.data.model.Own;
 import dev.mce.runtime.npc.NpcEntity;
+import dev.mce.runtime.play.Overhear;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -115,6 +116,31 @@ public final class ChatGameTests {
                     helper.assertTrue(p.getInventory().countItem(Items.APPLE) == 1, "noticed more than once");
                     helper.assertTrue(p.getInventory().countItem(Items.BONE) == 0, "they do not talk on");
                     MceServices.get().progress().own("chat").stop(p, "gtchatc");
+                })
+                .thenSucceed();
+    }
+
+    /** Whoever speaks to one of them breaks the talk off (D274). */
+    @GameTest(template = "empty", batch = "chat_join", timeoutTicks = 2400)
+    public static void canBeJoined(GameTestHelper helper) {
+        ServerPlayer p = player(helper, 1, 1);
+        NpcEntity a = npc(helper, "gtchatd:a", 1, 2);
+        npc(helper, "gtchatd:b", 2, 2);
+        begin(
+                p,
+                "gtchatd",
+                "'again':true,'joined':[{'type':'give','item':'minecraft:apple'}],'then':[{'type':'give','item':'minecraft:bone'}]");
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(p.getInventory().countItem(Items.STICK) > 0, "nobody talks yet"))
+                .thenExecute(() -> {
+                    helper.assertTrue(Overhear.join(p, a), "nobody listens");
+                    helper.assertTrue(!Overhear.join(p, a), "joined twice");
+                })
+                .thenWaitUntil(() -> helper.assertTrue(
+                        MceServices.get().progress().own("chat").of(p.getUUID(), "") == null, "it goes on"))
+                .thenExecute(() -> {
+                    helper.assertTrue(p.getInventory().countItem(Items.APPLE) == 1, "once");
+                    helper.assertTrue(p.getInventory().countItem(Items.BONE) == 0, "they did not come to the end");
                 })
                 .thenSucceed();
     }

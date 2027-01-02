@@ -36,7 +36,7 @@ final class Suggest {
     }
 
     private static final Set<String> DOCUMENTS =
-            Set.of("npc", "dialogue", "quest", "scene", "variable", "animation", "note", "effect", "trigger", "realm", "role", "panel");
+            Set.of("npc", "dialogue", "quest", "scene", "variable", "animation", "note", "effect", "trigger", "realm", "role", "folk", "panel");
     /** Lists whose lines are shown in the picture as they are pointed at. */
     static final Set<String> SEEN = Set.of("look", "anim", "mood", "effect", "color");
 
@@ -177,6 +177,8 @@ final class Suggest {
 
     /** What an id in a line names: "npc", "item", ..., or "" when it is no id. */
     static String source(DocTree tree, DocTree.Row r) {
+        String folk = FolkPieces.source(tree, r);
+        if (!folk.isEmpty()) return folk;
         if (r.key() == null)
             return r.path().startsWith("participants[")
                     ? "npc"
@@ -188,7 +190,7 @@ final class Suggest {
                             ? "variable"
                             : r.path().matches(".*offer\\[\\d+]")
                                     ? "hero"
-                                    : r.path().matches(".*blocks\\[\\d+]")
+                                    : r.path().matches(".*(blocks|plants)\\[\\d+]")
                                             ? "block"
                                             : r.path().matches(".*poses\\[\\d+]") ? "animation" : "";
         JsonObject owner = owner(r);
@@ -218,11 +220,14 @@ final class Suggest {
             case "frame", "room" -> !text(owner, "type").equals("glass") ? "" : r.key().equals("room") ? "anchor" : "block";
             case "by" -> FarPieces.by(r.path(), text(owner, "type")).isEmpty() ? "harm" : "";
             case "picture" -> tree.kind.equals("effect") ? "picture" : "shot";
+            case "mover" -> text(owner, "type").equals("effort") ? "mover" : "";
+            case "look" -> text(owner, "type").matches("gun|effort|tape") ? "machine" : "";
             case "missing" -> "item";
+            case "things" -> text(owner, "type").equals("haunt") ? "item" : "";
             case "use" -> r.value().isJsonPrimitive() && owner.has("missing") ? "item" : "";
             case "entity", "carrier" -> "entity";
             case "of" -> TriggerPieces.of(owner);
-            case "name" -> text(owner, "type").equals("signal") ? "signal" : "";
+            case "name" -> text(owner, "type").equals("signal") ? "signal" : text(owner, "type").equals("mover") && !owner.has("from") ? "mover" : owner.has("off") && text(owner, "type").matches("weightless|ray|dome|gun|effort|haunt|tape|dolls|loose") ? text(owner, "type") : text(owner, "type").equals("shove") ? "loose" : "";
             case "is" -> text(owner, "fn").matches("biome|dimension|mod|advancement") ? text(owner, "fn") : "";
             case "event" -> owner.has("fn") ? "trigger" : "";
             case "answer" -> owner.has("fn") ? "answer" : "";
@@ -233,6 +238,7 @@ final class Suggest {
             case "with" -> tree.kind.equals("role") ? "npc" : "";
             case "spawn" -> tree.kind.matches("realm|project") ? "anchor" : "";
             case "build" -> "build";
+            case "inside" -> text(owner, "type").equals("rift") ? "block" : "";
             case "entry", "else", "timeoutNext" -> "node";
             case "next" -> root ? tree.kind : "node";
             case "id" ->

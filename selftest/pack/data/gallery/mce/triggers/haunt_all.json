@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "haunt_all",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "haunt",
+   "name": "house",
+   "radius": 9,
+   "every": 2.5
+  }
+ ]
+}

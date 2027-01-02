@@ -329,7 +329,9 @@ final class TalkHand {
     void cast(String who, double mx, double my, boolean to) {
         if (who.equals("+")) {
             box.near(mx, my + 8);
-            box.open(session.known.of("npc"), o -> cast(Newcomer.take(session, tree.ns, o.value()), mx, my, to));
+            List<Suggest.Option> all = new java.util.ArrayList<>(session.known.of("npc"));
+            if (!Cast.of(tree.doc).contains(Cast.THEM)) all.add(0, new Suggest.Option(Cast.THEM, TalkWords.them()));
+            box.open(all, o -> cast(o.value().equals(Cast.THEM) ? Cast.THEM : Newcomer.take(session, tree.ns, o.value()), mx, my, to));
             Newcomer.offer(box);
             return;
         }

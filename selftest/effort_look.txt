@@ -1,0 +1,48 @@
+# A wheel, a lever and a winch held by one player (D283)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 900.5 120 1000.5 0 0
+cmd forceload add 870 970 930 1040
+wait 60
+cmd fill 880 119 980 920 119 1030 minecraft:stone_bricks
+cmd fill 880 120 980 920 130 1030 minecraft:air
+settle
+cmd tp @s 900.5 120 1000.5 0 5
+cmd mce trigger fire gallery:effort
+cmd mce trigger fire gallery:effort_lever
+cmd mce trigger fire gallery:effort_winch
+cmd tp @s 904.5 120 999 0 10
+wait 20
+shot a1_all
+cmd tp @s 903.5 120 1003 0 10
+wait 10
+shot a2_hint
+hold mouse.right 74
+wait 40
+shot a3_half
+wait 30
+shot a4_more
+press key.togglePerspective
+wait 5
+shot a4_third
+press key.togglePerspective
+press key.togglePerspective
+wait 20
+shot a5_back
+cmd tp @s 908.5 120 1003 0 15
+wait 5
+hold mouse.right 74
+wait 40
+shot b1_lever
+wait 50
+shot b2_done
+cmd tp @s 913.5 120 1003 0 15
+wait 5
+hold mouse.right 74
+wait 40
+shot c1_winch
+quit

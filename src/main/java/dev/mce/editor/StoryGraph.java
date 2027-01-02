@@ -16,10 +16,10 @@ import net.minecraft.network.chat.Component;
 /** One story from the server's map (D44): boxes in their places and the links between them. */
 final class StoryGraph {
     static final int WIDTH = 124, HEIGHT = 27;
-    static final List<String> KINDS = List.of("project", "trigger", "npc", "dialogue", "scene", "quest", "note", "realm", "role", "panel");
+    static final List<String> KINDS = List.of("project", "trigger", "npc", "dialogue", "scene", "quest", "note", "realm", "role", "folk", "panel");
     private static final int COLUMN = WIDTH + 14, ROW = HEIGHT + 18;
     /** What has to be started by something; characters and places are just there. */
-    private static final List<String> STARTED = List.of("dialogue", "scene", "quest", "note", "realm", "role", "panel");
+    private static final List<String> STARTED = List.of("dialogue", "scene", "quest", "note", "realm", "role", "folk", "panel");
 
     /** {@code lost}: nothing leads here. */
     record Box(String node, String kind, String id, String label, long errors, boolean lost, int x, int y) {
@@ -110,6 +110,7 @@ final class StoryGraph {
             case "quest" -> Ui.gold();
             case "realm" -> 0xFF8FB8FF;
             case "role" -> 0xFFFFC98A;
+            case "folk" -> 0xFFB9D67A;
             case "panel" -> 0xFFE0A0C8;
             case "note" -> 0xFFC9A3F0;
             case "scene" -> 0xFF7FD3D0;

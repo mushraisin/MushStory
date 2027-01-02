@@ -56,8 +56,10 @@ class MenuTest {
         for (String f :
                 new String[] {"level.dat", "data/mce_anchors.dat", "region/r.0.0.mca", "datapacks/stats/pack.mcmeta"})
             assertTrue(Files.exists(to.resolve(f)), f);
-        for (String f : new String[] {"session.lock", "playerdata", "stats", "data/mce_story.dat"})
-            assertFalse(Files.exists(to.resolve(f)), f);
+        for (String f : new String[] {"session.lock", "playerdata", "stats"}) assertFalse(Files.exists(to.resolve(f)), f);
+        // the save knows how all was before somebody played: it comes along, and the mark empties it when the copy is opened (D290)
+        assertTrue(Files.exists(to.resolve("data/mce_story.dat")));
+        assertTrue(Files.exists(to.resolve("mce").resolve("begin.json")), "the copy does not begin anew");
         assertTrue(Files.exists(from.resolve("playerdata/a.dat")), "the world itself is not touched");
     }
 }

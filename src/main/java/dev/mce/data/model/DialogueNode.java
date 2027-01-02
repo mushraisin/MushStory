@@ -33,6 +33,9 @@ public sealed interface DialogueNode {
     /** The player's own words. */
     ResourceLocation HERO = ResourceLocation.fromNamespaceAndPath("mce", "player");
 
+    /** In a talk: whoever the player has spoken to, for one that many characters share (D281). */
+    ResourceLocation THEM = ResourceLocation.fromNamespaceAndPath("mce", "them");
+
     /**
      * The same moment of a talk in other words (D176).
      *

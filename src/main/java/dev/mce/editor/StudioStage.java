@@ -40,16 +40,54 @@ final class StudioStage {
 
     /**
      * @param at what is looked at, or null: where the author is
-     * @param area a block or a zone, {@code ring} how wide a round one is
+     * @param area a block or a zone, {@code ring} how wide a round one is; below zero it is only what has to be seen
+     * @param from where it has to be looked at from, or null: from wherever most is seen
      */
-    record Focus(Vec3 at, AABB area, double ring, List<Body> bodies) {
+    record Focus(Vec3 at, AABB area, double ring, List<Body> bodies, Vec3 from) {
         static final Focus HERE = new Focus(null, null, 0, List.of());
+
+        Focus(Vec3 at, AABB area, double ring, List<Body> bodies) {
+            this(at, area, ring, bodies, null);
+        }
     }
 
     /** What is under the mouse in the world. */
     record Aim(BlockPos block, Vec3 at) {}
 
-    private final StudioScreen on;
+    /** The window the picture is in. */
+    interface Host {
+        EditorSession session();
+
+        DocTree tree();
+
+        net.minecraft.client.gui.screens.Screen screen();
+
+        /** A click in the picture puts something there now. */
+        boolean placing();
+
+        /** The world is seen as the player sees it. */
+        default boolean eyes() {
+            return false;
+        }
+
+        /** Blocks are pointed at, not places to stand. */
+        default boolean blocks() {
+            return false;
+        }
+
+        /** The author is not in the picture: a mechanic is laid out where they stand. */
+        default boolean alone() {
+            return false;
+        }
+
+        /** More lines in the world. */
+        default void draw(SpotLines lines) {}
+    }
+
+    /** Half of a place that is looked at from above, and how steep. */
+    private static final double WIDE = 7, DOWN = 38, HIGH = 4;
+
+    private final Host on;
     private final EditorSession session;
     final Viewport port = new Viewport();
     private final Eye eye;
@@ -62,14 +100,14 @@ final class StudioStage {
     private boolean looks;
     private double mouseX, mouseY;
 
-    StudioStage(StudioScreen on) {
+    StudioStage(Host on) {
         this.on = on;
-        session = on.session;
-        eye = new Eye(new Handles.Host(on.tree, () -> null, () -> frame, () -> 0, () -> {}, (a, b) -> {}, () -> {}), p -> {});
+        session = on.session();
+        eye = new Eye(new Handles.Host(on.tree(), () -> null, () -> frame, () -> 0, () -> {}, (a, b) -> {}, () -> {}), p -> {});
     }
 
     void place(int left, int top, int right, int bottom) {
-        port.fit(on.width, on.height, left, top, right, bottom);
+        port.fit(on.screen().width, on.screen().height, left, top, right, bottom);
     }
 
     // --- what is shown ---
@@ -135,6 +173,7 @@ final class StudioStage {
             tracks.add(track("anim", id, move));
         }
         out.addProperty("duration", 72000);
+        if (on.alone()) out.addProperty("others", "nobody");
         out.add("actors", actors);
         out.add("tracks", tracks);
         SceneDef.CODEC.parse(JsonOps.INSTANCE, out).result().ifPresent(s -> scene = s);
@@ -159,10 +198,24 @@ final class StudioStage {
 
     /** From aside, so that the whole place and all of them are seen. */
     void fit() {
-        if (on.plan.eyes()) {
+        if (on.eyes()) {
             var p = Minecraft.getInstance().player;
             V3 at = StageWorld.local(frame, p.getEyePosition().add(p.getLookAngle().scale(0.5))); // not inside of the head
             eye.at(new ShotKeys.View(at, p.getXRot(), p.getYRot() - frame.yaw(), 0, 70));
+            eye.stop();
+            return;
+        }
+        if (focus.from() != null && !far()) {
+            Vec3 way = focus.at().subtract(focus.from());
+            eye.at(new ShotKeys.View(StageWorld.local(frame, focus.from()), -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())), Math.toDegrees(Math.atan2(-way.x, way.z)) - frame.yaw(), 0, 60));
+            eye.stop();
+            return;
+        }
+        AABB wide = focus.area();
+        double half = wide == null || far() ? 0 : Math.max(wide.getXsize(), wide.getZsize()) / 2;
+        if (wide != null && focus.ring() < 0) half = Math.max(half, wide.getYsize() * 0.75);
+        if (half > WIDE || wide != null && focus.ring() < 0 && wide.getYsize() > HIGH) {
+            eye.at(above(wide, half));
             eye.stop();
             return;
         }
@@ -178,6 +231,25 @@ final class StudioStage {
         eye.stop();
     }
 
+    /** A large place is laid out as on a table: from aside and above, so that its ends are in the picture. */
+    private ShotKeys.View above(AABB wide, double half) {
+        V3 middle = StageWorld.local(frame, wide.getCenter());
+        double down = wide.getYsize() > HIGH ? 18 : DOWN, far = half * 1.9 + 3, p = Math.toRadians(down), flat = Math.cos(p) * far;
+        ShotKeys.View best = null;
+        int least = Integer.MAX_VALUE;
+        for (int side = 25; side < 360; side += 45) { // the side from where most of it is seen
+            double a = Math.toRadians(side);
+            V3 at = new V3(middle.x() + Math.cos(a) * flat, middle.y() + Math.sin(p) * far, middle.z() + Math.sin(a) * flat);
+            int hidden = 0;
+            for (double y : new double[] {wide.minY + 0.5, wide.getCenter().y, wide.maxY - 0.5})
+                if (RoundWay.blocked(frame, at, StageWorld.local(frame, new Vec3(wide.getCenter().x, y, wide.getCenter().z)))) hidden++;
+            if (hidden >= least) continue;
+            least = hidden;
+            best = new ShotKeys.View(at, down, side + 180, 0, 60);
+        }
+        return best;
+    }
+
     // --- in the world ---
 
     void world(RenderLevelStageEvent e) {
@@ -185,10 +257,11 @@ final class StudioStage {
         SpotLines lines = new SpotLines(e);
         if (focus.area() != null) {
             if (focus.ring() > 0) lines.ring(new Vec3(focus.at().x, focus.area().getCenter().y, focus.at().z), focus.ring(), BLUE);
-            else lines.box(focus.area(), BLUE);
+            else if (focus.ring() == 0) lines.box(focus.area(), BLUE);
         }
+        on.draw(lines);
         Aim a = on.placing() && over(mouseX, mouseY) ? aim(mouseX, mouseY) : null;
-        if (a != null) lines.box(on.plan.blocks() ? Spots.whole(a.block()) : body(a.at()), GOLD);
+        if (a != null) lines.box(on.blocks() ? Spots.whole(a.block()) : body(a.at()), GOLD);
         lines.end();
     }
 
@@ -196,9 +269,9 @@ final class StudioStage {
         return new AABB(f.x - 0.35, f.y, f.z - 0.35, f.x + 0.35, f.y + 1.9, f.z + 0.35);
     }
 
-    private Aim aim(double mx, double my) {
+    Aim aim(double mx, double my) {
         Projection screen = session.screen;
-        Vec3 from = screen.eye(), ray = screen.ray(port.x(mx) / on.width, port.y(my) / on.height).scale(FAR);
+        Vec3 from = screen.eye(), ray = screen.ray(port.x(mx) / on.screen().width, port.y(my) / on.screen().height).scale(FAR);
         var mc = Minecraft.getInstance();
         BlockHitResult hit = mc.level.clip(new ClipContext(
                 from, from.add(ray), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
@@ -225,7 +298,7 @@ final class StudioStage {
 
     boolean drag(double mx, double my) {
         if (!eye.held()) return false;
-        eye.drag(on, port.x(mx), port.y(my));
+        eye.drag(on.screen(), port.x(mx), port.y(my));
         return true;
     }
 

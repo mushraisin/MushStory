@@ -1,0 +1,8 @@
+# The hotbar behind the menu of the game: no black spots
+cmd time set day
+wait 30
+shot p0
+pause
+wait 10
+shot p1
+quit

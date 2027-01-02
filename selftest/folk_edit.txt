@@ -1,0 +1,82 @@
+# A group from nothing with the mouse (D281): who is in it, the scale pulled, a deed, a line with its range, a chat
+size 1280 720
+cmd gamemode creative
+quiet
+cmd time set 6000
+cmd weather clear
+cmd fill 190 100 110 215 112 150 minecraft:air
+cmd fill 190 99 110 215 99 150 minecraft:grass_block
+cmd tp @s 200 100 120 0 10
+settle
+press key.mce.editor
+wait 20
+button mce.editor.home.new.folk
+wait 8
+shot a0_name
+button mce.editor.home.make
+wait 30
+shot a1_empty
+button mce.editor.studio.folk.member_short
+wait 8
+shot a2_who
+key down
+key enter
+wait 8
+button mce.editor.studio.folk.member_short
+wait 8
+key down
+key enter
+wait 10
+shot a3_two
+note the mark of the second step goes up, the start goes down
+haul 173 49 200 49 6
+wait 10
+shot b1_pulls
+up 200 49
+wait 5
+haul 216 38 170 38 6
+wait 8
+up 170 38
+wait 6
+shot b2_pulled
+button mce.editor.studio.folk.deed_short
+wait 8
+shot c1_deeds
+key down
+key enter
+wait 8
+shot c2_deed
+button mce.editor.studio.folk.line_short
+wait 8
+shot c3_line
+haul 30 66 170 66 6
+wait 8
+up 170 66
+wait 6
+shot c4_range
+button mce.editor.studio.folk.chat_short
+wait 8
+shot c5_chat
+type Ти чув, що в місті?
+key tab
+type Чув. Не наша це справа.
+key enter
+wait 6
+shot d1_chat
+button mce.editor.studio.folk.deed_short
+wait 6
+key down
+key down
+key enter
+wait 6
+type Він копався в нашій скрині.
+key enter
+wait 6
+shot d2_deed
+button mce.editor.save
+wait 25
+shot d3_saved
+button mce.editor.test
+wait 30
+shot d4_test
+quit

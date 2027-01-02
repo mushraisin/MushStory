@@ -1,0 +1,66 @@
+# Blocks that come loose: a lamp on a chain, a gate, a wheel, an isle, a crate to drag, a heap that falls (D289). With Sable: MODS=run/copy/run/sable
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd tp @s 900.5 120 1000.5 0 0
+cmd forceload add 870 970 930 1040
+wait 60
+cmd fill 880 119 980 925 119 1030 minecraft:stone_bricks
+cmd fill 880 120 980 925 130 1030 minecraft:air
+cmd fill 890 130 1005 900 130 1012 minecraft:dark_oak_planks
+cmd fill 893 125 1007 895 125 1009 minecraft:spruce_planks
+cmd fill 893 126 1007 895 126 1009 minecraft:lantern
+cmd fill 898 120 1009 901 123 1009 minecraft:oak_planks
+cmd fill 904 122 1007 904 126 1011 minecraft:stripped_oak_log
+cmd fill 904 123 1008 904 125 1010 minecraft:air
+cmd fill 904 124 1007 904 124 1011 minecraft:oak_planks
+cmd fill 904 122 1009 904 126 1009 minecraft:oak_planks
+cmd fill 907 123 1007 909 123 1009 minecraft:grass_block
+cmd setblock 900 123 1004 minecraft:barrel
+cmd fill 911 126 1006 913 128 1008 minecraft:barrel
+settle
+cmd clear @s
+shot a0_before
+cmd mce trigger fire gallery:loose
+wait 12
+shot a1_falls
+wait 12
+shot a1_falls2
+wait 30
+shot a2_still
+state
+cmd mce trigger fire gallery:loose_shove
+wait 8
+shot a3_shove
+wait 20
+shot a4_shove
+wait 60
+shot a5_later
+state
+cmd clear @s
+cmd gamemode survival
+cmd tp @s 900.5 120 1001.5 0 27
+wait 10
+shot b1_look
+state
+hold mouse.right 130
+wait 20
+shot b1_taken
+cmd tp @s 900.5 120 1000.5 90 0
+wait 20
+shot b2_held
+state
+wait 40
+cmd tp @s 900.5 120 1000.5 180 20
+wait 20
+shot b3_goal
+state
+cmd gamemode creative
+cmd mce trigger fire gallery:loose_off
+wait 50
+cmd tp @s 900.5 120 1000.5 0 0
+wait 10
+shot c1_back

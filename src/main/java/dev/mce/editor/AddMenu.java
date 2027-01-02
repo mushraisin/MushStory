@@ -67,6 +67,7 @@ final class AddMenu {
                 .forEach(l -> l.stream()
                         .filter(p -> sought(p).toLowerCase(Locale.ROOT).contains(q))
                         .forEach(out::add));
+        out.sort(java.util.Comparator.comparingInt(p -> near(words(p).toLowerCase(Locale.ROOT), q)));
         if (!out.isEmpty()) return out;
         // in other words: every one of them somewhere, whatever its ending
         all.groups().forEach((name, l) -> {
@@ -76,6 +77,12 @@ final class AddMenu {
                     .forEach(out::add);
         });
         return out;
+    }
+
+    /** A whole word, then how a word begins, then the middle of one: who writes "бій" does not mean "обійняти". */
+    private static int near(String words, String q) {
+        String w = " " + words.replaceAll("[^\\p{L}\\p{N}]+", " ") + " ";
+        return w.contains(" " + q + " ") ? 0 : w.contains(" " + q) ? 1 : 2;
     }
 
     private static boolean like(String text, String q) {

@@ -6,12 +6,14 @@ import net.minecraft.resources.ResourceLocation;
 
 /** What begins a way of playing: a fight, a chase, a duel. Each says itself what it speaks of. */
 public sealed interface Play extends Action.Kit
-        permits Play.Skills, Play.Companion, Play.CompanionStop, Play.Duel, Play.Run, Play.Boss, Own {
+        permits Play.Skills, Play.Companion, Play.CompanionStop, Play.Duel, Play.Run, Play.Boss, Mover, Standing, Own {
     /** Takes what an action speaks of, with the field it is in; the validator looks whether it exists. */
     interface Seen {
         void npc(String field, ResourceLocation id);
 
         void item(String field, ResourceLocation id);
+
+        void scene(String field, ResourceLocation id);
 
         void text(String field, String key);
 

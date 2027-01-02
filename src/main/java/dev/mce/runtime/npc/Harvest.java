@@ -46,7 +46,7 @@ final class Harvest {
             List<ItemStack> drops = Block.getDrops(crop.getStateForAge(crop.getMaxAge()), level, at, null);
             if (crop.isMaxAge(s)) {
                 level.levelEvent(2001, at, Block.getId(s));
-                level.setBlock(at, crop.getStateForAge(0), Block.UPDATE_ALL);
+                DeedWorld.world().change(level, at, where, () -> level.setBlock(at, crop.getStateForAge(0), Block.UPDATE_ALL));
             }
             if (!named.isEmpty()) return named;
             return drops.stream()

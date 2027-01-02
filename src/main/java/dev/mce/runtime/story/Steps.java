@@ -27,8 +27,8 @@ public final class Steps {
 
     /** What the player gets through; anything else goes on by itself or has an end only sometimes. */
     public static final Set<String> KINDS = Set.of(
-            "quest", "move", "skip", "ride", "corridor", "duel", "boss", "chase", "summon", "board", "inquiry", "beams", "lock", "melody",
-            "rune", "scatter", "dream", "disaster", "ask", "call", "errand", "chat", "credits", "previously");
+            "quest", "move", "skip", "ride", "corridor", "duel", "boss", "chase", "summon", "defend", "board", "inquiry", "beams", "lock", "melody",
+            "rune", "shadow", "unearth", "scatter", "dream", "disaster", "ask", "call", "errand", "chat", "credits", "previously", "mover", "build", "land_wave", "rift", "weightless", "ray", "dome", "gun", "effort", "haunt", "loose");
 
     private static final int LOST = -1;
 
@@ -37,6 +37,7 @@ public final class Steps {
     /** The field with what comes after it, null when it never ends by itself. */
     public static String end(Action a) {
         if (!KINDS.contains(a.type()) || a instanceof Action.Move m && m.to().isEmpty()) return null;
+        if (a instanceof dev.mce.data.model.Mover m && (m.whole() || !m.on())) return null; // it is only put there, or stopped
         for (String name : ENDS) if (with(a, name, new StepDone("?", false)) != null) return name;
         return null;
     }

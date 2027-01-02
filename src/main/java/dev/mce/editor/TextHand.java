@@ -111,7 +111,7 @@ final class TextHand {
     }
 
     /** The middle and the thirds hold on to it, unless Shift is down. */
-    private static double near(double v, int all) {
+    static double near(double v, int all) {
         if (!net.minecraft.client.gui.screens.Screen.hasShiftDown()) for (double l : LINES) if (Math.abs(v - l * all) < NEAR) return l;
         return Mth.clamp(v / all, 0, 1);
     }
@@ -154,10 +154,15 @@ final class TextHand {
             Ui.frame(g, x0, y0, x1, y1, mine ? Ui.gold() : 0xC0FFFFFF);
             if (mine) g.fill(x1 - 3, y1 - 3, x1 + 3, y1 + 3, Ui.gold());
             if (held != e.key || grows) continue;
-            for (double l : LINES) { // what holds on to it now
-                if (Math.abs(place(held, 0) - l) < 6e-4) g.fill((int) (l * s.width), 0, (int) (l * s.width) + 1, s.height, 0x90FFD479);
-                if (Math.abs(place(held, 1) - l) < 6e-4) g.fill(0, (int) (l * s.height), s.width, (int) (l * s.height) + 1, 0x90FFD479);
-            }
+            lines(g, place(held, 0), place(held, 1), s.width, s.height);
+        }
+    }
+
+    /** What holds on to it now. */
+    static void lines(GuiGraphics g, double x, double y, int w, int h) {
+        for (double l : LINES) {
+            if (Math.abs(x - l) < 6e-4) g.fill((int) (l * w), 0, (int) (l * w) + 1, h, 0x90FFD479);
+            if (Math.abs(y - l) < 6e-4) g.fill(0, (int) (l * h), w, (int) (l * h) + 1, 0x90FFD479);
         }
     }
 }

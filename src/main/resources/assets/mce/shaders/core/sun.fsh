@@ -65,7 +65,7 @@ float body(int row, vec3 o, vec3 l) {
         vec3 a = turn(q, o - texelFetch(Bodies, ivec2(2 + 3 * i, row), 0).xyz), d = turn(q, l);
         vec3 wide = texelFetch(Bodies, ivec2(3 + 3 * i, row), 0).xyz, k = 1.0 / (d + vec3(lessThan(abs(d), vec3(1e-5))) * 2e-5);
         vec3 near = -a * k - abs(k) * wide, far = -a * k + abs(k) * wide;
-        if (most(near) < least(far) && least(far) > 0.0) return 0.0;
+        if (most(near) < least(far) && most(near) > 0.015) return 0.0;
     }
     return 1.0;
 }
@@ -79,9 +79,9 @@ ivec3 before(vec3 o, vec3 l) {
         vec3 to = ball.xyz - o;
         float along = dot(to, l);
         if (along < -ball.w || along > 40.0 || dot(to, to) - along * along > (ball.w + along * DISC) * (ball.w + along * DISC)) continue;
-        vec4 size = texelFetch(Bodies, ivec2(1, i), 0); // a body throws no shadow on itself, its boxes are not that exact
+        vec4 size = texelFetch(Bodies, ivec2(1, i), 0); // it throws a shadow on itself only when its boxes are just where it is seen
         float up = o.y - (ball.y - size.y * 0.5);
-        if (up > 0.07 && up < size.y + 0.15 && max(abs(to.x), abs(to.z)) < size.x) continue;
+        if (size.w < 0.5 && up > 0.07 && up < size.y + 0.15 && max(abs(to.x), abs(to.z)) < size.x) continue;
         out_[have++] = i;
     }
     return out_;
@@ -155,14 +155,15 @@ float open(vec3 to) {
     return deep * Much * smoothstep(1.0, 0.55, length(to) / Far);
 }
 
-void main() {
+// whole numbers go back, not nothing: Veil (it comes with Sable) cannot read a bare "return"
+int paint() {
     if (Part > 2.5) {
         ivec2 at = min(ivec2(gl_FragCoord.xy) * 2, textureSize(Depth, 0) - 1);
         fragColor = vec4(0.0);
-        if (texelFetch(Depth, at, 0).r >= 1.0) return;
+        if (texelFetch(Depth, at, 0).r >= 1.0) return 0;
         vec3 to = seen(at);
         if (open(to) > 0.0) fragColor = comes(to, face(at, to), SunAt.y > 0.0 ? SunAt : -SunAt);
-        return;
+        return 0;
     }
     vec3 d = normalize(way), l = SunAt.y > 0.0 ? SunAt : -SunAt;
     vec2 size = vec2(textureSize(Depth, 0));
@@ -172,14 +173,20 @@ void main() {
         float s = (float(i) + grain) / 14.0;
         vec3 q = Eye + d * far * s;
         float lit = 1.0, up = 0.9;
-        for (int k = 0; k < 9 && lit > 0.0; k++, up *= 1.62) {
+        for (int k = 0; k < 9 && lit > 0.0; k++) {
             vec3 e = q + l * up;
             if (e.y > Roof) break;
             if (max(abs(e.x - Eye.x), abs(e.z - Eye.z)) < 126.0 && ground(e.xz) > e.y) lit = 0.0;
+            up *= 1.62;
         }
         sum += lit;
     }
     float straight = pow(max(dot(d, l), 0.0), 5.0);
     float much = sum / 14.0 * (1.0 - exp(-far * 0.016)) * (0.14 + 0.86 * straight);
     fragColor = vec4(much, much, much, 1.0);
+    return 0;
+}
+
+void main() {
+    paint();
 }

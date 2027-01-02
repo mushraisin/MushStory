@@ -19,6 +19,7 @@ final class RealmPieces {
                     "{'type':'loop','from':7,'to':22,'anchor':'@anchor','pos':[0,0,0],'again':[{'type':'message','text':'@say_again'}]}"),
             p("loop_off", "{'type':'loop','on':false}"),
             p("build", "{'type':'build','build':'@build','how':'rise','seconds':4}"),
+            p("build_goes", "{'type':'build','build':'@build','gone':true,'how':'rise','seconds':4}"),
             p("build_unseen", "{'type':'build','build':'@build','how':'unseen'}"),
             p("twin", "{'type':'twin','anchor':'@anchor','other':'@anchor','radius':32,'look':'sepia'}"),
             p("twin_swap", "{'type':'twin','swap':true}"),
@@ -55,6 +56,7 @@ final class RealmPieces {
                             p("seconds", "4"),
                             p("how", "'rise'"),
                             p("air", "false"),
+                            p("gone", "build_gone", "true"),
                             p("then", "[{'type':'message','text':'@text'}]"))),
             Map.entry(
                     "action:twin",

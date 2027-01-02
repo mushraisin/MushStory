@@ -88,7 +88,7 @@ final class QuestPlan extends Plan {
                         .orElse(ItemStack.EMPTY);
     }
 
-    private static ItemStack egg(String id) {
+    static ItemStack egg(String id) {
         ResourceLocation is = ResourceLocation.tryParse(id.startsWith("#") ? "" : id);
         var egg = is == null ? null : SpawnEggItem.byId(BuiltInRegistries.ENTITY_TYPE.get(is));
         return egg == null ? ItemStack.EMPTY : new ItemStack(egg);

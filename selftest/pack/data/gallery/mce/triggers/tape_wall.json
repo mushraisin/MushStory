@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "tape_wall",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "tape",
+   "name": "wall",
+   "at": [
+    -3.5,
+    1.2,
+    4.5
+   ],
+   "look": "monitor",
+   "tone": "color",
+   "eye": [
+    10.6,
+    3.4,
+    -3.4
+   ],
+   "aim": [
+    16,
+    0.9,
+    2.5
+   ]
+  }
+ ]
+}

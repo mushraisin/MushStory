@@ -261,6 +261,7 @@ public final class SelfTest {
                 wait = 20;
             }
             case "close" -> mc.setScreen(null);
+            case "pause" -> mc.pauseGame(false);
             case "hud" -> mc.options.hideGui = arg.equals("off");
             case "size" -> { // of the window; a full HD screen has 480x270 units, as "size 960 540" does
                 String[] wh = arg.split(" ");

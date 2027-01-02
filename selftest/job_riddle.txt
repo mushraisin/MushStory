@@ -1,0 +1,85 @@
+# The author makes a lock, a melody and a sign in an event from nothing
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd kill @e[type=mce:npc]
+cmd forceload add 180 100 260 160
+cmd tp @s 200 121 120 0 15
+settle
+wait 40
+cmd fill 185 120 105 215 128 145 minecraft:air
+cmd fill 185 119 105 215 119 145 minecraft:grass_block
+cmd tp @s 200.5 120 120.5 0 25
+cmd clear @s
+wait 20
+press key.mce.editor
+wait 12
+button mce.editor.home.new.trigger
+wait 8
+shot a1_when
+click 240 60
+wait 10
+shot a2_name
+shot a1_when
+click 240 60
+wait 10
+key enter
+wait 60
+press key.attack
+wait 40
+shot a2_event
+button mce.editor.studio.more
+wait 10
+type замок
+wait 10
+shot lock_menu
+key enter
+wait 30
+shot lock_1
+button gui.back
+wait 20
+button mce.editor.studio.more
+wait 10
+type мелод
+wait 10
+shot melody_menu
+key enter
+wait 30
+shot melody_1
+button gui.back
+wait 20
+button mce.editor.studio.more
+wait 10
+type знак
+wait 10
+shot rune_menu
+key enter
+wait 30
+shot rune_1
+button gui.back
+wait 20
+button mce.editor.studio.more
+wait 10
+type бій
+wait 10
+shot fight_menu
+key enter
+wait 30
+shot fight_1
+button gui.back
+wait 20
+button mce.editor.studio.more
+wait 10
+type погон
+wait 10
+shot chase_menu
+key enter
+wait 30
+shot chase_1
+button gui.back
+wait 20
+shot z_event
+quit

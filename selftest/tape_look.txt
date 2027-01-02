@@ -1,0 +1,81 @@
+# A screen with what a camera sees, and somebody in it who is not there (D285)
+size 1280 720
+cmd gamemode creative
+quiet
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 18000
+cmd weather clear
+cmd forceload add 1480 880 1540 930
+cmd tp @s 1500.5 120 900.5 0 0
+wait 60
+cmd kill @e[type=!player,distance=..60]
+cmd fill 1492 119 894 1522 126 910 minecraft:air
+cmd fill 1493 119 895 1521 119 909 minecraft:dark_oak_planks
+cmd fill 1493 119 895 1507 124 909 minecraft:stone_bricks hollow
+cmd fill 1509 119 895 1521 124 907 minecraft:spruce_planks hollow
+cmd fill 1493 119 895 1521 119 909 minecraft:dark_oak_planks
+cmd fill 1499 120 904 1501 120 904 minecraft:dark_oak_slab[type=top]
+cmd setblock 1495 123 898 minecraft:lantern[hanging=true]
+cmd setblock 1505 123 906 minecraft:lantern[hanging=true]
+cmd setblock 1519 123 900 minecraft:soul_lantern[hanging=true]
+cmd setblock 1512 120 905 minecraft:red_bed[facing=south,part=head]
+cmd setblock 1512 120 904 minecraft:red_bed[facing=south,part=foot]
+cmd fill 1520 120 902 1520 122 904 minecraft:bookshelf
+cmd setblock 1518 120 906 minecraft:chest[facing=north]
+cmd setblock 1515 120 906 minecraft:crafting_table
+cmd setblock 1494 120 901 minecraft:chest[facing=east]
+cmd setblock 1494 120 903 minecraft:barrel[facing=up]
+cmd fill 1506 120 898 1506 122 900 minecraft:bookshelf
+cmd setblock 1500 120 895 minecraft:dark_oak_door[facing=south,half=lower]
+cmd setblock 1500 121 895 minecraft:dark_oak_door[facing=south,half=upper]
+settle
+cmd clear @s
+cmd tp @s 1500.5 120 900.5 0 4
+cmd mce trigger fire gallery:tape_live
+cmd mce trigger fire gallery:tape_wall
+wait 50
+shot a1_live
+cmd tp @s 1500.5 120 902.6 0 12
+wait 30
+shot a2_near
+cmd tp @s 1500.5 120 902.6 180 0
+wait 30
+cmd tp @s 1500.5 120 902.6 0 12
+wait 20
+shot a3_nearer
+wait 70
+state
+shot a4_got
+cmd tp @s 1497 120 902.6 0 0
+wait 20
+shot a5_wall
+cmd tp @s 1517.5 120 903.5 138 -18
+wait 20
+shot a6_camera
+cmd tp @s 1500.5 120 900.5 0 4
+wait 10
+cmd mce trigger fire gallery:tape_past
+wait 20
+cmd tp @s 1512.5 120 898 -50 0
+wait 20
+hold w 22
+wait 40
+cmd tp @s 1517 120 901 90 0
+wait 20
+hold w 18
+wait 40
+cmd tp @s 1500.5 120 902.6 0 12
+wait 24
+shot b1_snow
+wait 25
+shot b2_plays
+wait 60
+shot b3_plays
+wait 90
+shot b4_end
+wait 60
+shot b5_end
+wait 30
+state
+quit

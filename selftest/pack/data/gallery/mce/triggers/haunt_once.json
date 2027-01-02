@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "haunt_once",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "haunt",
+   "radius": 9,
+   "every": 0,
+   "does": [
+    "doors",
+    "chests",
+    "knocks"
+   ],
+   "then": [
+    {
+     "type": "give",
+     "item": "minecraft:diamond",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

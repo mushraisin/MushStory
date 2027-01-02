@@ -17,8 +17,13 @@ final class TalkWords {
         spots = new Spots(session, tree);
     }
 
+    static String them() {
+        return I18n.get("mce.editor.value.them");
+    }
+
     String person(String id) {
         if (id.isEmpty()) return I18n.get("mce.editor.talk.nobody");
+        if (id.equals(Cast.THEM)) return them();
         return id.equals(Cue.PLAYER)
                 ? I18n.get("mce.editor.value.player")
                 : id.contains(":") ? values.name("npc", id) : EditorText.value("to", id);

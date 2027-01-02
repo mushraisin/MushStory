@@ -5,23 +5,20 @@ import com.google.gson.JsonObject;
 import dev.mce.MceServices;
 import dev.mce.data.model.Action;
 import dev.mce.data.model.Realm;
-import dev.mce.data.model.V3;
-import dev.mce.runtime.scene.AnchorStore;
 import dev.mce.runtime.story.Builds;
-import dev.mce.runtime.timeline.AnchorFrame;
+import dev.mce.runtime.terrain.Flying;
+import dev.mce.runtime.terrain.Order;
+import dev.mce.runtime.terrain.Unstick;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Random;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -29,10 +26,6 @@ import org.slf4j.LoggerFactory;
 
 /** A saved place comes block after block; each flies there first (D90). */
 final class BuildRun extends OwnRun<Realm.Build> {
-    /** How long a block flies, as in the view of the client. */
-    static final int FLY = 9;
-
-    private static final int SHOWN = 90;
     /** Nothing falls off and no neighbour wakes while the place is not whole. */
     private static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
 
@@ -51,38 +44,25 @@ final class BuildRun extends OwnRun<Realm.Build> {
     }
 
     private boolean plan(ServerPlayer p) {
-        var plan = Builds.read(p.server, what.build()).orElse(null);
-        AnchorStore.Anchor a =
-                what.anchor().flatMap(AnchorStore.get(p.server)::find).orElse(null);
-        if (plan == null || what.anchor().isPresent() && a == null) {
+        Builds.Placed place = Builds.placed(p.server, what.build(), what.anchor(), what.pos()).orElse(null);
+        if (place == null) {
             LoggerFactory.getLogger("MCE/Play").warn("The place {} or its anchor is not there", what.build());
             return false;
         }
-        level = p.server.getLevel(a == null ? ResourceKey.create(Registries.DIMENSION, plan.level()) : a.dimension());
-        if (level == null) return false;
-        AnchorFrame f = a == null ? plan.home() : Builds.straight(a.frame());
-        var turn = plan.turned(f.yaw());
+        level = place.level();
         List<Change> out = new ArrayList<>();
-        for (Builds.Put b : plan.blocks()) {
-            if (!what.air() && b.state().isAir()) continue;
-            V3 w = f.toWorld(b.at().add(what.pos()));
-            BlockPos at = BlockPos.containing(w.x(), w.y(), w.z());
-            BlockState to = b.state().rotate(turn);
-            if (level.getBlockState(at) != to)
-                out.add(new Change(at, to, b.inside().orElse(null)));
+        for (Builds.At b : place.all()) {
+            BlockState to = b.state(), now = level.getBlockState(b.pos());
+            if ((what.gone() || !what.air()) && to.isAir()) continue;
+            if (what.gone()) { // only what belongs to it; somebody may have built there
+                if (now.is(to.getBlock())) out.add(new Change(b.pos(), Blocks.AIR.defaultBlockState(), null));
+            } else if (now != to) out.add(new Change(b.pos(), to, b.inside().orElse(null)));
         }
         if (out.isEmpty()) return true;
         BlockPos low = out.stream().map(Change::at).reduce(BlockPos::min).orElseThrow();
         BlockPos high = out.stream().map(Change::at).reduce(BlockPos::max).orElseThrow();
         room = AABB.encapsulatingFullBlocks(low, high);
-        Collections.shuffle(out, new Random(what.build().hashCode()));
-        switch (what.how()) {
-            case RISE -> out.sort(Comparator.comparingInt(c -> c.at.getY()));
-            case FALL -> out.sort(Comparator.comparingInt(c -> c.at.getY() + (c.to.isAir() ? 1000 : 0)));
-            case SPREAD ->
-                out.sort(Comparator.comparingDouble(c -> room.getCenter().distanceToSqr(c.at.getCenter())));
-            default -> {}
-        }
+        Order.sort(out, Change::at, c -> c.to.isAir(), what.how(), what.gone(), what.build().hashCode(), p.position());
         left.addAll(out);
         all = out.size();
         return true;
@@ -100,13 +80,14 @@ final class BuildRun extends OwnRun<Realm.Build> {
         while (all - left.size() < want && !left.isEmpty()) now.add(left.poll());
         if (!now.isEmpty()) {
             if (!once) show(now);
-            flying.add(new Due(once ? age : age + FLY, now));
+            now.stream().filter(c -> c.to.isAir()).forEach(this::put); // it flies away from there
+            flying.add(new Due(once ? age : age + Flying.TICKS, now.stream().filter(c -> !c.to.isAir()).toList()));
         }
         while (!flying.isEmpty() && flying.peek().tick <= age)
             flying.poll().blocks.forEach(this::put);
         if (once && age == 1 && room != null) puff();
         if (!left.isEmpty() || !flying.isEmpty()) return true;
-        free();
+        Unstick.from(level, room);
         return false;
     }
 
@@ -124,6 +105,7 @@ final class BuildRun extends OwnRun<Realm.Build> {
 
     private void put(Change c) {
         MceServices.get().progress().world().change(level, c.at, where, () -> {
+            if (c.to.isAir()) Clearable.tryClear(level.getBlockEntity(c.at)); // else a chest throws everything out
             level.setBlock(c.at, c.to, QUIET);
             BlockEntity holder = c.inside == null ? null : level.getBlockEntity(c.at);
             if (holder != null) {
@@ -135,20 +117,12 @@ final class BuildRun extends OwnRun<Realm.Build> {
     }
 
     private void show(List<Change> blocks) {
-        JsonArray list = new JsonArray();
-        int step = Math.max(1, blocks.size() / SHOWN);
-        for (int i = 0; i < blocks.size(); i += step) {
-            Change c = blocks.get(i);
-            list.add(c.at.getX());
-            list.add(c.at.getY());
-            list.add(c.at.getZ());
-            // what goes away crumbles
-            list.add(c.to.isAir() ? -Block.getId(level.getBlockState(c.at)) : Block.getId(c.to));
+        Flying f = new Flying(blocks.size(), what.gone());
+        for (Change c : blocks) { // what goes away leaves from where it is
+            boolean leaves = c.to.isAir();
+            f.add(c.at, leaves ? level.getBlockState(c.at) : c.to, leaves);
         }
-        JsonObject o = new JsonObject();
-        o.add("blocks", list);
-        o.addProperty("how", what.how().id);
-        tellNear(o);
+        f.send(level, room.getCenter(), what.how().id);
     }
 
     private void puff() {
@@ -156,24 +130,7 @@ final class BuildRun extends OwnRun<Realm.Build> {
         JsonArray list = new JsonArray();
         for (double v : new double[] {room.minX, room.minY, room.minZ, room.maxX, room.maxY, room.maxZ}) list.add(v);
         o.add("puff", list);
-        tellNear(o);
-    }
-
-    private void tellNear(JsonObject o) {
-        var told = new dev.mce.runtime.net.PlayPayloads.Told("build", true, o.toString());
-        for (ServerPlayer p : level.players())
-            if (p.position().distanceToSqr(room.getCenter()) < 160 * 160) dev.mce.runtime.net.MceNetwork.send(p, told);
-    }
-
-    /** Whoever stands in a wall now is put on top of it. */
-    private void free() {
-        if (room == null) return;
-        for (ServerPlayer p : level.players()) {
-            if (!room.inflate(1).intersects(p.getBoundingBox())) continue;
-            for (int i = 0; i < 48 && !level.noCollision(p, p.getBoundingBox().move(0, i, 0)); i++)
-                if (level.noCollision(p, p.getBoundingBox().move(0, i + 1, 0)))
-                    p.teleportTo(p.getX(), p.getY() + i + 1, p.getZ());
-        }
+        Flying.near(level, room.getCenter(), "build", o);
     }
 
     @Override

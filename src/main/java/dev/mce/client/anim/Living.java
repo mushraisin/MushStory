@@ -23,6 +23,13 @@ final class Living {
     private final PlayList plays = new PlayList();
     private int still, left, count;
     private boolean on;
+    /** It has put its work aside. */
+    final Steps.Eased aside = new Steps.Eased();
+
+    /** What somebody does at work, which rests while they are spoken to (D281); any other way to stand goes on. */
+    static boolean work(ResourceLocation idle) {
+        return idle.getPath().startsWith("work_");
+    }
 
     private static ResourceLocation id(String name) {
         return ResourceLocation.fromNamespaceAndPath("mce", name);

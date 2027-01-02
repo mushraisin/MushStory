@@ -1,6 +1,7 @@
 package dev.mce.runtime.npc;
 
 import dev.mce.runtime.play.Carrier;
+import dev.mce.runtime.power.Shot;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -15,6 +16,7 @@ public final class NpcTypes {
     private final DeferredRegister<EntityType<?>> entities;
     private final Supplier<EntityType<NpcEntity>> npc;
     private final Supplier<EntityType<Carrier>> carrier;
+    private final Supplier<EntityType<Shot>> shot;
 
     public NpcTypes(String modId) {
         entities = DeferredRegister.create(Registries.ENTITY_TYPE, modId);
@@ -34,6 +36,15 @@ public final class NpcTypes {
                         .noSave()
                         .noSummon()
                         .build("carrier"));
+        shot = entities.register(
+                "shot",
+                () -> EntityType.Builder.<Shot>of(Shot::new, MobCategory.MISC)
+                        .sized(0.4f, 0.4f)
+                        .clientTrackingRange(12)
+                        .updateInterval(20)
+                        .noSave()
+                        .noSummon()
+                        .build("shot"));
     }
 
     public void register(IEventBus modBus) {
@@ -52,6 +63,10 @@ public final class NpcTypes {
 
     public EntityType<Carrier> carrier() {
         return carrier.get();
+    }
+
+    public EntityType<Shot> shot() {
+        return shot.get();
     }
 
     public EntityType<NpcEntity> npc() {

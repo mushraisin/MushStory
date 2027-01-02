@@ -1,0 +1,7 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "wave_bloom",
+ "repeat": "always",
+ "actions": [{"type": "land_wave", "anchor": "land", "at": [14, 0, 0], "height": 1, "radius": 30, "speed": 8, "times": 2, "inward": true, "block": "minecraft:grass_block", "plants": ["minecraft:short_grass", "minecraft:poppy", "minecraft:cornflower", "minecraft:azure_bluet", "minecraft:dandelion"]}]
+}

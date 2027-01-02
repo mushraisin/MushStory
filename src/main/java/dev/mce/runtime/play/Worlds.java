@@ -90,6 +90,14 @@ public final class Worlds {
         bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> ALL.remove(e.getEntity().getUUID()));
     }
 
+    /** The game begins anew: no snow of a story lies there, and nobody has drawn a map yet. */
+    public static void begins(MinecraftServer server) {
+        for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
+            Drifts.end(level);
+            Land.of(level).forget();
+        }
+    }
+
     private static WorldRules rules(ServerPlayer p) {
         Now n = ALL.get(p.getUUID());
         return n == null ? WorldRules.NONE : n.law.rules();

@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "power_ray",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "ray",
+   "name": "blue",
+   "at": [
+    0,
+    0,
+    14
+   ],
+   "from": [
+    10,
+    70,
+    30
+   ],
+   "width": 3,
+   "seconds": 1,
+   "lasts": 20,
+   "hit": [
+    {
+     "type": "give",
+     "item": "minecraft:apple"
+    }
+   ]
+  }
+ ]
+}

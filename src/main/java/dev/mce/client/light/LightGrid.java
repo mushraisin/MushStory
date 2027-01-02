@@ -4,15 +4,16 @@ import com.mojang.blaze3d.platform.GlConst;
 import com.mojang.blaze3d.platform.GlStateManager;
 import java.nio.ByteBuffer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LightLayer;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
-import org.lwjgl.opengl.GL30;
 import org.lwjgl.system.MemoryUtil;
 
 /**
  * What the blocks around a lamp do to light (D76, D174), for the shader: a picture with the layers of a cube beside each
- * other, one point a block, which is a form of {@link LightShapes}. The cube is a little larger than needed, so a lamp
+ * other, one point a block, which is a form of {@link LightShapes} and how much light of the sky and of blocks is there. The cube is a little larger than needed, so a lamp
  * that moves does not renew it at once.
  */
 final class LightGrid {
@@ -24,6 +25,8 @@ final class LightGrid {
     BlockPos from = BlockPos.ZERO;
     long used;
     private long made = Long.MIN_VALUE / 2;
+    /** So often it was looked at; the light of new land comes a little later than its blocks. */
+    private int times;
 
     LightGrid(int size) {
         this.size = size;
@@ -76,7 +79,7 @@ final class LightGrid {
     /** @param world of the world, where it is known what changes; else it is looked again and again */
     boolean old(long now, boolean world) {
         if (!world) return now - made > OLD;
-        if (now - made > 16 * OLD) return true; // land that has come later
+        if (now - made > OLD << Math.min(4, times)) return true; // land that has come later
         for (int i = 0; i < CHANGED.length; i++) {
             BlockPos p = CHANGED[i];
             if (p == null || WHEN[i] < made) continue;
@@ -89,19 +92,25 @@ final class LightGrid {
     /** @param from its corner */
     void make(BlockGetter level, BlockPos from, LightShapes shapes, long now) {
         made = now;
+        times = this.from.equals(from) ? times + 1 : 0;
         this.from = from;
         int rows = Math.ceilDiv(size, columns), wide = columns * size;
-        ByteBuffer b = MemoryUtil.memCalloc(wide * rows * size);
+        ByteBuffer b = MemoryUtil.memCalloc(3 * wide * rows * size);
+        boolean world = level instanceof BlockAndTintGetter;
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int y = 0; y < size; y++) {
             int left = y % columns * size, top = y / columns * size;
             for (int z = 0; z < size; z++)
                 for (int x = 0; x < size; x++) {
                     at.set(from.getX() + x, from.getY() + y, from.getZ() + z);
-                    b.put((top + z) * wide + left + x, (byte) shapes.of(level, at, level.getBlockState(at)));
+                    int i = 3 * ((top + z) * wide + left + x), kind = shapes.of(level, at, level.getBlockState(at));
+                    b.put(i, (byte) kind);
+                    if (!world || kind == LightShapes.ALL) continue;
+                    b.put(i + 1, (byte) (17 * ((BlockAndTintGetter) level).getBrightness(LightLayer.SKY, at)));
+                    b.put(i + 2, (byte) (17 * ((BlockAndTintGetter) level).getBrightness(LightLayer.BLOCK, at)));
                 }
         }
-        fill(texture, wide, rows * size, GL30.GL_R8, GL11.GL_RED, b);
+        fill(texture, wide, rows * size, GL11.GL_RGB8, GL11.GL_RGB, b);
         MemoryUtil.memFree(b);
     }
 

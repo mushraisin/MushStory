@@ -47,7 +47,7 @@ final class Side {
 
     /** What is made here and listed, in this order. */
     static final List<String> KINDS =
-            List.of("scene", "dialogue", "npc", "quest", "trigger", "realm", "role", "panel", "note", "effect", "animation");
+            List.of("scene", "dialogue", "npc", "quest", "trigger", "realm", "role", "folk", "panel", "note", "effect", "animation");
 
     private static final List<String> PAGES = List.of("stages", "rules", "theme", "menu", "state", "packs", "learn", "all");
 

@@ -149,15 +149,15 @@ final class FormView {
         // the settings of one card show only what is in it, without a line for itself
         for (Form.Line l : lines) if (at == null && l.sort() == Form.Sort.FIELD && !Form.flag(l) && l.row().path().startsWith(path + ".")) at = l;
         if (at == null) return;
+        // the first thing of a new part that waits for the author
+        if (write && at.sort() != Form.Sort.FIELD) {
+            for (Form.Line l : lines.reversed())
+                if ((l.row().path().startsWith(path + ".") || l.row().path().equals(path + "[0]")) && l.sort() == Form.Sort.FIELD && !Form.flag(l)) at = l;
+        }
         int y = places.get(id(at));
         if (y < scroll || y + 4 * ROW > scroll + room()) scroll = Math.max(0, y - room() / 3);
         scroll = Math.clamp(scroll, 0, Math.max(0, height - room()));
         if (!write) return;
-        // the first thing of a new part that waits for the author
-        if (at.sort() != Form.Sort.FIELD) {
-            for (Form.Line l : lines.reversed())
-                if ((l.row().path().startsWith(path + ".") || l.row().path().equals(path + "[0]")) && l.sort() == Form.Sort.FIELD && !Form.flag(l)) at = l;
-        }
         if (at.sort() == Form.Sort.FIELD && !Form.flag(at)) hand.change(at, middle() + 4, y(at) + ROW);
         if (field instanceof WordsBox w) w.whole();
     }
@@ -248,6 +248,11 @@ final class FormView {
                 hand.act(l, Math.max(mx, middle() + 1), my);
                 return;
             }
+    }
+
+    /** One of the things known is picked for a value that has no line here. */
+    void pick(DocTree.Row r, double mx, double my) {
+        hand.change(new Form.Line(Form.Sort.FIELD, r, "", 0, false), mx, my);
     }
 
     /** One more of a list that may not be there yet: nothing is written until it is chosen which. */
@@ -385,7 +390,7 @@ final class FormView {
     /** The open list, over everything else. */
     void renderBox(GuiGraphics g, int mx, int my) {
         box.render(g, font, mx, my, right, bottom);
-        if (field instanceof WordsBox w) w.over(g, mx, my);
+        if (field instanceof WordsBox w && field.getY() > top - ROW && field.getY() + field.getHeight() < bottom + 4) w.over(g, mx, my); // not when it is scrolled away
         Form.Line l = over(mx, my) && !busy() ? at(my) : null;
         FormIcons.Does does = l == null ? null : icons.at(l, mx);
         if (does != null) g.renderTooltip(font, does.words(), mx, my);

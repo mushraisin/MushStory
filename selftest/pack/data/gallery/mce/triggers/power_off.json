@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "when": "signal",
+ "of": "power_off",
+ "repeat": "always",
+ "actions": [
+  {
+   "type": "weightless",
+   "off": true
+  },
+  {
+   "type": "ray",
+   "off": true
+  },
+  {
+   "type": "dome",
+   "off": true
+  }
+ ]
+}

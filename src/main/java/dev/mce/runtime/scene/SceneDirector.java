@@ -108,15 +108,24 @@ public final class SceneDirector {
 
     private StartResult start(ResourceLocation id, ServerPlayer origin, Collection<ServerPlayer> viewers, int from, boolean goesOn) {
         server = origin.server;
-        StoryRegistry r = registry.get();
-        SceneDef def = r.scenes().get(id);
+        return start(id, registry.get().scenes().get(id), origin, viewers, from, goesOn, null);
+    }
+
+    /** A live scene that is no document of a story, at a place of its own (D279). */
+    boolean start(ResourceLocation id, SceneDef def, ServerPlayer origin, SceneStart.Ground at) {
+        server = origin.server;
+        return start(id, def, origin, List.of(), 0, false, at) == StartResult.STARTED;
+    }
+
+    private StartResult start(
+            ResourceLocation id, SceneDef def, ServerPlayer origin, Collection<ServerPlayer> viewers, int from, boolean goesOn, SceneStart.Ground at) {
         if (def == null) return StartResult.UNKNOWN_SCENE;
         boolean live = def.mode() == Enums.SceneMode.LIVE;
         if (live && running().anyMatch(s -> s.sceneId.equals(id))) return StartResult.BUSY;
         for (ServerPlayer v : viewers) if (!live && watching(v.getUUID()).isPresent()) return StartResult.BUSY;
 
         if (!live) rewind.point(origin, "scene", id);
-        SceneInstance inst = SceneStart.make(this, nextInstance++, id, def, origin, viewers,
+        SceneInstance inst = SceneStart.make(this, nextInstance++, id, def, origin, viewers, at,
                 goesOn ? p -> free(p) && StoryOpen.leftScene(p.getUUID(), id) : this::free); // others have seen it
         inst.from = Math.max(0, from);
         inst.goesOn = goesOn;
@@ -135,12 +144,15 @@ public final class SceneDirector {
             Set<UUID> ids = inst.viewers;
             ids.clear();
             for (ServerPlayer p : server.getPlayerList().getPlayers()) if (around.sees(inst, p, 0)) ids.add(p.getUUID());
-            viewers = online(inst).filter(p -> watching(p.getUUID()).isEmpty()).toList();
+            viewers = online(inst).filter(p -> inst.apart() || watching(p.getUUID()).isEmpty()).toList();
         } else rewind.begins(inst, origin);
         if (npcs != null) inst.actors.spawn(npcs, inst.level);
         List<SceneTimeline.Fired> begins = SceneActions.begin(inst, from);
         byte[] json = SceneSender.definition(inst.timeline, SceneSender.curves(r, inst.sceneId), inst.brought);
+        inst.land.take();
+        inst.targets = new Targets(inst, p -> broadcast(inst, p));
         for (ServerPlayer v : viewers) SceneSender.start(inst, v, json, r, acquaintances);
+        inst.land.lift();
         // the first keys fire on start; tick() then fires (prev, cur]
         fire(inst, begins, from - 1);
         if (inst.clock.active().isPresent()) sync(inst, false, ScenePayloads.Clock.GOING);
@@ -182,7 +194,7 @@ public final class SceneDirector {
         return watching(player).filter(s -> !s.coming).isPresent();
     }
 
-    Stream<SceneInstance> running() {
+    public Stream<SceneInstance> running() {
         return active.values().stream();
     }
 
@@ -199,7 +211,11 @@ public final class SceneDirector {
         for (SceneInstance s : new ArrayList<>(active.values())) {
             s.viewers.removeIf(u -> server.getPlayerList().getPlayer(u) == null);
             if (s.live()) around.tick(s, server);
-            else if (s.viewers.isEmpty()) {
+            if (!s.land.none()) {
+                online(s).forEach(Afloat::hold);
+                s.land.tick();
+            }
+            if (!s.live() && s.viewers.isEmpty()) {
                 finish(s);
                 continue;
             }
@@ -227,11 +243,15 @@ public final class SceneDirector {
         SceneClock.Step step = s.clock.advance();
         boolean jumped = fire(s, step.fired(), was);
         s.actors.tick(s.clock.tick(), t -> Audience.eye(online(s), s));
+        s.targets.tick();
         if (step.ended().isPresent()) {
             SceneClock.Ended e = step.ended().get();
             sync(s, false, e.success() ? Math.max(0, e.input()) : ScenePayloads.Clock.MISSED);
             if (!jumped && settle(s, e)) return;
             if (!jumped && !e.outcomes().isEmpty()) rewind.changed(s, was);
+        } else if (s.clock.driven()) {
+            s.still = s.clock.rate() == 0 ? s.still + 1 : 0;
+            if (s.still < 10) sync(s, false, ScenePayloads.Clock.GOING);
         } else if (control >= 0 || s.clock.active().isPresent() || Math.abs(rate - s.clock.rate()) > 1e-4) {
             sync(s, false, ScenePayloads.Clock.GOING);
         }
@@ -298,10 +318,38 @@ public final class SceneDirector {
         StoryRegistry r = registry.get();
         byte[] json = SceneSender.definition(s.timeline, SceneSender.curves(r, s.sceneId), s.brought);
         SceneSender.start(s, p, json, r, acquaintances);
+        if (s.targets != null) s.targets.send(x -> MceNetwork.send(p, x));
     }
 
     void sync(SceneInstance s, boolean jump, int result) {
         broadcast(s, SceneSender.clock(s, jump, result));
+    }
+
+    /** Somebody has stepped on a piece that flies, or left it: those around draw them there (D276). */
+    public void aboard(ServerPlayer p, dev.mce.runtime.net.CarryPayloads.Aboard a) {
+        SceneInstance s = active.get(a.scene());
+        if (s == null || !s.viewers.contains(p.getUUID())) return;
+        var told = new dev.mce.runtime.net.CarryPayloads.Aboard(p.getId(), a.scene(), a.prop(), a.x(), a.y(), a.z());
+        online(s).filter(x -> x != p).forEach(x -> MceNetwork.send(x, told));
+    }
+
+    /** A player says that they have struck a thing of a live scene (D278). */
+    public void strikes(ServerPlayer p, dev.mce.runtime.net.CarryPayloads.Struck a) {
+        SceneInstance s = active.get(a.scene());
+        if (s != null && s.targets != null && s.viewers.contains(p.getUUID())) s.targets.strikes(p, a.prop());
+    }
+
+    /** The ray of a weapon through all live scenes (D283). @return how far it comes */
+    public double beam(ServerPlayer p, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to, int blows) {
+        double best = from.distanceTo(to);
+        for (SceneInstance s : running().filter(s -> s.targets != null && s.level == p.level()).toList())
+            best = s.targets.beam(p, from, from.add(to.subtract(from).normalize().scale(best)), blows);
+        return best;
+    }
+
+    /** Something bursts among the things of live scenes. */
+    public void blast(net.minecraft.server.level.ServerLevel level, ServerPlayer p, net.minecraft.world.phys.Vec3 at, double wide, int blows) {
+        running().filter(s -> s.targets != null && s.level == level).forEach(s -> s.targets.blast(p, at, wide, blows));
     }
 
     /** A key of the running control went down or up at a player. */
@@ -365,6 +413,36 @@ public final class SceneDirector {
         return s.isPresent();
     }
 
+    /** Somebody plays it now. */
+    public boolean runs(ResourceLocation id) {
+        return running().anyMatch(s -> s.sceneId.equals(id));
+    }
+
+    /** How many blows its things still bear (D278). */
+    public Map<String, Integer> struck(ResourceLocation id) {
+        return running().filter(s -> s.sceneId.equals(id) && s.targets != null).findFirst().map(s -> s.targets.left()).orElse(Map.of());
+    }
+
+    /** What comes when its time is over, in the same tick: so nothing of it is gone for a moment. */
+    public void then(ResourceLocation id, java.util.function.Consumer<Map<String, Integer>> does) {
+        running().filter(s -> s.sceneId.equals(id)).forEach(s -> s.then = does);
+    }
+
+    /** The same when the scene has begun once more. */
+    public void struck(ResourceLocation id, Map<String, Integer> had) {
+        running().filter(s -> s.sceneId.equals(id) && s.targets != null).forEach(s -> s.targets.goesOn(had));
+    }
+
+    /** It is over as if its time were, without the one that comes after it (D277). */
+    public void over(ResourceLocation id) {
+        List.copyOf(active.values()).stream().filter(s -> s.sceneId.equals(id)).forEach(s -> finish(s, End.GOES_ON));
+    }
+
+    /** Somebody else has its clock: it is at this part of it, 0 to 1, until the next word. */
+    void drive(ResourceLocation id, double part) {
+        running().filter(s -> s.sceneId.equals(id)).forEach(s -> s.clock.drive(part * s.timeline.duration()));
+    }
+
     public void stopAll(java.util.function.Predicate<ResourceLocation> which) {
         List.copyOf(active.values()).stream().filter(s -> which.test(s.sceneId)).forEach(s -> finish(s, End.CUT));
     }
@@ -382,7 +460,8 @@ public final class SceneDirector {
             next = Optional.empty();
         }
         if (!s.viewers.isEmpty()) rewind.over(s);
-        s.actors.finish();
+        s.actors.finish("scene " + s.sceneId);
+        s.land.end(how == End.CUT);
         boolean stays = s.timeline.definition().site().stays();
         if (!s.live() && !s.coming)
             s.actors.placePlayers(Audience.acting(online(s)).stream().filter(p -> stays || !Trips.away(p)));
@@ -393,6 +472,7 @@ public final class SceneDirector {
             trips.over(online(s).toList(), stays && !s.coming, how == End.CUT, on, dialogues::sceneFinished);
             online(s).forEach(around::again);
         }
+        if (next.isEmpty() && how == End.OVER && s.then != null) s.then.accept(s.targets == null ? Map.of() : s.targets.left());
         List<ServerPlayer> viewers = online(s).toList();
         if (next.isEmpty() || viewers.isEmpty()) return;
         start(next.get(), viewers.get(0), viewers);
@@ -400,7 +480,7 @@ public final class SceneDirector {
     }
 
     private void broadcast(SceneInstance s, CustomPacketPayload p) {
-        online(s).filter(x -> !s.live() || watching(x.getUUID()).isEmpty()).forEach(x -> MceNetwork.send(x, p));
+        online(s).filter(x -> !s.live() || s.apart() || watching(x.getUUID()).isEmpty()).forEach(x -> MceNetwork.send(x, p));
     }
 
     Stream<ServerPlayer> online(SceneInstance s) {

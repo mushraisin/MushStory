@@ -25,10 +25,15 @@ uniform mat4 Pane;         // to a place on it: 0 to 1 each way, and 0 deep
 uniform float Stained;
 uniform float House;       // 1: the thing at the lamp is its lantern, which does not become white by its own light
 uniform float Rays;        // to so many points of the lamp it is looked whether the way is free
+uniform sampler2D Bodies;  // a row for each body near: the ball around it, its size, its boxes (D288)
+uniform vec4 WhoA, WhoB;   // the rows of those who may stand before this lamp, -1: nobody more
+uniform vec4 Day;          // of the world: 1, how much light of blocks is taken away, the least, the brightness of the options; -1 elsewhere
+uniform vec3 Sky;          // the light under the open sky now
 uniform float Part;        // 0 what falls on things, 1 what hangs in the air, 2 how hidden a place is, 3 the way each face looks
 
 const int WHOLE = 255, LEAVES = 254, GLASS = 200;
-const float WIDE = 0.17;   // half of a lamp: it is no point, so the farther a shadow the softer
+const float WIDE = 0.2;    // half of a lamp: it is no point, so the farther a shadow the softer
+const float BRIGHT = 0.9;  // as light as lamps make the world at most, 1 is noon
 const float MOST_AIR = 0.42, MOST_BEAM = 0.6; // the glow is wide and coloured, but never a white spot
 
 in vec2 place;
@@ -47,8 +52,17 @@ vec3 point(vec2 at, float depth) {
     return p.xyz / p.w;
 }
 
-float noise(vec2 at) {
-    return fract(52.9829189 * fract(dot(at, vec2(0.06711056, 0.00583715))));
+// each of 16 dots beside each other looks elsewhere, and light_lay puts just 16 together again: no grain is left
+const int TURN[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
+
+int part16() {
+    ivec2 c = ivec2(gl_FragCoord.xy) & 3;
+    return TURN[c.y * 4 + c.x];
+}
+
+// places evenly spread in a circle
+vec2 spread(float i, float all) {
+    return vec2(cos(i * 2.39996), sin(i * 2.39996)) * sqrt((i + 0.5) / all);
 }
 
 int kind(ivec3 c) {
@@ -112,7 +126,7 @@ vec3 open(vec3 p) {
     return k == WHOLE ? vec3(0.0) : k == LEAVES ? vec3(0.55) : k >= GLASS ? texelFetch(Shapes, ivec2(0, k), 0).rgb : vec3(1.0);
 }
 
-// bodies and things: whatever the picture shows between here and the lamp
+// things in a place of its own: whatever the picture shows between here and the lamp
 float bodies(vec3 p, vec3 way, float d, float start) {
     float far = min(max(d - 0.6, d * 0.6), 3.5); // not up to the lamp: what holds it would hide it
     if (far <= 0.1) return 1.0;
@@ -128,6 +142,63 @@ float bodies(vec3 p, vec3 way, float d, float start) {
         if (behind > 0.02 + 0.008 * here && behind < 0.6) return smoothstep(0.55, 1.0, s) * 0.9 + 0.06;
     }
     return 1.0;
+}
+
+vec3 turn(vec4 q, vec3 v) {
+    vec3 t = 2.0 * cross(q.xyz, v);
+    return v + q.w * t + cross(q.xyz, t);
+}
+
+// whether a box of one of the bodies is between a place and the lamp; "way" is the whole way
+bool stands(vec3 o, vec3 way) {
+    float long_ = length(way);
+    vec3 l = way / long_;
+    for (int i = 0; i < 8; i++) {
+        int row = int(i < 4 ? WhoA[i] : WhoB[i - 4]);
+        if (row < 0) return false;
+        vec4 ball = texelFetch(Bodies, ivec2(0, row), 0);
+        vec3 to = ball.xyz - o;
+        vec3 off = to - l * clamp(dot(to, l), 0.0, long_);
+        if (dot(off, off) > ball.w * ball.w) continue;
+        vec4 size = texelFetch(Bodies, ivec2(1, row), 0);
+        if (size.w < 0.5) { // its boxes are not just where it is seen: no shadow of it on itself
+            float up = -to.y + size.y * 0.5;
+            if (up > 0.07 && up < size.y + 0.15 && max(abs(to.x), abs(to.z)) < size.x) continue;
+        }
+        for (int k = 0; k < int(size.z); k++) {
+            vec4 q = texelFetch(Bodies, ivec2(4 + 3 * k, row), 0) * vec4(-1.0, -1.0, -1.0, 1.0);
+            vec3 a = turn(q, o - texelFetch(Bodies, ivec2(2 + 3 * k, row), 0).xyz), d = turn(q, l);
+            vec3 wide = texelFetch(Bodies, ivec2(3 + 3 * k, row), 0).xyz, t = 1.0 / (d + vec3(lessThan(abs(d), vec3(1e-5))) * 2e-5);
+            vec3 near = -a * t - abs(t) * wide, far = -a * t + abs(t) * wide;
+            float in_ = most(near);
+            if (in_ < least(far) && in_ > 0.015 && in_ < long_ - 0.1) return true;
+        }
+    }
+    return false;
+}
+
+// how light the game has made a place, each colour 0 to 1: between the blocks beside it, whole ones do not count
+vec3 lit(vec3 p) {
+    vec3 q = p - 0.5;
+    ivec3 c = ivec3(floor(q));
+    vec3 f = q - vec3(c);
+    vec2 sum = vec2(0.0);
+    float all = 0.0;
+    int n = int(Size), k = int(Columns);
+    for (int i = 0; i < 8; i++) {
+        ivec3 o = ivec3(i & 1, i >> 1 & 1, i >> 2), e = clamp(c + o, ivec3(0), ivec3(n - 1));
+        vec3 t = texelFetch(Grid, ivec2(e.y % k * n + e.x, e.y / k * n + e.z), 0).rgb;
+        if (t.r > 0.998) continue;
+        vec3 w = mix(1.0 - f, f, vec3(o));
+        float much = w.x * w.y * w.z;
+        sum += t.gb * much;
+        all += much;
+    }
+    sum /= max(all, 1e-3);
+    sum = sum / (4.0 - 3.0 * sum) * (1.0 - Day.z) + Day.z; // as the game makes brightness of it
+    float block = max(sum.y * (1.0 - Day.y), min(sum.y, 0.035 + 0.045 * sum.y));
+    vec3 much = clamp((sum.x * Sky + block * vec3(1.0, 0.85, 0.75)) * 0.96 + 0.03, 0.0, 1.0), not_ = 1.0 - much;
+    return clamp(mix(much, 1.0 - not_ * not_ * not_ * not_, Day.w), 0.06, 1.0);
 }
 
 float cone(vec3 fromLamp) {
@@ -156,6 +227,12 @@ vec3 hue(float d) {
     return c * most(Tint) / max(most(c), 1e-3);
 }
 
+// in the world: by day things keep their own colours and are only warmed, in the dark the light has its full colour
+vec3 warm(float d, float was) {
+    vec3 c = pow(Tint, vec3(mix(0.7, 1.45, smoothstep(0.0, 0.75, d / Range)) * mix(1.15, 0.5, smoothstep(0.3, 0.85, was))));
+    return c / max(most(c), 1e-3);
+}
+
 vec3 seen(ivec2 pixel) {
     pixel = clamp(pixel, ivec2(0), textureSize(Depth, 0) - 1);
     return point((vec2(pixel) + 0.5) / vec2(textureSize(Depth, 0)) * 2.0 - 1.0, texelFetch(Depth, pixel, 0).r);
@@ -180,15 +257,14 @@ vec3 deep() {
 }
 
 // corners and what stands on something get less of all light; from one point to the next it is looked elsewhere
-float hidden(ivec2 pixel, vec3 p, float grain) {
+float hidden(ivec2 pixel, vec3 p) {
     vec3 n = texelFetch(Faces, pixel / 2, 0).xyz;
     float far = length(p - Eye), sum = 0.0;
     float wide = 0.45 * abs(Fwd[1][1] / max((Fwd * vec4(p, 1.0)).w, 0.05)); // a little less than half a block
     vec2 shape = vec2(float(textureSize(Depth, 0).y) / float(textureSize(Depth, 0).x), 1.0);
     vec2 mid = (vec2(pixel) + 0.5) / vec2(textureSize(Depth, 0));
     for (int i = 0; i < 12; i++) {
-        float a = (grain + float(i) * 0.38197) * 6.2832, r = sqrt((float(i) + 0.5) / 12.0);
-        vec2 uv = mid + vec2(cos(a), sin(a)) * r * min(wide, 0.6) * 0.5 * shape;
+        vec2 uv = mid + spread(float(part16() + 16 * i), 192.0) * min(wide, 0.6) * 0.5 * shape;
         vec3 to = point(uv * 2.0 - 1.0, texture(Depth, uv).r) - p;
         float d = length(to);
         sum += max(dot(n, to) / max(d, 1e-4) - 0.12, 0.0) * smoothstep(0.75, 0.2, d);
@@ -196,7 +272,7 @@ float hidden(ivec2 pixel, vec3 p, float grain) {
     return clamp(1.0 - sum / 12.0 * 2.6, 0.0, 1.0);
 }
 
-vec4 falls(ivec2 pixel, vec3 p, float grain) {
+vec4 falls(ivec2 pixel, vec3 p) {
     vec3 toLamp = At - p;
     float d = length(toLamp);
     if (d >= Range) return vec4(0.0);
@@ -218,18 +294,26 @@ vec4 falls(ivec2 pixel, vec3 p, float grain) {
         vec3 from = p + n * 0.03, start = room(from), off = vec3(0.0);
         float wide = min(WIDE, d * 0.3);
         left = vec3(0.0);
+        bool someone = Day.x >= 0.0 || WhoA.x > -0.5;
         for (float i = 0.0; i < Rays; i++) {
-            float a = (grain + i * 0.38197) * 6.2832, r = sqrt((i + 0.5) / Rays) * wide;
-            off = (u * cos(a) + v * sin(a)) * r;
+            vec2 c = spread(float(part16()) + 16.0 * i, 16.0 * Rays) * wide;
+            off = u * c.x + v * c.y;
             vec3 one = through(start, room(At + off));
+            if (someone && most(one) > 0.0 && stands(from, At + off - from)) continue;
             left += one;
         }
         left /= Rays;
-        // one look for bodies is enough, its grain is smoothed; far away their small shadows are not seen
-        if (strength * Gain * most(left) > 0.002 && dot(p - Eye, p - Eye) < 784.0)
-            left *= bodies(from, normalize(At + off - from), d, fract(grain * 7.13));
+        if (!someone && strength * Gain * most(left) > 0.002 && dot(p - Eye, p - Eye) < 784.0)
+            left *= bodies(from, normalize(At + off - from), d, fract(float(part16()) / 16.0));
     }
     float much = 1.0 - exp(-strength * Gain / Full);
+    if (Day.x >= 0.0) { // a lamp makes a thing as light as the day would, no lighter; by day there is little left to do
+        vec3 had = lit(room(p + n * 0.55));
+        float was = dot(had, vec3(0.3, 0.59, 0.11));
+        much = 1.0 - pow(1.0 - much, 3.6); // eyes get used to the dark
+        vec3 more = warm(d, was) * max(mix(1.05, BRIGHT, smoothstep(0.2, 0.6, was)) - was, 0.1);
+        return vec4(more / had * much * left * stain(p), clamp(much * most(left), 0.0, 1.0));
+    }
     return vec4(hue(d) * Full * much * left * stain(p), clamp(much * (0.5 + 0.9 * most(left)), 0.0, 1.0)); // a shadow is not all blue
 }
 
@@ -283,9 +367,9 @@ void main() {
     ivec2 pixel = ivec2(gl_FragCoord.xy) * 2;
     float depth = texelFetch(Depth, pixel, 0).r;
     vec3 p = point((vec2(pixel) + 0.5) / vec2(textureSize(Depth, 0)) * 2.0 - 1.0, depth);
-    float grain = noise(gl_FragCoord.xy), far = depth < 1.0 ? length(p - Eye) : 1e4;
+    float grain = (float(part16()) + 0.5) / 16.0, far = depth < 1.0 ? length(p - Eye) : 1e4;
     if (Part > 2.5) fragColor = vec4(depth < 1.0 ? face(pixel, p) : vec3(0.0, 1.0, 0.0), 1.0);
-    else if (Part > 1.5) fragColor = vec4(depth < 1.0 ? hidden(pixel, p, grain) : 1.0);
+    else if (Part > 1.5) fragColor = vec4(depth < 1.0 ? hidden(pixel, p) : 1.0);
     else if (Part > 0.5) fragColor = vec4(max(air(p, far, grain), 0.0), 0.0);
-    else fragColor = depth < 1.0 ? falls(pixel, p, grain) : vec4(0.0);
+    else fragColor = depth < 1.0 ? falls(pixel, p) : vec4(0.0);
 }

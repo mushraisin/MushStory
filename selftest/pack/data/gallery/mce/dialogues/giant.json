@@ -1,0 +1,46 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "next": "end",
+   "do": [
+    {
+     "type": "happening",
+     "name": "giant",
+     "title": "mce.story.gallery.happening.giant",
+     "anchor": "giant",
+     "at": [
+      9,
+      0,
+      0
+     ],
+     "reach": 60,
+     "stages": [
+      {
+       "text": "mce.story.gallery.happening.eyes",
+       "scene": "gallery:giant",
+       "goal": {
+        "does": "target",
+        "of": "eye",
+        "count": 3
+       }
+      }
+     ],
+     "then": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.chat.heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

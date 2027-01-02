@@ -2,6 +2,202 @@
 
 ## [Unreleased]
 
+## [1.1.16]
+
+New:
+- a game that is given to others begins as it was made, whatever the author has tried out before: characters, doors, chests, blocks,
+  things and everything a story has changed are where they were in the beginning. Nothing has to be put back by hand;
+- what an author changes in creative mode stays; what was touched in survival or adventure mode counts as playing;
+- "Play as a new player": a copy of the world is opened as somebody new would see it. What is changed in the editor meanwhile goes into
+  the real world, and the copy is gone when the trial is ended;
+- the page of the game file in the editor tells what has changed since the beginning, puts it back, or keeps how it is now as the
+  beginning. The hour a new game begins at is set there too;
+- physical objects, when the mod Sable is installed: blocks fall, swing on a chain, turn as a gate or a wheel, or float. Players take
+  hold of them with an empty hand, drag and push them, several at once too. The story can go on when such a thing lies still or has been
+  brought to its place; it can hurt whoever it falls on;
+- a push for physical objects: a blast, a wind, or something that draws them near;
+- their steps in the editor are set with clicks in the picture, where one sees about how they will move;
+- without Sable everything else works as before, the blocks stay where they are and the story goes on;
+- two ready ones among the first parts, with their blocks: a hall whose chandelier falls, a storehouse with a heavy crate and a gate.
+
+Fixed:
+- black spots around the moth and the lamp of the hotbar in the pause menu;
+- a new game from the menu keeps what the story had changed in mind, so that all of it goes back;
+- the shadows of the sun and the picture of the other world beside the mod Veil, which comes inside Sable.
+
+## [1.1.15]
+
+New:
+- a place that is not at rest: doors and lids open by themselves, pictures hang askew and fall, things fly about, lamps flicker, knocks,
+  steps and whispers are heard. Each is switched for itself, it may come more often as time goes on, or each of them happens once;
+- a screen with what a camera sees: a television, a screen on the wall, or only the picture on own blocks. It shows what is there now or
+  the last time a player was there, grey, green or in colour. A character may be seen only on the screen and come nearer while nobody looks;
+- many figures at once: they turn their heads or bodies, take another pose or come nearer while the player does not look. They are made of
+  any block or look like the character, and the story goes on when the player has noticed them often enough;
+- a mirror does something by itself: words appear on it, somebody reaches out of it, or it breaks;
+- their steps in the editor are set with tiles, sliders and clicks in the picture, where they are seen at once;
+- three ready ones among the first parts, with their blocks: a restless house, a guard room with a screen, a workshop of figures.
+
+Changed:
+- the light of lamps and torches is made anew: no burnt spots by day, even edges of shadows without flicker, soft shadows of players,
+  characters and monsters in the shape of their bodies, warm light at night;
+- the shadows of the sun follow the shape of the body as well;
+- the last step of a mechanic in the editor shows the thing itself and not the place where the author stands.
+
+Fixed:
+- a screen or a picture that shines by itself is not lit by the lamps of the room a second time.
+
+## [1.1.14]
+
+New:
+- a large weapon a player takes: a ballista, a cannon or a ray, or an own model. The player turns it, looks over its barrel, looks nearer
+  and shoots; others see it and cannot take it meanwhile. How far it turns, how fast it loads, the harm, the blast and what it needs to
+  be loaded with are set by the author. It strikes monsters, things of a large event and shields;
+- something heavy that is moved together: wheels, levers, winches, or blocks that are there already. Several players hold on at once, a
+  bar shows how far they are and how many hold; when they let go it goes back. When fewer players are there, fewer are needed;
+- a gate, a bridge or a lift goes along with the wheel: up while it is turned, back when it is let go;
+- a character can help: they come to a free wheel, wait for the player and turn it with them;
+- two ready ones among the first parts, with their blocks: a bastion with three weapons and an airship that is shot down by all
+  together, a fortress gate with two wheels and a guard who helps;
+- a movement for standing at a weapon.
+
+Changed:
+- smoke and explosions of scenes and weapons are seen from far away.
+
+Fixed:
+- the bar of a large event slid over the message that came at its end.
+
+## [1.1.13]
+
+New:
+- a place where nothing weighs: players float up, steer where they look and come down softly, animals, monsters and dropped things float
+  too, and bits of the ground come off and hang in the air. It may be a place in the world or go along with one player;
+- a ray of light from one place to another in any colour: it may hurt, lift whoever steps into it, go round in a circle or follow the
+  nearest player;
+- a shield over a place in any colour: it keeps out monsters, players, arrows and blasts, each switched for itself, or lets nobody out.
+  Blows are seen where they strike. It may have a strength, heal when it is left alone, and break;
+- each of the three may come slowly, stay for a time or until the story ends it, and do something when it is entered, hit, broken or over.
+  All players see the same, and they are still there after the world was closed;
+- their steps in the editor are set with sliders, colours and clicks in the picture, where everything goes on at once;
+- three ready ones among the first parts, with their blocks: a ray to an island in the sky, a guard stone with a shield and waves of
+  monsters, a ruined temple whose pieces hang in the air;
+- a movement for floating;
+- each step of the opinion of a group has its own prices: a friend pays less, whoever is not trusted pays more, and the counter says why.
+  The baker of the ready village sells now;
+- the page of a character shows the groups they belong to, and adds them to one.
+
+Changed:
+- a ready part with many documents is saved at once and not one after another.
+
+Fixed:
+- after a movement that the story had told the player's body, the hands on the screen stayed in its place for good;
+- the value of a slider covered its bar when the text was long.
+
+## [1.1.12]
+
+New:
+- groups of characters: a village, a guard, a crew. They have one opinion of each player, from enemies to one of them, and every step of it
+  has its own name, its own words and its own consequences;
+- news goes by word: whoever has seen a deed of the player goes to one of their own and tells it. Until then nobody else knows. The player
+  sees a sign over the witness, may catch up and talk them out of it - or hears how it is told. Another player is not blamed;
+- groups say their own lines to a player, talk among themselves about the weather, the work and the player, and may be friends or
+  enemies of other groups: what one of them thinks better of, the other may take ill;
+- the journal has a page about people: what each group thinks of the player and who belongs to it;
+- a group is made in the editor on one page: characters by name or by a click on them, a scale from enemies to friends whose marks are
+  pulled with the mouse, deeds, lines, talks;
+- one talk for many: "whom the player talks to" can be the speaker, so a whole village shares one talk;
+- a talk, a quest, an event and a script can change the opinion, ask for it, or make a witness keep silent;
+- a ready village among the first parts, with its blocks: a square, a bakery, a forge, a garden, and four who live there.
+
+Changed:
+- whoever works stops while they are spoken to and looks at the player.
+
+Fixed:
+- characters took a cauldron or a hopper for a step, climbed into it and stayed there;
+- two talks of characters side by side broke each other off.
+
+## [1.1.11]
+
+New:
+- a wave through the ground: the land rises under it block by block, throws up whoever stands there, and may leave other ground behind it -
+  a meadow in bloom, snow, sand, ash, sculk or any own block with plants. It goes out from a place or comes in to it, once or several times.
+  Only natural ground changes, buildings stay;
+- a rift: the ground opens along a line, with lava, water, light or the dark on its floor. Whoever falls in may be brought back or anything
+  else may follow. It closes by itself or when the story says so, and everything that was there is back, chests with what was in them too;
+- a building comes together or falls apart block by block before all eyes: from below, from above, from the middle, from the player or
+  at random. The blocks fly in, and what comes next waits until it is whole;
+- each of the three has steps in the editor and goes on in its picture at once, without changing the world;
+- a building is marked with one click of the middle button, the wheel moves the top or the bottom of the marked box;
+- three ready ones among the first parts, with their blocks: a dry garden that blooms, a rift with a bridge that comes by itself, a ruin
+  that becomes a house again.
+
+Fixed:
+- blocks that flew to their place were black when it was inside of a wall.
+
+## [1.1.10]
+
+New:
+- moving buildings: a lift, a drawbridge, a ferry, a wall with a secret door, made of any blocks. They go up and down, aside, turn by
+  quarters and tilt on a hinge, stop at up to 30 places and take along players, characters, animals, carts and things that lie on them.
+  A button, a lever, a pressure plate, redstone or any chosen block calls them, or they go by themselves. Several go at once,
+  each player sees and rides them;
+- a talk, an event or a script sends a moving building to any of its stops and can wait until it has come;
+- the author makes one in seven steps: clicks two corners, pulls how high it goes, clicks the lever. The building goes to and fro
+  in the picture at once, before anything is saved;
+- three ready ones among the first parts, with their blocks: a tower with a lift, a ditch with a drawbridge, a secret room. They are put on
+  free ground before the author;
+- the wheel of the mouse over any slider of the editor moves it by one step.
+
+Fixed:
+- a piece of the world that had landed pushed whoever stood on it aside;
+- it was not seen for a moment when it landed.
+
+## [1.1.9]
+
+New:
+- large events for everybody who is there: a clock of blocks in the sky counts down, then stage follows stage. A stage has a common goal
+  (kill, mine, gather, build, hit targets, wait for a signal), a cutscene, a time, or all of it; what anybody does counts for all.
+  Who comes later joins. The author makes it in seven steps with the mouse and can try it from any stage;
+- a building flies: in a live event a piece of the world really leaves its place with all that is in it, players walk on it in the air,
+  and afterwards it comes back, stays where it was brought, or is gone;
+- targets: things of a live event can be struck by hand and with arrows, also while they move. They crack, tremble and burst;
+  an enemy as large as a house is made of blocks with targets on it;
+- a ready large event among the first parts: a giant of blocks comes out of the ground, is broken by all together and falls to pieces;
+- the author tries a stage with the goal as it would be for up to 30 players;
+- events can wait for a target that is hit;
+- `/mce event next`, `again`, `back` for whoever leads an event on a server.
+
+Fixed:
+- events that wait for a player to walk so many blocks or to come to new places never began;
+- a new memory was written over the sign of a large event;
+- blocks that shine by themselves looked dark in cutscenes.
+
+## [1.1.8]
+
+New:
+- mechanics are made step by step: a fight, a duel, a chase, a search, mirrors, a lock, a code, a melody, a sign and waves of enemies are asked
+  about one question at a time, places are clicked and pulled right in the world, and all of it is tried at once;
+- defence in waves: enemies come to a place, a character or the player; alone or together with friends. The author sets the waves, where
+  they come from and what happens after;
+- shadow on the wall: a strange thing hangs before a lamp, and turned the right way its shadow becomes a picture. 16 ready pictures or
+  drawn ones, one or two in the same thing, made of any block;
+- a find on a bench: it lies under earth, sand or any other block, the player cleans it with a brush, and what can be noticed on it
+  gets a tag on a thread with words of the author; each tag may start something. Tags are pulled to their places in the picture;
+- a talk of characters can be joined: the player speaks to one of them, they fall silent and turn to them, and what the author has
+  chosen begins, for example another talk;
+- a character is chosen in the editor by a click in the world, too, not only from the list;
+- words on the screen of events, talks and quests are pulled to their place with the mouse, as in cutscenes.
+
+Changed:
+- the search in "What to add" also finds a thing by words of everyday speech;
+- each kind of action has a sign of its own on its card.
+
+Fixed:
+- an action tried before it was saved showed the name of a text instead of the text;
+- the first riddle with mirrors that the editor puts there can be solved;
+- the settings of a new action open at the field that waits for the author, not at the end of the list;
+- words over the heads and the bar of a defence no longer lie under the news at the top of the screen.
+
 ## [1.1.7]
 
 New:

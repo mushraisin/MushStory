@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "entry": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "do",
+   "next": "end",
+   "do": [
+    {
+     "type": "happening",
+     "name": "sky",
+     "title": "mce.story.gallery.happening.title",
+     "anchor": "island",
+     "at": [
+      16,
+      0,
+      0
+     ],
+     "reach": 90,
+     "start": 13,
+     "clock": {
+      "high": 6,
+      "up": 8
+     },
+     "stages": [
+      {
+       "text": "mce.story.gallery.happening.dig",
+       "goal": {
+        "does": "mine",
+        "of": "minecraft:dirt",
+        "count": 4
+       },
+       "seconds": 60
+      },
+      {
+       "text": "mce.story.gallery.happening.fly",
+       "scene": "gallery:island"
+      },
+      {
+       "text": "mce.story.gallery.happening.call",
+       "goal": {
+        "does": "signal",
+        "of": "lever",
+        "count": 2
+       },
+       "seconds": 8,
+       "late": "again"
+      },
+      {
+       "text": "mce.story.gallery.happening.wait",
+       "seconds": 3
+      }
+     ],
+     "then": [
+      {
+       "type": "message",
+       "text": "mce.story.gallery.chat.heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end"
+  }
+ ]
+}

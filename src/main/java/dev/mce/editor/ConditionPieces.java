@@ -59,6 +59,9 @@ final class ConditionPieces {
             // people
             p("if_bond", "{'op':'>=','args':[{'fn':'bond','npc':'@npc'},50]}"),
             p("if_bond_less", "{'op':'<','args':[{'fn':'bond','npc':'@npc'},25]}"),
+            p("if_standing", "{'op':'>=','args':[{'fn':'standing','folk':'@folk'},65]}"),
+            p("if_standing_less", "{'op':'<','args':[{'fn':'standing','folk':'@folk'},20]}"),
+            p("if_folk_news", "{'fn':'folk_news','folk':'@folk'}"),
             p("if_knows", "{'fn':'knows','npc':'@npc'}"),
             p("if_talked", "{'op':'>=','args':[{'fn':'talked','npc':'@npc'},1]}"),
             p("if_away", "{'op':'>=','args':[{'fn':'away','npc':'@npc'},3]}"),
